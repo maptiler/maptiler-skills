@@ -4,6 +4,8 @@
 
 [![Agent Skills Specification](https://img.shields.io/badge/Agent_Skills-Specification_Compliant-0084FF?logo=anthropic&logoColor=white)](https://agentskills.io/specification)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-7952B3?logo=anthropic&logoColor=white)](https://code.claude.com)
+[![Cursor Directory](https://img.shields.io/badge/Cursor_Directory-Plugin-000000)](https://cursor.directory/)
+[![Grok Build Directory](https://img.shields.io/badge/Grok_Build-Directory-111111)](https://grok-build.directory/)
 [![Skills CLI](https://img.shields.io/badge/Skills_CLI-npx_skills_add-success)](https://github.com/vercel-labs/skills)
 [![MapTiler Docs MCP](https://img.shields.io/badge/MCP-docs.maptiler.com%2Fmcp-00D2FF)](https://docs.maptiler.com/guides/developer/ai/mcp/)
 [![MapTiler Platform](https://img.shields.io/badge/MapTiler-Platform-0084FF)](https://docs.maptiler.com/)
@@ -11,7 +13,7 @@
 
 Expert coding skill for building location-aware applications across the full MapTiler platform. It gives AI coding agents the verified, structured context to generate production-ready code using MapTiler SDK JS, GeoSplats SDK, Cloud REST & Admin APIs, React/Vue/Svelte/Angular frameworks, native mobile SDKs (iOS/Android/Flutter/React Native), and on-premise Server & Engine tools.
 
-Built on the open **[Agent Skills Standard](https://agentskills.io/)**, so the same skill works across Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf, GitHub Copilot, and Roo Code.
+Built on the open **[Agent Skills Standard](https://agentskills.io/)**, so the same skill works across Claude Code, Cursor, Grok Build, Antigravity, Gemini CLI, Windsurf, GitHub Copilot, and Roo Code.
 
 ---
 
@@ -72,21 +74,28 @@ No special slash commands are required — ask naturally:
 
 ## 📦 Installation
 
-### Option 1: Universal — via Skills CLI (Recommended)
+### Option 1: Universal — via Skills CLI (`npx skills`, Recommended)
 
-Works across Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf, GitHub Copilot, and dozens of other agents:
+Works across Claude Code, Cursor, Grok Build, Antigravity, Gemini CLI, Windsurf, GitHub Copilot, and dozens of other agents — compatible with **[Grok Build Directory](https://grok-build.directory/)** and **[skills.sh](https://skills.sh/)**:
 
 ```bash
+# Auto-detect installed agents
 npx skills add maptiler/maptiler-skills
+
+# Or target a specific agent directly
+npx skills add maptiler/maptiler-skills -a grok
+npx skills add maptiler/maptiler-skills -a cursor
 ```
 
-### Option 2: Claude Code — as a Plugin
+### Option 2: Claude Code, Cursor & Grok Build Plugin Directories
 
-```bash
-/plugin marketplace add maptiler/maptiler-skills
-/plugin install maptiler@maptiler-skills
-/reload-plugins
-```
+- **Claude Code:**
+  ```bash
+  /plugin marketplace add maptiler/maptiler-skills
+  /plugin install maptiler@maptiler-skills
+  /reload-plugins
+  ```
+- **[Cursor Directory](https://cursor.directory/) & [Grok Build Directory](https://grok-build.directory/):** Repository ships native [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) and [`.grok-plugin/plugin.json`](./.grok-plugin/plugin.json) manifests (bundling `skills/maptiler/` + `.mcp.json`).
 
 ### Option 3: Manual Installation by Client
 
@@ -95,6 +104,7 @@ Copy `skills/maptiler` into your coding tool's skills folder:
 | Agent / Tool | Target Directory | Install Command |
 | :--- | :--- | :--- |
 | **Cursor** | `.cursor/skills/maptiler` | `mkdir -p .cursor/skills && cp -r skills/maptiler .cursor/skills/` |
+| **Grok Build** | `.grok/skills/maptiler` | `mkdir -p .grok/skills && cp -r skills/maptiler .grok/skills/` |
 | **VS Code / Copilot / OpenHands** | `.agents/skills/maptiler` | `mkdir -p .agents/skills && cp -r skills/maptiler .agents/skills/` |
 | **Gemini CLI / Antigravity** | `~/.gemini/skills/maptiler` | `mkdir -p ~/.gemini/skills && cp -r skills/maptiler ~/.gemini/skills/` |
 | **Windsurf (Cascade)** | `.windsurf/skills/maptiler` | `mkdir -p .windsurf/skills && cp -r skills/maptiler .windsurf/skills/` |
@@ -149,6 +159,12 @@ maptiler/maptiler-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json                 — Claude Code marketplace catalog manifest
 │   └── plugin.json                      — Claude Code plugin metadata
+├── .cursor-plugin/
+│   ├── marketplace.json                 — Cursor Directory marketplace catalog manifest
+│   └── plugin.json                      — Cursor Directory plugin metadata
+├── .grok-plugin/
+│   ├── marketplace.json                 — Grok Build Directory marketplace catalog manifest
+│   └── plugin.json                      — Grok Build Directory plugin metadata
 ├── .mcp.json                            — Remote MapTiler Docs MCP server config (https://docs.maptiler.com/mcp)
 ├── .github/
 │   ├── scripts/

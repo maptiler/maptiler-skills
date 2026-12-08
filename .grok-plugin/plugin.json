@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "maptiler",
+  "displayName": "MapTiler",
+  "version": "1.1.0",
+  "description": "Expert coding skill and live Docs MCP integration for the full MapTiler platform — SDK JS, GeoSplats, Cloud REST & Admin APIs, web frameworks, native mobile SDKs, on-premise Server & Engine, and Planet v4 vector schemas.",
+  "author": {
+    "name": "MapTiler",
+    "url": "https://www.maptiler.com/"
+  },
+  "homepage": "https://docs.maptiler.com/",
+  "repository": "https://github.com/maptiler/maptiler-skills",
+  "license": "MIT",
+  "keywords": [
+    "maptiler",
+    "maplibre",
+    "maps",
+    "gis",
+    "geospatial",
+    "geocoding",
+    "geosplats",
+    "vector-tiles",
+    "static-maps",
+    "weather",
+    "elevation",
+    "3d-terrain",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "leaflet",
+    "openlayers",
+    "ios",
+    "android",
+    "flutter",
+    "mcp",
+    "grok-build"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
