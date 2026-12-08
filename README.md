@@ -257,7 +257,8 @@ python .github/scripts/sync_from_mcp.py
 ## 💬 Support
 
 - 📚 [Documentation](https://docs.maptiler.com/) — Comprehensive guides and API reference
-- ✉️ [Contact MapTiler Support](https://www.maptiler.com/contact/) — Get in touch or submit feedback
+- ✉️ [Contact MapTiler Support](https://docs.maptiler.com/support/requests/) — Get in touch or submit feedback
+- 💬 [Discord Community](https://discord.gg/4NGjwUFGj4) — Join the community for questions and discussions
 - 🐦 [X / Twitter](https://x.com/maptiler) — Follow us for updates
 
 <br>
