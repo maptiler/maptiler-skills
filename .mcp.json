@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "maptiler-docs": {
+      "type": "http",
+      "url": "https://docs.maptiler.com/mcp"
+    }
+  }
+}

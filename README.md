@@ -97,6 +97,31 @@ git clone https://github.com/maptiler/maptiler-skills.git && mkdir -p ~/.gemini/
 
 <br>
 
+## 🔌 Live Docs MCP Server (`maptiler-docs`)
+
+Pair this skill with the hosted **[MapTiler Docs MCP server](https://docs.maptiler.com/guides/developer/ai/mcp/)** (`https://docs.maptiler.com/mcp`) for real-time OpenAPI 3.1 specs, live vector tile schemas, style catalogs, and full documentation search:
+
+- **Claude Code Plugin:** Automatically configured via [`.mcp.json`](./.mcp.json) when you install `maptiler@maptiler-skills`.
+- **Claude Code CLI:**
+  ```bash
+  claude mcp add --transport http maptiler-docs https://docs.maptiler.com/mcp
+  ```
+- **Cursor / VS Code / Windsurf / Claude Desktop (`.mcp.json` / `.cursor/mcp.json`):**
+  ```json
+  {
+    "mcpServers": {
+      "maptiler-docs": {
+        "type": "http",
+        "url": "https://docs.maptiler.com/mcp"
+      }
+    }
+  }
+  ```
+
+Available live MCP tools: `search_docs`, `read_page`, `get_code_example`, `get_schema`, `get_api_spec`, `styles_catalog`, and `get_best_practices`.
+
+<br>
+
 ## 📘 Repository Architecture
 
 This repository follows the [`agentskills.io`](https://agentskills.io/specification) `dir_name == name` layout:
@@ -106,6 +131,7 @@ maptiler/maptiler-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json                 — Claude Code marketplace catalog manifest
 │   └── plugin.json                      — Claude Code plugin metadata
+├── .mcp.json                            — Remote MapTiler Docs MCP server config (https://docs.maptiler.com/mcp)
 ├── .github/
 │   ├── scripts/update_version.py        — Automated versions.md dependency updater
 │   └── workflows/update_version.yml     — Release sync GitHub Action

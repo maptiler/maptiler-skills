@@ -30,6 +30,14 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 1. **Check Standalone Recipes First ([examples/INDEX.md](examples/INDEX.md)):** Pick a curated runnable recipe before writing boilerplate or guessing imports.
 2. **Resolve Versions & Styles ([references/versions.md](references/versions.md)):** Read current pinned package/CDN versions (`@maptiler/sdk v4.2.0`) and Planet v4 style constants before emitting code. Never leak unresolved Liquid/Jekyll template placeholders (`{{` ... `}}`).
 3. **Consult Deep Specs & Guardrails ([references/INDEX.md](references/INDEX.md)):** Read [references/patterns-gotchas.md](references/patterns-gotchas.md) for runtime constraints and [references/platform-guides.md](references/platform-guides.md) for React/Vue/Svelte/Angular, SwiftUI/Kotlin, CDN, and Cloud API templates.
+4. **Use Live Docs MCP When Connected (`maptiler-docs` at `https://docs.maptiler.com/mcp`):** For OpenAPI 3.1 Cloud/Server endpoints, live tile schemas, framework best practices, or long-tail platform APIs, prefer querying the live MCP tools below instead of reading large static reference dumps; fall back to local `references/` and `examples/` when offline or when MCP is unavailable.
+
+| Live MCP Tool (`maptiler-docs`) | When to Call |
+| :--- | :--- |
+| `search_docs` / `read_page` | Search live MapTiler docs or read clean Markdown for any `docs.maptiler.com` path |
+| `get_code_example` / `get_best_practices` | Fetch up-to-date feature snippets and framework lifecycle/negative-constraint rules |
+| `get_schema` / `styles_catalog` | Inspect live Planet v4, Buildings, Countries, or raster schemas and `MapStyle.*` variants |
+| `get_api_spec` | Fetch OpenAPI 3.1 endpoints, auth, parameters, and schemas for Cloud REST & Server APIs |
 
 ---
 
