@@ -1,18 +1,18 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\cluster\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Create and style clusters - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Generate and visualize point clusters using iOS Swift SDK."
+---
+
+# Create and style clusters - Swift SDK
 
 The following SwiftUI example demonstrates how to use the built-in Swift SDK functions to generate and visualize a cluster map of points.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/cluster-2.png">
-    <source src="./img/cluster-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
+ Your browser does not support the video tag.
 
-Add an `MTGeoJSONSource` to the map's style with `isCluster: true`. Adjust the `clusterRadius` and `clusterMaxZoom` parameters as needed.
+Add an `MTGeoJSONSource` to the map’s style with `isCluster: true`. Adjust the `clusterRadius` and `clusterMaxZoom` parameters as needed.
 
 To render clusters, create an `MTCircleLayer` for the cluster bubbles. Use step expressions based on point count to determine color and size, and apply a cluster filter. Add an `MTSymbolLayer` above to display the cluster count using `MTTextToken.pointCountAbbreviated`. Finally, create another `MTCircleLayer` for individual (unclustered) points, and apply an unclustered filter to show only those.
 
@@ -101,15 +101,7 @@ struct ClusteringSwiftUIExample: View {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/cluster-1.png">
-    <source src="./img/cluster-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.
 
 ## UIKit in Swift
 

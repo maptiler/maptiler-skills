@@ -1,37 +1,38 @@
 # MapTiler Library Versions
 
-This file contains the current official versions of all MapTiler SDKs, libraries, and external dependencies, extracted from the documentation's master configuration. Use these versions when generating CDN links, `package.json` dependencies, or Gradle implementation strings.
+This file contains the current official versions of all MapTiler SDKs, libraries, and external dependencies, extracted directly from the master configuration (`_config.yaml`). Use these versions when generating CDN links, `package.json` dependencies, or Gradle implementation strings.
 
-| Variable Name in Templates | Library Name | Version |
+| Variable Name in Templates | Library Name | Official Version |
 | :--- | :--- | :--- |
-| `{{site.versions.sdk}}` | **MapTiler SDK JS** | `v4.2.0` |
-| `{{site.versions.client-js}}` | **MapTiler Client JS** | `v3.2.0` |
-| `{{site.versions.geocoding-control}}` | **Geocoding Control** | `v3.1.0` |
-| `{{site.versions.marker-layout}}` | **Marker Layout** | `v2.0.1` |
-| `{{site.versions.elevation-profile}}` | **Elevation Profile** | `v3.0.1` |
-| `{{site.versions.leaflet-maptilersdk}}` | **Leaflet MapTiler SDK** | `v4.1.0` |
-| `{{site.versions.ar-control}}` | **AR Control** | `3.0.4` |
-| `{{site.versions.weather-js}}` | **MapTiler Weather JS** | `v4.0.1` |
-| `{{site.versions.maptiler-3d}}` | **MapTiler 3D Plugin** | `v4.0.1` |
-| `{{site.versions.geosplats}}` | **MapTiler GeoSplats SDK** | `v1.2.1` |
-| - | **MapTiler iOS (Swift)** | `2.0.0` |
-| - | **MapTiler Android (Kotlin)** | `2.0.0` |
-| - | **Mapbox Android SDK** | `11.16.6` |
-| `{{site.versions.leaflet}}` | **Leaflet** | `1.9.4` |
-| `{{site.versions.openlayers}}` | **OpenLayers** | `v10.1.0` |
-| `{{site.versions.ol-mapbox-style}}` | **ol-mapbox-style** | `12.1.1` |
-| `{{site.versions.cesium}}` | **Cesium** | `1.116.0` |
-| `{{site.versions.maplibre-gl}}` | **MapLibre GL JS** | `v5.24.0` |
-| `{{site.versions.three-js}}` | **Three.js** | `0.184.0` |
-| `{{site.versions.babylonjs}}` | **Babylon.js** | `9.9.1` |
-| `{{site.versions.bootstrap}}` | **Bootstrap** | `5.3.8` |
-| `{{site.versions.bootstrap-icons}}` | **Bootstrap Icons** | `1.13.1` |
-| `{{site.versions.d3}}` | **D3** | `7.9.0` |
-| `{{site.versions.turf}}` | **Turf** | `7.3.5` |
-| `{{site.versions.lil-gui}}` | **lil-gui** | `0.19` |
-| `{{site.versions.mapbox-gl-draw}}` | **Mapbox GL Draw** | `v1.4.2` |
-| `{{site.versions.suncalc}}` | **SunCalc** | `1.9.0` |
-| `{{site.versions.blueimp-md5}}` | **blueimp-md5** | `2.19.0` |
+| `site.versions.sdk` | **MapTiler SDK JS** | `v5.0.0` |
+| `site.versions.client-js` | **MapTiler Client JS** | `v3.4.0` |
+| `site.versions.geocoding-control` | **Geocoding Control** | `v4.1.0` |
+| `site.versions.marker-layout` | **Marker Layout** | `v2.0.1` |
+| `site.versions.elevation-profile` | **Elevation Profile** | `v3.0.1` |
+| `site.versions.leaflet-maptilersdk` | **Leaflet MapTiler SDK** | `v4.1.0` |
+| `site.versions.ar-control` | **AR Control** | `v3.0.3` |
+| `site.versions.weather-js` | **MapTiler Weather JS** | `v4.0.1` |
+| `site.versions.weather-plus-js` | **MapTiler Weather Plus JS** | `v4.0.0` |
+| `site.versions.maptiler-3d` | **MapTiler 3D Plugin** | `v4.0.1` |
+| `site.versions.maptiler-sdk-webgpu-js` | **MapTiler GeoSplats / WebGPU SDK** | `v1.2.1` |
+| `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `2.0.0` |
+| `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.0.0` |
+| `site.versions.maptiler-upload-js` | **MapTiler Upload JS** | `1.0.1` |
+| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.11.2` |
+| `site.versions.leaflet` | **Leaflet** | `1.9.4` |
+| `site.versions.openlayers` | **OpenLayers** | `v10.1.0` |
+| `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `12.6.1` |
+| `site.versions.maplibre-native-android` | **MapLibre Native Android** | `10.0.2` |
+| `site.versions.cesium` | **Cesium** | `1.116` |
+| `site.versions.deck-gl` | **deck.gl** | `9.2.5` |
+| `site.versions.three-js` | **Three.js** | `0.172.0` |
+| `site.versions.babylonjs` | **Babylon.js** | `5.42.2` |
+| `site.versions.d3` | **D3** | `7` |
+| `site.versions.turf` | **Turf** | `7` |
+| `site.versions.lil-gui` | **lil-gui** | `0.19` |
+| `site.versions.mapbox-gl-draw` | **Mapbox GL Draw** | `v1.4.2` |
+| `site.versions.suncalc` | **SunCalc** | `1.9.0` |
+| `site.versions.blueimp-md5` | **blueimp-md5** | `2.19.0` |
 
 ## Map Style Mappings
 Use these modern style IDs when replacing map style variables or implementing style configurations. Using the modern SDK shorthand (e.g., `MapStyle.STREETS` in SDK JS) is always preferred over hardcoded URLs, as it automatically uses the latest version.
@@ -39,11 +40,11 @@ Use these modern style IDs when replacing map style variables or implementing st
 ### Standard Template Variables
 When resolving double-curly-brace template markers in the references database or user queries, **always** substitute them with these concrete, modern **V4** production-standard strings:
 
-- `{{site.map-styles.streets}}` -> `streets-v4` (Classic default map style)
-- `{{site.map-styles.satellite}}` -> `satellite-v4` (High-resolution plain satellite imagery)
-- `{{site.map-styles.hybrid}}` -> `hybrid-v4` (Satellite imagery with road, place, and boundary overlays)
-- `{{site.map-styles.dataviz-dark}}` -> `dataviz-v4-dark` (Minimalist dark style optimized for charts and dashboard overlays)
-- `{{site.map-styles.winter}}` -> `winter-v4` (Specialized winter sports/ski style with slopes and lifts)
+- `site.map-styles.streets` -> `streets-v4` (Classic default map style)
+- `site.map-styles.satellite` -> `satellite-v4` (High-resolution plain satellite imagery)
+- `site.map-styles.hybrid` -> `hybrid-v4` (Satellite imagery with road, place, and boundary overlays)
+- `site.map-styles.dataviz-dark` -> `dataviz-v4-dark` (Minimalist dark style optimized for charts and dashboard overlays)
+- `site.map-styles.winter` -> `winter-v4` (Specialized winter sports/ski style with slopes and lifts)
 
 ### Complete List of Modern SDK Built-In Styles & Shorthands
 These are the current official constants exposed by the MapTiler JS SDK Proxy (`MapStyle`), along with their corresponding production-ready Cloud Style IDs (`<style-id>` for use in direct REST URLs `/maps/<style-id>/style.json` or mapping engines like Leaflet/OpenLayers):
@@ -74,6 +75,9 @@ These are the current official constants exposed by the MapTiler JS SDK Proxy (`
 ### Legacy-to-Modern Style Translation Table
 If you encounter deprecated raw strings (such as `v2` keys) in the reference files or old documentation blocks, **dynamically translate them** in any output code or user-facing solution according to this table:
 
+> [!NOTE]
+> **Maps vs. Tilesets distinction:** Style modernization applies strictly to **Map Styles** (`/maps/<style-id>/style.json` and SDK constants). Underlying raw raster tilesets hosted under `/tiles/` (such as `/tiles/satellite-v2/tiles.json` and `/tiles/terrain-rgb-v2/`) retain their official `-v2` dataset IDs and must NOT be changed to `-v4`.
+
 | Deprecated Key (v2) | Modern Equivalent Key (v4) | Modern SDK Constant Recommendation |
 | :--- | :--- | :--- |
 | `streets-v2` | `streets-v4` | `MapStyle.STREETS` |
@@ -98,12 +102,15 @@ If you encounter deprecated raw strings (such as `v2` keys) in the reference fil
 | `topo-v2-dark` | `topo-v4-dark` | `MapStyle.TOPO.DARK` |
 
 ## General Site Configuration
-- `{{site.url}}` -> `https://api.maptiler.com`
+- `site.url` -> `https://docs.maptiler.com`
+- `site.maps.docs-key` -> `YOUR_MAPTILER_API_KEY`
 
 ## Usage for CDN
-- **SDK JS Script:** `https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.umd.min.js`
-- **SDK JS CSS:** `https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.css`
+- **SDK JS Script:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js`
+- **SDK JS CSS:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css`
 
 ## Usage for Gradle (Android)
 `implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0")`
 
+## Usage for Swift Package Manager (iOS)
+`.package(url: "https://github.com/maptiler/maptiler-sdk-ios.git", from: "2.0.0")`

@@ -1,18 +1,18 @@
 # Source: https://docs.maptiler.com/mobile-sdk\android\examples\fly-to\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Fly Between Different Locations - Kotlin SDK | Mobile sdk | Mobile sdk android | Android"
+description: "Animate transitions between locations using FlyTo in Kotlin SDK."
+---
+
+# Fly Between Different Locations - Kotlin SDK
 
 This example leverages the mobile SDKs to animate transitions between major U.S. locations and visualize school distribution using a single, high-performance cluster layer. The FlyTo feature ensures smooth, clear movement between locations.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/flyto-2.png">
-    <source src="./img/flyto-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
+ Your browser does not support the video tag.
 
-<br>
+  
 
 ```kotlin
 import android.graphics.Color
@@ -194,12 +194,4 @@ private fun startLocationAnimation(controller: MTMapViewController) {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/flyto-1.png">
-    <source src="./img/flyto-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

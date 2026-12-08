@@ -1,14 +1,14 @@
 # Source: https://docs.maptiler.com/mobile-sdk/ios/
+<!-- Synced from maptiler-docs MCP (read_page) -->
+
+---
+title: "MapTiler SDK Swift | Mobile sdk | Mobile sdk ios | Ios"
+description: "MapTiler SDK iOS Swift API Reference"
+---
 
 # MapTiler SDK Swift
 
-<p id="github-link">
-  <span>
-  
-  <a class="text-secondary mb-2" href="https://github.com/maptiler/maptiler-sdk-swift" target="_blank"
-  rel="noopener noreferrer"> maptiler/maptiler-sdk-swift</a>
-  </span> 
-</p>
+ ![GitHubLogo](https://docs.maptiler.com/assets/img/github.svg) [maptiler/maptiler-sdk-swift](https://github.com/maptiler/maptiler-sdk-swift)
 
 The MapTiler SDK Swift is a native SDK written in Swift, designed to work with the well-established MapTiler Cloud service, which provides all the data required to fuel a complete mobile mapping experience: vector tiles, geojson, map interaction, custom styles, data visualization and more.
 
@@ -16,8 +16,10 @@ The MapTiler SDK Swift is a native SDK written in Swift, designed to work with t
 
 MapTiler Swift SDK is a Swift Package and can be added as dependency through **Swift Package Manager**.
 
-- File -> Add Package Dependencies
-- Add https://github.com/maptiler/maptiler-sdk-swift.git
+-   File -> Add Package Dependencies
+-   Add https://github.com/maptiler/maptiler-sdk-swift.git
+
+For latest version visit https://swiftpackageindex.com/maptiler/maptiler-sdk-swift.
 
 ## 🚀 Basic Usage
 
@@ -67,7 +69,7 @@ For detailed functionality overview refer to the API Reference documentation or 
 
 For detailed guides, API reference, and advanced examples, visit our comprehensive documentation:
 
-[API documentation](https://docs.maptiler.com/mobile-sdk/ios/)
+[API documentation](https://docs.maptiler.com/mobile-sdk/ios/api)
 
 ### Sources and Layers
 
@@ -190,7 +192,7 @@ myCustomView.addTo(mapView)
 
 The space option customizes the globe’s background, simulating deep space or skybox effects.
 
-- Prerequisite: use globe projection. Set `projection: .globe` in `MTMapOptions`.
+-   Prerequisite: use globe projection. Set `projection: .globe` in `MTMapOptions`.
 
 Usage — solid color background
 
@@ -219,12 +221,12 @@ let mapView = MTMapView(frame: view.bounds, options: options, referenceStyle: .s
 
 Presets — predefined cubemaps
 
-- `space`: Dark blue background; stars stay white. Space color changes background color.
-- `stars` (default): Black background; space color changes stars color.
-- `milkyway`: Black half‑transparent background with standard milky way and stars; space color tints stars and milky way.
-- `milkyway-subtle`: Subtle milky way, fewer stars; space color tints stars and milky way.
-- `milkyway-bright`: Bright milky way, more stars; space color tints stars and milky way.
-- `milkyway-colored`: Full image with natural colors; space color has no effect.
+-   `space`: Dark blue background; stars stay white. Space color changes background color.
+-   `stars` (default): Black background; space color changes stars color.
+-   `milkyway`: Black half‑transparent background with standard milky way and stars; space color tints stars and milky way.
+-   `milkyway-subtle`: Subtle milky way, fewer stars; space color tints stars and milky way.
+-   `milkyway-bright`: Bright milky way, more stars; space color tints stars and milky way.
+-   `milkyway-colored`: Full image with natural colors; space color has no effect.
 
 ```swift
 // Use a preset
@@ -287,9 +289,9 @@ Note: When calling `setSpace`, any field not explicitly provided (e.g., `color`,
 
 ### Halo
 
-The halo option adds a gradient-based atmospheric glow around the globe, simulating the visual effect of Earth's atmosphere when viewed from space.
+The halo option adds a gradient-based atmospheric glow around the globe, simulating the visual effect of Earth’s atmosphere when viewed from space.
 
-- Prerequisite: use globe projection. Set `projection: .globe` in `MTMapOptions`.
+-   Prerequisite: use globe projection. Set `projection: .globe` in `MTMapOptions`.
 
 Usage — enable simple halo
 

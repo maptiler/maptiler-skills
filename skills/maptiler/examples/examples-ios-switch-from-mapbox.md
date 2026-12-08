@@ -1,13 +1,16 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\switch-from-mapbox\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "How To Migrate/Switch From Mapbox iOS SDK to MapTiler SDK Swift | Mobile sdk | Mobile sdk ios | Ios"
+description: "Migrate from Mapbox iOS SDK to MapTiler SDK Swift."
+---
+
+# How To Migrate/Switch From Mapbox iOS SDK to MapTiler SDK Swift
 
 This tutorial provides guidance on transitioning from Mapbox iOS to the MapTiler SDK Swift. If you currently use Mapbox’s iOS SDK, switching to MapTiler Swift is straightforward.
 
-<div class="mobile-viewer p-1">
-  
-  <div class="mobile-case"></div>
-</div>
+![](https://docs.maptiler.com/mobile-sdk/ios/examples/switch-from-mapbox/img/aqua-1.webp)
 
 In most cases, you only need to replace the Mapbox dependency with the MapTiler SDK Swift, set the API key once via `MTConfig.shared.setAPIKey`, and swap Mapbox-specific classes/usages for the typed MapTiler SDK Swift APIs (`MTMapView`, `MTMapOptions`, `MTMapReferenceStyle`, `MTMapViewContainer` for SwiftUI, etc.). You’ll also replace style URIs/URLs or custom style IDs with strong-typed styles and optional language/terrain/globe/space options.
 
@@ -54,8 +57,9 @@ targets: [
 Task { await MTConfig.shared.setAPIKey("YOUR_API_KEY") }
 ```
 
-> [!INFO]
-> Find the latest version of MapTiler SDK Swift at [maptiler/maptiler-sdk-swift](https://github.com/maptiler/maptiler-sdk-swift/releases)
+Note
+
+Find the latest version of MapTiler SDK Swift at [maptiler/maptiler-sdk-swift](https://github.com/maptiler/maptiler-sdk-swift/releases)
 
 ## Replace Mapbox Classes With MapTiler SDK Types
 
@@ -128,7 +132,7 @@ class ViewController: UIViewController, MTMapViewDelegate {
 
 ## Migrate The Basemap Styles
 
-Use MapTiler’s predefined styles without embedding ?key=... or hardcoding style versions.
+Use MapTiler’s predefined styles without embedding ?key=… or hardcoding style versions.
 
 ### Mapbox iOS SDK
 
@@ -265,7 +269,7 @@ let callout = MyCalloutView(
 await callout.addTo(mapView)
 ```
 
-For more info take a look at our [custom annotations example](/mobile-sdk/ios/examples/custom-annotations/).
+For more info take a look at our [custom annotations example](https://docs.maptiler.com/mobile-sdk/ios/examples/custom-annotations/).
 
 ## Markers, Globe and Space
 
@@ -311,9 +315,4 @@ func mapViewDidInitialize(_ mapView: MTMapView) {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+![Migrate/Switch From Mapbox Android To MapTiler SDK Kotlin](https://docs.maptiler.com/mobile-sdk/ios/examples/switch-from-mapbox/img/aqua-2.webp "Migrate/Switch From Mapbox Android To MapTiler SDK Kotlin")

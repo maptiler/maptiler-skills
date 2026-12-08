@@ -1,27 +1,26 @@
+# Source: https://docs.maptiler.com/cloud/api/authentication/
+<!-- Synced from maptiler-docs MCP (read_page) -->
+
+---
+title: "Authentication | Guides"
+description: "Choose between an API key and a service token."
+---
+
 # Authentication
-URL: https://docs.maptiler.com/cloud/api/authentication/
 
-Authentication is a way of proving someone's identity. In the case of MapTiler's online maps and services, every API request must be authenticated, so that we know it's you or your map users making the request.
+Every request to a MapTiler API needs to identify who’s making it. You do this with one of two credentials: an **API key** or a **service token**.
 
-For example, if you embed a MapTiler map on your website, then whenever someone visits that page, their browser sends a request to MapTiler servers to get the map. This request must be authenticated, otherwise the map won't show up on the page.
+## API key
 
-## How to authenticate?
+An API key is a string you can expose publicly once you secure it. Use it for anything that runs where users can see it: websites, mobile apps, desktop apps. It also works for calling MapTiler’s [public APIs](https://docs.maptiler.com/cloud/api/) from your own backend, when standard security and simple setup matter more to you than maximum protection.
 
-MapTiler offers two authentication methods. Which one is best depends on your needs:
+👉 [Use an API key](https://docs.maptiler.com/guides/developer/credentials/api-key/)
 
-### 1. API key
+## Service token
 
-An **API key** is a simple and easy-to-use authentication for client-side use such as web apps. If you want to use a map on your website or build a mobile application using MapTiler's online maps and API services, an API key is ideal.
+A service token must never be exposed publicly. Use it only from a backend you control, in two situations:
 
-- **How to use:** Append `?key=YOUR_API_KEY` to the end of your MapTiler API URL endpoints.
-- **Reference Index:** For a complete directory of client-side APIs, see the [Cloud REST API Index](cloud-api-index.md).
+-   To access your MapTiler account and resources (datasets, API keys, analytics) through our [Service API](https://docs.maptiler.com/cloud/admin-api/). _This always requires a service token._
+-   As a stronger alternative to an API key, when you’re calling MapTiler’s [public APIs](https://docs.maptiler.com/cloud/api/) from your own backend and you want the best security, at the cost of some setup effort. In this case, the token _signs_ each request instead of being sent directly.
 
-### 2. Service token
-
-A **service token** provides advanced and highly secure authentication for backend use. You'll need it in these scenarios:
-
-- You're planning to use the Service API (Admin API). These API calls make it possible to not only read, but also modify and delete your cloud resources, so the highest security is in order.
-- You're building a map application, but you don't want to use an API key. Using a service token for better security is possible, but remember! The token itself must never get exposed, so if your app's source code is public (for example on the web frontend), you'll need to do some extra work to keep the token hidden in the backend.
-
-- **How to use:** Provide the token in the HTTP `Authorization` header as a Token (e.g., `Authorization: Token YOUR_SERVICE_TOKEN`).
-- **Reference Index:** For the admin and resource management APIs, see the [MapTiler Service API (Admin API) Index](cloud-admin-api-index.md).
+👉 [Use a service token](https://docs.maptiler.com/guides/developer/credentials/service-token/)

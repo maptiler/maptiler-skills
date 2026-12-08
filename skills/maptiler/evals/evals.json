@@ -1,42 +1,118 @@
 {
   "skill_name": "maptiler",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "evals": [
     {
       "id": 1,
       "name": "Simple Map Initialization",
       "prompt": "Create an interactive web map centered on Prague using @maptiler/sdk with navigation controls, scale bar, and clean full-viewport layout.",
-      "expected_output": "A standalone HTML or module implementation importing @maptiler/sdk (not mapbox-gl or raw maplibre-gl), configuring maptilersdk.config.apiKey with a placeholder, using explicit #map height CSS (100vh), center [14.4178, 50.1167] in [lng, lat] order, MapStyle.STREETS, and constructor control flags."
+      "expected_output": "A standalone HTML or module implementation importing @maptiler/sdk (not mapbox-gl or raw maplibre-gl), configuring maptilersdk.config.apiKey with a placeholder, using explicit #map height CSS (100vh), center [14.4178, 50.1167] in [lng, lat] order, MapStyle.STREETS, and constructor control flags.",
+      "mcp_check": {
+        "tool": "get_code_example",
+        "arguments": { "topic": "get-started", "library": "sdk-js", "format": "standalone-html" },
+        "must_contain": ["maptiler-sdk", "YOUR_MAPTILER_API_KEY"]
+      },
+      "fallback_files": ["examples/display-vector-map.md", "references/versions.md"],
+      "required_patterns": ["MapStyle.STREETS", "height: 100vh", "maptiler-sdk.min.mjs"],
+      "forbidden_patterns": ["mapbox-gl", "streets-v2"]
     },
     {
       "id": 2,
       "name": "Planet v4 Style Switcher",
       "prompt": "Build a MapTiler map with buttons to switch dynamically between Streets, Satellite, and Dataviz Dark styles without losing custom GeoJSON overlays.",
-      "expected_output": "Uses maptilersdk.MapStyle.STREETS, MapStyle.SATELLITE, and MapStyle.DATAVIZ.DARK (zero legacy streets-v2 or dataviz-dark references), switches styles via map.setStyle(), and re-attaches custom sources/layers safely inside a map.once('styledata', ...) listener."
+      "expected_output": "Uses maptilersdk.MapStyle.STREETS, MapStyle.SATELLITE, and MapStyle.DATAVIZ.DARK (zero legacy streets-v2 or dataviz-dark references), switches styles via map.setStyle(), and re-attaches custom sources/layers safely inside a map.once('styledata', ...) listener.",
+      "mcp_check": {
+        "tool": "styles_catalog",
+        "arguments": { "style_id": "streets-v4", "include_variants": true },
+        "must_contain": ["streets-v4"]
+      },
+      "fallback_files": ["examples/switch-map-styles.md", "references/patterns-gotchas.md"],
+      "required_patterns": ["MapStyle.STREETS", "MapStyle.SATELLITE", "MapStyle.DATAVIZ.DARK", "styledata"],
+      "forbidden_patterns": ["streets-v2", "basic-v2", "dataviz-dark"]
     },
     {
       "id": 3,
       "name": "3D Terrain & Atmospheric Globe",
       "prompt": "Create a pitched 3D outdoor mountain terrain map of Zermatt and also show how to enable 3D globe view with space atmosphere in MapTiler SDK.",
-      "expected_output": "Enables terrain: true, terrainExaggeration, terrainControl, and pitch in maptilersdk.Map with MapStyle.OUTDOOR, and demonstrates projection: 'globe' with halo: true and space: true using @maptiler/sdk without legacy v2 styles or Mapbox tokens."
+      "expected_output": "Enables terrain: true, terrainExaggeration, terrainControl, and pitch in maptilersdk.Map with MapStyle.OUTDOOR, and demonstrates projection: 'globe' with halo: true and space: true using @maptiler/sdk without legacy v2 styles or Mapbox tokens.",
+      "mcp_check": {
+        "tool": "get_code_example",
+        "arguments": { "topic": "3d-map", "library": "sdk-js", "format": "npm-esm" },
+        "must_contain": ["terrain"]
+      },
+      "fallback_files": ["examples/3d-terrain-elevation.md", "examples/globe-projection.md"],
+      "required_patterns": ["terrain: true", "terrainExaggeration", "projection: 'globe'"],
+      "forbidden_patterns": ["mapbox-gl", "pk.ey"]
     },
     {
       "id": 4,
       "name": "Geocoding Autocomplete Control",
       "prompt": "Add an address search autocomplete bar to a MapTiler map that displays the selected coordinates and performs reverse geocoding when clicking the map.",
-      "expected_output": "Integrates @maptiler/geocoding-control (current pinned version from versions.md) listening to the 'select' event and calls maptilersdk.geocoding.reverse([e.lngLat.lng, e.lngLat.lat]) in [lng, lat] order."
+      "expected_output": "Integrates @maptiler/geocoding-control (pinned in versions.md) listening to pick/select events and calls maptilersdk.geocoding.reverse([e.lngLat.lng, e.lngLat.lat]) in [lng, lat] order.",
+      "mcp_check": {
+        "tool": "get_api_spec",
+        "arguments": { "service": "cloud-api", "endpoint": "geocoding" },
+        "must_contain": ["geocoding", "https://api.maptiler.com"]
+      },
+      "fallback_files": ["examples/geocoding-autocomplete.md", "references/cloud-api-geocoding.md"],
+      "required_patterns": ["GeocodingControl", "geocoding.reverse"],
+      "forbidden_patterns": ["mapbox-gl"]
     },
     {
       "id": 5,
       "name": "Vector Countries Choropleth Map",
       "prompt": "Build an interactive population density choropleth map across European countries with a legend and hover readout.",
-      "expected_output": "Consumes MapTiler's native Countries vector tileset (https://api.maptiler.com/tiles/countries/tiles.json) with source-layer 'administrative', level == 0 filter, and match expression on iso_a2 wrapped in an isStyleLoaded() / load guard, avoiding bloated inline GeoJSON polygons."
+      "expected_output": "Consumes MapTiler's native Countries vector tileset (https://api.maptiler.com/tiles/countries/tiles.json) with source-layer 'administrative', level == 0 filter, and match expression on iso_a2 wrapped in an isStyleLoaded() / load guard, avoiding bloated inline GeoJSON polygons.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/schema/countries/" },
+        "must_contain": ["administrative", "boundaries"]
+      },
+      "fallback_files": ["examples/vector-countries-choropleth.md", "references/map-resources-schemas-countries.md"],
+      "required_patterns": ["tiles/countries/tiles.json", "administrative", "iso_a2", "isStyleLoaded"],
+      "forbidden_patterns": ["mapbox-gl"]
     },
     {
       "id": 6,
       "name": "High-Density Point Clustering & Pulsing HTML Markers",
       "prompt": "Display clustered retail locations with click-to-expand counts alongside animated pulsing CSS markers for key office hubs.",
-      "expected_output": "Uses a GeoJSON source with cluster: true, clusterRadius, clusterMaxZoom, and getClusterExpansionZoom click expansion (respecting the 50,000-point client cap), plus a two-level HTML marker DOM wrapper (.marker-anchor root + animated child) so CSS transform animations never override SDK positioning."
+      "expected_output": "Uses a GeoJSON source with cluster: true, clusterRadius, clusterMaxZoom, and getClusterExpansionZoom click expansion (respecting the 50,000-point client cap), plus a two-level HTML marker DOM wrapper (.marker-anchor root + animated child) so CSS transform animations never override SDK positioning.",
+      "mcp_check": {
+        "tool": "get_best_practices",
+        "arguments": { "topic": "gotchas" },
+        "must_contain": ["cluster", "styledata"]
+      },
+      "fallback_files": ["examples/marker-clustering.md", "examples/custom-html-markers.md", "references/patterns-gotchas.md"],
+      "required_patterns": ["cluster: true", "getClusterExpansionZoom", "marker-anchor", "pulse-dot"],
+      "forbidden_patterns": ["mapbox-gl"]
+    },
+    {
+      "id": 7,
+      "name": "MCP-First Live Docs, Buildings Schema & Versions Lookup",
+      "prompt": "Fetch the latest @maptiler/sdk version, specialized buildings tileset schema fields, and React framework lifecycle rules using live MapTiler Docs MCP tools first.",
+      "expected_output": "Queries live maptiler-docs MCP tools (get_best_practices('versions'), get_schema('buildings'), get_best_practices('react-lifecycle')) without reading large static fallback dumps when MCP succeeds.",
+      "mcp_check": {
+        "tool": "get_schema",
+        "arguments": { "tileset": "buildings" },
+        "must_contain": ["height", "facade_color"]
+      },
+      "fallback_files": ["references/versions.md", "references/map-resources-schemas-buildings.md", "examples/react-map-component.md"],
+      "required_patterns": ["facade_color", "map.remove()", "UseRef", "useRef"],
+      "forbidden_patterns": ["mapbox-gl"]
+    },
+    {
+      "id": 8,
+      "name": "MCP-Offline Fallback Routing & Leaflet 512px Guardrail",
+      "prompt": "When maptiler-docs MCP is unreachable offline, resolve instructions from the MCP-synced local fallback corpus for a Leaflet MapTiler map with satellite fallback tiles.",
+      "expected_output": "Falls back cleanly to local references/INDEX.md, references/patterns-gotchas.md, and examples/leaflet-maptiler-basemap.md, enforcing L.maptiler.maptilerLayer, [lat, lng] coordinate order, and tileSize: 512 with zoomOffset: -1 for satellite-v4 raster fallback without /512/ URL path.",
+      "mcp_check": {
+        "tool": "get_best_practices",
+        "arguments": { "topic": "leaflet-integration" },
+        "must_contain": ["512"]
+      },
+      "fallback_files": ["references/INDEX.md", "examples/INDEX.md", "examples/leaflet-maptiler-basemap.md", "references/patterns-gotchas.md"],
+      "required_patterns": ["tileSize: 512", "zoomOffset: -1", "L.maptiler.maptilerLayer"],
+      "forbidden_patterns": ["/maps/satellite-v4/512/", "streets-v2"]
     }
   ]
 }

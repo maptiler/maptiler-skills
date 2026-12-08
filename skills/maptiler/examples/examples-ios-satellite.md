@@ -1,19 +1,20 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\satellite\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Display a satellite map - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Display satellite maps on iOS devices using MapTiler SDK."
+---
+
+# Display a satellite map - Swift SDK
 
 Display a satellite map in your mapping application. Our built-in styles (streets, satellite, hybrid, outdoor, winter, dark, etc.) are designed to make it easier for you to create beautiful maps. No need for extra coding or worrying about outdated versions.
 
 [MapTiler’s satellite](https://www.maptiler.com/maps/satellite/) map provides up-to-date satellite imagery for the whole world, high resolution detailed aerial imagery for many countries.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/satellite-2.png">
-    <source src="./img/satellite-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
-<br>
+ Your browser does not support the video tag.
+
+  
 
 ```swift
 import SwiftUI
@@ -41,12 +42,4 @@ struct ContentView: View {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/satellite-1.png">
-    <source src="./img/satellite-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

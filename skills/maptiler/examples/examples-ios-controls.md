@@ -1,19 +1,20 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\controls\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Add Pre-made controls to your map - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Add pre-made UI controls to iOS maps with Swift."
+---
+
+# Add Pre-made controls to your map - Swift SDK
 
 The term _control_ is commonly used for all sorts of buttons and information display that take place in one of the corner of the map area. The most well know are probably the zoom in `[+]` and zoom out `[-]` buttons as well as the attribution information.
 
 This example shows how to add controls during your map initialization and enable most common map interactions instantly.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/controls-2.png">
-    <source src="./img/controls-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
-<br>
+ Your browser does not support the video tag.
+
+  
 
 ```swift
 import SwiftUI
@@ -52,12 +53,4 @@ struct ContentView: View {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/controls-1.png">
-    <source src="./img/controls-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

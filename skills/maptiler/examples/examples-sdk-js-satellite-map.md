@@ -1,48 +1,116 @@
 # Source: https://docs.maptiler.com/sdk-js/examples/satellite-map/
+<!-- Synced from maptiler-docs MCP (read_page) -->
+
+---
+title: "Display a satellite map | JavaScript maps SDK"
+description: "Display a satellite raster map baselayer."
+---
 
 # Display a satellite map
 
-Display a satellite map in your web mapping application. Our built-in styles (streets, satellite, hybrid, outdoor, winter, dark, etc.) are designed to make it easier for you to create beautiful maps. No need for extra coding or worrying about outdated versions. Check out the available [list of built-in styles](/sdk-js/api/map-styles/#mapstylelist).
+Display a satellite map in your web mapping application. Our built-in styles (streets, satellite, hybrid, outdoor, winter, dark, etc.) are designed to make it easier for you to create beautiful maps. No need for extra coding or worrying about outdated versions. Check out the available [list of built-in styles](https://docs.maptiler.com/sdk-js/api/map-styles/#mapstylelist).
 
-[MapTiler's satellite](https://www.maptiler.com/maps/satellite/) map provides up-to-date satellite imagery for the whole world, high resolution detailed aerial imagery for many countries.
+[MapTiler’s satellite](https://www.maptiler.com/maps/satellite/) map provides up-to-date satellite imagery for the whole world, high resolution detailed aerial imagery for many countries.
 
-## Focused Code Snippet
-Use this focused code snippet in your application logic to implement this feature:
+### NPM module setup
 
-```javascript
-
+```bash
+npm install --save @maptiler/sdk
 ```
 
-## Runnable HTML Template
-Below is the complete, runnable HTML file with all dependencies resolved. Use it as a clean template for your project:
+#### main.js
+
+```js
+import { Map, MapStyle, config } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
+const map = new Map({
+  container: 'map', // container id
+  style: MapStyle.SATELLITE, 
+  center: [17.100917, 48.142691], // starting position [lng, lat]
+  zoom: 15.71// starting zoom
+});
+```
+
+#### index.html
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Display a satellite map</title>
-    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.umd.min.js"></script>
-    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.css" rel="stylesheet" />
-    <style>
-        body { margin: 0; padding: 0; }
-        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Display a satellite map | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id="map"></div>
-    <script>
-        maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-        const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.SATELLITE,
-            center: [17.100917, 48.142691],
-            zoom: 15.71// starting zoom
-        });
-
-
-    </script>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
 ```
+
+#### style.css
+
+```css
+body {margin: 0; padding: 0;}
+#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+```
+
+### Basic JavaScript setup
+
+```html
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Display a satellite map</title>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<style>
+  body {margin: 0; padding: 0;}
+  #map {position: absolute; top: 0; bottom: 0; width: 100%;}
+</style>
+</head>
+<body>
+<div id="map"></div>
+  <script type="module">
+    import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+    const map = new maptilersdk.Map({
+      container: 'map', // container id
+      style: maptilersdk.MapStyle.SATELLITE, 
+      center: [17.100917, 48.142691], // starting position [lng, lat]
+      zoom: 15.71// starting zoom
+    });
+  </script>
+</body>
+</html>
+```
+
+## Related examples
+
+### [Built-in map styles](https://docs.maptiler.com/sdk-js/examples/built-in-styles/)
+
+Tutorials
+
+Easily create beautiful maps using reliable built-in styles.
+
+### [Raster layer](https://docs.maptiler.com/sdk-js/examples/raster-layer/)
+
+Tutorials
+
+Add a raster image overlay to the map.
+
+### [Add a raster tile source](https://docs.maptiler.com/sdk-js/examples/map-tiles/)
+
+Examples
+
+Add a third-party raster source to the map.
+
+### [Add hillshading](https://docs.maptiler.com/sdk-js/examples/hillshade/)
+
+Examples
+
+Add raster hillshading effect to a MapTiler map.

@@ -1,6 +1,7 @@
-# MapTiler Agent Skill — Reference Catalog
+# MapTiler Agent Skill — Reference Catalog (MCP-Synced Offline Fallback)
 
-> Master directory and topic router for all declarative MapTiler API specifications, version pins, runtime anti-patterns, schemas, and multi-platform guides. Load individual files on demand.
+> [!IMPORTANT]
+> **MCP-First Policy:** These files form the **MCP-synced offline fallback catalog**. When the live `maptiler-docs` MCP server (`https://docs.maptiler.com/mcp`) is available, query `get_best_practices`, `get_schema`, `get_api_spec`, `search_docs`, or `read_page` first. Read files here only when MCP is unavailable, offline, or fails. Load individual files on demand.
 
 ---
 
@@ -9,7 +10,7 @@
 | Topic Area | Location / Prefix | Contents |
 | :--- | :--- | :--- |
 | **Runnable Examples (Tier 3)** | **[../examples/INDEX.md](../examples/INDEX.md)** | 18 curated flagship recipes + 350+ platform examples (`examples-sdk-js-*`, `examples-react-*`, `examples-ios-*`, `examples-android-*`) |
-| **Pinned Versions & Styles** | **[versions.md](versions.md)** | Authoritative SDK/CDN versions (`@maptiler/sdk v4.2.0`) and legacy `v2` -> Planet `v4` style mapping |
+| **Pinned Versions & Styles** | **[versions.md](versions.md)** | Authoritative SDK/CDN versions (`@maptiler/sdk v5.0.0`) and legacy `v2` -> Planet `v4` style mapping |
 | **Anti-Patterns & Gotchas** | **[patterns-gotchas.md](patterns-gotchas.md)** | Empirical negative constraints, marker DOM wrapper, 0px CSS fix, `isStyleLoaded`, Countries/Buildings schema rules |
 | **Platform Quickstarts** | **[platform-guides.md](platform-guides.md)** | React/Vue/Svelte/Angular lifecycle, CDN ESM vs UMD, Swift/Kotlin quickstarts, Cloud API & Ecosystem matrix |
 | **Web SDK JS** | `sdk-js-*` | Core `Map`, controls, helpers, GeoSplats, styles, events, handlers, layers, sources, TypeScript types |

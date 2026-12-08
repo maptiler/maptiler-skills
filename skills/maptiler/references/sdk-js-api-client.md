@@ -1,36 +1,44 @@
 # Source: https://docs.maptiler.com/sdk-js/api/api-client/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-Our map SDK is not only about maps! The SDK also wraps API calls to [MapTiler API services](https://docs.maptiler.com/cloud/api) in a series of handy functions.
-  The SDK uses the [API Client JS library](/client-js/) under the hood and exposes its functions so that
-    they can be used directly from the SDK.
+---
+title: "API client | JavaScript maps SDK"
+description: "Wrapper functions for MapTiler Cloud API services."
+---
 
-  Example
+# API client ![MapTiler logo](https://docs.maptiler.com/favicon.ico)
 
-  
-    ```
-``
+The MapTiler SDK JS wraps API calls to the [MapTiler Cloud API](https://docs.maptiler.com/cloud/api) in helper functions. It uses the [API Client JS library](https://docs.maptiler.com/client-js/) under the hood and exposes its functions directly.
+
+**Example**
+
+```js
+// In an async function or as a thenable:
+const result = await maptilersdk.geocoding.forward('paris');
 ```
 
-  
+## Functions
 
-  ## [Functions](#functions)
+These are the built-in service wrapper functions:
 
-  These are the services wrapper functions that are built-in:
-  
-    [Geocoding](/client-js/#-geocoding)
-    [Geolocation](/client-js/#%EF%B8%8F%EF%B8%8F-geolocation)
-    [Coordinates](/client-js/#-coordinates)
-    [Data](/client-js/#-data)
-    [Static maps](/client-js/#%EF%B8%8F-static-maps)
-    [Elevation](/client-js/#%EF%B8%8F-elevation)
-    [Math](/client-js/#-math)
-    [Languages](/client-js/#language)
-  
-  
-  
-    You can use any of the functions documented in the Client JS library. Check out the examples in the library's
-    documentation.
-    To use these functions in the SDK, all you have to do is change `maptilerClient` by `maptilersdk`
-  
-  Examples
-  ``
+-   [Geocoding](https://docs.maptiler.com/client-js/#-geocoding)
+-   [Routing](https://docs.maptiler.com/client-js/#-routing)
+-   [Geolocation](https://docs.maptiler.com/client-js/#%EF%B8%8F%EF%B8%8F-geolocation)
+-   [Coordinates](https://docs.maptiler.com/client-js/#-coordinates)
+-   [Data](https://docs.maptiler.com/client-js/#-data)
+-   [Static maps](https://docs.maptiler.com/client-js/#%EF%B8%8F-static-maps)
+-   [Elevation](https://docs.maptiler.com/client-js/#%EF%B8%8F-elevation)
+-   [Math](https://docs.maptiler.com/client-js/#-math)
+-   [Languages](https://docs.maptiler.com/client-js/#language)
+
+You can use any function documented in the Client JS library by replacing `maptilerClient` with `maptilersdk` in your code.
+
+**Examples**
+
+```diff
+- const result = await maptilerClient.geocoding.reverse([6.249638, 46.402056]);
++ const result = await maptilersdk.geocoding.reverse([6.249638, 46.402056]);
+
+- const result = await maptilerClient.geolocation.info();
++ const result = await maptilersdk.geolocation.info();
+```

@@ -1,6 +1,7 @@
-# MapTiler Agent Skill — Task Examples Index
+# MapTiler Agent Skill — Task Examples Index (MCP-Synced Offline Fallback)
 
-> Curated catalog of **18 standalone, copy-pasteable flagship recipes** (following all negative constraints, pinned `@maptiler/sdk v4.2.0` builds, explicit container dimensions, and Planet v4 styles) plus **358 platform-specific examples** migrated from the MapTiler documentation corpus.
+> [!IMPORTANT]
+> **MCP-First Policy:** When the live `maptiler-docs` MCP server (`https://docs.maptiler.com/mcp`) is connected, prefer `get_code_example` and `read_page` first for live documentation examples. Use this local catalog of **18 standalone flagship recipes** and **358 platform docs examples** whenever MCP is unavailable, offline, or fails — or when applying curated negative-constraint templates directly.
 
 ---
 

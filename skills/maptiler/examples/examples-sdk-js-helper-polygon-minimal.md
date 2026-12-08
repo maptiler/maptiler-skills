@@ -1,58 +1,132 @@
 # Source: https://docs.maptiler.com/sdk-js/examples/helper-polygon-minimal/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# Polygon helper
+---
+title: "Polygon layer (polygon helper) | JavaScript maps SDK"
+description: "Add minimal polygon layer using MapTiler polygon helper."
+---
 
-This example shows the process of incorporating a layer of polygons onto the map by utilizing the polygon layer helper and its default settings. Download the [Swiss sample data](../../assets/switzerland.geojson){:target="_blank" rel="noopener"}.
+# Polygon layer (polygon helper)
+
+This example shows the process of incorporating a layer of polygons onto the map by utilizing the polygon layer helper and its default settings. Download the [Swiss sample data](https://docs.maptiler.com/sdk-js/assets/switzerland.geojson).
 
 In this particular case, the color is assigned at random from a predetermined list of colors. This is the default behavior taken when a specific color is not designated.
 
-## Focused Code Snippet
-Use this focused code snippet in your application logic to implement this feature:
+### NPM module setup
 
-```javascript
-map.on('load', async function () {
-      await maptilersdk.helpers.addPolygon(map, {
-        data: 'YOUR_MAPTILER_DATASET_ID_HERE',
-        fillOpacity: 0.5,
-      });
-    });
+```bash
+npm install --save @maptiler/sdk
 ```
 
-## Runnable HTML Template
-Below is the complete, runnable HTML file with all dependencies resolved. Use it as a clean template for your project:
+#### main.js
+
+```js
+import { Map, MapStyle, config, helpers } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
+const map = new Map({
+    container: 'map',
+    zoom: 6.62,
+    center: [8.224, 46.823],
+    style: MapStyle.STREETS.LIGHT
+});
+
+map.on('load', async function () {
+  await helpers.addPolygon(map, {
+    data: 'YOUR_MAPTILER_DATASET_ID_HERE',
+    fillOpacity: 0.5,
+  });
+});
+```
+
+#### index.html
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Polygon helper</title>
-    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.umd.min.js"></script>
-    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.css" rel="stylesheet" />
-    <style>
-        body { margin: 0; padding: 0; }
-        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Polygon layer (polygon helper) | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id="map"></div>
-    <script>
-        maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-        const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.STREETS.LIGHT,
-            center: [8.224, 46.823],
-            zoom: 6.62
-        });
-
-        map.on('load', async function () {
-              await maptilersdk.helpers.addPolygon(map, {
-                data: 'YOUR_MAPTILER_DATASET_ID_HERE',
-                fillOpacity: 0.5,
-              });
-            });
-    </script>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
 ```
+
+#### style.css
+
+```css
+body {margin: 0; padding: 0;}
+#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+```
+
+### Basic JavaScript setup
+
+```html
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polygon helper</title>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<style>
+  body {margin: 0; padding: 0;}
+  #map {position: absolute; top: 0; bottom: 0; width: 100%;}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script type="module">
+    import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+    const map = new maptilersdk.Map({
+        container: 'map',
+        zoom: 6.62,
+        center: [8.224, 46.823],
+        style: maptilersdk.MapStyle.STREETS.LIGHT
+    });
+
+    map.on('load', async function () {
+      await maptilersdk.helpers.addPolygon(map, {
+        data: 'YOUR_MAPTILER_DATASET_ID_HERE',
+        fillOpacity: 0.5,
+      });
+    });
+
+</script>
+</body>
+</html>
+```
+
+## Related examples
+
+### [Polygon fill pattern (polygon helper)](https://docs.maptiler.com/sdk-js/examples/helper-polygon-pattern/)
+
+Examples
+
+Add fill pattern to polygon layer using helper.
+
+### [Polygon color ramp symbol (polygon helper)](https://docs.maptiler.com/sdk-js/examples/helper-polygon-ramped-style/)
+
+Examples
+
+Style polygon fill color based on zoom level.
+
+### [GeoJSON polygon layer](https://docs.maptiler.com/sdk-js/examples/geojson-polygon/)
+
+Tutorials
+
+Add GeoJSON polygon overlay to your web map application.
+
+### [Show polygon information on click](https://docs.maptiler.com/sdk-js/examples/polygon-popup-on-click/)
+
+Examples
+
+Display a popup when a user clicks a polygon.

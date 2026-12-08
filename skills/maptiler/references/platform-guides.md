@@ -53,8 +53,8 @@ export default function MapComponent() {
 | Engine | Reference Guide | Notes |
 | :--- | :--- | :--- |
 | **Leaflet** (`1.9.4`) | [web-libraries-leaflet.md](web-libraries-leaflet.md) | Coordinates are `[lat, lng]`. Prefer `@maptiler/leaflet-maptilersdk` (`v4.1.0`) for vector styles; raster layers MUST set `tileSize: 512, zoomOffset: -1`. |
-| **OpenLayers** (`v10.1.0`) | [web-libraries-openlayers.md](web-libraries-openlayers.md) | Views default to `EPSG:3857` (`ol/proj.fromLonLat([lng, lat])`). Supports 512px `@2x` raster tiles + `ol-mapbox-style` (`12.1.1`). |
-| **CesiumJS** (`1.116.0`) | [web-libraries-cesium.md](web-libraries-cesium.md) | 3D globe terrain and imagery tiles. |
+| **OpenLayers** (`v10.1.0`) | [web-libraries-openlayers.md](web-libraries-openlayers.md) | Views default to `EPSG:3857` (`ol/proj.fromLonLat([lng, lat])`). Supports 512px `@2x` raster tiles + `ol-mapbox-style` (`12.6.1`). |
+| **CesiumJS** (`1.116`) | [web-libraries-cesium.md](web-libraries-cesium.md) | 3D globe terrain and imagery tiles. |
 | **deck.gl** | [web-libraries-deck-gl.md](web-libraries-deck-gl.md) | Large-scale WebGL data overlays synced with MapTiler basemaps. |
 
 ---
@@ -65,16 +65,16 @@ Check [versions.md](versions.md) before emitting script tags. Never use `latest`
 
 ### UMD `<script>` Bundle (Global `maptilersdk`)
 ```html
-<script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.umd.min.js"></script>
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.css" rel="stylesheet" />
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js"></script>
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
 ```
 
 ### Browser Native ESM (`<script type="module">`)
 When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundle (never `.umd.min.js`):
 ```html
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.css" rel="stylesheet" />
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
 <script type="module">
-  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.mjs';
+  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
   // ...
 </script>
@@ -82,7 +82,7 @@ When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundl
 
 ### Companion CDN Pins
 - **Leaflet Plugin (`v4.1.0`):** `https://cdn.maptiler.com/leaflet-maptilersdk/v4.1.0/leaflet-maptilersdk.umd.min.js`
-- **Geocoding Control (`v3.1.0`):** `https://cdn.maptiler.com/maptiler-geocoding-control/v3.1.0/maptilersdk.umd.js` & `style.css`
+- **Geocoding Control (`v4.1.0` ESM):** `https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.cdn.mjs` (or UMD: `maptilersdk.umd.js`)
 - **Weather JS (`v4.0.1`):** `https://cdn.maptiler.com/maptiler-weather/v4.0.1/maptiler-weather.umd.min.js`
 
 ---
@@ -194,12 +194,12 @@ fun MapScreen(context: Context) {
 ### Ecosystem Packages
 | Package | Purpose | Latest Pin |
 | :--- | :--- | :--- |
-| `@maptiler/sdk` | Core MapTiler Web JS SDK | `v4.2.0` |
+| `@maptiler/sdk` | Core MapTiler Web JS SDK | `v5.0.0` |
 | `@maptiler/geosplats` | 3D Gaussian Splatting (WebGPU) | `v1.2.1` |
-| `@maptiler/geocoding-control` | Address autocomplete UI control | `v3.1.0` |
+| `@maptiler/geocoding-control` | Address autocomplete UI control | `v4.1.0` |
 | `@maptiler/weather` | Wind, temperature, pressure, radar layers | `v4.0.1` |
 | `@maptiler/3d` | glTF / GLB 3D model placement | `v4.0.1` |
 | `@maptiler/elevation-profile` | Route elevation chart | `v3.0.1` |
 | `@maptiler/marker-layout` | Non-colliding DOM marker layout | `v2.0.1` |
-| `@maptiler/ar` | Web AR 3D terrain | `3.0.4` |
-| `@maptiler/client` | Headless Node.js / browser API client | `v3.2.0` |
+| `@maptiler/ar` | Web AR 3D terrain | `v3.0.3` |
+| `@maptiler/client` | Headless Node.js / browser API client | `v3.4.0` |

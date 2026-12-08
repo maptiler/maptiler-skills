@@ -1,73 +1,39 @@
 # Source: https://docs.maptiler.com/sdk-js/examples/weather-plus-wind-arrow/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# Display a wind arrow layer
+---
+title: "Weather Plus wind arrow layer | Weather SDK | Weather plus | JavaScript maps SDK"
+description: "Visualize wind direction and speed using animated wind arrows."
+---
+
+# Weather Plus wind arrow layer
 
 You can access the wind arrows layer on [MapTiler Weather Plus](https://www.maptiler.com/weather/) Wind dataset to view weather conditions. This layer provides an animated display of wind direction using arrows.
 
-<pre data-src="./code1/index.html"></pre>
+## Learn more
 
-## Focused Code Snippet
-Use this focused code snippet in your application logic to implement this feature:
+Look at the [Weather Plus wind arrow layer animated](https://docs.maptiler.com/sdk-js/examples/weather-plus-wind-arrow-animated/) example
 
-```javascript
-container: 'map', // container's id or the HTML element to render the map
-        style: maptilersdk.MapStyle.BACKDROP,
-        projectionControl: true,
-        projection: 'globe',
-        zoom: 2,
-        center: [-2.2, 37.8],
-      }));
+Check out the [Weather JS module reference](https://docs.maptiler.com/sdk-js/modules/weather/)
 
-      const weatherLayer = new maptilerweatherplus.WindArrowLayer();
-      map.on('load', function () {
-        map.setPaintProperty("Water", 'fill-color', "rgba(0, 0, 0, 0.4)");
-        map.addLayer(weatherLayer, 'Water');
-      });
-```
+Check out the [Wind arrow layer reference](https://docs.maptiler.com/sdk-js/modules/weather/api/wind-arrow/)
 
-## Runnable HTML Template
-Below is the complete, runnable HTML file with all dependencies resolved. Use it as a clean template for your project:
+## Related examples
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Display a wind arrow layer</title>
-    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.umd.min.js"></script>
-    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.css" rel="stylesheet" />
-    <script src="./maptiler-weather-plus.umd.js"></script>
-    <style>
-        body { margin: 0; padding: 0; }
-        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-    </style>
-</head>
-<body>
-    <div id="map"></div>
-    <script>
-        maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+### [Weather custom popup](https://docs.maptiler.com/sdk-js/examples/weather-custom-popup/)
 
-        const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.BACKDROP,
-            center: [-2.2, 37.8],
-            zoom: 2
-        });
+Examples
 
-        container: 'map', // container's id or the HTML element to render the map
-                style: maptilersdk.MapStyle.BACKDROP,
-                projectionControl: true,
-                projection: 'globe',
-                zoom: 2,
-                center: [-2.2, 37.8],
-              }));
+Create highly customizable popups for weather maps using MarkerLayout.
 
-              const weatherLayer = new maptilerweatherplus.WindArrowLayer();
-              map.on('load', function () {
-                map.setPaintProperty("Water", 'fill-color', "rgba(0, 0, 0, 0.4)");
-                map.addLayer(weatherLayer, 'Water');
-              });
-    </script>
-</body>
-</html>
-```
+### [Weather layer switcher](https://docs.maptiler.com/sdk-js/examples/weather-layer-switcher/)
+
+Examples
+
+Switch weather layers and view detailed data under cursors.
+
+### [Weather+ pressure isolines layer](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines/)
+
+Examples
+
+Visualize atmospheric pressure isolines using Weather Plus datasets.

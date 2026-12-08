@@ -1,6 +1,12 @@
 # Source: https://docs.maptiler.com/mobile-sdk\android\examples\point-helper-cluster\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Point Helper Clusters - Kotlin SDK | Mobile sdk | Mobile sdk android | Android"
+description: "Generate cluster maps using the point layer helper defaults."
+---
+
+# Point Helper Clusters - Kotlin SDK
 
 This example showcases how to generate a cluster map using the point layer helper with its default configurations.
 
@@ -10,13 +16,7 @@ When you activate clustering, point features that are a certain distance apart o
 
 By default, the label is displayed, indicating the number of elements contained within each cluster.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/cluster-2.png">
-    <source src="./img/cluster-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
+ Your browser does not support the video tag.
 
 ```kotlin
 import android.os.Bundle
@@ -69,7 +69,6 @@ fun PointHelperMap() {
     }
   }
 
-
   MTMapView(
     referenceStyle = MTMapReferenceStyle.DATAVIZ,
     options = MTMapOptions(),
@@ -80,12 +79,4 @@ fun PointHelperMap() {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/cluster-1.png">
-    <source src="./img/cluster-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

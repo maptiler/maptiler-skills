@@ -1,6 +1,12 @@
 # Source: https://docs.maptiler.com/leaflet/examples/vite-vanilla-js-named/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Leaflet with Vite and MapTiler Vector Tiles in vanilla JS (named import) | Leaflet"
+description: "Integrate Leaflet vector tiles in Vite vanilla JS apps (named)."
+---
+
+# Leaflet with Vite and MapTiler Vector Tiles in vanilla JS (named import)
 
 In this tutorial, you’ll learn how to add a map using Leaflet to your Vite app. Together we will make a simple fullscreen map application as an example of how to use MapTiler maps together with Vite for your own app.
 
@@ -8,21 +14,20 @@ In this example, we will use named imports to import only the specific elements 
 
 By the end of this tutorial, you will be able to create a full-screen map.
 
-<iframe style="height: 400px; width: 100%" src="?key=&position=16/33.747305/-84.389774&mapId="></iframe>
-
 ## Getting started
 
 _Minimal requirements for completing this tutorial._
 
-- **Basic Vite knowledge.** You don’t need a lot of experience using [Vite](https://vitejs.dev/){:target="\_blank" rel="noopener"} for this tutorial, but you should be familiar with basic concepts and workflow.
-
-- **MapTiler API key.** Your MapTiler account access key is on your MapTiler [Cloud](https://cloud.maptiler.com/account/keys){:target="\_blank" rel="noopener"} account page or [Get API key for FREE](https://cloud.maptiler.com/account/keys){:target="\_blank" rel="noopener"}.
-
-- **Leaflet.** JavaScript library for building web maps. In this tutorial, you will learn how to install it.
-
-- **Maptiler SDK layer.** The [L.maptiler.maptilerLayer()](https://github.com/maptiler/leaflet-maptilersdk) plugin is how you display vector tiles in Leaflet JS..
-
-- **Node.js and npm.** Necessary to run your Vite app locally. [Node.js](https://nodejs.org/en/){:target="\_blank" rel="noopener"}
+-   **Basic Vite knowledge.** You don’t need a lot of experience using [Vite](https://vitejs.dev/) for this tutorial, but you should be familiar with basic concepts and workflow.
+    
+-   **MapTiler API key.** Your MapTiler account access key is on your MapTiler [Cloud](https://cloud.maptiler.com/account/keys) account page or [Get API key for FREE](https://cloud.maptiler.com/account/keys).
+    
+-   **Leaflet.** JavaScript library for building web maps. In this tutorial, you will learn how to install it.
+    
+-   **Maptiler SDK layer.** The [L.maptiler.maptilerLayer()](https://github.com/maptiler/leaflet-maptilersdk) plugin is how you display vector tiles in Leaflet JS..
+    
+-   **Node.js and npm.** Necessary to run your Vite app locally. [Node.js](https://nodejs.org/en/)
+    
 
 ## Create an app
 
@@ -46,7 +51,7 @@ To start your local environment, run `npm run dev`. You will find your app runni
 
 Now you should see the app in your browser.
 
-
+![Vite + vanilla JS app](https://docs.maptiler.com/leaflet/examples/vite-vanilla-js-named/vite.png)
 
 ### Installation and setting up
 
@@ -92,19 +97,19 @@ function init() {
   // Create a MapTiler Layer inside Leaflet
   const mtLayer = new MaptilerLayer({
     // Get your free API key at https://cloud.maptiler.com
-    apiKey: "YOUR_MAPTILER_API_KEY_HERE",
-    style: MapStyle.BASIC.DARK,
+    apiKey: "YOUR_MAPTILER_API_KEY",
+    style: MapStyle.BASE.DARK,
   }).addTo(map);
 }
 
 init();
 ```
 
-
+Replace `YOUR_MAPTILER_API_KEY` with [your own API key](https://cloud.maptiler.com/account/keys/). Make sure to [secure the key](https://docs.maptiler.com/guides/developer/credentials/api-key/#secure-key) before you publish it.
 
 With everything done up until now, you should be able see your beautiful map in your browser.
 
-
+![Display Leaflet map using Vite](https://docs.maptiler.com/leaflet/examples/vite-vanilla-js-named/final_map.webp)
 
 Once the application is finished, you can export the project for production.
 
@@ -118,11 +123,24 @@ Congratulations! You have finished your simple fullscreen map app using Vite + L
 
 ## Useful links
 
-[MapTiler SDK JS API](https://docs.maptiler.com/sdk-js/){:target="\_blank" rel="noopener"}
+[MapTiler SDK JS API](https://docs.maptiler.com/sdk-js/)
 
-[Leaflet - MapTiler SDK layer](https://github.com/maptiler/leaflet-maptilersdk){:target="\_blank" rel="noopener"}
+[Leaflet - MapTiler SDK layer](https://github.com/maptiler/leaflet-maptilersdk)
 
-[Vite - Getting Started](https://vitejs.dev/guide/){:target="\_blank" rel="noopener"}
+[Vite - Getting Started](https://vitejs.dev/guide/)
 
-[MapTiler - ](https://www.maptiler.com/cloud/customize/){:target="\_blank" rel="noopener"}
+[MapTiler - Map Designer](https://www.maptiler.com/cloud/customize/)
 
+## Related examples
+
+### [Leaflet with NPM](https://docs.maptiler.com/leaflet/examples/npm-get-started/)
+
+Tutorials
+
+Install Leaflet via NPM to create and display web maps.
+
+### [Leaflet with Vite (vanilla JS)](https://docs.maptiler.com/leaflet/examples/vite-vanilla-js-default/)
+
+Tutorials
+
+Integrate Leaflet and MapTiler Vector Tiles in Vite vanilla JS.

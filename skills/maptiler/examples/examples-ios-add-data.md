@@ -1,20 +1,20 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\add-data\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Connect Data to the Map - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Visualize GeoJSON earthquake data using Swift SDK on iOS."
+---
+
+# Connect Data to the Map - Swift SDK
 
 This example shows how you can add earthquake data from GeoJSON onto the map, and use circle layer and markers to visualize it. User can tap each marker to get the title of the earthquake.
 
 In addition to markers and circle layer, you can use symbol, line and fill layers to visualize your data.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/connect-2.png">
-    <source src="./img/connect-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
+ Your browser does not support the video tag.
 
-<br>
+  
 
 ```swift
 import SwiftUI
@@ -105,12 +105,4 @@ private struct Properties: Decodable {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/connect-1.png">
-    <source src="./img/connect-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

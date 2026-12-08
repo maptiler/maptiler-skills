@@ -1,192 +1,939 @@
-# Static Maps API
-
-The **Static Maps API** makes it possible to use our maps as non-interactive, non-zoomable images. Adding markers or lines to static maps is also supported.
+# Source: https://docs.maptiler.com/cloud/api/static-maps/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
+title: "Static maps API"
+description: "API for generating non-interactive static map images."
+---
 
-## API Reference
-URL: https://docs.maptiler.com/cloud/api/static-maps/
+# Static maps API
+
+**Static maps API** makes it possible to use our maps as non-interactive, non-zoomable images. Adding [markers](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-markers/) or [lines](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-lines/) to static maps is also supported.
+
+Note
+
+Static maps **don’t work with a free plan**. Get them with [any paid plan](https://www.maptiler.com/cloud/pricing/), including our most affordable tier.
+
+## How to use the API
+
+-   Directly
+-   With the [Static maps Client JS](https://docs.maptiler.com/client-js/#%EF%B8%8F-static-maps) library
+
+Key
+
+You need a **MapTiler API key** to use this service. [Get it here](https://cloud.maptiler.com/account/keys/) and [learn how to secure it](https://docs.maptiler.com/guides/developer/credentials/api-key/#secure-key).
+
+### Getting started
+
+-   Use our [visual generator](https://www.maptiler.com/cloud/static-maps/generator/) to test the API and quickly build your static map’s URL.
+-   See the [static maps guide](https://docs.maptiler.com/guides/maps-apis/static-maps/static-maps-for-your-web/) to learn how to configure static maps and see practical usage examples.
+-   Learn how to [make a map non-interactive](https://docs.maptiler.com/sdk-js/examples/interactive-false/) with MapTiler SDK JS.
+
+* * *
+
+## Static maps API reference
+
+Configure your environment settings below to update code samples and live API tests:
+
+-   **Server** – select where your requests go. Keep the default `api.maptiler.com` or use the [EU-based endpoint](https://docs.maptiler.com/guides/api/eu-based-api-endpoint/).
+-   **Authentication** – enter your [API key](https://docs.maptiler.com/guides/credentials/api-key/). It will automatically populate code snippets and test requests (otherwise, placeholders are shown).
+-   **Client Libraries** – select your preferred programming language of the code examples.
+
+  Scalar API Reference
+
+-   [
+    
+    Introduction
+    
+    ](#description/introduction)
+-   [
+    
+    Static maps
+    
+    ](#tag/static-maps)
+    
+    Close Group - Static maps
+    
+    -   [
+        
+        Center\-based image
+        
+        HTTP Method:  GET](#tag/static-maps/GET/maps/{mapId}/static/{lon},{lat},{zoom}/{width}x{height}{scale}.{format})
+    -   [
+        
+        Bounds\-based image
+        
+        HTTP Method:  GET](#tag/static-maps/GET/maps/{mapId}/static/{minx},{miny},{maxx},{maxy}/{width}x{height}{scale}.{format})
+    -   [
+        
+        Auto\-fitted image
+        
+        HTTP Method:  GET](#tag/static-maps/GET/maps/{mapId}/static/auto/{width}x{height}{scale}.{format})
+
+[Powered by Scalar](https://www.scalar.com)
+
+v1.0
+
+OpenAPI 3.1.0
+
+# MapTiler API reference
+
+[Support](mailto:support@maptiler.com)
+
+[](https://docs.maptiler.com/support/requests/)
+
+[Terms of Service](https://www.maptiler.com/terms/)
+
+Server
+
+Server:https://api.maptiler.com
+
+MapTiler API
+
+## 
+
+AuthenticationRequired
+
+Selected Auth Type: key
+
+<table class="mb-0 grid min-h-8 auto-rows-auto" role="presentation" style="grid-template-columns:1fr;"><tbody><tr class="group contents"><td class="box-content min-h-8 min-w-8 border-l-0 border-t border-b-0 border-r flex text-base/5 last:border-r-0 group-last:border-b-transparent p-0 m-0 relative max-h-[auto] group-[.alert]:bg-b-alert group-[.error]:bg-b-danger" style="" aria-label="Your own API key from https://cloud.maptiler.com/"><div class="group/summary flex gap-0.5 flex-row items-baseline auth-description bg-b-1 text-c-2 min-w-0 flex-1 px-3 py-1.25" style=""><div class="markdown line-clamp-(--markdown-clamp) markdown-summary truncate" style="--markdown-clamp:1;" controlled="false" modelvalue="false" truncated="false" id="scalar-refs-0-9"><p>Your own API key from <a href="https://cloud.maptiler.com/" rel="nofollow" target="_blank">https://cloud.maptiler.com/</a></p></div></div></td></tr><tr class="group contents"><td class="box-content max-h-8 min-h-8 min-w-8 border-l-0 border-b-0 border-r text-base/5 last:border-r-0 group-last:border-b-transparent p-0 m-0 relative flex border-t group-[.alert]:bg-b-alert group-[.error]:bg-b-danger" style="" data-v-a6f4752a=""><div class="text-c-1 flex items-center pr-0 pl-3" for="scalar-refs-0-10" data-v-a6f4752a=""><label for="scalar-refs-0-10">Name </label>:</div><div class="relative flex min-w-0 flex-1" data-v-a6f4752a=""><div id="scalar-refs-0-10" class="text-c-1 disabled:text-c-2 peer w-full min-w-0 border-none -outline-offset-1 code-input-lite group/code-input-lite peer relative w-full leading-[1.44] -outline-offset-1 has-[:focus-visible]:rounded-[4px] has-[:focus-visible]:outline code-input-lite--empty" data-v-4dfd05a3=""><div aria-autocomplete="list" class="code-input-lite__editor" contenteditable="true" data-placeholder="api-key" role="combobox" spellcheck="false" data-v-4dfd05a3=""></div></div></div><button aria-disabled="false" type="button" class="scalar-icon-button grid aspect-square cursor-pointer scalar-button-ghost bg-transparent text-c-2 active:text-c-1 hover:text-c-1 size-8 m-1 -outline-offset-2 rounded-lg -ml-.25 h-6 w-6 self-center p-1.25" style="" data-v-a6f4752a=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true" role="presentation" class="size-full" style=""><g><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></g></svg><span class="sr-only">Clear Value</span></button></td></tr><tr class="group contents"><td class="box-content max-h-8 min-h-8 min-w-8 border-l-0 border-t border-b-0 border-r text-base/5 last:border-r-0 group-last:border-b-transparent p-0 m-0 relative flex group-[.alert]:bg-b-alert group-[.error]:bg-b-danger" style="" data-v-a6f4752a=""><div class="text-c-1 flex items-center pr-0 pl-3" for="scalar-refs-0-11" data-v-a6f4752a=""><label for="scalar-refs-0-11">Value </label>:</div><div class="relative flex min-w-0 flex-1" data-v-a6f4752a=""><input placeholder="QUxMIFlPVVIgQkFTRSBBUkUgQkVMT05HIFRPIFVT" id="scalar-refs-0-11" autocomplete="off" class="text-c-1 disabled:text-c-2 peer w-full min-w-0 border-none px-2 py-1.25 -outline-offset-1 scalar-password-input" data-1p-ignore="" spellcheck="false" type="text" value="YOUR_MAPTILER_API_KEY" data-v-a6f4752a=""></div><button aria-disabled="false" type="button" class="scalar-icon-button grid aspect-square cursor-pointer scalar-button-ghost bg-transparent text-c-2 active:text-c-1 hover:text-c-1 size-8 m-1 -outline-offset-2 rounded-lg -ml-.25 h-6 w-6 self-center p-1.25" style="" data-v-a6f4752a=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true" role="presentation" class="size-full" style=""><g><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></g></svg><span class="sr-only">Clear Value</span></button><button aria-disabled="false" type="button" class="scalar-icon-button grid aspect-square cursor-pointer scalar-button-ghost bg-transparent text-c-2 active:text-c-1 hover:text-c-1 size-8 m-1 -outline-offset-2 rounded-lg -ml-.5 mr-1.25 h-6 w-6 self-center p-1.25" style="" data-testid="data-table-password-toggle" data-v-a6f4752a=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true" role="presentation" class="size-full" style=""><g><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"></path></g></svg><span class="sr-only">Show Password</span></button></td></tr></tbody></table>
+
+Client Libraries
+
+Shell
+
+Ruby
+
+Node.js
+
+PHP
+
+Python
+
+MoreSelect from all clients
+
+Shell Curl
+
+## Static maps
+
+​Copy link
+
+Static maps Operations
+
+-   get/maps/{mapId}/static/{lon},{lat},{zoom}/{width}x{height}{scale}.{format}
+-   get/maps/{mapId}/static/{minx},{miny},{maxx},{maxy}/{width}x{height}{scale}.{format}
+-   get/maps/{mapId}/static/auto/{width}x{height}{scale}.{format}
 
 ### Center-based image
-`GET https://api.maptiler.com/maps/{mapId}/static/{lon},{lat},{zoom}/{width}x{height}{scale}.{format}`
-- **Parameters:** `lon`, `lat`, `zoom`, `width`, `height` (max 2048), `scale` (`@2x`), `format`.
 
-### Bounds-based image
-`GET https://api.maptiler.com/maps/{mapId}/static/{minx},{miny},{maxx},{maxy}/{width}x{height}{scale}.{format}`
-- **Parameters:** `minx`, `miny`, `maxx`, `maxy` (WGS84 degrees).
+​Copy link
 
-### Auto-fitted image
-`GET https://api.maptiler.com/maps/{mapId}/static/auto/{width}x{height}{scale}.{format}`
-- **Description:** Calculates area based on features (paths/markers) provided in query parameters.
+Auth Required
 
-### Common Query Parameters
-- `path`: Define lines/polygons (e.g., `stroke:red|width:3|5.9,45.8|...`).
-- `markers`: Define markers (e.g., `icon:default|anchor:center|8.5,47.3`).
-- `padding`: Margin for auto-fitted images (default `0.1`).
-- `attribution`: Position of attribution (default `bottomright`).
+Generates a raster image based on the specified center and zoom level.
 
----
+Path Parameters
 
-## Usage Guide
+-   mapIdCopy link to mapId
+    
+    Type: string
+    
+    required
+    
+    Example
+    
+    streets-v4
+    
+    Identifier of the map. See [MapTiler Maps](https://cloud.maptiler.com/maps/).
+    
+-   lonCopy link to lon
+    
+    Type: number
+    
+    required
+    
+    Longitude of the center of the image.
+    
+-   latCopy link to lat
+    
+    Type: number
+    
+    required
+    
+    Latitude of the center of the image.
+    
+-   zoomCopy link to zoom
+    
+    Type: number
+    
+    required
+    
+    Zoom level of the resulting image (can be fractional). (In the tile pyramid based on 512x512 tiles.)
+    
+-   widthCopy link to width
+    
+    Type: integer
+    
+    min:  
+    
+    1
+    
+    max:  
+    
+    2048
+    
+    required
+    
+    Width of the image in pixels.
+    
+-   heightCopy link to height
+    
+    Type: integer
+    
+    min:  
+    
+    1
+    
+    max:  
+    
+    2048
+    
+    required
+    
+    Height of the image in pixels.
+    
+-   scaleCopy link to scale
+    
+    Type: string enum
+    
+    required
+    
+    Use "@2x" to get "retina"/HiDPI image.
+    
+    values
+    
+    -   @2x
+        
+    
+-   formatCopy link to format
+    
+    Type: string enum
+    
+    required
+    
+    values
+    
+    -   png
+        
+    -   jpg
+        
+    -   webp
+        
+    
 
-This section explains how to insert a map into a webpage as a static non-zoomable map image.
+Query Parameters
 
-A map image shows any area you specify on a map of your choice. A static map renders a fresh, up-to-date map image whenever it loads.
+-   pathCopy link to path
+    
+    Type: string
+    
+    Pattern
+    
+    `((fill|stroke|width|shortest)\:[^\|]+\|)*((enc:.+)|((-?\d+\.?\d*,-?\d+\.?\d*\|)+(-?\d+\.?\d*,-?\d+\.?\d*)))`
+    
+    Define path(s) to be drawn on top of the map. Can be used multiple times. See [Static map with lines or polygons](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-lines/).
+    
+-   markersCopy link to markers
+    
+    Type: string
+    
+    Pattern
+    
+    `((icon|anchor|scale)\:[^\|]+\|)*((-?\d+\.?\d*,-?\d+\.?\d*(,[^\|]+)?\|)*(-?\d+\.?\d*,-?\d+\.?\d*(,[^\|]+)?))`
+    
+    Define marker(s) to be drawn on top of the map. Can be used multiple times. See [Static map with markers](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-markers/).
+    
+-   latlngCopy link to latlng
+    
+    Type: boolean
+    
+    Default
+    
+    false
+    
+    Use \[latitude, longitude\] order for coordinates instead of \[longitude, latitude\].
+    
+-   attributionCopy link to attribution
+    
+    Type: string enum
+    
+    Default
+    
+    bottomright
+    
+    Changes the position of map attribution. If you disable the attribution make sure to display it in your application yourself (visibly).
+    
+    values
+    
+    -   bottomright
+        
+    -   bottomleft
+        
+    -   topleft
+        
+    -   topright
+        
+    -   false
+        
+    
+-   fillCopy link to fill
+    
+    Type: string
+    
+    deprecated
+    
+    Default
+    
+    rgba(255,255,255,0.4)
+    
+    Color to use as a fill when drawing polygons. Deprecated, use "path" instead.
+    
+-   strokeCopy link to stroke
+    
+    Type: string
+    
+    deprecated
+    
+    Default
+    
+    rgba(0,64,255,0.7)
+    
+    Color to use as a stroke when drawing polygons. Deprecated, use "path" instead.
+    
+-   widthCopy link to width
+    
+    Type: number
+    
+    deprecated
+    
+    Default
+    
+    1
+    
+    Width of the stroke line when drawing polygons (in pixels). Deprecated, use "path" instead.
+    
+-   encodedpathCopy link to encodedpath
+    
+    Type: string
+    
+    deprecated
+    
+    Path in [Google Encoded Polyline Format](https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Deprecated, use "path" instead.
+    
+-   shortestCopy link to shortest
+    
+    Type: boolean
+    
+    Default
+    
+    false
+    
+    Draw the shortest paths, allow to cross the dateline.
+    
 
-### Quick start
+Responses
 
-The URL of a static map image is actually an API request to the **Static maps API**, containing all the necessary parameters to render the map image. The easiest way to generate the image's API URL is to use our visual generator:
+-   200
+    
+    Static map image. The content type matches the requested `format`: `image/png` for `png`, `image/jpeg` for `jpg`, and `image/webp` for `webp`.
+    
+    Selected Content Type: image/png
+    
+-   400
+    
+    Out of bounds / Invalid format / Invalid image size
+    
+-   403
+    
+    Key is missing, invalid or restricted
+    
+-   404
+    
+    The item does not exist
+    
+-   414
+    
+    URI Too Long. Maximum allowed length is 8192 bytes.
+    
 
-[Open static maps generator](https://www.maptiler.com/cloud/static-maps/generator/)
+Request Example for get/maps/_{mapId}_/static/_{lon}_,_{lat}_,_{zoom}_/_{width}_x_{height}__{scale}_._{format}_
 
-With the URL generated, insert the map image into your website just like a regular image, for example using HTML tag ``.
+Shell Curl
 
-The API URL contains a placeholder for an API key. Replace `YOUR_MAPTILER_API_KEY_HERE` with your actual API key.
-
-### Switch map to static
-
-If you have an existing interactive web map, you can switch it to static with a single parameter. This is also handy if you need to add more complex features than markers and lines. See the code example "Create a non-interactive map" for MapTiler SDK JS.
-
----
-
-## Defining the Area
-
-This section explains in detail how the API URL for a static map is constructed.
-
-### By center
-
-To define your map image by its center, use this URL format:
-
-`https://api.maptiler.com/maps/{mapId}/static/{longitude},{latitude},{zoom}/{width}x{height}.{format}?key=YOUR_MAPTILER_API_KEY_HERE`
-
-#### Parameters
-
-- **mapId** – Identifier of the map (e.g., `streets-v4`).
-- **lng, lat** – WGS84 coordinates.
-- **zoom** – Zoom level.
-- **width, height** – The image dimensions in pixels.
-- **format** – The image format, for example `PNG`.
-- **key** – Your MapTiler API key.
-
-*Bearing and pitch aren't supported at the moment.*
-
-#### Example
-
-`https://api.maptiler.com/maps/dataviz/static/8.581627,47.137726,16/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE`
-
-### Get HiDPI resolution
-
-For Retina and other high resolution displays, add `@2x` before the file extension to increase scale. This renders the map image in double resolution.
-
-#### Example
-
-`https://api.maptiler.com/maps/dataviz/static/8.581627,47.137726,16/825x350@2x.png?key=YOUR_MAPTILER_API_KEY_HERE`
-
-### By bounds
-
-To define your map area by a bounding box, use this format:
-
-`https://api.maptiler.com/maps/{mapId}/static/{minx},{miny},{maxx},{maxy}/{width}x{height}.{format}?key=YOUR_MAPTILER_API_KEY_HERE`
-
-Parameters are the same as in a center-based URL, except:
-
-- **minx, miny** – Coordinates of the lower left corner of the bounding box.
-- **maxx, maxy** – Coordinates of the upper right corner of the bounding box.
-
-#### Example
-
-`https://api.maptiler.com/maps/base/static/-70.3,-46.5,70.3,46.5/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE`
-
-### Auto-fit
-
-If you add at least one marker, line, or polygon to your static map, you can use `auto` instead of center or bounds. This will calculate the image area automatically so that all markers and paths in your query are visible.
-
----
-
-## Working with Markers
-
-To add markers to your static map, use the `markers` parameter in the URL. Each marker is a `lng,lat` pair of coordinates, with multiple markers separated by pipe symbols `|`.
-
-To get the coordinates of a place, use our [Coordinates finder](https://www.maptiler.com/tools/coordinates) tool.
-
-### Basic markers
-
-`https://api.maptiler.com/maps/base-v4/static/auto/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&markers=14.4,50.1|8.6,47.4|2.4,48.9`
-
-### Colored markers
-
-To style your markers in various colors, add color as a third parameter. You can define color in several ways:
-
-- Color names: `red`, `blue`
-- RGBA: `rgba(255,255,255,0.5)`
-- Hexadecimal: `#0000ff` (use `%23` instead of `#` in URLs!)
-
-`https://api.maptiler.com/maps/base-v4/static/auto/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&markers=14.4,50.1,red|8.6,47.4,rgba(118,31,232,1)|2.4,48.9,%23ffaa00`
-
-### Custom marker icons
-
-To use a custom image as marker, add the necessary parameters in this format:
-
-`&markers=icon:{url}|anchor:{position]}|{scale}|{lng,lat}`
-
-- **icon** – Specify URL to a remote image.
-  - Max size of the icon image is 4096 pixels (64 x 64)
-  - SVG icons must have explicit width and height attributes
-  - URLs generated by shortener services are allowed
-  - Any specified colors are ignored
-- **anchor** – Specify the position (anchor point) of the icon relative to its coordinates.
-  - Accepted values: `top`, `left`, `bottom`, `right`, `center`, `topleft`, `bottomleft`, `topright`, `bottomright`
-  - Default is `bottom`
-- **scale** – Scale of the image icon. Default is `1`, for HiDPI/Retina displays use `2`.
-- **lng, lat** – Add the coordinates of where to place the marker icon. You can specify multiple places separated by pipe symbols `|`.
-
-#### Single custom marker
-
-`https://api.maptiler.com/maps/dataviz/static/8.579446,47.127792,16/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&markers=icon:https://tinyurl.com/yakrjl3t|anchor:center|8.57916,47.127899`
-
-#### Multiple custom markers
-
-*Note that you can only use one custom icon for multiple markers.*
-
-`https://api.maptiler.com/maps/base-v4/static/auto/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&markers=icon:https://tinyurl.com/yakrjl3t|anchor:center|14.4,50.1|8.6,47.4|2.4,48.9`
-
-### Use case: Office locations
-
-```html
-<a
-  href="https://api.maptiler.com/maps/dataviz/?key=YOUR_MAPTILER_API_KEY_HERE#17.87/49.21256/16.626597"
-  target="_blank"
-  rel="noopener"
->
-  <img
-    src="https://api.maptiler.com/maps/dataviz/static/16.626597,49.21256,15/200x200.png?key=YOUR_MAPTILER_API_KEY_HERE&markers=icon:https://tinyurl.com/yakrjl3t|anchor:center|16.626597,49.21256"
-  />
-</a>
+```curl
+curl 'https://api.maptiler.com/maps/streets-v4/static/1,1,1/1x1@2x.png?key=YOUR_MAPTILER_API_KEY'
 ```
 
----
+Copy
 
-## Working with Lines and Polygons
+Copy
 
-To add lines or polygons to your static map, specify coordinates of the individual path vertices as comma-separated lng, lat pairs. To get the coordinates, use our [Coordinates finder](https://www.maptiler.com/tools/coordinates) tool.
+Test Request(get /maps/{mapId}/static/{lon},{lat},{zoom}/{width}x{height}{scale}.{format})
 
-You can add multiple lines by using the path parameter several times. Separate the vertices by a pipe symbol `|`.
+Status: 200Status: 400Status: 403Status: 404Status: 414
 
-Specify styling before the path coordinates using `key:value` format:
+Show Schema 
 
-- **fill** – Fill color: `red`, `rgba(255,255,255,0.5)`, `#0000ff` (default: `rgba(255, 255, 255, 0.5)`). To draw lines without fill, set the fill property to `none` or `false`.
-- **stroke** – Stroke color (default: `blue`)
-- **width** – Stroke width in pixels (default: `1`)
-- **shortest** – Draw the shortest paths, crossing the dateline if needed.
-- **enc** – Path encoded with [Google Encoded Polyline Format](https://developers.google.com/maps/documentation/utilities/polylinealgorithm) (optional).
+```json
+@filename
+```
 
-### Examples
+Copy
 
-#### Simple Line
-`https://api.maptiler.com/maps/streets/static/auto/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&path=fill:none|width:3|stroke:red|2.1699929237365723,41.40282721444188|2.1697568893432617,41.40266626487097|2.1708834171295166,41.401801154097434|2.172026038169861,41.40266224112659|2.173168659210205,41.40181724928674|2.1750354766845703,41.403217515495896`
+Copy
 
-#### Multiple Lines
-`https://api.maptiler.com/maps/base/static/auto/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&path=fill:none|width:3|stroke:red|2.1751588582992554,41.40390556628419|2.1745795011520386,41.404336097282346|2.17429518699646,41.40427171899671|2.174190580844879,41.40433408546189|2.1740511059761047,41.4042314825358&path=fill:none|width:3|stroke:blue|2.1751856803894043,41.403909589951574|2.1755397319793697,41.40361586157709|2.17429518699646,41.402710526042696`
+Static map image. The content type matches the requested `format`: `image/png` for `png`, `image/jpeg` for `jpg`, and `image/webp` for `webp`.
 
-#### Polygon
-`https://api.maptiler.com/maps/hybrid/static/-80.40494,26.11650,16/825x350.png?key=YOUR_MAPTILER_API_KEY_HERE&path=width:3|stroke:rgba(255,170,1,1)|-80.40516972541809,26.11666628740777|-80.40514826774597,26.116630162087464|-80.40510803461075,26.116547073808373|-80.40506646037102,26.116436289344406|-80.40499940514565,26.116255662275762|-80.40496319532393,26.116255662275762|-80.40483713150024,26.116313462968083|-80.40466278791428,26.116457964573883|-80.40470570325851,26.11651456098744|-80.40483176708221,26.116654245635566|-80.40503025054932,26.116740946367674|-80.40506646037102,26.116704821070446|-80.40516972541809,26.11666628740777`
+### Bounds-based image
+
+​Copy link
+
+Auth Required
+
+Generates a raster image based on the given bounds.
+
+Path Parameters
+
+-   mapIdCopy link to mapId
+    
+    Type: string
+    
+    required
+    
+    Example
+    
+    streets-v4
+    
+    Identifier of the map. See [MapTiler Maps](https://cloud.maptiler.com/maps/).
+    
+-   minxCopy link to minx
+    
+    Type: number
+    
+    required
+    
+    Longitude of the left (west) edge.
+    
+-   minyCopy link to miny
+    
+    Type: number
+    
+    required
+    
+    Latitude of the bottom (south) edge.
+    
+-   maxxCopy link to maxx
+    
+    Type: number
+    
+    required
+    
+    Longitude of the right (east) edge.
+    
+-   maxyCopy link to maxy
+    
+    Type: number
+    
+    required
+    
+    Latitude of the top (north) edge.
+    
+-   widthCopy link to width
+    
+    Type: integer
+    
+    min:  
+    
+    1
+    
+    max:  
+    
+    2048
+    
+    required
+    
+    Width of the image in pixels.
+    
+-   heightCopy link to height
+    
+    Type: integer
+    
+    min:  
+    
+    1
+    
+    max:  
+    
+    2048
+    
+    required
+    
+    Height of the image in pixels.
+    
+-   scaleCopy link to scale
+    
+    Type: string enum
+    
+    required
+    
+    Use "@2x" to get "retina"/HiDPI image.
+    
+    values
+    
+    -   @2x
+        
+    
+-   formatCopy link to format
+    
+    Type: string enum
+    
+    required
+    
+    values
+    
+    -   png
+        
+    -   jpg
+        
+    -   webp
+        
+    
+
+Query Parameters
+
+-   paddingCopy link to padding
+    
+    Type: number
+    
+    Default
+    
+    0.1
+    
+    Ensures the autofitted bounds or features are comfortably visible in the resulting area. E.g. use 0.1 to add 10% margin (at least) of the size to each side.
+    
+-   pathCopy link to path
+    
+    Type: string
+    
+    Pattern
+    
+    `((fill|stroke|width|shortest)\:[^\|]+\|)*((enc:.+)|((-?\d+\.?\d*,-?\d+\.?\d*\|)+(-?\d+\.?\d*,-?\d+\.?\d*)))`
+    
+    Define path(s) to be drawn on top of the map. Can be used multiple times. See [Static map with lines or polygons](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-lines/).
+    
+-   markersCopy link to markers
+    
+    Type: string
+    
+    Pattern
+    
+    `((icon|anchor|scale)\:[^\|]+\|)*((-?\d+\.?\d*,-?\d+\.?\d*(,[^\|]+)?\|)*(-?\d+\.?\d*,-?\d+\.?\d*(,[^\|]+)?))`
+    
+    Define marker(s) to be drawn on top of the map. Can be used multiple times. See [Static map with markers](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-markers/).
+    
+-   latlngCopy link to latlng
+    
+    Type: boolean
+    
+    Default
+    
+    false
+    
+    Use \[latitude, longitude\] order for coordinates instead of \[longitude, latitude\].
+    
+-   attributionCopy link to attribution
+    
+    Type: string enum
+    
+    Default
+    
+    bottomright
+    
+    Changes the position of map attribution. If you disable the attribution make sure to display it in your application yourself (visibly).
+    
+    values
+    
+    -   bottomright
+        
+    -   bottomleft
+        
+    -   topleft
+        
+    -   topright
+        
+    -   false
+        
+    
+-   fillCopy link to fill
+    
+    Type: string
+    
+    deprecated
+    
+    Default
+    
+    rgba(255,255,255,0.4)
+    
+    Color to use as a fill when drawing polygons. Deprecated, use "path" instead.
+    
+-   strokeCopy link to stroke
+    
+    Type: string
+    
+    deprecated
+    
+    Default
+    
+    rgba(0,64,255,0.7)
+    
+    Color to use as a stroke when drawing polygons. Deprecated, use "path" instead.
+    
+-   widthCopy link to width
+    
+    Type: number
+    
+    deprecated
+    
+    Default
+    
+    1
+    
+    Width of the stroke line when drawing polygons (in pixels). Deprecated, use "path" instead.
+    
+-   encodedpathCopy link to encodedpath
+    
+    Type: string
+    
+    deprecated
+    
+    Path in [Google Encoded Polyline Format](https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Deprecated, use "path" instead.
+    
+-   shortestCopy link to shortest
+    
+    Type: boolean
+    
+    Default
+    
+    false
+    
+    Draw the shortest paths, allow to cross the dateline.
+    
+
+Responses
+
+-   200
+    
+    Static map image. The content type matches the requested `format`: `image/png` for `png`, `image/jpeg` for `jpg`, and `image/webp` for `webp`.
+    
+    Selected Content Type: image/png
+    
+-   400
+    
+    Out of bounds / Invalid format / Invalid image size
+    
+-   403
+    
+    Key is missing, invalid or restricted
+    
+-   404
+    
+    The item does not exist
+    
+-   414
+    
+    URI Too Long. Maximum allowed length is 8192 bytes.
+    
+
+Request Example for get/maps/_{mapId}_/static/_{minx}_,_{miny}_,_{maxx}_,_{maxy}_/_{width}_x_{height}__{scale}_._{format}_
+
+Shell Curl
+
+```curl
+curl 'https://api.maptiler.com/maps/streets-v4/static/1,1,1,1/1x1@2x.png?key=YOUR_MAPTILER_API_KEY'
+```
+
+Copy
+
+Copy
+
+Test Request(get /maps/{mapId}/static/{minx},{miny},{maxx},{maxy}/{width}x{height}{scale}.{format})
+
+Status: 200Status: 400Status: 403Status: 404Status: 414
+
+Show Schema 
+
+```json
+@filename
+```
+
+Copy
+
+Copy
+
+Static map image. The content type matches the requested `format`: `image/png` for `png`, `image/jpeg` for `jpg`, and `image/webp` for `webp`.
+
+### Auto-fitted image
+
+​Copy link
+
+Auth Required
+
+Generates a raster image based on the given features. The area is calculated so that all the paths and markers given in query are visible.
+
+Path Parameters
+
+-   mapIdCopy link to mapId
+    
+    Type: string
+    
+    required
+    
+    Example
+    
+    streets-v4
+    
+    Identifier of the map. See [MapTiler Maps](https://cloud.maptiler.com/maps/).
+    
+-   widthCopy link to width
+    
+    Type: integer
+    
+    min:  
+    
+    1
+    
+    max:  
+    
+    2048
+    
+    required
+    
+    Width of the image in pixels.
+    
+-   heightCopy link to height
+    
+    Type: integer
+    
+    min:  
+    
+    1
+    
+    max:  
+    
+    2048
+    
+    required
+    
+    Height of the image in pixels.
+    
+-   scaleCopy link to scale
+    
+    Type: string enum
+    
+    required
+    
+    Use "@2x" to get "retina"/HiDPI image.
+    
+    values
+    
+    -   @2x
+        
+    
+-   formatCopy link to format
+    
+    Type: string enum
+    
+    required
+    
+    values
+    
+    -   png
+        
+    -   jpg
+        
+    -   webp
+        
+    
+
+Query Parameters
+
+-   paddingCopy link to padding
+    
+    Type: number
+    
+    Default
+    
+    0.1
+    
+    Ensures the autofitted bounds or features are comfortably visible in the resulting area. E.g. use 0.1 to add 10% margin (at least) of the size to each side.
+    
+-   pathCopy link to path
+    
+    Type: string
+    
+    Pattern
+    
+    `((fill|stroke|width|shortest)\:[^\|]+\|)*((enc:.+)|((-?\d+\.?\d*,-?\d+\.?\d*\|)+(-?\d+\.?\d*,-?\d+\.?\d*)))`
+    
+    Define path(s) to be drawn on top of the map. Can be used multiple times. See [Static map with lines or polygons](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-lines/).
+    
+-   markersCopy link to markers
+    
+    Type: string
+    
+    Pattern
+    
+    `((icon|anchor|scale)\:[^\|]+\|)*((-?\d+\.?\d*,-?\d+\.?\d*(,[^\|]+)?\|)*(-?\d+\.?\d*,-?\d+\.?\d*(,[^\|]+)?))`
+    
+    Define marker(s) to be drawn on top of the map. Can be used multiple times. See [Static map with markers](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-markers/).
+    
+-   latlngCopy link to latlng
+    
+    Type: boolean
+    
+    Default
+    
+    false
+    
+    Use \[latitude, longitude\] order for coordinates instead of \[longitude, latitude\].
+    
+-   attributionCopy link to attribution
+    
+    Type: string enum
+    
+    Default
+    
+    bottomright
+    
+    Changes the position of map attribution. If you disable the attribution make sure to display it in your application yourself (visibly).
+    
+    values
+    
+    -   bottomright
+        
+    -   bottomleft
+        
+    -   topleft
+        
+    -   topright
+        
+    -   false
+        
+    
+-   fillCopy link to fill
+    
+    Type: string
+    
+    deprecated
+    
+    Default
+    
+    rgba(255,255,255,0.4)
+    
+    Color to use as a fill when drawing polygons. Deprecated, use "path" instead.
+    
+-   strokeCopy link to stroke
+    
+    Type: string
+    
+    deprecated
+    
+    Default
+    
+    rgba(0,64,255,0.7)
+    
+    Color to use as a stroke when drawing polygons. Deprecated, use "path" instead.
+    
+-   widthCopy link to width
+    
+    Type: number
+    
+    deprecated
+    
+    Default
+    
+    1
+    
+    Width of the stroke line when drawing polygons (in pixels). Deprecated, use "path" instead.
+    
+-   encodedpathCopy link to encodedpath
+    
+    Type: string
+    
+    deprecated
+    
+    Path in [Google Encoded Polyline Format](https://developers.google.com/maps/documentation/utilities/polylinealgorithm). Deprecated, use "path" instead.
+    
+-   shortestCopy link to shortest
+    
+    Type: boolean
+    
+    Default
+    
+    false
+    
+    Draw the shortest paths, allow to cross the dateline.
+    
+
+Responses
+
+-   200
+    
+    Static map image. The content type matches the requested `format`: `image/png` for `png`, `image/jpeg` for `jpg`, and `image/webp` for `webp`.
+    
+    Selected Content Type: image/png
+    
+-   400
+    
+    Out of bounds / Invalid format / Invalid image size
+    
+-   403
+    
+    Key is missing, invalid or restricted
+    
+-   404
+    
+    The item does not exist
+    
+-   414
+    
+    URI Too Long. Maximum allowed length is 8192 bytes.
+    
+
+Request Example for get/maps/_{mapId}_/static/auto/_{width}_x_{height}__{scale}_._{format}_
+
+Shell Curl
+
+```curl
+curl 'https://api.maptiler.com/maps/streets-v4/static/auto/1x1@2x.png?key=YOUR_MAPTILER_API_KEY'
+```
+
+Copy
+
+Copy
+
+Test Request(get /maps/{mapId}/static/auto/{width}x{height}{scale}.{format})
+
+Status: 200Status: 400Status: 403Status: 404Status: 414
+
+Show Schema 
+
+```json
+@filename
+```
+
+Copy
+
+Copy
+
+Static map image. The content type matches the requested `format`: `image/png` for `png`, `image/jpeg` for `jpg`, and `image/webp` for `webp`.

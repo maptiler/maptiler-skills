@@ -1,70 +1,150 @@
 # Source: https://docs.maptiler.com/sdk-js/examples/move-marker/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# Move a marker
+---
+title: "Moving marker on click | JavaScript maps SDK"
+description: "Move a map marker by clicking on it."
+---
 
-This example demonstrates how to reposition a marker by clicking on the map. By utilizing the map's `click` event, we can dynamically update the marker's location to match the exact coordinates where the user has clicked. This interactive functionality allows for seamless marker placement and movement across the map.
+# Moving marker on click
 
-<sup>Click on the map to move the marker.</sup>
+This example demonstrates how to reposition a marker by clicking on the map. By utilizing the map’s `click` event, we can dynamically update the marker’s location to match the exact coordinates where the user has clicked. This interactive functionality allows for seamless marker placement and movement across the map.
 
-## Focused Code Snippet
-Use this focused code snippet in your application logic to implement this feature:
+Click on the map to move the marker.
 
-```javascript
-container: 'map', // container's id or the HTML element to render the map
-      style: maptilersdk.MapStyle.STREETS,
-      center: [12.550343, 55.665957], // starting position [lng, lat]
-      zoom: 9, // starting zoom
-    });
-    const marker = new maptilersdk.Marker()
-      .setLngLat([lng, lat])
-      .addTo(map);
+### NPM module setup
 
-    map.on('click', (evt) => {
-      marker.setLngLat(evt.lngLat);
-    });
+```bash
+npm install --save @maptiler/sdk
 ```
 
-## Runnable HTML Template
-Below is the complete, runnable HTML file with all dependencies resolved. Use it as a clean template for your project:
+#### main.js
+
+```js
+import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
+import "@maptiler/sdk/dist/maptiler-sdk.css";
+
+config.apiKey = "YOUR_MAPTILER_API_KEY";
+const map = new Map({
+  container: "map", // container's id or the HTML element to render the map
+  style: MapStyle.STREETS,
+  center: [12.550343, 55.665957], // starting position [lng, lat]
+  zoom: 9, // starting zoom
+});
+const marker = new Marker().setLngLat([12.550343, 55.665957]);
+
+map.addMarker(marker);
+
+map.on("click", (evt) => {
+  marker.setLngLat(evt.lngLat);
+});
+```
+
+#### index.html
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Move a marker</title>
-    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.umd.min.js"></script>
-    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.css" rel="stylesheet" />
-    <style>
-        body { margin: 0; padding: 0; }
-        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Moving marker on click | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id="map"></div>
-    <script>
-        maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-        const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.STREETS,
-            center: [12.550343, 55.665957],
-            zoom: 9
-        });
-
-        container: 'map', // container's id or the HTML element to render the map
-              style: maptilersdk.MapStyle.STREETS,
-              center: [12.550343, 55.665957], // starting position [lng, lat]
-              zoom: 9, // starting zoom
-            });
-            const marker = new maptilersdk.Marker()
-              .setLngLat([lng, lat])
-              .addTo(map);
-
-            map.on('click', (evt) => {
-              marker.setLngLat(evt.lngLat);
-            });
-    </script>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
 ```
+
+#### style.css
+
+```css
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+```
+
+### Basic JavaScript setup
+
+```html
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Move a marker</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <script type="module">
+    import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    maptilersdk.config.apiKey = "YOUR_MAPTILER_API_KEY";
+    const map = new maptilersdk.Map({
+      container: "map", // container's id or the HTML element to render the map
+      style: maptilersdk.MapStyle.STREETS,
+      center: [12.550343, 55.665957], // starting position [lng, lat]
+      zoom: 9, // starting zoom
+    });
+    const marker = new maptilersdk.Marker().setLngLat([12.550343, 55.665957]);
+    map.addMarker(marker);
+
+    map.on("click", (evt) => {
+      marker.setLngLat(evt.lngLat);
+    });
+  </script>
+</body>
+
+</html>
+```
+
+## Related examples
+
+### [Display marker](https://docs.maptiler.com/sdk-js/examples/default-marker/)
+
+Tutorials
+
+Learn how to add a default marker to your map.
+
+### [Add an icon to the map](https://docs.maptiler.com/sdk-js/examples/add-image/)
+
+Examples
+
+Add icons from external URLs to symbol map layers.
+
+### [Attach a popup to a marker instance](https://docs.maptiler.com/sdk-js/examples/set-popup/)
+
+Examples
+
+Attach and display a popup to a map marker.
+
+### [Filtered Marker Layout](https://docs.maptiler.com/sdk-js/examples/marker-layout-basic/)
+
+Examples
+
+Create non-colliding marker overlays to display the information from the city and town label layers.

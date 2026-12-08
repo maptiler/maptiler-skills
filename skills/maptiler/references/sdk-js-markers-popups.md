@@ -1,1887 +1,392 @@
 # Source: https://docs.maptiler.com/sdk-js/api/markers/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Markers and popups | JavaScript maps SDK"
+description: "Add interactive markers and popups to maps."
+---
 
-  
-    
-      Elements that can be added to the map. The items in this section exist
-      outside of the map's
-      `canvas` element.
-    
-  
+# Markers and popups
 
-  
-  
-    [Marker](#marker)
-  
-  
-    [src/ui/marker.ts](https://github.com/maplibre/maplibre-gl-js/tree//src/ui/marker.ts#L56-L685)
-  
-  
-    Creates a marker component
-  
-  
-    Extends [Evented](/sdk-js/api/events/#evented).
-  
-  
-    [Example](#marker-example)
-  
-  
-    ```
-``
+Elements that can be added to the map. The items in this section exist outside of the map’s `canvas` element as DOM nodes positioned over the viewport.
+
+## Marker
+
+`Marker` adds a point marker to the map. It’s built on the MapLibre marker, so methods like `setLngLat()`, `setPopup()`, and `remove()` and options like `draggable`, `anchor`, and `offset` work as before. On top of that, it adds built-in shapes and sizes, colors that follow the active MapTiler style, collision handling, UI states, transitions, and animations.
+
+Note
+
+Upgrading from SDK v4? See the [marker changes in the migration guide](https://docs.maptiler.com/sdk-js/v4-to-v5-migration-guide/#markers).
+
+### Add markers
+
+Create a marker and add it through the map. Only markers added with `map.addMarker()` take part in collision handling and follow the style’s colors.
+
+```js
+// Basic marker
+const marker = new maptilersdk.Marker()
+  .setLngLat([14.42076, 50.08804]);
+
+map.addMarker(marker);
 ```
 
-  
-  
-    ```
-``
+You can also pass the options directly, which makes it easy to create markers from data:
+
+```js
+map.addMarker({ lngLat: [14.42076, 50.08804], shape: "circle" });
+
+map.addMarkers(features.map((feature) => ({
+  lngLat: feature.geometry.coordinates,
+  content: feature.properties.label,
+  priority: feature.properties.rank,
+  userData: { featureId: feature.id },
+})));
 ```
 
-  
-  
-    [Parameters](#marker-parameters)
-  
-  
-    options(Object?)
-    
-      
-| A string indicating the part of the Marker that should be                 positioned closest to the coordinate set via                 [Marker#setLngLat](/sdk-js/api/markers/#marker#setlnglat)                 . Options are                 `'center'`                 ,                 `'top'`                 ,                 `'bottom'`                 ,                 `'left'`                 ,                 `'right'`                 ,                 `'top-left'`                 ,                 `'top-right'`                 ,                 `'bottom-left'`                 , and                 `'bottom-right'`                 . |
-| Space-separated CSS class names to add to marker element. |
-| The max number of pixels a user can shift the mouse pointer                 during a click on the marker for it to be considered a valid                 click (as opposed to a marker drag). The default is to inherit                 map's clickTolerance. |
-| The color to use for the default marker if options.element is                 not provided. The default is light blue. |
-| A boolean indicating whether or not a marker is able to be                 dragged to a new position on the map. |
-| DOM element to use as a marker. The default is a light blue,                 droplet-shaped SVG marker. |
-| The offset in pixels as a                 [PointLike](/sdk-js/api/geography/#pointlike)                 object to apply relative to the element's center. Negatives                 indicate left and up. |
-| Marker's opacity when it's in clear view (not behind 3d terrain).                  The default is `1` |
-| Marker's opacity when it's behind 3d terrain.                  The default is `0.2` |
-| `map`                 aligns the                 `Marker`                 to the plane of the map.                 `viewport`                 aligns the                 `Marker`                 to the plane of the viewport.                 `auto`                 automatically matches the value of                 `rotationAlignment`                 . |
-| The rotation angle of the marker in degrees, relative to its                 respective                 `rotationAlignment`                 setting. A positive value will rotate the marker clockwise. |
-| `map`                 aligns the                 `Marker`                 's rotation relative to the map, maintaining a bearing as the                 map rotates.                 `viewport`                 aligns the                 `Marker`                 's rotation relative to the viewport, agnostic to map                 rotations.                 `auto`                 is equivalent to                 `viewport`                 . |
-| The scale to use for the default marker if options.element is                 not provided. The default scale corresponds to a height of                 `41px`                 and a width of                 `27px`                 . |
+Each marker has a read-only `id`, which the map uses to find and remove it:
 
-    
-  
-  
-    legacyOptions`(MarkerOptions?)`
-  
-  
-    [Methods](#marker-instance-members)
-  
-  
-    
-      addClassName(className)
-            
-              
-            
-    
-    
-      
-        
-          Adds a CSS class to the marker element.
-        
-        
-          [Parameters](#addclassname-marker-parameters)
-        
-        
-          className(string)
-          Non-empty string with CSS class name to add to marker element.
-          
-        
-        
-          [Example](#addclassname-marker-example)
-        
-        
-          ```
-``
+```js
+map.getMarker(marker.id);
+map.getMarkers();
+map.removeMarker(marker.id);
+map.removeMarkers([id1, id2]);
+map.removeMarkers(); // removes all markers
 ```
 
-        
-      
-    
-  
-  
-    
-      addTo(map)
-            
-              
-            
-    
-    
-      
-        
-          
-            Attaches the `Marker` to a
-            `Map` object.
-          
-        
-        
-          [Parameters](#addto-marker-parameters)
-        
-        
-          map([Map](/sdk-js/api/map/#map))The SDK JS map to add the marker to. 
-        
-        
-          [Returns](#addto-marker-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-        
-          [Example](#addto-marker-example)
-        
-        
-          ```
-``
+Removing a marker plays its [exit animation](#animations) first, if it has one. To remove markers straight away, pass `{ immediate: true }` as the last argument.
+
+`marker.addTo(map)` still works, but it’s deprecated: it calls `map.addMarker(marker)` and logs a warning in the console.
+
+### Customize the look
+
+Try the options in the [marker shapes example](https://docs.maptiler.com/sdk-js/examples/marker-custom-shapes/).
+
+```js
+const marker = new maptilersdk.Marker({
+  shape: "bubble-circle", // "maptiler" (default) | "maptiler-full" | "circle" | "square" | "bubble-circle" | "bubble-square"
+  size: "l",              // "xs" (10 px dot) | "s" (24 px) | "m" (32 px, default) | "l" (40 px)
+  content: "42",          // text shown inside the marker
+  outline: 2,             // width in px, or true for the default width
+  outlineColor: "#FFFFFF",
+  shadow: "medium",       // "none" | "soft" | "medium" | "strong"
+  opacity: 1,
+  scale: [1.2, 1.2],      // [x, y]
+  rotation: 0,            // degrees, rotates the shape
+  title: "Prague",        // native tooltip
+});
 ```
 
-        
-      
-    
-  
-  
-    
-      getElement()
-            
-              
-            
-    
-    
-      
-        
-          
-            Returns the `Marker`'s HTML
-            element.
-          
-        
-        
-          [Returns](#getelement-marker-returns)
-        
-        HTMLElement: element 
-      
-    
-  
-  
-    
-      getLngLat()
-            
-              
-            
-    
-    
-      
-        
-          Get the marker's geographical location.
-          
-            The longitude of the result may differ by a multiple of 360
-            degrees from the longitude previously set by
-            `setLngLat` because
-            `Marker` wraps the anchor
-            longitude across copies of the world to keep the marker on screen.
-          
-        
-        
-          [Returns](#getlnglat-marker-returns)
-        
-        [LngLat](/sdk-js/api/geography/#lnglat):
-          A
-            [LngLat](/sdk-js/api/geography/#lnglat)
-            describing the marker's location.
-          
-        
-          [Example](#getlnglat-marker-example)
-        
-        
-          ```
-``
+Every appearance option has a setter and a getter, such as `setShape()` and `getShape()`. Size `xs` always renders as a small dot, whatever the shape.
+
+#### Colors
+
+A marker has four colors: `innerColor`, `outerColor`, `contentColor`, and `outlineColor`. Unless you set them, they follow the active MapTiler map style and update when the style changes. A color you set stays fixed. To follow the style again, set it back to `undefined`.
+
+```js
+marker.setInnerColor("#E53935");
+marker.setInnerColor(undefined); // follows the map style again
 ```
 
-        
-        
-          [Related examples](#getlnglat-marker-related)
-        
-        
-          
-            [Create a draggable Marker](/sdk-js/examples/drag-a-marker/)
-            
-          
-        
-      
-    
-  
-  
-    
-      getOffset()
-            
-              
-            
-    
-    
-      
-        
-          Get the marker's offset.
-        
-        
-          [Returns](#getoffset-returns)
-        
-        `Point`: The marker's screen coordinates in
-            pixels. 
-      
-    
-  
-  
-    
-      getPitchAlignment()
-            
-              
-            
-    
-    
-      
-        
-          
-            Returns the current
-            `pitchAlignment` property of
-            the marker.
-          
-        
-        
-          [Returns](#getpitchalignment-returns)
-        
-        string:
-          The current pitch alignment of the marker in degrees.
-          
-      
-    
-  
-  
-    
-      getPopup()
-            
-              
-            
-    
-    
-      
-        
-          
-            Returns the
-            [Popup](/sdk-js/api/markers/#popup) instance that is
-            bound to the [Marker](/sdk-js/api/markers/#marker).
-          
-        
-        
-          [Returns](#getpopup-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          popup 
-        
-          [Example](#getpopup-example)
-        
-        
-          ```
-``
+Colors follow the style only for MapTiler maps. With other styles, markers use a default color set.
+
+The styles’ outline color is transparent, so to show an `outline`, set `outlineColor` too.
+
+To match other parts of your app to a marker’s colors, read them from the marker. You get the colors it actually uses, whether you set them or they follow the map style:
+
+```js
+const innerColor = marker.getInnerColor();
+const outerColor = marker.getOuterColor();
 ```
 
-        
-      
-    
-  
-  
-    
-      getRotation()
-            
-              
-            
-    
-    
-      
-        
-          
-            Returns the current rotation angle of the marker (in degrees).
-          
-        
-        
-          [Returns](#getrotation-returns)
-        
-        number: The current rotation angle of the marker. 
-      
-    
-  
-  
-    
-      getRotationAlignment()
-            
-              
-            
-    
-    
-      
-        
-          
-            Returns the current
-            `rotationAlignment` property
-            of the marker.
-          
-        
-        
-          [Returns](#getrotationalignment-returns)
-        
-        string:
-          The current rotational alignment of the marker. 
-      
-    
-  
-  
-    
-      isDraggable()
-            
-              
-            
-    
-    
-      
-        
-          Returns true if the marker can be dragged
-        
-        
-          [Returns](#isdraggable-returns)
-        
-        boolean: True if the marker is draggable. 
-      
-    
-  
-  
-    listens(type) 
-              
-            
-    
-      
-          Returns a true if this instance of Evented or any forwardeed instances of Evented have a listener for the specified type.
-        
-        [Parameters](#listens-marker-parameters)
-      type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))`The
-            The event type.
-        
-        [Returns](#listens-marker-returns)
-        
-        `[boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)`:
-          `true` if there is at least one registered listener 
-            for specified event type, `false` otherwise
-          
-      
-    
-  
-  
-    off(type, listener) 
-              
-            
-    
-      
-          Removes a previously registered event listener.
-        
-        [Parameters](#off-marker-parameters)
-        
-        type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))`The
-            event type previously used to install the listener.
-          
-        listener`([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function))`The
-            function previously installed as a listener.
-          
-        [Returns](#off-marker-returns)
-        `[Marker](/sdk-js/api/markers/#marker)`: `this`
-          
-      
-    
-  
-  
-    on(type, layer, listener) 
-              
-            
-    
-      
-          Adds a listener for events of a specified type, optionally limited to features in a specified style
-            layer.
-        
-        [Parameters](#on-marker-parameters)
-        type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))`
-            The event type to add a listen for.
-          
-        listener`([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function))`
-            The function to be called when the event is fired. 
-              The listener function is called with the data object passed to `fire`, 
-              extended with `target` and `type` properties
-          
-          [Returns](#on-marker-returns)
-          `[Marker](/sdk-js/api/markers/#marker)`: `this`
-            
-      
-    
-  
-  
-    once(type, listener?) 
-              
-            
-    
-      
-          Adds a listener that will be called only once to a specified event type.
-          The listener will be called first time the event fires after the listener is registered.
-        
-        [Parameters](#once-marker-parameters)
-        
-        type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)?)`The
-            event type to listen for.
-          
-        listener`([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function))`
-            The function to be called when the event is fired the first time.
-          
-          [Returns](#once-marker-returns)
-          `([Marker](/sdk-js/api/markers/#marker) | Promise	<any> )`: `this` or a promise if a listener is not provided
-            
-      
-    
-  
-  
-    
-      remove()
-            
-              
-            
-    
-    
-      
-        
-          Removes the marker from a map
-        
-        
-          [Returns](#remove-marker-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-        
-          [Example](#remove-marker-example)
-        
-        
-          ```
-``
+#### Content
+
+Besides text (`content`), a marker can show one of these instead:
+
+```js
+// A built-in icon
+new maptilersdk.Marker({ icon: "cafe" });
+
+// An image or SVG
+new maptilersdk.Marker({ url: "https://example.com/icon.svg" });
+
+// Your own HTML or SVG element, for example one managed by React
+new maptilersdk.Marker({ element: myElement });
 ```
 
-        
-      
-    
-  
-  
-    
-      removeClassName(className)
-            
-              
-            
-    
-    
-      
-        
-          Removes a CSS class from the marker element.
-        
-        
-          [Parameters](#removeclassname-marker-parameters)
-        
-        
-          className(string)
-          Non-empty string with CSS class name to remove from marker element.
-          
-        
-        
-          [Example](#removeclassname-marker-example)
-        
-        
-          ```
-``
+Built-in icons: `attraction`, `bar`, `cafe`, `car`, `circle`, `clothes`, `diamond`, `flag`, `heart`, `hospital`, `lodging`, `mall`, `maptiler`, `park`, `restaurant`, `shop`, `square`, `star`, `triangle`, `water`. You can set `icon` only when you create the marker.
+
+With your own `element`, the `shape`, `size`, `title`, `opacity`, `name`, `htmlAttributes`, and `debug` options don’t apply, so set classes and attributes on the element yourself. The SDK also doesn’t adjust the offset, so use `anchor` and `offset` as with a MapLibre marker. The color and shadow options are set on the element as CSS custom properties, so your styles can use them:
+
+```css
+.my-marker {
+  background: var(--marker-inner-color);
+  filter: var(--marker-shadow);
+}
 ```
 
-        
-      
-    
-  
-  
-    
-      setDraggable(shouldBeDraggable)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the
-            `draggable` property and
-            functionality of the marker
-          
-        
-        
-          [Parameters](#setdraggable-parameters)
-        
-        
-          shouldBeDraggable(boolean)(default `false`)Turns drag
-            functionality on/off 
-        
-        
-          [Returns](#setdraggable-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-      
-    
-  
-  
-    
-      setLngLat(lnglat)
-            
-              
-            
-    
-    
-      
-        
-          Set the marker's geographical position and move it.
-        
-        
-          [Parameters](#setlnglat-marker-parameters)
-        
-        
-          lnglat([LngLat](/sdk-js/api/geography/#lnglat))A
-            [LngLat](/sdk-js/api/geography/#lnglat)
-            describing where the marker should be located.
-          
-        
-        
-          [Returns](#setlnglat-marker-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-        
-          [Example](#setlnglat-marker-example)
-        
-        
-          ```
-``
+#### Other options
+
+-   `name`: The marker gets it as a CSS class, so it must be a valid class name.
+-   `htmlAttributes`: These attributes are set on the marker’s root element, such as `aria-label` or `data-*`.
+-   `userData`: Keep any data you need with the marker.
+-   `debug`: Set to `true` to show the marker’s bounding box and center point.
+
+### Avoid overlapping markers
+
+By default, all markers are shown, even when they overlap. To declutter the map, choose what happens when markers collide. Where markers overlap, the one with the higher `priority` wins. Markers without a `priority` count as `0`. With equal priorities, the marker added to the map first wins.
+
+```js
+// Default for all markers on the map
+map.setMarkerCollisionOptions({ behaviour: "hide-by-priority" });
+
+// Or per marker
+const marker = new maptilersdk.Marker({
+  priority: 10,
+  collisionBehaviour: "minimize-by-priority",
+  minimizedOptions: { innerColor: "#999999" }, // look of the minimized marker
+});
 ```
 
-        
-        
-          [Related examples](#setlnglat-marker-related)
-        
-        
-          
-            [Add custom icons with Markers](/sdk-js/examples/custom-marker-icons/)
-            
-          
-          
-            [Create a draggable Marker](/sdk-js/examples/drag-a-marker/)
-            
-          
-        
-      
-    
-  
-  
-    
-      setOffset(offset)
-            
-              
-            
-    
-    
-      
-        
-          Sets the offset of the marker
-        
-        
-          [Parameters](#setoffset-marker-parameters)
-        
-        
-          offset([PointLike](/sdk-js/api/geography/#pointlike))The offset in pixels as a
-            [PointLike](/sdk-js/api/geography/#pointlike)
-            object to apply relative to the element's center. Negatives
-            indicate left and up.
-          
-        
-        
-          [Returns](#setoffset-marker-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-      
-    
-  
-  
-    
-      setPitchAlignment(alignment?)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the
-            `pitchAlignment` property of
-            the marker.
-          
-        
-        
-          [Parameters](#setpitchalignment-parameters)
-        
-        
-          alignment(string?)Sets the
-            `pitchAlignment`
-            property of the marker. If alignment is 'auto', it will
-            automatically match
-            `rotationAlignment`
-            .
-          
-        
-        
-          [Returns](#setpitchalignment-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-      
-    
-  
-  
-    
-      setPopup(popup?)
-            
-              
-            
-    
-    
-      
-        
-          
-            Binds a [Popup](/sdk-js/api/markers/#popup) to the
-            [Marker](/sdk-js/api/markers/#marker).
-          
-        
-        
-          [Parameters](#setpopup-parameters)
-        
-        
-          popup(([Popup](/sdk-js/api/markers/#popup) | null)?)An instance of the
-            [Popup](/sdk-js/api/markers/#popup)
-            class. If undefined or null, any popup set on this
-            [Marker](/sdk-js/api/markers/#marker)
-            instance is unset.
-          
-        
-        
-          [Returns](#setpopup-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-        
-          [Example](#setpopup-example)
-        
-        
-          ```
-``
+-   `always-show`: The marker is never hidden. This is the default.
+-   `hide-by-priority`: The marker is hidden behind a higher-priority marker.
+-   `minimize-by-priority`: The marker shrinks to a small dot behind a higher-priority marker. Use `minimizedOptions` to change how the minimized marker looks.
+
+A marker’s `priority` is a number. It also sets the marker’s `z-index`. By default, collisions are tested on the marker’s bounding box. To use a square centered on the marker instead, set `collisionRadius` in pixels. The square’s sides are twice the radius.
+
+`map.setMarkerCollisionOptions()` also takes these options:
+
+-   `proximityPadding`: Sets how close markers must be, in pixels, to count as near each other.
+-   `accuracy`: Use `"high"` (default), or `"low"`, which is faster but less precise for rotated markers.
+-   `transitionDuration`, `transitionEasing`: Set the timing of the fade when markers hide and show.
+
+To react to collisions, listen to `markeroverlap` and `markerproximity`. They fire only when other markers start or stop colliding with this one:
+
+```js
+marker.on("markeroverlap", ({ entered, exited, current }) => {
+  console.log(`${current.length} markers overlap this one`);
+});
+
+marker.getCollisionDisplayState(); // "visible" | "hidden" | "minimized"
 ```
 
-        
-        
-          [Related examples](#setpopup-related)
-        
-        
-          
-            [Attach a popup to a marker instance](/sdk-js/examples/set-popup/)
-            
-          
-        
-      
-    
-  
-  
-    
-      setRotation(rotation)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the `rotation` property
-            of the marker.
-          
-        
-        
-          [Parameters](#setrotation-parameters)
-        
-        
-          rotation(number)(default `0`)The rotation angle of the
-            marker (clockwise, in degrees),
-            relative to its respective
-            [Marker#setRotationAlignment](/sdk-js/api/markers/#marker#setrotationalignment)
-            setting.
-          
-        
-        
-          [Returns](#setrotation-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-      
-    
-  
-  
-    
-      setRotationAlignment(alignment)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the
-            `rotationAlignment` property
-            of the marker.
-          
-        
-        
-          [Parameters](#setrotationalignment-parameters)
-        
-        
-          alignment(string)(default `'auto'`)Sets the
-            `rotationAlignment`
-            property of the marker.
-          
-        
-        
-          [Returns](#setrotationalignment-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-      
-    
-  
-  
-    
-      toggleClassName(className)
-            
-              
-            
-    
-    
-      
-        
-          Add or remove the given CSS class on the marker element, depending on whether the element currently has that class.
-        
-        
-          [Parameters](#toggleclassName-marker-parameters)
-        
-        
-          className(string)
-          Non-empty string with CSS class name to add/remove.
-          
-        
-        
-          [Returns](#toggleclassName-marker-returns)
-        
-        `[boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)`:
-          if the class was removed return `false`, 
-            if class was added, then return `true`
-        
-          [Example](#toggleclassName-marker-example)
-        
-        
-          ```
-``
+Markers outside the visible part of the map are hidden and skipped by collision handling.
+
+See it in the [collision example](https://docs.maptiler.com/sdk-js/examples/marker-collision-management/).
+
+For thousands of points from a tileset or a GeoJSON source, use the [Marker Layout module](https://docs.maptiler.com/sdk-js/modules/marker-layout/) instead. It works out which markers fit on screen, so the page only creates elements for those.
+
+### Change look on interaction
+
+Set how a marker looks while it’s hovered, focused, pressed (`active`), or dragged. The marker returns to its own look when the state ends. If more than one state applies at once, their settings are combined.
+
+```js
+const marker = new maptilersdk.Marker({
+  draggable: true,
+  states: {
+    hover: { scale: [1.2, 1.2], shadow: "strong" },
+    active: { innerColor: "#003080" },
+    focus: { outline: 2, outlineColor: "#FFB300" },
+    dragging: { opacity: 0.7 },
+  },
+});
+
+marker.setUIState("hover", { size: "l" }); // change a state later
 ```
 
-        
-      
-    
-  
-  
-    
-      togglePopup()
-            
-              
-            
-    
-    
-      
-        
-          
-            Opens or closes the
-            [Popup](/sdk-js/api/markers/#popup) instance that is
-            bound to the [Marker](/sdk-js/api/markers/#marker),
-            depending on the current state of the
-            [Popup](/sdk-js/api/markers/#popup).
-          
-        
-        
-          [Returns](#togglepopup-returns)
-        
-        `[Marker](/sdk-js/api/markers/#marker)`:
-          `this` 
-        
-          [Example](#togglepopup-example)
-        
-        
-          ```
-``
+Markers can get keyboard focus. Clicking the map removes the focus.
+
+See it in the [animations and UI states example](https://docs.maptiler.com/sdk-js/examples/marker-animation-states/).
+
+### Animate changes
+
+To make a property ease to its new value instead of jumping, set a transition for it as `[duration, easing, delay]`, with the duration and delay in milliseconds. You can transition `position`, `scale`, `rotation`, and the four colors.
+
+```js
+const marker = new maptilersdk.Marker({
+  transitions: {
+    position: [600, "QuadraticInOut"],
+    innerColor: [400, "Linear", 100],
+  },
+});
+
+marker.setLngLat([14.43, 50.09]); // glides to the new position
+marker.setTransitionForProperty("rotation", [300]);
+marker.setTransitionForProperty("position", null); // position changes jump again
 ```
 
-        
-      
-    
-  
-  
-    [Events](#marker-events)
-  
-  
-    
-      drag
-            
-              
-            
-    
-    
-      
-        
-          Fired while dragging
-        
-        
-          [Properties](#drag-properties)
-        
-        
-          marker([Marker](/sdk-js/api/markers/#marker)): object that is being dragged 
-        
-      
-    
-  
-  
-    
-      dragend
-            
-              
-            
-    
-    
-      
-        
-          Fired when the marker is finished being dragged
-        
-        
-          [Properties](#dragend-properties)
-        
-        
-          marker([Marker](/sdk-js/api/markers/#marker)): object that was dragged 
-        
-      
-    
-  
-  
-    
-      dragstart
-            
-              
-            
-    
-    
-      
-        
-          Fired when dragging starts
-        
-        
-          [Properties](#dragstart-properties)
-        
-        
-          marker([Marker](/sdk-js/api/markers/#marker)): object that is being dragged 
-        
-      
-    
-  
-  
-    [Related examples](#marker-related)
-  
-  
-    
-      [Add custom icons with Markers](/sdk-js/examples/custom-marker-icons/)
-      
-    
-    
-      [Create a draggable Marker](/sdk-js/examples/drag-a-marker/)
-      
-    
-  
+The easing names are the same as in `MaptilerAnimation`. Transitions fire `transitionstart` and `transitionend` events with the property being changed.
 
-  
-  
-    [ImageViewerMarker](#imageViewerMarker)
-  
-  
-    [src/ImageViewer/ImageViewerMarker.ts](https://github.com/maptiler/maptiler-sdk-js/blob/main/src/ImageViewer/ImageViewerMarker.ts)
-  
-  
-    Creates a ImageViewerMarker component. 
-      This is, for all intents and purposes, the same as `Marker` 
-      with the exception of **working in image pixels**, not *lat/lon*. 
-      It composes the the internal logic of the Marker class so the behaviour should be exactly the same.
-  
-  
-    Extends [Evented](/sdk-js/api/events/#evented).
-  
-  
-    [Example](#imageViewerMarker-example)
-  
-  
-    ```
-``
+### Animate on add and remove
+
+Play an animation when a marker is added (`enter`), loop one while it’s on the map (`idle`), and play another when it’s removed (`exit`):
+
+```js
+const marker = new maptilersdk.Marker({
+  animations: {
+    enter: { preset: "drop" },                     // "fade" | "grow" | "pop" | "drop" | "bounce"
+    idle: { preset: "pulsescale", iterations: 3 }, // "pulsescale" | "pulseopacity" | "ring" | "bounce"
+    exit: { preset: "fade", duration: 300 },       // "fade" | "shrink" | "pop" | "explode"
+  },
+});
 ```
 
-  
-  
-    ```
-``
+Each animation also accepts `duration`, `delay`, and `easing`, and presets accept `magnitude` to tone the motion down (below `1`) or exaggerate it (above `1`). The `idle` animation loops forever unless you set `iterations`.
+
+For your own animation, pass `custom` instead of `preset`: a function that runs every frame with the animation’s progress from `0` to `1` and the marker.
+
+```js
+const marker = new maptilersdk.Marker({
+  animations: {
+    enter: {
+      duration: 800,
+      easing: "ElasticOut",
+      custom: (progress, marker) => marker.setScale([progress, progress]),
+    },
+  },
+});
 ```
 
-  
-  
-  
-    [Methods](#imageViewerMarker-instance-members)
-  
-  
-    Lists the methods that are different or exclusive to the `ImageViewerMarker` class. 
-    For the complete list of methods, check out [Marker.Methods](/sdk-js/api/markers/#marker-instance-members) 
-  
-  
-    
-      addTo(viewer)
-            
-              
-            
-    
-    
-      
-        
-          
-            Attaches the `ImageViewerMarker` to a
-            `ImageViewer` instance.
-          
-        
-        
-          [Parameters](#addTo-imageViewerMarker-parameters)
-        
-        
-          viewer([ImageViewer](/sdk-js/api/image-viewer))The SDK JS imageViewer to add the marker to. 
-        
-        
-          [Returns](#addTo-imageViewerMarker-returns)
-        
-        `[ ImageViewerMarker](/sdk-js/api/markers/#imageViewerMarker)`:
-          `this` 
-        
-          [Example](#addTo-imageViewerMarker-example)
-        
-        
-          ```
-``
+See it in the [animations and UI states example](https://docs.maptiler.com/sdk-js/examples/marker-animation-states/).
+
+### Events
+
+| Event | When it fires |
+| --- | --- |
+| `click` | When the user clicks the marker. |
+| `dragstart`, `drag`, `dragend` | While the user drags a `draggable` marker. |
+| `markeroverlap`, `markerproximity` | When other markers start or stop colliding with this one. See [Avoid overlapping markers](#collisions). |
+| `transitionstart`, `transitionend` | When a [transition](#transitions) starts and ends. |
+| `enteranimationstart`, `enteranimationend`, `idleanimationstart`, `idleanimationiteration`, `idleanimationend`, `exitanimationstart`, `exitanimationend` | During [animations](#animations). Each event includes the `preset`, or `"custom"`. |
+
+For other DOM events, such as `mouseenter`, add listeners to `marker.getElement()`.
+
+### CSS classes and variables
+
+| Class or variable | Purpose |
+| --- | --- |
+| `.marker-transform-wrapper` | Inner wrapper that carries the scale and rotation. |
+| `.marker-shape`, `.marker-outer`, `.marker-inner`, `.marker-content` | Parts of the built-in marker shape. |
+| `.maptiler-sdk-marker-font` | MapTiler font used for text content. |
+| `.maptiler-marker-collision-hidden`, `.maptiler-marker-collision-culled`, `.maptiler-marker-collision-fade` | Markers hidden or fading because of collisions. |
+| `--marker-inner-color`, `--marker-outer-color`, `--marker-content-color`, `--marker-outline-color`, `--marker-shadow` | Marker colors and shadow, also set on your own `element`. |
+| `--maptiler-collision-transition-duration`, `--maptiler-collision-transition-easing` | Timing of the collision fade. |
+
+To add your own classes, use `marker.classList`.
+
+### Altitude (experimental)
+
+Warning
+
+Marker altitude is experimental, so its API and look may change.
+
+Raise a marker above the ground. It keeps its place when the map is tilted or rotated, and works with terrain and the globe.
+
+```js
+marker.setAltitude(500);                         // 500 m above the terrain (or sea level without terrain)
+marker.setAltitude(1200, { relativeTo: "sea" }); // 1200 m above sea level
+marker.setAltitude(false);                       // back on the map surface
+
+marker.setGroundLine(true); // dashed line from the marker down to the ground
 ```
 
-        
-      
-    
-  
-  
-    
-      getPosition()
-            
-              
-            
-    
-    
-      
-        
-          Gets the position of the ImageViewerMarker. 
-            This is the equivalent of the `getLngLat` function 
-            of the markers on the map
-        
-        
-          [Returns](#getPosition-imageViewerMarker-returns)
-        
-        [PointLike](/sdk-js/api/geography/#pointlike):
-          A Point or an array [number, number] of two numbers representing x and y screen coordinates in pixels.
-          
-        
-          [Example](#getPosition-imageViewerMarker-example)
-        
-        
-          ```
-``
+Style the ground line with your own CSS on the `.maptiler-marker-groundline` class, or add your own class with `setGroundLine(true, { className: "my-line" })`. Markers below the ground get the `.maptiler-marker-altitude-occluded` class.
+
+### Use the MapLibre marker
+
+If you need the plain MapLibre marker, for example to keep existing code working without changes, use `MarkerMLGL`. It doesn’t have any of the features above.
+
+```js
+const marker = new maptilersdk.MarkerMLGL({ color: "#FF0000" })
+  .setLngLat([14.42076, 50.08804])
+  .addTo(map);
 ```
 
-        
-      
-    
-  
-  
-    
-      setPosition(px)
-            
-              
-            
-    
-    
-      
-        
-          Sets the position of the ImageViewerMarker.
-            This is the equivalent of the `setLngLat` function 
-            of the markers on the map
-          
-        
-        
-          [Parameters](#setPosition-imageViewerMarker-parameters)
-        
-        
-          px`([number, number])`
-          The position of the ImageViewerMarker in image pixels.
-          
-        
-        
-          [Returns](#setPosition-imageViewerMarker-returns)
-        
-        `[ImageViewerMarker](/sdk-js/api/markers/#imageViewerMarker)`:
-          `this` 
-        
-          [Example](#setPosition-imageViewerMarker-example)
-        
-        
-          ```
-``
+### API reference
+
+-   [Class Marker](https://docs.maptiler.com/sdk-js/api-reference/classes/Marker/)
+-   [Class MarkerMLGL](https://docs.maptiler.com/sdk-js/api-reference/classes/MarkerMLGL/)
+
+### Related examples
+
+-   [Display simple marker on the map](https://docs.maptiler.com/sdk-js/examples/default-marker/)
+-   [Customize marker shapes, colors, and adaptive styles](https://docs.maptiler.com/sdk-js/examples/marker-custom-shapes/)
+-   [Marker animations, transitions, and interactive UI states](https://docs.maptiler.com/sdk-js/examples/marker-animation-states/)
+-   [Marker lifecycle animations: enter, idle, and exit](https://docs.maptiler.com/sdk-js/examples/marker-lifecycle-animations/)
+-   [Marker collision management and priorities](https://docs.maptiler.com/sdk-js/examples/marker-collision-management/)
+-   [Position markers at different altitudes with 3D terrain](https://docs.maptiler.com/sdk-js/examples/marker-altitude/)
+-   [Add custom icons with markers](https://docs.maptiler.com/sdk-js/examples/custom-marker-icons/)
+-   [Create a draggable marker](https://docs.maptiler.com/sdk-js/examples/drag-a-marker/)
+-   [Animate a marker](https://docs.maptiler.com/sdk-js/examples/animate-marker/)
+-   [Moving marker on click](https://docs.maptiler.com/sdk-js/examples/move-marker/)
+-   [Attach a popup to a marker instance](https://docs.maptiler.com/sdk-js/examples/set-popup/)
+-   [Display HTML clusters with custom properties](https://docs.maptiler.com/sdk-js/examples/cluster-html/)
+
+## ImageViewerMarker
+
+Creates an `ImageViewerMarker` instance. This class behaves similarly to `Marker` but works with image pixels instead of geographic coordinates (latitude and longitude).
+
+**Example**
+
+```js
+const marker = new maptilersdk.ImageViewerMarker({})
+  .setPosition([10, 20])
+  .addTo(imageViewer);
 ```
 
-        
-      
-    
-  
-  
-    [Related examples](#imageViewerMarker-related)
-  
-  
-    
-      [Add markers to a non-georeferenced image](/sdk-js/examples/image-viewer-marker/)
-      
-    
-  
-
-  
-  
-    [Popup](#popup)
-  
-  
-    [src/ui/popup.ts](https://github.com/maplibre/maplibre-gl-js/tree//src/ui/popup.ts#L99-L590)
-  
-  
-    A popup component.
-  
-  
-    Extends [Evented](/sdk-js/api/events/#evented).
-  
-  
-    [Example](#popup-example)
-  
-  
-    ```
-``
+```js
+// Set options
+const marker = new maptilersdk.ImageViewerMarker({
+  color: "#FFFFFF",
+  draggable: true,
+})
+  .setPosition([30.5, 50.5])
+  .addTo(imageViewer);
 ```
 
-  
-  
-    [Parameters](#popup-parameters)
-  
-  
-    options(Object?)
-    
-      
-| If                 `true`                 , a close button will appear in the top right corner of the                 popup. |
-| If                 `true`                 , the popup will closed when the map is clicked. |
-| If                 `true`                 , the popup will closed when the map moves. |
-| If                 `true`                 , the popup will try to focus the first focusable element                 inside the popup. |
-| A string indicating the part of the Popup that should be                 positioned closest to the coordinate set via                 [Popup#setLngLat](/sdk-js/api/markers/#popup#setlnglat)                 . Options are                 `'center'`                 ,                 `'top'`                 ,                 `'bottom'`                 ,                 `'left'`                 ,                 `'right'`                 ,                 `'top-left'`                 ,                  `'top-right'`                 ,                 `'bottom-left'`                 , and                 `'bottom-right'`                 . If unset the anchor will be dynamically set to ensure the                 popup falls within the map container with a preference for                 `'bottom'`                 . |
-| A pixel offset applied to the popup's location specified as:                                                         a single number specifying a distance from the popup's                     location                                                           a                     [PointLike](/sdk-js/api/geography/#pointlike)                     specifying a constant offset                                                           an object of                     [Point](/sdk-js/api/geography/#point)s                     specifing an offset for each anchor position Negative                     offsets indicate left and up. |
-| Space-separated CSS class names to add to popup container |
-| A string that sets the CSS property of the popup's maximum                 width, eg                 `'300px'`                 . To ensure the popup resizes to fit its content, set this                 property to                 `'none'`                 . Available values can be found here:                 [https://developer.mozilla.org/en-US/docs/Web/CSS/max-width](https://developer.mozilla.org/en-US/docs/Web/CSS/max-width) |
+### API reference
 
-    
-  
-  
-    [Methods](#popup-instance-members)
-  
-  
-    
-      addClassName(className)
-            
-              
-            
-    
-    
-      
-        
-          Adds a CSS class to the popup container element.
-        
-        
-          [Parameters](#addclassname-parameters)
-        
-        
-          className(string)Non-empty string with CSS class name to add to popup container
-          
-        
-        
-          [Returns](#addclassname-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#addclassname-example)
-        
-        
-          ```
-``
+[Class ImageViewerMarker](https://docs.maptiler.com/sdk-js/api-reference/classes/ImageViewerMarker/)
+
+### Related examples
+
+-   [Add markers to a non-georeferenced image](https://docs.maptiler.com/sdk-js/examples/image-viewer-marker/)
+
+## Popup
+
+A popup component.
+
+**Example**
+
+```js
+const markerHeight = 50;
+const markerRadius = 10;
+const linearOffset = 25;
+
+const popupOffsets = {
+  'top': [0, 0],
+  'top-left': [0, 0],
+  'top-right': [0, 0],
+  'bottom': [0, -markerHeight],
+  'bottom-left': [linearOffset, (markerHeight - markerRadius + linearOffset) * -1],
+  'bottom-right': [-linearOffset, (markerHeight - markerRadius + linearOffset) * -1],
+  'left': [markerRadius, (markerHeight - markerRadius) * -1],
+  'right': [-markerRadius, (markerHeight - markerRadius) * -1],
+};
+
+const popup = new maptilersdk.Popup({ offset: popupOffsets, className: 'my-class' })
+  .setLngLat(e.lngLat)
+  .setHTML("<h1>Hello World!</h1>")
+  .setMaxWidth("300px")
+  .addTo(map);
 ```
 
-        
-      
-    
-  
-  
-    
-      addTo(map)
-            
-              
-            
-    
-    
-      
-        
-          Adds the popup to a map.
-        
-        
-          [Parameters](#addto-parameters)
-        
-        
-          map([Map](/sdk-js/api/map/#map))The SDK JS map to add the popup to. 
-        
-        
-          [Returns](#addto-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#addto-example)
-        
-        
-          ```
-``
-```
+### API reference
 
-        
-        
-          [Related examples](#addto-related)
-        
-        
-          
-            [Display a popup](/sdk-js/examples/popup/)
-            
-          
-          
-            [Display a popup on hover](/sdk-js/examples/popup-on-hover/)
-            
-          
-          
-            [Display a popup on click](/sdk-js/examples/popup-on-click/)
-            
-          
-          
-            [Show polygon information on click](/sdk-js/examples/polygon-popup-on-click/)
-            
-          
-        
-      
-    
-  
-  
-    
-      getElement()
-            
-              
-            
-    
-    
-      
-        
-          
-            Returns the `Popup`'s HTML
-            element.
-          
-        
-        
-          [Returns](#getelement-returns)
-        
-        HTMLElement: element 
-        
-          [Example](#getelement-example)
-        
-        
-          ```
-``
-```
+[Class Popup](https://docs.maptiler.com/sdk-js/api-reference/classes/Popup/)
 
-        
-      
-    
-  
-  
-    
-      getLngLat()
-            
-              
-            
-    
-    
-      
-        
-          Returns the geographical location of the popup's anchor.
-          
-            The longitude of the result may differ by a multiple of 360
-            degrees from the longitude previously set by
-            `setLngLat` because
-            `Popup` wraps the anchor
-            longitude across copies of the world to keep the popup on screen.
-          
-        
-        
-          [Returns](#getlnglat-returns)
-        
-        [LngLat](/sdk-js/api/geography/#lnglat):
-          The geographical location of the popup's anchor. 
-      
-    
-  
-  
-    
-      getMaxWidth()
-            
-              
-            
-    
-    
-      
-        
-          Returns the popup's maximum width.
-        
-        
-          [Returns](#getmaxwidth-returns)
-        
-        string: The maximum width of the popup. 
-      
-    
-  
-  
-    
-      isOpen()
-            
-              
-            
-    
-    
-      
-        
-        
-          [Returns](#isopen-returns)
-        
-        boolean:
-          `true`
-            if the popup is open,
-            `false`
-            if it is closed.
-          
-      
-    
-  
-  
-    listens(type) 
-              
-            
-    
-      
-          Returns a true if this instance of Evented or any forwardeed instances of Evented have a listener for the specified type.
-        
-        [Parameters](#listens-parameters)
-      type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))`The
-            The event type.
-        
-        [Returns](#listens-returns)
-        
-        `[boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)`:
-          `true` if there is at least one registered listener 
-            for specified event type, `false` otherwise
-          
-      
-    
-  
-  
-    off(type, listener) 
-              
-            
-    
-      
-          Removes a previously registered event listener.
-        
-        [Parameters](#off-parameters)
-        
-        type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))`The
-            event type previously used to install the listener.
-          
-        listener`([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function))`The
-            function previously installed as a listener.
-          
-        [Returns](#off-returns)
-        `[Popup](/sdk-js/api/markers/#popup)`: `this`
-          
-      
-    
-  
-  
-    on(type, layer, listener) 
-              
-            
-    
-      
-          Adds a listener for events of a specified type, optionally limited to features in a specified style
-            layer.
-        
-        [Parameters](#on-parameters)
-        type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))`
-            The event type to add a listen for.
-          
-        listener`([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function))`
-            The function to be called when the event is fired. 
-              The listener function is called with the data object passed to `fire`, 
-              extended with `target` and `type` properties
-          
-          [Returns](#on-returns)
-        `[Popup](/sdk-js/api/markers/#popup)`: `this`
-          
-      
-    
-  
-  
-    once(type, listener?) 
-              
-            
-    
-      
-          Adds a listener that will be called only once to a specified event type.
-          The listener will be called first time the event fires after the listener is registered.
-        
-        [Parameters](#once-parameters)
-        
-        type`([string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)?)`The
-            event type to listen for.
-          
-        listener`([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function))`
-            The function to be called when the event is fired the first time.
-          
-          [Returns](#once-returns)
-          `([Popup](/sdk-js/api/markers/#popup) | Promise	<any> )`: `this` or a promise if a listener is not provided
-            
-      
-    
-  
-  
-    
-      remove()
-            
-              
-            
-    
-    
-      
-        
-          Removes the popup from the map it has been added to.
-        
-        
-          [Returns](#remove-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#remove-example)
-        
-        
-          ```
-``
-```
+### Related examples
 
-        
-      
-    
-  
-  
-    
-      removeClassName(className)
-            
-              
-            
-    
-    
-      
-        
-          Removes a CSS class from the popup container element.
-        
-        
-          [Parameters](#removeclassname-parameters)
-        
-        
-          className(string)Non-empty string with CSS class name to remove from popup
-            container
-          
-        
-        
-          [Returns](#removeclassname-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#removeclassname-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    
-      setDOMContent(htmlNode)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the popup's content to the element provided as a DOM node.
-          
-        
-        
-          [Parameters](#setdomcontent-parameters)
-        
-        
-          htmlNode(Node)A DOM node to be used as content for the popup. 
-        
-        
-          [Returns](#setdomcontent-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#setdomcontent-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    
-      setHTML(html)
-            
-              
-            
-    
-    
-      
-        
-          Sets the popup's content to the HTML provided as a string.
-          
-            This method does not perform HTML filtering or sanitization, and
-            must be used only with trusted content. Consider
-            [Popup#setText](/sdk-js/api/markers/#popup#settext) if
-            the content is an untrusted text string.
-          
-        
-        
-          [Parameters](#sethtml-parameters)
-        
-        
-          html(string)A string representing HTML content for the popup. 
-        
-        
-          [Returns](#sethtml-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#sethtml-example)
-        
-        
-          ```
-``
-```
-
-        
-        
-          [Related examples](#sethtml-related)
-        
-        
-          
-            [Display a popup](/sdk-js/examples/popup/)
-            
-          
-          
-            [Display a popup on hover](/sdk-js/examples/popup-on-hover/)
-            
-          
-          
-            [Display a popup on click](/sdk-js/examples/popup-on-click/)
-            
-          
-          
-            [Attach a popup to a marker instance](/sdk-js/examples/set-popup/)
-            
-          
-        
-      
-    
-  
-  
-    
-      setLngLat(lnglat)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the geographical location of the popup's anchor, and moves
-            the popup to it. Replaces trackPointer() behavior.
-          
-        
-        
-          [Parameters](#setlnglat-parameters)
-        
-        
-          lnglat(LngLatLike)The geographical location to set as the popup's anchor.
-          
-        
-        
-          [Returns](#setlnglat-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-      
-    
-  
-  
-    
-      setMaxWidth(maxWidth)
-            
-              
-            
-    
-    
-      
-        
-          
-            Sets the popup's maximum width. This is setting the CSS property
-            `max-width`. Available
-            values can be found here:
-            [https://developer.mozilla.org/en-US/docs/Web/CSS/max-width](https://developer.mozilla.org/en-US/docs/Web/CSS/max-width)
-          
-        
-        
-          [Parameters](#setmaxwidth-parameters)
-        
-        
-          maxWidth(string)A string representing the value for the maximum width.
-          
-        
-        
-          [Returns](#setmaxwidth-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-      
-    
-  
-  
-    
-      setOffset(offset?)
-            
-              
-            
-    
-    
-      
-        
-          Sets the popup's offset.
-        
-        
-          [Parameters](#setoffset-parameters)
-        
-        
-          offset`(Offset?)`Sets the popup's offset. 
-        
-        
-          [Returns](#setoffset-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-      
-    
-  
-  
-    
-      setSubpixelPositioning(value)
-            
-              
-            
-    
-    
-      
-        
-          Set the option to allow subpixel positioning of the popup by passing a boolean
-          
-        
-        
-          [Parameters](#setsubpixelpositioning-parameters)
-        
-        
-          value(boolean)When boolean is true, subpixel positioning is enabled for the popup.
-        
-        
-          [Example](#setsubpixelpositioning-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    
-      setText(text)
-            
-              
-            
-    
-    
-      
-        
-          Sets the popup's content to a string of text.
-          
-            This function creates a
-            [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text)
-            node in the DOM, so it cannot insert raw HTML. Use this method for
-            security against XSS if the popup content is user-provided.
-          
-        
-        
-          [Parameters](#settext-parameters)
-        
-        
-          text(string)Textual content for the popup. 
-        
-        
-          [Returns](#settext-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#settext-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    
-      toggleClassName(className)
-            
-              
-            
-    
-    
-      
-        
-          
-            Add or remove the given CSS class on the popup container,
-            depending on whether the container currently has that class.
-          
-        
-        
-          [Parameters](#toggleclassname-parameters)
-        
-        
-          className(string)Non-empty string with CSS class name to add/remove 
-        
-        
-          [Returns](#toggleclassname-returns)
-        
-        boolean:
-          if the class was removed return false, if class was added, then
-            return true
-          
-        
-          [Example](#toggleclassname-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    
-      trackPointer()
-            
-              
-            
-    
-    
-      
-        
-          
-            Tracks the popup anchor to the cursor position on screens with a
-            pointer device (it will be hidden on touchscreens). Replaces the
-            `setLngLat` behavior. For
-            most use cases, set
-            `closeOnClick` and
-            `closeButton` to
-            `false`.
-          
-        
-        
-          [Returns](#trackpointer-returns)
-        
-        `[Popup](/sdk-js/api/markers/#popup)`:
-          `this` 
-        
-          [Example](#trackpointer-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    [Events](#popup-events)
-  
-  
-    
-      close
-            
-              
-            
-    
-    
-      
-        
-          Fired when the popup is closed manually or programatically.
-        
-        
-          [Properties](#close-properties)
-        
-        
-          popup([Popup](/sdk-js/api/markers/#popup)): object that was closed 
-        
-        
-          [Example](#close-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    
-      open
-            
-              
-            
-    
-    
-      
-        
-          Fired when the popup is opened manually or programatically.
-        
-        
-          [Properties](#open-properties)
-        
-        
-          popup([Popup](/sdk-js/api/markers/#popup)): object that was opened 
-        
-        
-          [Example](#open-example)
-        
-        
-          ```
-``
-```
-
-        
-      
-    
-  
-  
-    [Related examples](#popup-related)
-  
-  
-    
-      [Display a popup](/sdk-js/examples/popup/) 
-    
-    
-      [Display a popup on hover](/sdk-js/examples/popup-on-hover/)
-      
-    
-    
-      [Display a popup on click](/sdk-js/examples/popup-on-click/)
-      
-    
-    
-      [Attach a popup to a marker instance](/sdk-js/examples/set-popup/)
+-   [Display a popup](https://docs.maptiler.com/sdk-js/examples/popup/)
+-   [Display a popup on hover](https://docs.maptiler.com/sdk-js/examples/popup-on-hover/)
+-   [Display a popup on click](https://docs.maptiler.com/sdk-js/examples/popup-on-click/)
+-   [Attach a popup to a marker instance](https://docs.maptiler.com/sdk-js/examples/set-popup/)

@@ -1,18 +1,99 @@
 # Source: https://docs.maptiler.com/sdk-js/examples/image-viewer/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# ImageViewer
+---
+title: "Display a tiled, non-georeferenced image | JavaScript maps SDK"
+description: "Display a zoomable non-georeferenced, geographically "
+---
 
-The MapTiler's SDK [`ImageViewer`](/sdk-js/api/image-viewer/) allows you to display tiled, non-georeferenced images while interacting with them similarly to how you would navigate a regular map. This functionality works well for zoomable non-georeferenced, geographically "inaccurate" maps such as hotel maps, golf courses, theme parks etc. Think in pixels instead of lattitudes and longtidues.
+# Display a tiled, non-georeferenced image
 
-Check out the guide [How to convert large images into zoomable tiles (no map)](/guides/map-tiling-hosting/data-processing/raster-profile-convert-your-images-into-zoomable-raster-tiles/) to learn how to upload your image to your MapTiler account.
+The MapTiler’s SDK [`ImageViewer`](https://docs.maptiler.com/sdk-js/api/image-viewer/) allows you to display tiled, non-georeferenced images while interacting with them similarly to how you would navigate a regular map. This functionality works well for zoomable non-georeferenced, geographically “inaccurate” maps such as hotel maps, golf courses, theme parks etc. Think in pixels instead of lattitudes and longtidues.
 
-<sup>Image: <a href="https://commons.wikimedia.org/wiki/File:1932_Japanese_pictorial_world_map_game_board.jpg">1932 Japanese pictorial world map game board - World Adventure</a></sup>
+Check out the guide [How to convert large images into zoomable tiles (no map)](https://docs.maptiler.com/guides/map-tiling-hosting/data-processing/raster-profile-convert-your-images-into-zoomable-raster-tiles/) to learn how to upload your image to your MapTiler account.
 
-## Focused Code Snippet
-Use this focused code snippet in your application logic to implement this feature:
+Image: [1932 Japanese pictorial world map game board - World Adventure](https://commons.wikimedia.org/wiki/File:1932_Japanese_pictorial_world_map_game_board.jpg)
 
-```javascript
-const imageViewer = new maptilersdk.ImageViewer({
+### NPM module setup
+
+```bash
+npm install --save @maptiler/sdk
+```
+
+#### main.js
+
+```js
+import { config, ImageViewer } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
+const imageViewer = new ImageViewer({
+  container: 'map',
+  imageUUID: 'YOUR_MAPTILER_TILESET_ID_HERE',
+});
+
+imageViewer.on('imageviewerready', () => {
+  console.log('Image ready!');
+});
+```
+
+#### index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Display a tiled, non-georeferenced image | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
+```
+
+#### style.css
+
+```css
+body {margin: 0; padding: 0;}
+#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+```
+
+### Basic JavaScript setup
+
+```html
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImageViewer</title>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <script type="module">
+    import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+    const imageViewer = new maptilersdk.ImageViewer({
       container: 'map',
       imageUUID: 'YOUR_MAPTILER_TILESET_ID_HERE',
     });
@@ -20,45 +101,32 @@ const imageViewer = new maptilersdk.ImageViewer({
     imageViewer.on('imageviewerready', () => {
       console.log('Image ready!');
     });
-```
-
-## Runnable HTML Template
-Below is the complete, runnable HTML file with all dependencies resolved. Use it as a clean template for your project:
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>ImageViewer</title>
-    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.umd.min.js"></script>
-    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.css" rel="stylesheet" />
-    <style>
-        body { margin: 0; padding: 0; }
-        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-    </style>
-</head>
-<body>
-    <div id="map"></div>
-    <script>
-        maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-        const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.STREETS,
-            center: [0, 0],
-            zoom: 0
-        });
-
-        const imageViewer = new maptilersdk.ImageViewer({
-              container: 'map',
-              imageUUID: 'YOUR_MAPTILER_TILESET_ID_HERE',
-            });
-
-            imageViewer.on('imageviewerready', () => {
-              console.log('Image ready!');
-            });
-    </script>
+  </script>
 </body>
+
 </html>
 ```
+
+## Learn more
+
+Visit the [ImageViewer API reference](https://docs.maptiler.com/sdk-js/api/image-viewer/) For full details on supported options, methods, etc.
+
+## Related examples
+
+### [Markers in a non-georeferenced image](https://docs.maptiler.com/sdk-js/examples/image-viewer-marker/)
+
+Examples
+
+Add markers to a zoomable non-georeferenced, geographically "inaccurate" maps.
+
+### [Raster layer](https://docs.maptiler.com/sdk-js/examples/raster-layer/)
+
+Tutorials
+
+Add a raster image overlay to the map.
+
+### [Custom map](https://docs.maptiler.com/sdk-js/examples/custom-map/)
+
+Tutorials
+
+Display your customized MapTiler map on any web page.

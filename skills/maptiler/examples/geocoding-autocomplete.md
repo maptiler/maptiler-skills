@@ -1,10 +1,10 @@
 # Recipe: Geocoding Autocomplete Control & Reverse Search
 
-> Integrate the official `@maptiler/geocoding-control` (`v3.1.0`) UI bar and listen to `select` / map `click` events for forward and reverse geocoding.
+> Integrate the official `@maptiler/geocoding-control` (`v4.1.0`) UI bar using `<script type="importmap">` + `maptilersdk.cdn.mjs` and listen to selection / map click events for forward and reverse geocoding.
 
 ---
 
-## Standalone HTML + UMD Bundle
+## Standalone HTML + Browser Import Map (`v5.0.0` + `v4.1.0`)
 
 ```html
 <!DOCTYPE html>
@@ -13,8 +13,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — Geocoding Autocomplete Control</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.css" rel="stylesheet" />
-  <link href="https://cdn.maptiler.com/maptiler-geocoding-control/v3.1.0/style.css" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+      }
+    }
+  </script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: relative; width: 100%; height: 100vh; }
@@ -29,11 +35,12 @@
   <div id="map"></div>
   <div class="status-bar" id="status">Search a place above or click anywhere on the map.</div>
 
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.umd.min.js"></script>
-  <script src="https://cdn.maptiler.com/maptiler-geocoding-control/v3.1.0/maptilersdk.umd.js"></script>
-  <script>
-    const API_KEY = 'YOUR_MAPTILER_API_KEY';
-    maptilersdk.config.apiKey = API_KEY;
+  <script type="module">
+    import * as maptilersdk from '@maptiler/sdk';
+    // In bundlers: import { GeocodingControl } from '@maptiler/geocoding-control/maptilersdk';
+    import { GeocodingControl } from 'https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.cdn.mjs';
+
+    maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
     const map = new maptilersdk.Map({
       container: 'map',
@@ -43,9 +50,7 @@
       navigationControl: 'top-right',
     });
 
-    // In bundlers: import { GeocodingControl } from '@maptiler/geocoding-control/maptilersdk';
-    const gc = new maptilerGeocoder.GeocodingControl({
-      apiKey: API_KEY,
+    const gc = new GeocodingControl({
       limit: 5,
       placeholder: 'Search address or landmark...',
     });
@@ -53,8 +58,9 @@
 
     const statusEl = document.getElementById('status');
 
-    gc.addEventListener('select', (e) => {
-      const feature = e.detail?.feature ?? e.detail;
+    // GeocodingControl implements MapLibre Evented (.on), NOT DOM addEventListener
+    gc.on('select', (e) => {
+      const feature = e.feature;
       if (feature?.center) {
         statusEl.textContent = `Selected: ${feature.place_name} [${feature.center.map((n) => n.toFixed(4)).join(', ')}]`;
       }

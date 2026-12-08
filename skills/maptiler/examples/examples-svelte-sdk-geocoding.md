@@ -1,69 +1,76 @@
 # Source: https://docs.maptiler.com/svelte/sdk-js/geocoding-control/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "MapTiler SDK JS geocoding control how to search places using Svelte | Svelte | Geocoding | JavaScript maps SDK"
+description: "Search places in Svelte using MapTiler geocoding control."
+---
 
-This tutorial shows how to search for places using the [Geocoding control](https://www.npmjs.com/package/@maptiler/geocoding-control){:target="\_blank" rel="noopener"}. The geocoder component facilitates the use of the [MapTiler Geocoding API](https://www.maptiler.com/cloud/geocoding/){:target="\_blank" rel="noopener"}.
+# MapTiler SDK JS geocoding control how to search places using Svelte
 
+This tutorial shows how to search for places using the [Geocoding control](https://www.npmjs.com/package/@maptiler/geocoding-control). The geocoder component facilitates the use of the [MapTiler Geocoding API](https://www.maptiler.com/cloud/geocoding/).
 
+![Display Geocoding control using Svelte](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/final_map_geocoding.webp)
 
-1. Follow the [How to display a map in Svelte using MapTile SDK JS](/svelte/) tutorial to create a simple full-screen map application. You **do not need** to add the marker to the map.
-
-1. Install the Geocoding control module
-
+1.  Follow the [How to display a map in Svelte using MapTile SDK JS](https://docs.maptiler.com/svelte/) tutorial to create a simple full-screen map application. You **do not need** to add the marker to the map.
+    
+2.  Install the Geocoding control module
+    
     ```bash
     npm install --save @maptiler/geocoding-control
     ```
-
-1. Import the Geocoding control. Add these lines on top of `Map.Svelte` file.
-
-    <pre class="line-numbers" data-start="2" data-line-offset="1" data-line="3"><code class="language-js"><!--
+    
+3.  Import the Geocoding control. Add these lines on top of `Map.Svelte` file.
+    
+    ```js
     import { onMount, onDestroy } from 'svelte';
-    import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
-    import * as maptilersdk from '@maptiler/sdk';
-    import {Map, MapStyle, config} from '@maptiler/sdk';
-    import "@maptiler/sdk/dist/maptiler-sdk.css";
-    --></code></pre>
-
-1. Create the geocoderControl variable
-
-    <pre class="line-numbers" data-start="10" data-line-offset="9" data-line="11"><code class="language-js"><!--
-      let mapContainer;
-      let geocoderControl;
-    --></code></pre>
-
-1. Create the apiKey variable
-
-    <pre class="line-numbers" data-start="11" data-line-offset="10" data-line="12-14"><code class="language-js"><!--
-      let geocoderControl;
-      const apiKey = 'YOUR_MAPTILER_API_KEY_HERE';
+     import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
+     import * as maptilersdk from '@maptiler/sdk';
+     import {Map, MapStyle, config} from '@maptiler/sdk';
+     import "@maptiler/sdk/dist/maptiler-sdk.css";
+    ```
     
-      config.apiKey = apiKey;
-    --></code></pre>
-
-1. Add the `GeocodingControl` component to the map. Use the current MapTiler SDK JS map.
-
-    <pre class="line-numbers" data-start="16" data-line-offset="15" data-line="26-30"><code class="language-js"><!--
+4.  Create the geocoderControl variable
+    
+    ```js
+    let mapContainer;
+       let geocoderControl;
+    ```
+    
+5.  Create the apiKey variable
+    
+    ```js
+    let geocoderControl;
+       const apiKey = 'YOUR_MAPTILER_API_KEY';
+        
+       config.apiKey = apiKey;
+    ```
+    
+6.  Add the `GeocodingControl` component to the map. Use the current MapTiler SDK JS map.
+    
+    ```js
     onMount(() => {
-      const initialState = { lng: 139.753, lat: 35.6844, zoom: 14 };
+       const initialState = { lng: 139.753, lat: 35.6844, zoom: 14 };
+        
+       map = new Map({
+         container: mapContainer,
+         style: MapStyle.STREETS,
+         center: [initialState.lng, initialState.lat],
+         zoom: initialState.zoom
+       });
+        
+       geocoderControl = new GeocodingControl();
+       geocoderControl.on("select", (data) => {
+         console.log("select", data);
+       });
+       map.addControl(geocoderControl);
+     });
+    ```
     
-      map = new Map({
-        container: mapContainer,
-        style: MapStyle.STREETS,
-        center: [initialState.lng, initialState.lat],
-        zoom: initialState.zoom
-      });
-    
-      geocoderControl = new GeocodingControl();
-      geocoderControl.on("select", (data) => {
-        console.log("select", data);
-      });
-      map.addControl(geocoderControl);
-    });
-    --></code></pre>
 
 We are finished, your `Map.Svelte` file should look like this:
 
-<pre class="line-numbers" data-start="1" data-line-offset="0"><code class="language-html"><!--
+```html
 <script>
   import { onMount, onDestroy } from 'svelte';
   import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
@@ -74,7 +81,7 @@ We are finished, your `Map.Svelte` file should look like this:
   let map;
   let mapContainer;
   let geocoderControl;
-  const apiKey = 'YOUR_MAPTILER_API_KEY_HERE';
+  const apiKey = 'YOUR_MAPTILER_API_KEY';
 
   config.apiKey = apiKey;
 
@@ -94,7 +101,6 @@ We are finished, your `Map.Svelte` file should look like this:
     });
     map.addControl(geocoderControl);
   });
-
 
   onDestroy(() => {
     map.remove();
@@ -118,14 +124,13 @@ We are finished, your `Map.Svelte` file should look like this:
     height: 100%;
   }
 </style>
+```
 
---></code></pre>
+Note
 
-> [!NOTE]
-> The library also has types defined to be used in **TypeScript**.
+The library also has types defined to be used in **TypeScript**.
 
-{:#github-link}
-[MapTiler Geocoding control on GitHub](https://github.com/maptiler/maptiler-geocoding-control){:target="\_blank" rel="noopener"}
+![GitHubLogo](https://docs.maptiler.com/assets/img/github.svg)[MapTiler Geocoding control on GitHub](https://github.com/maptiler/maptiler-geocoding-control)
 
 ## Learn more
 

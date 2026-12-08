@@ -15,7 +15,7 @@
 
   maptilersdk.config.apiKey = import.meta.env.VITE_MAPTILER_API_KEY;
   ```
-- **Browser ESM vs. UMD:** When using `<script type="module">` or an import map in HTML without a bundler, target `maptiler-sdk.mjs` — named ES imports from `.umd.min.js` fail with module syntax errors. See [versions.md](versions.md) for current CDN URLs.
+- **Browser ESM vs. UMD:** When using `<script type="module">` or an import map in HTML without a bundler, target `maptiler-sdk.min.mjs` — named ES imports from `.umd.min.js` fail with module syntax errors. See [versions.md](versions.md) for current CDN URLs.
 
 ---
 
@@ -106,9 +106,10 @@
 
 ---
 
-### F. Complete Ban on Legacy v2 Styles
-- **Negative Constraint:** NEVER emit deprecated `v2` style slugs (`streets-v2`, `streets-v2-dark`, `basic-v2*`, `outdoor-v2*`, `satellite-v2`, `hybrid-v2`, `topo-v2`, `dataviz-dark`, `toner-v2`, `voyager-v2`) in web SDK code, mobile apps, fallback XYZ tiles (`/tiles/streets-v2/...`), or style switchers.
-- **Enforced Pattern:** In MapTiler SDK JS use `maptilersdk.MapStyle.*` enums (`MapStyle.STREETS`, `MapStyle.BASE`, `MapStyle.OUTDOOR`, `MapStyle.SATELLITE`, `MapStyle.HYBRID`, `MapStyle.DATAVIZ.DARK`, `MapStyle.TOPO`). For raw REST/MapLibre/Leaflet/OpenLayers URLs use Planet v4 slugs (`streets-v4`, `base-v4`, `outdoor-v4`, `satellite-v4`, `hybrid-v4`, `dataviz-v4-dark`, `topo-v4`). Complete mapping in [versions.md](versions.md).
+### F. Complete Ban on Legacy v2 Map Styles (Maps vs. Tilesets)
+- **Negative Constraint:** NEVER emit deprecated `v2` **map style** slugs (`streets-v2`, `streets-v2-dark`, `basic-v2*`, `outdoor-v2*`, `satellite-v2`, `hybrid-v2`, `topo-v2`, `dataviz-dark`, `toner-v2`, `voyager-v2`) in `/maps/<style>/style.json` URLs, mobile apps, or style switchers.
+- **Maps vs. Tilesets Distinction:** Style modernization applies strictly to **Map Styles** (`/maps/*`). Underlying raw raster **datasets** under `/tiles/` (`/tiles/satellite-v2/tiles.json`, `/tiles/terrain-rgb-v2/`) keep their `-v2` dataset IDs and must NOT be changed to `-v4`.
+- **Enforced Pattern:** In MapTiler SDK JS use `maptilersdk.MapStyle.*` enums (`MapStyle.STREETS`, `MapStyle.BASE`, `MapStyle.OUTDOOR`, `MapStyle.SATELLITE`, `MapStyle.HYBRID`, `MapStyle.DATAVIZ.DARK`, `MapStyle.TOPO`). For raw REST/MapLibre/Leaflet/OpenLayers map URLs use Planet v4 slugs (`streets-v4`, `base-v4`, `outdoor-v4`, `satellite-v4`, `hybrid-v4`, `dataviz-v4-dark`, `topo-v4`). Complete mapping in [versions.md](versions.md).
 
 ---
 
@@ -145,7 +146,9 @@
 | :--- | :--- | :--- |
 | **`ColorRamp`** | Calling non-existent `ColorRamp.getExpression()` or `ColorRamp.getCSSGradientDirection()` | Iterate `ColorRamp.getRawColorStops()` and construct a standard MapLibre `['interpolate', ...]` expression. |
 | **Control Names** | Inventing `MinimapControl` or `GeocodingBar` and calling `addControl()` needlessly | Prefer constructor flags (`navigationControl`, `geolocateControl`, `scaleControl`, `terrainControl`, `fullscreenControl`, `projectionControl`, `minimap`). If instantiating directly, verify exact name in [sdk-js-controls.md](sdk-js-controls.md) (e.g. `MaptilerMinimapControl`). |
-| **`mapbox-gl-draw`** | Drawing toolbar buttons unclickable (`pointer-events: none` from MapLibre control container) or missing crosshair/grabbing cursors | Add CSS rules: `.mapboxgl-ctrl, .mapboxgl-ctrl-group, .mapbox-gl-draw_ctrl-draw-btn { pointer-events: auto !important; }` and `.maplibregl-canvas.mouse-add { cursor: crosshair; } .maplibregl-canvas.mouse-drag { cursor: grabbing; }`. |
+| **`mapbox-gl-draw`** | Drawing toolbar buttons unclickable (`pointer-events: none` from MapLibre control container) or missing crosshair/grabbing cursors | Add CSS rules: `.mapboxgl-ctrl, .mapboxgl-ctrl-group, .mapbox-gl-draw_ctrl-draw-btn { pointer-events: auto !important; }` and `.maplibregl-canvas.mouse-add { cursor: crosshair; } .maplibregl-canvas.mouse-drag { cursor: grabbing; }`, and add `maplibregl-ctrl` classes to `.mapboxgl-ctrl-group`. |
+| **`GeocodingControl` Events** | `gc.addEventListener(...)` throws `not a function` | `GeocodingControl` (`@maptiler/geocoding-control/maptilersdk`) implements MapLibre `Evented`. Use `gc.on('select', (e) => e.feature)` or `gc.on('pick', ...)`. |
+| **Leaflet Plugin Compatibility** | `Cannot set properties of undefined (setting 'freezeElevation')` | `@maptiler/leaflet-maptilersdk@v4.1.0` targets `@maptiler/sdk` `v4.2.1`; do not pair it with `v5.0.0` UMD builds. |
 | **React / Vue / Svelte / Angular** | Putting `map` in `useState` / `ref()` (Proxy crash), putting reactive deps in mount `useEffect` (WebGL context rebuild), stale closures, forgetting cleanup (16-context limit) | Store `map` in `useRef` / `shallowRef` / plain variable; empty mount deps; update via `map.setStyle` / `map.flyTo` in separate hooks; mirror callback state in `stateRef.current`; ALWAYS call `map.remove()` on unmount and null the ref. |
 | **GeoJSON Feature-State** | `map.setFeatureState()` silently fails on hover/click | Pass `generateId: true` (or `promoteId: 'iso_a2'`) on the `geojson` source definition. |
 | **Canvas Export (`toDataURL`)** | Screenshot export returns a transparent/black PNG | Enable `canvasContextAttributes: { preserveDrawingBuffer: true }` in the `Map` constructor. |

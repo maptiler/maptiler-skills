@@ -1,12 +1,18 @@
 # Source: https://docs.maptiler.com/mobile-sdk\android\examples\point-helper\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Point Helper - Kotlin SDK | Mobile sdk | Mobile sdk android | Android"
+description: "Add point features and clustering using Kotlin layer helpers."
+---
+
+# Point Helper - Kotlin SDK
 
 This example show how to render point features as circles with clustering and labels.
 
 The vector layer helpers take your data and styling options and create the right source + layers on the current map style with minimal code. Helpers normalize sensible defaults like zoom range, outlines, etc. so you can get results quickly.
 
-
+![Point Helper - Kotlin SDK](https://docs.maptiler.com/mobile-sdk/android/assets/img/thumbnails/point-helper.png)
 
 ## Basic flow
 
@@ -91,6 +97,32 @@ controller.style?.let { style ->
 
 ## Learn more
 
-Check the [MTPointLayerHelper](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.helpers/-m-t-point-layer-helper/) reference to understand how to create and manage point layers.
+Check the [MTPointLayerHelper](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.helpers/-m-t-point-layer-helper/) reference to understand how to create and manage point layers.
 
-Review [MTPointLayerOptions](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.helpers/-m-t-point-layer-options/) to explore all available configuration options.
+Review [MTPointLayerOptions](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.helpers/-m-t-point-layer-options/) to explore all available configuration options.
+
+## Related examples
+
+### [Polyline Helper](https://docs.maptiler.com/mobile-sdk/android/examples/polyline-helper/)
+
+Examples
+
+Add polyline features to maps using Kotlin layer helpers.
+
+### [Polygon Helper](https://docs.maptiler.com/mobile-sdk/android/examples/polygon-helper/)
+
+Examples
+
+Add polygon features to maps using Kotlin layer helpers.
+
+### [Heatmap Helper](https://docs.maptiler.com/mobile-sdk/android/examples/heatmap-helper/)
+
+Examples
+
+Aggregate point features into heatmaps using Kotlin SDK helpers.
+
+### [Point Helper Clusters](https://docs.maptiler.com/mobile-sdk/android/examples/point-helper-cluster/)
+
+Examples
+
+Generate cluster maps using the point layer helper defaults.

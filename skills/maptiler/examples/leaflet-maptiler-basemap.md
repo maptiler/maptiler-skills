@@ -14,7 +14,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leaflet + MapTiler Planet v4</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.css" />
+  <!-- @maptiler/leaflet-maptilersdk@v4.1.0 requires @maptiler/sdk v4.2.1 (v5.0.0 alters internal Map properties) -->
+  <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
     #map { position: relative; width: 100%; height: 100vh; }
@@ -23,7 +24,7 @@
 <body>
   <div id="map"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.umd.min.js"></script>
+  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
   <script src="https://cdn.maptiler.com/leaflet-maptilersdk/v4.1.0/leaflet-maptilersdk.umd.min.js"></script>
   <script>
     const API_KEY = 'YOUR_MAPTILER_API_KEY';

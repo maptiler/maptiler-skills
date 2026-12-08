@@ -25,19 +25,17 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 
 ---
 
-## 1. Mandatory Agent Workflow
+## 1. Mandatory Agent Workflow (MCP-First, Local Fallback Only)
 
-1. **Check Standalone Recipes First ([examples/INDEX.md](examples/INDEX.md)):** Pick a curated runnable recipe before writing boilerplate or guessing imports.
-2. **Resolve Versions & Styles ([references/versions.md](references/versions.md)):** Read current pinned package/CDN versions (`@maptiler/sdk v4.2.0`) and Planet v4 style constants before emitting code. Never leak unresolved Liquid/Jekyll template placeholders (`{{` ... `}}`).
-3. **Consult Deep Specs & Guardrails ([references/INDEX.md](references/INDEX.md)):** Read [references/patterns-gotchas.md](references/patterns-gotchas.md) for runtime constraints and [references/platform-guides.md](references/platform-guides.md) for React/Vue/Svelte/Angular, SwiftUI/Kotlin, CDN, and Cloud API templates.
-4. **Use Live Docs MCP When Connected (`maptiler-docs` at `https://docs.maptiler.com/mcp`):** For OpenAPI 3.1 Cloud/Server endpoints, live tile schemas, framework best practices, or long-tail platform APIs, prefer querying the live MCP tools below instead of reading large static reference dumps; fall back to local `references/` and `examples/` when offline or when MCP is unavailable.
+1. **Enforce Negative Constraints & Core Contracts (§ 2 & § 3):** Apply all runtime guardrails below on every MapTiler response.
+2. **Primary Source — Query `maptiler-docs` MCP Server First (`https://docs.maptiler.com/mcp`):** Whenever `maptiler-docs` MCP tools are connected, call them **FIRST** for documentation, versions, tile schemas, OpenAPI 3.1 specs, framework best practices, and code examples. **Do NOT read static fallback dumps (`references/` or `examples/examples-*.md`) when MCP succeeds.**
+3. **Offline / Failure Fallback ONLY — Local `examples/` & `references/`:** Consult local curated recipes ([examples/INDEX.md](examples/INDEX.md)), [references/versions.md](references/versions.md), [references/patterns-gotchas.md](references/patterns-gotchas.md), [references/platform-guides.md](references/platform-guides.md), and static dumps in [references/INDEX.md](references/INDEX.md) **ONLY when `maptiler-docs` MCP is unavailable, unreachable, returns an error, or is not configured** in the client.
 
-| Live MCP Tool (`maptiler-docs`) | When to Call |
+| Live MCP Tool (`maptiler-docs`) | Primary Call For |
 | :--- | :--- |
-| `search_docs` / `read_page` | Search live MapTiler docs or read clean Markdown for any `docs.maptiler.com` path |
-| `get_code_example` / `get_best_practices` | Fetch up-to-date feature snippets and framework lifecycle/negative-constraint rules |
-| `get_schema` / `styles_catalog` | Inspect live Planet v4, Buildings, Countries, or raster schemas and `MapStyle.*` variants |
-| `get_api_spec` | Fetch OpenAPI 3.1 endpoints, auth, parameters, and schemas for Cloud REST & Server APIs |
+| `get_best_practices` / `search_docs` / `read_page` | Live versions, framework lifecycles, anti-patterns, and clean `docs.maptiler.com` Markdown |
+| `get_code_example` / `styles_catalog` | Up-to-date feature snippets (`npm-esm` / `standalone-html`) and `MapStyle.*` variants |
+| `get_schema` / `get_api_spec` | Live Planet v4, Buildings, Countries schemas and Cloud/Server OpenAPI 3.1 endpoints |
 
 ---
 
@@ -45,7 +43,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 
 | Forbidden Pattern (DO NOT EMIT) | Enforced MapTiler Standard |
 | :--- | :--- |
-| `import mapboxgl from 'mapbox-gl'` or raw `maplibre-gl` for MapTiler web maps | Import `* as maptilersdk from '@maptiler/sdk'` + `@maptiler/sdk/dist/maptiler-sdk.css` (`maptiler-sdk.mjs` in `<script type="module">`) |
+| `import mapboxgl from 'mapbox-gl'` or raw `maplibre-gl` for MapTiler web maps | Import `* as maptilersdk from '@maptiler/sdk'` + `@maptiler/sdk/dist/maptiler-sdk.css` (`maptiler-sdk.min.mjs` in `<script type="module">`) |
 | Deprecated v2 styles (`streets-v2`, `basic-v2`, `outdoor-v2`, `satellite-v2`, `hybrid`, `topo-v2`, `dataviz-dark`) | Use `maptilersdk.MapStyle.*` (`STREETS`, `BASE`, `OUTDOOR`, `SATELLITE`, `HYBRID`, `DATAVIZ.DARK`) or `*-v4` IDs |
 | `#map` container with missing height (causes `0px` invisible canvas collapse) | Always enforce explicit height: `#map { position: relative; width: 100%; height: 100vh; }` |
 | CSS `@keyframes` `transform` directly on `Marker` root DOM element (snaps marker to `0,0`) | Use a two-level wrapper: un-animated `.marker-anchor` root + animated `.pulse-dot` child |
@@ -68,7 +66,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 </style>
 <div id="map"></div>
 <script type="module">
-  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v4.2.0/maptiler-sdk.mjs';
+  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY'; // Vite: import.meta.env.VITE_MAPTILER_API_KEY
 
   const map = new maptilersdk.Map({

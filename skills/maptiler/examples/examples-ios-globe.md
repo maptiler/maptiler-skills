@@ -1,19 +1,20 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\globe\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Globe with milkyway and halo - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Create a globe map with Milky Way and halo."
+---
+
+# Globe with milkyway and halo - Swift SDK
 
 The following example demonstrates how to create a globe map, customize the map background to achieve a Milky Way effect, and add a halo around the Earth.
 
 This option **applies only** when used with the globe projection.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/space-2.png">
-    <source src="./img/space-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
-<br>
+ Your browser does not support the video tag.
+
+  
 
 ```swift
 import SwiftUI
@@ -44,12 +45,4 @@ struct ContentView: View {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/space-1.png">
-    <source src="./img/space-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

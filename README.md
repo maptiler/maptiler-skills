@@ -97,9 +97,12 @@ git clone https://github.com/maptiler/maptiler-skills.git && mkdir -p ~/.gemini/
 
 <br>
 
-## 🔌 Live Docs MCP Server (`maptiler-docs`)
+## 🔌 Live Docs MCP Server (`maptiler-docs`) — Primary Source
 
-Pair this skill with the hosted **[MapTiler Docs MCP server](https://docs.maptiler.com/guides/developer/ai/mcp/)** (`https://docs.maptiler.com/mcp`) for real-time OpenAPI 3.1 specs, live vector tile schemas, style catalogs, and full documentation search:
+This skill uses an **MCP-first, offline-fallback** architecture powered by the hosted **[MapTiler Docs MCP server](https://docs.maptiler.com/guides/developer/ai/mcp/)** (`https://docs.maptiler.com/mcp`):
+
+1. **Primary Source (MCP Connected):** The agent queries `maptiler-docs` MCP tools first for live SDK docs, OpenAPI 3.1 specs, vector schemas, and code examples without reading large static dumps.
+2. **Offline / Failure Fallback Only:** Local static dumps in `skills/maptiler/references/` and `examples/` are kept automatically synchronized with `docs.maptiler.com/mcp` via [`.github/scripts/sync_from_mcp.py`](./.github/scripts/sync_from_mcp.py) and are used only when MCP is unreachable, fails, or is not configured.
 
 - **Claude Code Plugin:** Automatically configured via [`.mcp.json`](./.mcp.json) when you install `maptiler@maptiler-skills`.
 - **Claude Code CLI:**
@@ -120,6 +123,16 @@ Pair this skill with the hosted **[MapTiler Docs MCP server](https://docs.maptil
 
 Available live MCP tools: `search_docs`, `read_page`, `get_code_example`, `get_schema`, `get_api_spec`, `styles_catalog`, and `get_best_practices`.
 
+### Syncing Fallback Dumps & Running Evals
+
+```bash
+# Refresh local offline fallback dumps & versions.md from live docs.maptiler.com/mcp
+python .github/scripts/sync_from_mcp.py
+
+# Run 3-layer evaluation suite (Live MCP + Offline Fallback + Headless Playwright)
+python skills/maptiler/evals/run_eval.py --mode all
+```
+
 <br>
 
 ## 📘 Repository Architecture
@@ -133,13 +146,18 @@ maptiler/maptiler-skills/
 │   └── plugin.json                      — Claude Code plugin metadata
 ├── .mcp.json                            — Remote MapTiler Docs MCP server config (https://docs.maptiler.com/mcp)
 ├── .github/
-│   ├── scripts/update_version.py        — Automated versions.md dependency updater
-│   └── workflows/update_version.yml     — Release sync GitHub Action
+│   ├── scripts/
+│   │   ├── sync_from_mcp.py             — Syncs offline fallback dumps & versions.md from MCP
+│   │   └── update_version.py            — Automated versions.md dependency updater
+│   └── workflows/
+│       ├── sync_from_mcp.yml            — Scheduled weekly MCP fallback sync workflow
+│       └── update_version.yml           — Release sync GitHub Action
 ├── skills/
 │   └── maptiler/                        — Matches `name: maptiler` in SKILL.md
-│       ├── SKILL.md                     — Tier 1: Fast router & negative constraints (< 250 lines)
+│       ├── SKILL.md                     — Tier 1: Fast MCP-first router & negative constraints (< 250 lines)
 │       ├── evals/
-│       │   └── evals.json               — Standardized mapping evaluation test cases
+│       │   ├── evals.json               — Standardized mapping evaluation test cases
+│       │   └── run_eval.py              — 3-layer eval harness (Live MCP, Fallback, Playwright)
 │       ├── examples/                    — Tier 3: 18 flagship recipes + 358 docs examples
 │       │   ├── INDEX.md                 — Categorized index of runnable examples
 │       │   ├── display-vector-map.md    — Canonical @maptiler/sdk map setup

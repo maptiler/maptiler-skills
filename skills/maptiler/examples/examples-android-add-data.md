@@ -1,20 +1,20 @@
 # Source: https://docs.maptiler.com/mobile-sdk\android\examples\add-data\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Connect Data to the Map - Kotlin SDK | Mobile sdk | Mobile sdk android | Android"
+description: "Visualize GeoJSON earthquake data using Kotlin SDK on Android."
+---
+
+# Connect Data to the Map - Kotlin SDK
 
 This example shows how you can add earthquake data from GeoJSON onto the map, and use circle layer and markers to visualize it. User can tap each marker to get the title of the earthquake.
 
 In addition to markers and circle layer, you can use symbol, line and fill layers to visualize your data.
 
-<div class="mobile-viewer p-1">
-  <video height="100%" controls muted poster="./img/connect-2.png">
-    <source src="./img/connect-2.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case"></div>
-</div>
+ Your browser does not support the video tag.
 
-<br>
+  
 
 ```kotlin
 import android.os.Bundle
@@ -136,12 +136,4 @@ private fun addEarthquakesCircleLayer(style: MTStyle) {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  <video height="100%" controls muted poster="./img/connect-1.png">
-    <source src="./img/connect-1.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+ Your browser does not support the video tag.

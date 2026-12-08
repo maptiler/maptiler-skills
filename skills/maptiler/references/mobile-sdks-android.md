@@ -1,14 +1,14 @@
 # Source: https://docs.maptiler.com/mobile-sdk/android/
+<!-- Synced from maptiler-docs MCP (read_page) -->
+
+---
+title: "MapTiler SDK Kotlin | Mobile sdk | Mobile sdk android | Android"
+description: "MapTiler SDK Android Kotlin API Reference"
+---
 
 # MapTiler SDK Kotlin
 
-<p id="github-link">
-  <span>
-  
-  <a class="text-secondary mb-2" href="https://github.com/maptiler/maptiler-sdk-kotlin" target="_blank"
-  rel="noopener noreferrer"> maptiler/maptiler-sdk-kotlin</a>
-  </span> 
-</p>
+ ![GitHubLogo](https://docs.maptiler.com/assets/img/github.svg) [maptiler/maptiler-sdk-kotlin](https://github.com/maptiler/maptiler-sdk-kotlin)
 
 The MapTiler SDK Kotlin is a native SDK written in Kotlin, designed to work with the well-established MapTiler Cloud service, which provides all the data required to fuel a complete mobile mapping experience: vector tiles, GeoJSON, map interaction, custom styles, data visualization and more.
 
@@ -16,19 +16,19 @@ The MapTiler SDK Kotlin is a native SDK written in Kotlin, designed to work with
 
 MapTiler Kotlin SDK is a Kotlin library and can be added as a dependency in your Gradle file (**Maven Central**):
 
-- Make sure you have mavenCentral() added to your repositores inside your build.gradle
-- Add the library as dependency in your module build.gradle file.
+-   Make sure you have mavenCentral() added to your repositores inside your build.gradle
+-   Add the library as dependency in your module build.gradle file.
 
 ```kotlin
 dependencies {
-  implementation("com.maptiler:maptiler-sdk-kotlin:1.3.0")
+  implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0")
 }
 ```
 
 Or, use Version Catalog instead, add following to the libs.versions.toml:
 
 ```kotlin
-maptilerSdkKotlin = "1.3.0"
+maptilerSdkKotlin = "2.0.0"
 
 maptiler-sdk-kotlin = { module = "com.maptiler:maptiler-sdk-kotlin", version.ref = "maptilerSdkKotlin" }
 ```
@@ -91,7 +91,7 @@ Add MTMapViewClassic to your layout XML:
 Instantiate the MTMapViewClassic:
 
 ```kotlin
- import com.maptiler.maptilersdk.map.MTMapOptions
+import com.maptiler.maptilersdk.map.MTMapOptions
  import com.maptiler.maptilersdk.map.MTMapViewClassic
  import com.maptiler.maptilersdk.map.MTMapViewController
  import com.maptiler.maptilersdk.map.style.MTMapReferenceStyle
@@ -228,13 +228,12 @@ customView.remove()
 
 To balance responsiveness and performance, the event level and throttling are configurable via `MTMapOptions`:
 
-- Event levels:
-  - `ESSENTIAL`: Lifecycle and taps only (ready, load, moveend, resize). No per-frame camera updates.
-  - `CAMERA_ONLY` (default): Essentials plus `move` and `zoom` camera events. Ideal for custom annotations.
-  - `ALL`: Everything, including high-frequency touch/render events. Use with care on low-end devices.
-  - `OFF`: Minimal wiring (internal lifecycle only).
-
-- Throttle: `highFrequencyEventThrottleMs` applies to `CAMERA_ONLY` and `ALL` to limit update rate during gestures. Default is `150` ms. Set to `0–32` for smoother overlays, or increase for balanced performance.
+-   Event levels:
+    -   `ESSENTIAL`: Lifecycle and taps only (ready, load, moveend, resize). No per-frame camera updates.
+    -   `CAMERA_ONLY` (default): Essentials plus `move` and `zoom` camera events. Ideal for custom annotations.
+    -   `ALL`: Everything, including high-frequency touch/render events. Use with care on low-end devices.
+    -   `OFF`: Minimal wiring (internal lifecycle only).
+-   Throttle: `highFrequencyEventThrottleMs` applies to `CAMERA_ONLY` and `ALL` to limit update rate during gestures. Default is `150` ms. Set to `0–32` for smoother overlays, or increase for balanced performance.
 
 Examples:
 
@@ -264,7 +263,7 @@ val hiFi = MTMapOptions().withHighFidelityDefaults()
 
 The space option customizes the globe’s background, simulating deep space or skybox effects.
 
-- Prerequisite: use globe projection. Set `projection = MTProjectionType.GLOBE` in `MTMapOptions`.
+-   Prerequisite: use globe projection. Set `projection = MTProjectionType.GLOBE` in `MTMapOptions`.
 
 Usage — solid color background
 
@@ -290,12 +289,12 @@ MTMapView(
 
 Presets — predefined cubemaps
 
-- `SPACE`: Dark blue background; stars stay white. Space color changes background color.
-- `STARS` (default): Black background; space color changes stars color.
-- `MILKYWAY`: Black half‑transparent background with standard milky way and stars; space color tints stars and milky way.
-- `MILKYWAY_SUBTLE`: Subtle milky way, fewer stars; space color tints stars and milky way.
-- `MILKYWAY_BRIGHT`: Bright milky way, more stars; space color tints stars and milky way.
-- `MILKYWAY_COLORED`: Full image with natural colors; space color has no effect.
+-   `SPACE`: Dark blue background; stars stay white. Space color changes background color.
+-   `STARS` (default): Black background; space color changes stars color.
+-   `MILKYWAY`: Black half‑transparent background with standard milky way and stars; space color tints stars and milky way.
+-   `MILKYWAY_SUBTLE`: Subtle milky way, fewer stars; space color tints stars and milky way.
+-   `MILKYWAY_BRIGHT`: Bright milky way, more stars; space color tints stars and milky way.
+-   `MILKYWAY_COLORED`: Full image with natural colors; space color has no effect.
 
 ```kotlin
 val options = MTMapOptions(
@@ -352,9 +351,9 @@ Note: When calling `setSpace`, any field not explicitly provided (e.g., color, f
 
 ### Halo
 
-The halo option adds a gradient-based atmospheric glow around the globe, simulating the visual effect of Earth's atmosphere when viewed from space.
+The halo option adds a gradient-based atmospheric glow around the globe, simulating the visual effect of Earth’s atmosphere when viewed from space.
 
-- Prerequisite: use globe projection. Set `projection = MTProjectionType.GLOBE` in `MTMapOptions`.
+-   Prerequisite: use globe projection. Set `projection = MTProjectionType.GLOBE` in `MTMapOptions`.
 
 Enable during map initialization
 

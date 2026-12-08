@@ -1,75 +1,83 @@
 # Source: https://docs.maptiler.com/sdk-js/modules/geocoding/api/index/
-
-# 
-
-<p id="github-link">
-  <span>
-    
-  <a class="text-secondary mb-2" href="https://www.npmjs.com/package/@maptiler/geocoding-control" target="_blank"
-  rel="noopener noreferrer">Get it from npm registry</a><br>
-  
-  <a class="text-secondary mb-2" href="https://github.com/maptiler/maptiler-geocoding-control" target="_blank"
-  rel="noopener noreferrer">View source code on GitHub</a>
-  </span> 
-</p>
-
-The geocoding control implements a complete [**place search**](/guides/location-services/geocoding-search/) in your map or other frontend application. This page explains how to implement it with [MapTiler SDK JS](/sdk-js/).
-
-<iframe style="height: 400px; width: 100%" src="?key="></iframe>
-
-## Get started
-
-For the most basic integration, see the code example [Add place search to map](/sdk-js/examples/geocoder-component/).
-
-If you're using a JS framework like React or Svelte, get tailored instructions in these tutorials:
-
-- [React component](/react/sdk-js/geocoding-control/)
-- [Svelte component](/svelte/sdk-js/geocoding-control/)
-
-You can also go to [GitHub]("https://github.com/maptiler/maptiler-geocoding-control) or [npm](https://www.npmjs.com/package/@maptiler/geocoding-control){:target="\_blank" rel="noopener"} for integration details.
-
-## Configure search
-
-To customize the geocoding control behavior for your needs, see these examples:
-
-- [Limit results by country](/sdk-js/examples/geocoding-filter-country/)
-- [Limit results by a bounding box](/sdk-js/examples/geocoding-filter-bbox/)
-- [Draw a custom search area](/sdk-js/examples/geocoding-filter-draw-bbox/)
-- [Prioritize nearby results](/sdk-js/examples/geocoding-filter-proximity/)
-- [Search specific place types](/sdk-js/examples/geocoding-filter-types/)
-- [Set search language](/sdk-js/examples/geocoding-language/)
-
-The search control has many more powerful config options, including autocomplete and typing predictions or highlighting search results on the map. Check out the [geocoding control API reference](/sdk-js/modules/geocoding/api/api-reference/#geocoding-parameters) to see all options.
-
-## Advanced topics
-
-The geocoding control can be used as an **ES Module** (ESM) or **UMD** (Universal Module Definition).
-
-### UMD global variables
-
-When importing scripts from CDN using `<script>` tags, the library creates global variables according to this table:
-
-| Script filename                | UMD global variable name                | Exports                                                            |
-| ------------------------------ | --------------------------------------- | ------------------------------------------------------------------ |
-| `maptilersdk.umd.js`           | `maptilerGeocoder`           | `class GeocodingControl` |
-| `leaflet.umd.js`               | `maptilerGeocoder`               | `class GeocodingControl` |
-| `maplibregl.umd.js`            | `maptilerGeocoder`            | `class GeocodingControl` |
-| `openlayers.umd.js`            | `maptilerGeocoder`            | `class GeocodingControl` |
-| `index.umd.js`               | `maptilerGeocoder`                      | `class GeocodingControl` |
-{: .table-100 }
-
-The variable is an object with properties representing library-exported variables, for example `maptilerGeocoder.GeocodingControl`.
-
-Alternatively you can use different CDN, for example <code class="language-plaintext">https://www.unpkg.com/@maptiler/geocoding-control@${version}/${Script filename}</code>. Replace <code class="language-plaintext">${version}</code> with the desired library version and <code class="language-plaintext">${Script filename}</code> with the script filename from the table above.
-
-### POI icons and bundlers
-
-POI icons are served from CDN by default. If you need to serve them from a different location when using a web application bundler (Webpack, Vite), you'll need additional configuration.
-
-Icons are bundled in the library at `node_modules/@maptiler/geocoding-control/icons`. You can either:
-
-1. Configure your bundler to handle the icons directory
-2. Use the `iconsBaseUrl` configuration option to specify the icon location
-3. Copy the icons to your `public` directory
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
+title: "Search and Geocoding control | Geocoding | JavaScript maps SDK"
+description: "API Reference for the Geocoding Control compatible with Leaflet, OpenLayers, and MapLibre GL JS. Documentation for the GeocodingControl class, including methods for programmatic search, reverse geocoding toggles, and event listeners for result selection and error handling."
+---
+
+# Search and Geocoding control
+
+## Namespaces
+
+[MaptilerGeocoderEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/modules/MaptilerGeocoderEvent/)[](#maptilergeocoderevent)
+
+## Classes
+
+[MaptilerGeocodeClearIconElement](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/classes/MaptilerGeocodeClearIconElement/)[](#maptilergeocodecleariconelement)
+
+[MaptilerGeocodeFailIconElement](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/classes/MaptilerGeocodeFailIconElement/)[](#maptilergeocodefailiconelement)
+
+[MaptilerGeocodeLoadingIconElement](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/classes/MaptilerGeocodeLoadingIconElement/)[](#maptilergeocodeloadingiconelement)
+
+[MaptilerGeocoderElement](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/classes/MaptilerGeocoderElement/)[](#maptilergeocoderelement)
+
+[MaptilerGeocodeReverseGeocodingIconElement](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/classes/MaptilerGeocodeReverseGeocodingIconElement/)[](#maptilergeocodereversegeocodingiconelement)
+
+[MaptilerGeocodeSearchIconElement](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/classes/MaptilerGeocodeSearchIconElement/)[](#maptilergeocodesearchiconelement)
+
+## Type Aliases
+
+[BBox](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/BBox/)[](#bbox)
+
+[EnableReverse](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/EnableReverse/)[](#enablereverse)
+
+[Feature](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/Feature/)[](#feature)
+
+[FeatureCollection](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/FeatureCollection/)[](#featurecollection)
+
+[FeaturesClearEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/FeaturesClearEvent/)[](#featuresclearevent)
+
+[FeaturesHideEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/FeaturesHideEvent/)[](#featureshideevent)
+
+[FeaturesListedEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/FeaturesListedEvent/)[](#featureslistedevent)
+
+[FeaturesShowEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/FeaturesShowEvent/)[](#featuresshowevent)
+
+[FlyToFeatures](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/FlyToFeatures/)[](#flytofeatures)
+
+[MaptilerGeocoderEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/MaptilerGeocoderEvent/)[](#maptilergeocoderevent-1)
+
+[MaptilerGeocoderEventName](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/MaptilerGeocoderEventName/)[](#maptilergeocodereventname)
+
+[MaptilerGeocoderEventNameMap](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/MaptilerGeocoderEventNameMap/)[](#maptilergeocodereventnamemap)
+
+[MaptilerGeocoderOptions](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/MaptilerGeocoderOptions/)[](#maptilergeocoderoptions)
+
+[PickedResultStyle](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/PickedResultStyle/)[](#pickedresultstyle)
+
+[PickEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/PickEvent/)[](#pickevent)
+
+[PlaceType](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/PlaceType/)[](#placetype)
+
+[Position](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/Position/)[](#position)
+
+[ProximityRule](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/ProximityRule/)[](#proximityrule)
+
+[QueryChangeEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/QueryChangeEvent/)[](#querychangeevent)
+
+[QueryClearEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/QueryClearEvent/)[](#queryclearevent)
+
+[RequestEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/RequestEvent/)[](#requestevent)
+
+[ResponseEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/ResponseEvent/)[](#responseevent)
+
+[ReverseToggleEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/ReverseToggleEvent/)[](#reversetoggleevent)
+
+[SelectEvent](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/SelectEvent/)[](#selectevent)
+
+[ShowPlaceType](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/ShowPlaceType/)[](#showplacetype)
+
+[TypeRule](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/TypeRule/)[](#typerule)
+
+[Worldview](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference/types/Worldview/)[](#worldview)

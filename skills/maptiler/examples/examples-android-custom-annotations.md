@@ -1,27 +1,30 @@
 # Source: https://docs.maptiler.com/mobile-sdk\android\examples\custom-annotations\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Custom Annotations - Kotlin SDK | Mobile sdk | Mobile sdk android | Android"
+description: "Add and interact with custom annotations in Android Kotlin."
+---
 
-[MapTiler SDK Kotlin](/mobile-sdk/android/) is a native toolkit for building mobile maps on Android with Kotlin. It integrates with MapTiler Cloud to deliver vector tiles, styles, data overlays, and a complete mobile mapping experience.
+# Custom Annotations - Kotlin SDK
 
-In this guide you’ll learn how to add custom annotations to the map, display them, and interact. If you haven’t already, follow the [Getting Started](/mobile-sdk/android/examples/get-started/) instructions in the Kotlin repo to set up your project and initialize the map.
+[MapTiler SDK Kotlin](https://docs.maptiler.com/mobile-sdk/android/) is a native toolkit for building mobile maps on Android with Kotlin. It integrates with MapTiler Cloud to deliver vector tiles, styles, data overlays, and a complete mobile mapping experience.
+
+In this guide you’ll learn how to add custom annotations to the map, display them, and interact. If you haven’t already, follow the [Getting Started](https://docs.maptiler.com/mobile-sdk/android/examples/get-started/) instructions in the Kotlin repo to set up your project and initialize the map.
 
 There are few ways to annotate the map:
 
-- **[MTMarker](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-marker/index/)**: colored or icon markers at a coordinate.
-- **[MTTextPopup](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-text-popup/index/)**: lightweight text popups with optional offset.
-- **[MTCustomAnnotationView (Compose)](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-custom-annotation-view/)**: custom UI composable anchored to a coordinate.
-- **[MTCustomAnnotationViewClassic (XML/Views)](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-custom-annotation-view-classic/index/)**: classic View container anchored to a coordinate.
+-   **[MTMarker](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-marker/)**: colored or icon markers at a coordinate.
+-   **[MTTextPopup](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-text-popup/)**: lightweight text popups with optional offset.
+-   **[MTCustomAnnotationView (Compose)](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-custom-annotation-view/)**: custom UI composable anchored to a coordinate.
+-   **[MTCustomAnnotationViewClassic (XML/Views)](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/-m-t-custom-annotation-view-classic/)**: classic View container anchored to a coordinate.
 
-<p align="center">
-  
-  
-</p>
+![MapTiler Kotlin SDK custom annotation](https://docs.maptiler.com/mobile-sdk/android/assets/img/custom-annotation-kotlin-1.webp "MapTiler Kotlin SDK custom annotation") ![MapTiler Kotlin SDK custom annotation](https://docs.maptiler.com/mobile-sdk/android/assets/img/custom-annotation-kotlin-2.webp "MapTiler Kotlin SDK custom annotation")
 
 ## MTCustomAnnotationView
 
-- Compose: `MTCustomAnnotationView(controller, coordinates, offset, anchor) { ... }` renders any composable at a projected map position and automatically repositions on map movement.
-- Classic Views: `MTCustomAnnotationViewClassic(context, widthPx, heightPx, coordinates, offset)` is a FrameLayout you populate with your own child Views and add to `MTMapViewClassic`. It keeps position in sync with the map.
+-   Compose: `MTCustomAnnotationView(controller, coordinates, offset, anchor) { ... }` renders any composable at a projected map position and automatically repositions on map movement.
+-   Classic Views: `MTCustomAnnotationViewClassic(context, widthPx, heightPx, coordinates, offset)` is a FrameLayout you populate with your own child Views and add to `MTMapViewClassic`. It keeps position in sync with the map.
 
 ### Compose
 
@@ -59,7 +62,7 @@ fun MyMapWithCustomAnnotation() {
 Inflate your layout into the custom annotation container for easier styling:
 
 ```xml
-<!-- res/layout/custom_annotation.xml -->
+
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="200dp"
   android:layout_height="80dp"
@@ -96,27 +99,14 @@ fun addClassicCustomAnnotationFromXml() {
 
 ## Notes and Tips
 
-- Offsets: `MTPoint(x, y)` uses pixels relative to the projected point (x right, y down). Use anchor to align content (Alignment.BottomCenter works well for callouts).
-- Sizing: Classic variant requires explicit `widthPx`/`heightPx`. Compose measures content automatically.
-- Lifecycle: Classic `remove()` detaches the overlay. Compose overlays clean up automatically with composable lifecycle.
+-   Offsets: `MTPoint(x, y)` uses pixels relative to the projected point (x right, y down). Use anchor to align content (Alignment.BottomCenter works well for callouts).
+-   Sizing: Classic variant requires explicit `widthPx`/`heightPx`. Compose measures content automatically.
+-   Lifecycle: Classic `remove()` detaches the overlay. Compose overlays clean up automatically with composable lifecycle.
 
 ## Learn more
 
-To learn about more advanced functionalities of the SDK, refer to the [API reference](/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/).
+To learn about more advanced functionalities of the SDK, refer to the [API reference](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.annotations/).
 
 In addition to the documentation take a look at the plug and play examples provided in the SDK GitHub repository, as well as pre-made demo app:
 
-<p id="github-link">
-  <span>
-  
-  <a class="text-secondary mb-2" href="https://github.com/maptiler/maptiler-sdk-kotlin/tree/main/Examples" target="_blank"
-  rel="noopener noreferrer"> maptiler/maptiler-sdk-kotlin/Examples</a>
-  </span> 
-</p>
-
-<script defer>
-  setTimeout(() => {
-    $("#toc").empty();
-    $("#toc").toc({headings: "h2,h3"});
-  }, 300);
-</script>
+ ![GitHubLogo](https://docs.maptiler.com/assets/img/github.svg) [maptiler/maptiler-sdk-kotlin/Examples](https://github.com/maptiler/maptiler-sdk-kotlin/tree/main/Examples)

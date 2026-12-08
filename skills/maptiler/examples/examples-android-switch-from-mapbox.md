@@ -1,13 +1,16 @@
 # Source: https://docs.maptiler.com/mobile-sdk\android\examples\switch-from-mapbox\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "How To Migrate/Switch From Mapbox Android To MapTiler SDK Kotlin | Mobile sdk | Mobile sdk android | Android"
+description: "Migrate from Mapbox Android SDK to MapTiler Kotlin SDK."
+---
+
+# How To Migrate/Switch From Mapbox Android To MapTiler SDK Kotlin
 
 This tutorial provides guidance on transitioning from Mapbox Android SDK to the MapTiler Kotlin SDK. If you currently use Mapbox’s Android SDK, switching to MapTiler Kotlin is straightforward.
 
-<div class="mobile-viewer p-1">
-  
-  <div class="mobile-case"></div>
-</div>
+![](https://docs.maptiler.com/mobile-sdk/android/examples/switch-from-mapbox/img/aqua-1.webp)
 
 In most cases, you only need to replace the Mapbox dependency with the MapTiler SDK Kotlin, set the API key once in `MTConfig`, and swap Mapbox-specific classes/usages for the typed MapTiler SDK Kotlin APIs (`MTMapView`, `MTMapOptions`, `MTMapReferenceStyle`, `MTMapViewController`, etc.). You’ll also replace style URIs/URLs with strong typed styles and language/terrain options.
 
@@ -21,7 +24,7 @@ Replace the Gradle dependency to use the MapTiler Kotlin SDK.
 
 ```kotlin
 dependencies {
-  implementation("com.mapbox.maps:android-ndk27:")
+  implementation("com.mapbox.maps:android-ndk27:11.16.6")
 }
 ```
 
@@ -29,12 +32,13 @@ dependencies {
 
 ```kotlin
 dependencies {
-  implementation("com.maptiler:maptiler-sdk-kotlin:")
+  implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0")
 }
 ```
 
-> [!INFO]
-> Find the latest version of MapTiler SDK Kotlin at [maptiler/maptiler-sdk-kotlin](https://github.com/maptiler/maptiler-sdk-kotlin/releases)
+Note
+
+Find the latest version of MapTiler SDK Kotlin at [maptiler/maptiler-sdk-kotlin](https://github.com/maptiler/maptiler-sdk-kotlin/releases)
 
 ## Replace Mapbox Classes With MapTiler SDK Types
 
@@ -187,7 +191,7 @@ LayoutInflater.from(this).inflate(R.layout.my_custom_layout, annotation, true)
 annotation.addTo(mapView, controller)
 ```
 
-For more info take a look at our [custom annotations example](/mobile-sdk/android/examples/custom-annotations/).
+For more info take a look at our [custom annotations example](https://docs.maptiler.com/mobile-sdk/android/examples/custom-annotations/).
 
 ## Markers, Globe and Space
 
@@ -256,9 +260,4 @@ classic.initialize(
 )
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+![Migrate/Switch From Mapbox Android To MapTiler SDK Kotlin](https://docs.maptiler.com/mobile-sdk/android/examples/switch-from-mapbox/img/aqua-2.webp "Migrate/Switch From Mapbox Android To MapTiler SDK Kotlin")

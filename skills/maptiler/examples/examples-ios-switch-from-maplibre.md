@@ -1,15 +1,18 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\switch-from-maplibre\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "How To Migrate/Switch From MapLibre Native iOS to MapTiler SDK Swift | Mobile sdk | Mobile sdk ios | Ios"
+description: "Migrate from MapLibre iOS SDK to MapTiler SDK Swift."
+---
+
+# How To Migrate/Switch From MapLibre Native iOS to MapTiler SDK Swift
 
 This tutorial provides guidance on transitioning from MapLibre iOS to the MapTiler SDK Swift. If you currently use MapLibre’s iOS SDK, switching to MapTiler Swift is straightforward.
 
-<div class="mobile-viewer p-1">
-  
-  <div class="mobile-case"></div>
-</div>
+![](https://docs.maptiler.com/mobile-sdk/ios/examples/switch-from-maplibre/img/aqua-1.webp)
 
-In most cases, you only need to replace the MapLibre dependency with the MapTiler SDK Swift, set the API key once via `MTConfig.shared.setAPIKey`, and swap MapLibre-specific classes/usages for the typed MapTiler SDK Swift APIs (`MTMapView`, `MTMapOptions`, `MTMapReferenceStyle`, `MTMapViewContainer` for SwiftUI, etc.). You’ll also replace style URLs containing ?key=... with strong-typed styles and optional language/terrain/globe/space options.
+In most cases, you only need to replace the MapLibre dependency with the MapTiler SDK Swift, set the API key once via `MTConfig.shared.setAPIKey`, and swap MapLibre-specific classes/usages for the typed MapTiler SDK Swift APIs (`MTMapView`, `MTMapOptions`, `MTMapReferenceStyle`, `MTMapViewContainer` for SwiftUI, etc.). You’ll also replace style URLs containing ?key=… with strong-typed styles and optional language/terrain/globe/space options.
 
 Next, see the main changes to migrate your app from MapLibre iOS to MapTiler Swift.
 
@@ -55,8 +58,9 @@ targets: [
 Task { await MTConfig.shared.setAPIKey("YOUR_API_KEY") }
 ```
 
-> [!INFO]
-> Find the latest version of MapTiler SDK Swift at [maptiler/maptiler-sdk-swift](https://github.com/maptiler/maptiler-sdk-swift/releases)
+Note
+
+Find the latest version of MapTiler SDK Swift at [maptiler/maptiler-sdk-swift](https://github.com/maptiler/maptiler-sdk-swift/releases)
 
 ## Replace MapLibre Classes With MapTiler SDK Types
 
@@ -130,7 +134,7 @@ class ViewController: UIViewController, MTMapViewDelegate {
 
 ## Migrate The Basemap Styles
 
-Use MapTiler’s predefined styles without embedding ?key=... or hardcoding style versions.
+Use MapTiler’s predefined styles without embedding ?key=… or hardcoding style versions.
 
 ### MapLibre iOS
 
@@ -267,7 +271,7 @@ let callout = MyCalloutView(
 await callout.addTo(mapView)
 ```
 
-For more info take a look at our [custom annotations example](/mobile-sdk/ios/examples/custom-annotations/).
+For more info take a look at our [custom annotations example](https://docs.maptiler.com/mobile-sdk/ios/examples/custom-annotations/).
 
 ## Markers, Globe and Space
 
@@ -313,9 +317,4 @@ func mapViewDidInitialize(_ mapView: MTMapView) {
 }
 ```
 
-<div class="text-center">
-<div class="mobile-viewer-portrait p-1">
-  
-  <div class="mobile-case-portrait"></div>
-</div>
-</div>
+![Migrate/Switch From MapLibre Android To MapTiler SDK Kotlin](https://docs.maptiler.com/mobile-sdk/ios/examples/switch-from-maplibre/img/aqua-2.webp "Migrate/Switch From MapLibre Android To MapTiler SDK Kotlin")

@@ -1,19 +1,22 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\custom-annotations\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Custom Annotations - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Add and interact with custom annotations in iOS Swift."
+---
 
-[MapTiler SDK iOS](/mobile-sdk/ios/) is a set of tools for creating and customizing maps on your mobile devices, using Swift language. In this guide you will learn how to add a custom annotations to the map, display and interact with them. If you haven’t already, read through our [Getting Started](/mobile-sdk/ios/examples/get-started/) guide to set up your project and initialize the map view.
+# Custom Annotations - Swift SDK
+
+[MapTiler SDK iOS](https://docs.maptiler.com/mobile-sdk/ios/) is a set of tools for creating and customizing maps on your mobile devices, using Swift language. In this guide you will learn how to add a custom annotations to the map, display and interact with them. If you haven’t already, read through our [Getting Started](https://docs.maptiler.com/mobile-sdk/ios/examples/get-started/) guide to set up your project and initialize the map view.
 
 There are several ways to annotate the map:
 
-- Using [**MTMarker**](/mobile-sdk/ios/Classes/MTMarker/) class to show points of interest on the map
-- Using [**MTTextPopup**](/mobile-sdk/ios/Classes/MTTextPopup/) class to describe points of interest
-- Using [**MTCustomAnnotationView**](/mobile-sdk/ios/Classes/MTCustomAnnotationView/) to create your custom annotations
+-   Using [**MTMarker**](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMarker/) class to show points of interest on the map
+-   Using [**MTTextPopup**](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTTextPopup/) class to describe points of interest
+-   Using [**MTCustomAnnotationView**](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTCustomAnnotationView/) to create your custom annotations
 
-<p align="center">
-  
-  
-</p>
+![MapTiler](https://docs.maptiler.com/mobile-sdk/ios/examples/custom-annotations/img/street-map-custom-annotation.webp "MapTiler") ![MapTiler](https://docs.maptiler.com/mobile-sdk/ios/examples/custom-annotations/img/world-map-custom-annotation.webp "MapTiler")
 
 ## MTCustomAnnotationView
 
@@ -125,15 +128,11 @@ marker.setDelegate(to: mapView) // make sure marker exists out of scope
 marker.attachAnnotationView(customAnnotation)
 ```
 
-> [!INFO]
-> Make sure to set the delegate for your marker in order to properly track its events and control the annotation.
+Note
 
-<p align="center">
-  <video width="332" height="720" controls muted>
-    <source src="/mobile-sdk/ios/examples/custom-annotations/img/custom-annotations.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-</p>
+Make sure to set the delegate for your marker in order to properly track its events and control the annotation.
+
+ Your browser does not support the video tag.
 
 ### Basic SwiftUI View
 
@@ -171,21 +170,8 @@ struct MyMapView: View {
 
 ## Learn more
 
-To learn about more advanced functionalities of the SDK, refer to the [API reference](/mobile-sdk/ios/), or build your own documentation in Xcode: Product -> Build Documentation.
+To learn about more advanced functionalities of the SDK, refer to the [API reference](https://docs.maptiler.com/mobile-sdk/ios/), or build your own documentation in Xcode: Product -> Build Documentation.
 
 In addition to the documentation take a look at the plug and play examples provided in the SDK GitHub repository, as well as pre-made demo app:
 
-<p id="github-link" class="m-0 d-inline-block">
-  <span>
-  
-  <a class="text-secondary mb-2" href="https://github.com/maptiler/maptiler-sdk-swift/tree/main/Examples" target="_blank"
-  rel="noopener noreferrer"> maptiler/maptiler-sdk-swift/Examples</a>
-  </span> 
-</p>
-
-<script defer>
-  setTimeout(() => {
-    $("#toc").empty();
-    $("#toc").toc({headings: "h2,h3"});
-  }, 300);
-</script>
+ ![GitHubLogo](https://docs.maptiler.com/assets/img/github.svg) [maptiler/maptiler-sdk-swift/Examples](https://github.com/maptiler/maptiler-sdk-swift/tree/main/Examples)

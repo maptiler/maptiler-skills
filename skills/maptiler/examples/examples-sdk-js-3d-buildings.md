@@ -1,22 +1,44 @@
 # Source: https://docs.maptiler.com/sdk-js/examples/3d-buildings/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# Display buildings in 3D (Recommended Granular Method)
+---
+title: "Display buildings in 3D | JavaScript maps SDK"
+description: "Use extrusions to display height of buildings in 3D."
+---
 
-Display the height of buildings in 3D using [extrusions](/gl-style-specification/layers/#fill-extrusion) from the superior, highly granular MapTiler Buildings tileset.
+# Display buildings in 3D
 
-## Focused Code Snippet
-Use this focused code snippet in your application logic to implement this feature using the preferred specialized buildings tileset:
+Display the height of buildings in 3D using [extrusions](https://docs.maptiler.com/gl-style-specification/layers/#fill-extrusion).
 
-```javascript
-// Load the specialized, superior building tileset as a vector source
+### NPM module setup
+
+```bash
+npm install --save @maptiler/sdk
+```
+
+#### main.js
+
+```js
+import { Map, MapStyle, config } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
+const map = new Map({
+    container: 'map',
+    style: MapStyle.BASE, 
+    center: [-74.0066, 40.7135],
+    zoom: 15.5,
+    pitch: 45,
+    bearing: -17.6
+});
+
+    // The 'building' layer in the streets vector source contains building-height
+    // data from MapTiler Planet: https://www.maptiler.com/planet/.
 map.on('load', function () {
-    map.addSource('buildings', {
-        type: 'vector',
-        url: 'https://api.maptiler.com/tiles/buildings/tiles.json'
-    });
-
-    // Find the label layer to insert the 3D buildings layer beneath it
+    // Insert the layer beneath any symbol layer. 
+    // Learn how to find specific layer id https://docs.maptiler.com/sdk-js/examples/geojson-layer-in-stack/#learn-more
     const layers = map.getStyle().layers;
+
     let labelLayerId;
     for (let i = 0; i < layers.length; i++) {
         if (layers[i].type === 'symbol' && layers[i].layout['text-field']) {
@@ -25,118 +47,137 @@ map.on('load', function () {
         }
     }
 
-    // Add 3D buildings utilizing the granular specialized fields (height, height_min, facade_color)
     map.addLayer(
-        {
-            "id": "Building 3D",
-            "source": "buildings",
-            "source-layer": "building",
-            "type": "fill-extrusion",
-            "minzoom": 13, // Specialized buildings support lower zoom representation (z12+)
-            "paint": {
-                // Dynamically color buildings using the rich facade_color property
-                "fill-extrusion-color": [
-                    "coalesce",
-                    ["get", "facade_color"],
-                    "hsl(44, 14%, 79%)"
-                ],
-                // Height and height_min are the correct properties for the specialized tileset
-                "fill-extrusion-height": [
-                    "coalesce",
-                    ["get", "height"],
-                    0
-                ],
-                "fill-extrusion-base": [
-                    "coalesce",
-                    ["get", "height_min"],
-                    0
-                ],
-                "fill-extrusion-opacity": 0.85
-            }
-        }, labelLayerId
-    );
+    {
+        "id": "Building 3D",
+        "source": "maptiler_planet", // read more about MapTiler Planet: https://docs.maptiler.com/schema/planet/
+        "type": "fill-extrusion",
+        "source-layer": "building",
+        "filter": [
+            "!has",
+            "hide_3d"
+        ], // filter out buildings that should not be displayed in 3D
+        "minzoom": 15,
+        "paint": {
+            "fill-extrusion-color": "hsl(44,14%,79%)",
+            "fill-extrusion-height": {
+                "property": "height",
+                "type": "identity"
+            },
+            "fill-extrusion-opacity": 0.6
+        },
+
+    }, labelLayerId
+);
+       
 });
 ```
 
-## Runnable HTML Template
-Below is the complete, runnable HTML file with all dependencies resolved, implementing the superior building styling method. Use it as a clean template for your project:
+#### index.html
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Display buildings in 3D (Granular Tileset)</title>
-    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.umd.min.js"></script>
-    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.2/maptiler-sdk.css" rel="stylesheet" />
-    <style>
-        body { margin: 0; padding: 0; }
-        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Display buildings in 3D | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id="map"></div>
-    <script>
-        maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-        const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.BASE,
-            center: [-74.0066, 40.7135],
-            zoom: 15.5,
-            pitch: 45,
-            bearing: -17.6
-        });
-
-        map.on('load', function () {
-            // 1. Add the superior, specialized buildings vector source
-            map.addSource('buildings', {
-                type: 'vector',
-                url: 'https://api.maptiler.com/tiles/buildings/tiles.json'
-            });
-
-            // 2. Insert the 3D layer beneath the labels to maintain visual context
-            const layers = map.getStyle().layers;
-            let labelLayerId;
-            for (let i = 0; i < layers.length; i++) {
-                if (layers[i].type === 'symbol' && layers[i].layout['text-field']) {
-                    labelLayerId = layers[i].id;
-                    break;
-                }
-            }
-
-            // 3. Add the 3D extrusion layer binding to specialized buildings attributes
-            map.addLayer(
-                {
-                    "id": "Building 3D",
-                    "source": "buildings",
-                    "source-layer": "building",
-                    "type": "fill-extrusion",
-                    "minzoom": 13,
-                    "paint": {
-                        // Color buildings dynamically using facade_color with a default fallback
-                        "fill-extrusion-color": [
-                            "coalesce",
-                            ["get", "facade_color"],
-                            "hsl(44, 14%, 79%)"
-                        ],
-                        // Use specialized building schema properties: height and height_min
-                        "fill-extrusion-height": [
-                            "coalesce",
-                            ["get", "height"],
-                            0
-                        ],
-                        "fill-extrusion-base": [
-                            "coalesce",
-                            ["get", "height_min"],
-                            0
-                        ],
-                        "fill-extrusion-opacity": 0.85
-                    }
-                }, labelLayerId
-            );
-        });
-    </script>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
 </body>
+</html>
+```
+
+#### style.css
+
+```css
+body {margin: 0; padding: 0;}
+#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+```
+
+### Basic JavaScript setup
+
+```html
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display buildings in 3D</title>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <script type="module">
+    import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+    const map = new maptilersdk.Map({
+      container: 'map',
+      style: maptilersdk.MapStyle.BASE,
+      center: [-74.0066, 40.7135],
+      zoom: 15.5,
+      pitch: 45,
+      bearing: -17.6,
+    });
+
+    // The 'building' layer in the MapTiler Planet vector source contains building-height
+    // MapTiler Planet: https://www.maptiler.com/planet/.
+    map.on('load', function () {
+      // Insert the layer beneath any symbol layer. 
+      // Learn how to find specific layer id https://docs.maptiler.com/sdk-js/examples/geojson-layer-in-stack/#learn-more
+      const layers = map.getStyle().layers;
+
+      let labelLayerId;
+      for (let i = 0; i < layers.length; i++) {
+        if (layers[i].type === 'symbol' && layers[i].layout['text-field']) {
+          labelLayerId = layers[i].id;
+          break;
+        }
+      }
+
+      map.addLayer(
+        {
+          "id": "Building 3D",
+          "source": "maptiler_planet", // read more about MapTiler Planet: https://docs.maptiler.com/schema/planet/
+          "type": "fill-extrusion",
+          "source-layer": "building",
+          "filter": [
+            "!has",
+            "hide_3d"
+          ], // filter out buildings that should not be displayed in 3D
+          "minzoom": 15,
+          "paint": {
+            "fill-extrusion-color": "hsl(44,14%,79%)",
+            "fill-extrusion-height": {
+              "property": "height",
+              "type": "identity"
+            },
+            "fill-extrusion-opacity": 0.6
+          },
+
+        }, labelLayerId
+      );
+    });
+  </script>
+</body>
+
 </html>
 ```

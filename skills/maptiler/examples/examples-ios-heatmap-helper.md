@@ -1,12 +1,18 @@
 # Source: https://docs.maptiler.com/mobile-sdk\ios\examples\heatmap-helper\
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
-# 
+---
+title: "Heatmap Helper - Swift SDK | Mobile sdk | Mobile sdk ios | Ios"
+description: "Aggregate point features into heatmaps using Swift SDK helpers."
+---
+
+# Heatmap Helper - Swift SDK
 
 This example show how to aggregate point features into a heatmap. Control style options like weight, radius, intensity, opacity, and optionally use a color ramp.
 
 The vector layer helpers take your data and styling options and create the right source + layers on the current map style with minimal code. Helpers normalize sensible defaults like zoom range, outlines, etc. so you can get results quickly.
 
-
+![Heatmap Helper - Swift SDK](https://docs.maptiler.com/mobile-sdk/ios/assets/img/thumbnails/heatmap-helper.png)
 
 ## Basic flow
 
@@ -69,6 +75,32 @@ Task { @MainActor in
 
 ## Learn more
 
-Check the [MTHeatmapLayerHelper](/mobile-sdk/ios/api/Classes/MTHeatmapLayerHelper/) reference to understand how to create and manage point layers.
+Check the [MTHeatmapLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTHeatmapLayerHelper/) reference to understand how to create and manage point layers.
 
-Review [MTHeatmapLayerOptions](/mobile-sdk/ios/api/Structs/MTHeatmapLayerOptions/) to explore all available configuration options.
+Review [MTHeatmapLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHeatmapLayerOptions/) to explore all available configuration options.
+
+## Related examples
+
+### [Point Helper](https://docs.maptiler.com/mobile-sdk/ios/examples/point-helper/)
+
+Examples
+
+Add point features and clustering using Swift layer helpers.
+
+### [Polyline Helper](https://docs.maptiler.com/mobile-sdk/ios/examples/polyline-helper/)
+
+Examples
+
+Add polyline features to maps using Swift layer helpers.
+
+### [Polygon Helper](https://docs.maptiler.com/mobile-sdk/ios/examples/polygon-helper/)
+
+Examples
+
+Add polygon features to maps using Swift layer helpers.
+
+### [Point Helper Clusters](https://docs.maptiler.com/mobile-sdk/ios/examples/point-helper-cluster/)
+
+Examples
+
+Generate cluster maps using the point layer helper defaults.
