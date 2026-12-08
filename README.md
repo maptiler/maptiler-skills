@@ -5,6 +5,7 @@
 [![Agent Skills Specification](https://img.shields.io/badge/Agent_Skills-Specification_Compliant-0084FF?logo=anthropic&logoColor=white)](https://agentskills.io/specification)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-7952B3?logo=anthropic&logoColor=white)](https://code.claude.com)
 [![Skills CLI](https://img.shields.io/badge/Skills_CLI-npx_skills_add-success)](https://github.com/vercel-labs/skills)
+[![MapTiler Docs MCP](https://img.shields.io/badge/MCP-docs.maptiler.com%2Fmcp-00D2FF)](https://docs.maptiler.com/guides/developer/ai/mcp/)
 [![MapTiler Platform](https://img.shields.io/badge/MapTiler-Platform-0084FF)](https://docs.maptiler.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE.md)
 
@@ -34,11 +35,25 @@ When activated, this skill guides the agent to:
 
 ## 🧠 How Progressive Disclosure Works
 
-This skill adheres strictly to the **[Agent Skills Open Specification](https://agentskills.io/)** (`dir_name == name`) with a three-tier progressive disclosure model:
+This skill adheres strictly to the **[Agent Skills Open Specification](https://agentskills.io/)** (`dir_name == name`) with a three-tier progressive disclosure and MCP-first model:
 
-1. **Tier 1 — Discovery (Startup):** The agent reads only the YAML frontmatter `name` and `description` (~150 tokens). Global context stays minimal.
-2. **Tier 2 — Activation (Task Match):** When your prompt matches MapTiler or geospatial development, the agent loads `skills/maptiler/SKILL.md` (< 250 lines / < 3,000 tokens), which contains core negative constraints, lifecycle contracts, and a fast topic router.
-3. **Tier 3 — Execution (Deep Dive):** The agent loads specific runnable recipes from `skills/maptiler/examples/` or declarative API/schema specs from `skills/maptiler/references/` on demand.
+1. **Discovery (Startup):** The agent reads only the YAML frontmatter `name` and `description` (~229 tokens). Global context stays minimal.
+2. **Activation (Task Match):** When your prompt matches MapTiler or geospatial development, the agent loads `skills/maptiler/SKILL.md` (< 250 lines / < 3,000 tokens), which contains core negative constraints, lifecycle contracts, and a fast topic router.
+3. **Execution (MCP-First, Offline Fallback Only):** When `maptiler-docs` MCP is connected, the agent queries live MCP tools (`docs.maptiler.com/mcp`) first; only if MCP is unavailable or errors does it read targeted recipes from `skills/maptiler/examples/` or specs from `skills/maptiler/references/`.
+
+```text
+┌─────────────────────────┐    Match Prompt    ┌───────────────────────────────┐
+│ 1. Discovery (Startup)  │ ─────────────────> │ 2. Activation (Load SKILL.md) │
+│    name & description   │                    │    Guardrails & MCP Router    │
+└─────────────────────────┘                    └───────────────┬───────────────┘
+                                                               │
+                              ┌────────────────────────────────┴────────────────────────────────┐
+                              v MCP Connected (Primary)                                         v MCP Unavailable (Fallback Only)
+             ┌──────────────────────────────────┐                              ┌───────────────────────────────────┐
+             │ 3a. Query docs.maptiler.com/mcp  │                              │ 3b. Read Local Skill Corpus       │
+             │     Live Docs, Schemas & Specs   │                              │     examples/ & references/       │
+             └──────────────────────────────────┘                              └───────────────────────────────────┘
+```
 
 <br>
 
@@ -123,16 +138,6 @@ This skill uses an **MCP-first, offline-fallback** architecture powered by the h
 
 Available live MCP tools: `search_docs`, `read_page`, `get_code_example`, `get_schema`, `get_api_spec`, `styles_catalog`, and `get_best_practices`.
 
-### Syncing Fallback Dumps & Running Evals
-
-```bash
-# Refresh local offline fallback dumps & versions.md from live docs.maptiler.com/mcp
-python .github/scripts/sync_from_mcp.py
-
-# Run 3-layer evaluation suite (Live MCP + Offline Fallback + Headless Playwright)
-python skills/maptiler/evals/run_eval.py --mode all
-```
-
 <br>
 
 ## 📘 Repository Architecture
@@ -197,24 +202,73 @@ Target your searches inside `skills/maptiler/references/` and `skills/maptiler/e
 
 - A free MapTiler API key from [cloud.maptiler.com](https://cloud.maptiler.com/account/keys/).
 
+<br>
+
+## 🗺️ Quickstart Example
+
+```javascript
+import * as maptilersdk from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+
+const map = new maptilersdk.Map({
+  container: 'map',
+  style: maptilersdk.MapStyle.STREETS,
+  center: [14.4178, 50.1167], // [lng, lat]
+  zoom: 12,
+  navigationControl: 'top-right',
+  scaleControl: 'bottom-left',
+});
+```
+
+<br>
+
+## 🧪 Evaluation & Validation
+
+This repository includes an automated 3-layer evaluation and validation suite in [`skills/maptiler/evals/`](./skills/maptiler/evals/):
+
+- **8 Core Benchmark Scenarios (`evals/evals.json`):** Simple Map Initialization, Planet v4 Style Switcher, 3D Terrain & Atmospheric Globe, Geocoding Autocomplete Control, Vector Countries Choropleth Map, Point Clustering & Pulsing HTML Markers, MCP-First Live Lookup, and MCP-Offline Fallback Routing (including Leaflet 512px guardrail).
+- **3-Layer Test Harness (`evals/run_eval.py`):** Validates live `docs.maptiler.com/mcp` handshake & `versions.md` parity, offline fallback & 18 flagship recipes, Headless Chromium Playwright execution, and optional OpenAI-compatible local LLM benchmarking (`--llm-url`, `--enable-mcp-tools`, `--maptiler-api-key`).
+
+```bash
+# Validate against the official Agent Skills specification
+npx -y skills-ref validate skills/maptiler
+
+# Run the 3-layer evaluation suite (Live MCP + Offline Fallback + Headless Playwright)
+python skills/maptiler/evals/run_eval.py --mode all
+
+# Refresh local offline fallback dumps & versions.md from live docs.maptiler.com/mcp
+python .github/scripts/sync_from_mcp.py
+```
+
 ---
 
-## 🔗 Links & Support
+## 🔗 Links
 
 - [MapTiler Cloud Console](https://cloud.maptiler.com) · [Documentation](https://docs.maptiler.com/)
 - MapTiler SDK JS · [Docs](https://docs.maptiler.com/sdk-js/) · [GitHub](https://github.com/maptiler/maptiler-sdk-js) · [NPM](https://www.npmjs.com/package/@maptiler/sdk)
+- [MapTiler GeoSplats SDK](https://docs.maptiler.com/geosplats-sdk/)
 - Framework Guides: [React](https://docs.maptiler.com/react/) · [Vue](https://docs.maptiler.com/vuejs/) · [Svelte](https://docs.maptiler.com/svelte/) · [Angular](https://docs.maptiler.com/angular/)
 - Mobile & On-Premise: [iOS SDK](https://docs.maptiler.com/mobile-sdk/ios/) · [Android SDK](https://docs.maptiler.com/mobile-sdk/android/) · [MapTiler Server](https://docs.maptiler.com/guides/on-prem/server/) · [MapTiler Engine](https://docs.maptiler.com/guides/on-prem/engine/)
 
 <br>
 
-## 🤝 Contributing
+## 💬 Support
 
-We welcome contributions from the community:
+- 📚 [Documentation](https://docs.maptiler.com/) — Comprehensive guides and API reference
+- ✉️ [Contact MapTiler Support](https://www.maptiler.com/contact/) — Get in touch or submit feedback
+- 🐦 [X / Twitter](https://x.com/maptiler) — Follow us for updates
 
-- Fork the repository and create your branch from `main`
-- Run `audit_skill.py` and `npx -y skills-ref validate skills/maptiler` before submitting changes
-- Open a Pull Request with a clear summary
+<br>
+
+## 🍴 Forking & Customization
+
+This repository is maintained by [MapTiler](https://www.maptiler.com/) for automated distribution to AI coding agents. To keep maintenance lightweight and synchronized with live MapTiler documentation, external pull requests and public code contributions are not accepted.
+
+However, you are completely free to fork, customize, and extend this skill for your own private agents, corporate workflows, or specialized mapping tools under the permissive [MIT License](./LICENSE.md).
+
+<br>
 
 ## 📄 License
 
@@ -222,4 +276,20 @@ This project is licensed under the MIT License — see [LICENSE.md](./LICENSE.md
 
 <br>
 
-<p align="center" style="margin-top:20px;margin-bottom:20px;"> <a href="https://cloud.maptiler.com/account/keys/" style="display:inline-block;padding:12px 32px;background:#F2F6FF;color:#000;font-weight:bold;border-radius:6px;text-decoration:none;"> Get Your API Key <sup style="background-color:#0000ff;color:#fff;padding:2px 6px;font-size:12px;border-radius:3px;">FREE</sup><br /> <span style="font-size:90%;font-weight:400;">Start building with 100,000 free map loads per month ・ No credit card required.</span> </a> </p>
+<p align="center" style="margin-top:20px;margin-bottom:20px;">
+  <a href="https://cloud.maptiler.com/account/keys/" style="display:inline-block;padding:12px 32px;background:#F2F6FF;color:#000;font-weight:bold;border-radius:6px;text-decoration:none;">
+    Get Your API Key <sup style="background-color:#0000ff;color:#fff;padding:2px 6px;font-size:12px;border-radius:3px;">FREE</sup><br />
+    <span style="font-size:90%;font-weight:400;">Start building with 100,000 free map loads per month ・ No credit card required.</span>
+  </a>
+</p>
+
+<br>
+
+<p align="center">
+  💜 Made with love by the <a href="https://www.maptiler.com/">MapTiler</a> team
+</p>
+<p align="center">
+  <a href="https://www.maptiler.com/">Website</a> •
+  <a href="https://docs.maptiler.com/">Documentation</a> •
+  <a href="https://github.com/maptiler/maptiler-skills">GitHub</a>
+</p>
