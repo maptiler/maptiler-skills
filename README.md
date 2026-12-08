@@ -1,72 +1,71 @@
-<img src="./images/maptiler-logo.png" alt="Company Logo" height="32"/>
+<img src="./images/maptiler-logo.png" alt="MapTiler Logo" height="32"/>
 
 # MapTiler — Agent Skill
 
-Expert coding skill for building location-aware applications across the full MapTiler platform. It gives AI coding agents the context to generate correct, production-ready code using MapTiler Cloud APIs, the MapTiler SDK, MapTiler GeoSplats SDK
-mobile SDKs, and on-premise tools.
+[![Agent Skills Specification](https://img.shields.io/badge/Agent_Skills-Specification_Compliant-0084FF?logo=anthropic&logoColor=white)](https://agentskills.io/specification)
+[![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-7952B3?logo=anthropic&logoColor=white)](https://code.claude.com)
+[![Skills CLI](https://img.shields.io/badge/Skills_CLI-npx_skills_add-success)](https://github.com/vercel-labs/skills)
+[![MapTiler Platform](https://img.shields.io/badge/MapTiler-Platform-0084FF)](https://docs.maptiler.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE.md)
 
-Built on the Agent Skills open standard, so the same skill works across Claude Code, Gemini CLI, Cursor, Windsurf, and other compatible AI agents.
+Expert coding skill for building location-aware applications across the full MapTiler platform. It gives AI coding agents the verified, structured context to generate production-ready code using MapTiler SDK JS, GeoSplats SDK, Cloud REST & Admin APIs, React/Vue/Svelte/Angular frameworks, native mobile SDKs (iOS/Android/Flutter/React Native), and on-premise Server & Engine tools.
+
+Built on the open **[Agent Skills Standard](https://agentskills.io/)**, so the same skill works across Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf, GitHub Copilot, and Roo Code.
 
 ---
 
-🌐 [Website](https://www.maptiler.com/) &nbsp; 🔑 [Get API Key](https://cloud.maptiler.com/account/keys/)
+🌐 [Website](https://www.maptiler.com/) &nbsp; 📚 [Documentation](https://docs.maptiler.com/) &nbsp; 🔑 [Get Free API Key](https://cloud.maptiler.com/account/keys/)
 
 ---
+
+## 💡 Overview & Capabilities
+
+An **Agent Skill** is on-demand expertise: your AI coding assistant discovers it dynamically when a prompt involves maps, geocoding, weather, elevation, vector tiles, or geospatial data, loading targeted specifications instead of guessing from outdated training data.
+
+When activated, this skill guides the agent to:
+
+- **Enforce `@maptiler/sdk` and eliminate runtime bugs** — prevents `mapbox-gl` hallucinations, 0px map container collapses, marker CSS `transform` collisions, unguarded `addSource`/`addLayer` race conditions, and Leaflet 512px tile over-fetching.
+- **Apply modern Planet v4 styles automatically** — upgrades deprecated `*-v2` style IDs (`streets-v2`, `basic-v2`) to modern Planet v4 styles (`MapStyle.STREETS`, `streets-v4`).
+- **Use native vector tilesets instead of heavy inline GeoJSON** — leverages MapTiler Countries (`tiles/countries/tiles.json`) for choropleths and the specialized `buildings` tileset for granular 3D extrusions.
+- **Generate platform-correct multi-stack code** — covers Web SDK JS, React/Next.js/Vue/Svelte/Angular lifecycle cleanup, Leaflet, OpenLayers, Cesium, deck.gl, iOS Swift, Android Kotlin, Flutter, React Native, Cloud REST/Admin APIs, and On-Premise Server & Engine.
+- **Keep dependencies fresh without variable leaks** — resolves every `package.json`, `<script>`, Gradle, and Swift pin via a centralized `versions.md` table.
 
 <br>
 
-<details> <summary><b>Table of Contents</b></summary>
-<ul>
-<li><a href="#what-it-does">What it does</a></li>
-<li><a href="#how-skills-plugins-and-agents-fit-together">How skills, plugins, and agents fit together</a></li>
-<li><a href="#-installation">Installation</a></li>
-<li><a href="#-repository-layout">Repository layout</a></li>
-<li><a href="#-platform-coverage--file-prefix-conventions">Platform Coverage & File Prefix Conventions</a></li>
-<li><a href="#-prerequisites">Prerequisites</a></li>
-<li><a href="#links">Links</a></li>
-<li><a href="#-support">Support</a></li>
-<li><a href="#-contributing">Contributing</a></li>
-<li><a href="#-license">License</a></li>
-</ul>
-</details>
+## 🧠 How Progressive Disclosure Works
 
-## What it does
+This skill adheres strictly to the **[Agent Skills Open Specification](https://agentskills.io/)** (`dir_name == name`) with a three-tier progressive disclosure model:
 
-A skill is on-demand expertise: the agent loads it only when your request matches the skill's description, then follows its instructions instead of guessing. When you ask for maps, geocoding, weather, elevation, vector tiles, or any geospatial feature, this skill makes the agent:
+1. **Tier 1 — Discovery (Startup):** The agent reads only the YAML frontmatter `name` and `description` (~150 tokens). Global context stays minimal.
+2. **Tier 2 — Activation (Task Match):** When your prompt matches MapTiler or geospatial development, the agent loads `skills/maptiler/SKILL.md` (< 250 lines / < 3,000 tokens), which contains core negative constraints, lifecycle contracts, and a fast topic router.
+3. **Tier 3 — Execution (Deep Dive):** The agent loads specific runnable recipes from `skills/maptiler/examples/` or declarative API/schema specs from `skills/maptiler/references/` on demand.
 
-- **Generate platform-correct code** for web (MapTiler SDK JS, Leaflet, OpenLayers), frameworks (React, Svelte, Vue, Angular, Cesium, deck.gl), mobile (iOS Swift, Android Kotlin, Flutter, React Native), and on-premise (MapTiler Server, MapTiler Engine).
-- **Call the right Cloud REST API** (geocoding, weather, static maps, elevation, tiles, coordinates, IP geolocation, admin/tilesets) with correct endpoints and auth patterns.
-- **Apply modern v4 styles automatically**, upgrading deprecated `*-v2` / `*-v3` style IDs wherever they appear.
-- **Use pinned, current versions** for every SDK, CDN script, and dependency, with no unresolved template placeholders.
-- **Cross-reference vector tile schemas** (Planet v4, Buildings, Contours, Outdoor, Ocean, Landcover, Landform, Cadastre) before inventing source-layer names, paint expressions, or filter keys.
-- **Handle framework lifecycle correctly** — WebGL cleanup, stale-closure prevention in React, isolated reactivity, ES module vs UMD CDN selection.
+<br>
 
-## How skills, plugins, and agents fit together
+## 🎯 Example Prompts That Trigger This Skill
 
-It helps to keep three layers separate, because the install steps below differ by layer:
+No special slash commands are required — ask naturally:
 
-1.  **The skill** is the portable content: a `SKILL.md` plus a `references/` folder. This is what every agent actually reads, and it's identical across tools.
-2.  **The plugin** is a Claude Code–specific wrapper for distributing the skill through a marketplace. Other tools don't use it.
-3.  **The agent** (Claude Code, Gemini CLI, Cursor, Windsurf…) is the tool that loads the skill from its own skills directory.
-
-So there are three ways to install: with the [Skills CLI](https://github.com/vercel-labs/skills) (`npx skills add`, auto-detects your agent and works across dozens of them), through the Claude Code plugin marketplace (Claude Code only), or by copying the skill folder into any agent's skills directory (works everywhere).
-
-What triggers a skill is the same in every tool: the description field in the `SKILL.md` frontmatter. The agent matches your request against that description to decide whether to activate the skill, so installation alone isn't enough — the skill also has to be registered and triggered.
+- *"Create an interactive MapTiler map centered on Prague using `@maptiler/sdk` with Streets v4 and navigation controls."*
+- *"Build a European population density choropleth map using MapTiler vector tiles with a legend and hover readout."*
+- *"Create a 3D outdoor mountain terrain map of Zermatt with terrain controls and elevation click lookup."*
+- *"Build a React component with MapTiler SDK that toggles dark mode without recreating the WebGL context."*
+- *"Add custom pulsing HTML markers and point clustering for 1,000 store locations."*
+- *"Set up an iOS SwiftUI view or Android Compose screen showing a MapTiler Streets vector map."*
 
 <br>
 
 ## 📦 Installation
 
-### Universal — via Skills CLI
+### Option 1: Universal — via Skills CLI (Recommended)
 
-Works with Claude Code, Gemini CLI, Cursor, Windsurf, and dozens of other agents. The [Skills CLI](https://github.com/vercel-labs/skills) auto-detects which agents you have installed and sets the skill up for each one, so you don't need to know the target directory yourself:
+Works across Claude Code, Cursor, Antigravity, Gemini CLI, Windsurf, GitHub Copilot, and dozens of other agents:
 
 ```bash
 npx skills add maptiler/maptiler-skills
 ```
-### Claude Code — as a plugin
 
-Add the marketplace, install the plugin, then reload so the skill registers:
+### Option 2: Claude Code — as a Plugin
 
 ```bash
 /plugin marketplace add maptiler/maptiler-skills
@@ -74,170 +73,109 @@ Add the marketplace, install the plugin, then reload so the skill registers:
 /reload-plugins
 ```
 
-### Gemini CLI
+### Option 3: Manual Installation by Client
 
-Install straight from the repository with a single command:
+Copy `skills/maptiler` into your coding tool's skills folder:
 
-#### Windows (PowerShell)
+| Agent / Tool | Target Directory | Install Command |
+| :--- | :--- | :--- |
+| **Cursor** | `.cursor/skills/maptiler` | `mkdir -p .cursor/skills && cp -r skills/maptiler .cursor/skills/` |
+| **VS Code / Copilot / OpenHands** | `.agents/skills/maptiler` | `mkdir -p .agents/skills && cp -r skills/maptiler .agents/skills/` |
+| **Gemini CLI / Antigravity** | `~/.gemini/skills/maptiler` | `mkdir -p ~/.gemini/skills && cp -r skills/maptiler ~/.gemini/skills/` |
+| **Windsurf (Cascade)** | `.windsurf/skills/maptiler` | `mkdir -p .windsurf/skills && cp -r skills/maptiler .windsurf/skills/` |
+| **Roo Code / Cline** | `.roo/skills/maptiler` | `mkdir -p .roo/skills && cp -r skills/maptiler .roo/skills/` |
 
+**Gemini CLI quick one-liner (Windows PowerShell):**
 ```powershell
-git clone https://github.com/maptiler/maptiler-skills.git; mkdir "$HOME\.gemini\skills\maptiler" -Force; cp -Recurse maptiler-skills\skills\* "$HOME\.gemini\skills\maptiler\"; rm -Recurse -Force maptiler-skills
+git clone https://github.com/maptiler/maptiler-skills.git; New-Item -ItemType Directory -Force -Path "$HOME\.gemini\skills" | Out-Null; Copy-Item -Recurse -Force "maptiler-skills\skills\maptiler" "$HOME\.gemini\skills\maptiler"; Remove-Item -Recurse -Force maptiler-skills
 ```
 
-#### Linux & macOS (bash)
-
+**Gemini CLI quick one-liner (Linux & macOS bash):**
 ```bash
-git clone https://github.com/maptiler/maptiler-skills.git && mkdir -p ~/.gemini/skills/maptiler && cp -r maptiler-skills/skills/* ~/.gemini/skills/maptiler/ && rm -rf maptiler-skills
+git clone https://github.com/maptiler/maptiler-skills.git && mkdir -p ~/.gemini/skills && cp -r maptiler-skills/skills/maptiler ~/.gemini/skills/ && rm -rf maptiler-skills
 ```
-
-Or copy it in manually:
-
-```bash
-# Global (every project)
-cp -r skills/maptiler ~/.gemini/skills/
-
-# Project (run /trust in the session afterward, then restart)
-mkdir -p .gemini/skills && cp -r skills/maptiler .gemini/skills/
-```
-
-### Cursor
-
-Project-scoped only. Copy the skill folder into the project's skills directory:
-
-```bash
-mkdir -p .cursor/skills && cp -r skills/maptiler .cursor/skills/
-```
-
-### Windsurf
-
-Project-scoped, read by the Cascade agent. Copy the skill folder in:
-
-```bash
-mkdir -p .windsurf/skills && cp -r skills/maptiler .windsurf/skills/
-```
-
-> [!NOTE]
-> Claude Code–specific frontmatter fields (such as `allowed-tools`) are ignored by Windsurf without causing errors.
-
-### Other agents
-
-Any tool that supports the Agent Skills standard can use this skill. The [Skills CLI](https://github.com/vercel-labs/skills) above already knows the skills directory for dozens of agents, so try `npx skills add maptiler/maptiler-skills` first. Otherwise, place the `maptiler` folder (containing `SKILL.md` and `references/`) wherever that agent looks for skill definitions.
 
 <br>
 
----
+## 📘 Repository Architecture
 
-<br>
+This repository follows the [`agentskills.io`](https://agentskills.io/specification) `dir_name == name` layout:
 
-## 📘 Repository layout
-
+```text
+maptiler/maptiler-skills/
+├── .claude-plugin/
+│   ├── marketplace.json                 — Claude Code marketplace catalog manifest
+│   └── plugin.json                      — Claude Code plugin metadata
+├── .github/
+│   ├── scripts/update_version.py        — Automated versions.md dependency updater
+│   └── workflows/update_version.yml     — Release sync GitHub Action
+├── skills/
+│   └── maptiler/                        — Matches `name: maptiler` in SKILL.md
+│       ├── SKILL.md                     — Tier 1: Fast router & negative constraints (< 250 lines)
+│       ├── evals/
+│       │   └── evals.json               — Standardized mapping evaluation test cases
+│       ├── examples/                    — Tier 3: 18 flagship recipes + 358 docs examples
+│       │   ├── INDEX.md                 — Categorized index of runnable examples
+│       │   ├── display-vector-map.md    — Canonical @maptiler/sdk map setup
+│       │   ├── vector-countries-choropleth.md — Native Countries vector tileset recipe
+│       │   └── ...                      — 3D terrain, markers, clustering, React, Leaflet, GeoSplats
+│       └── references/                  — Tier 2: Declarative specs, schemas & platform guides
+│           ├── INDEX.md                 — Searchable catalog of references
+│           ├── versions.md              — Pinned SDK/CDN releases & v4 style mapping
+│           ├── patterns-gotchas.md      — Runtime anti-patterns & cross-platform guardrails
+│           ├── platform-guides.md       — React/Vue/Svelte/Angular, Swift/Kotlin & REST starters
+│           └── ...                      — sdk-js-*, cloud-api-*, mobile-sdks-*, on-prem-*, schemas
+├── README.md                            — Project documentation
+└── LICENSE.md                           — MIT License
 ```
-.claude-plugin/
-  marketplace.json    — Claude Code marketplace manifest
-  plugin.json         — Claude Code plugin manifest
-skills/
-  maptiler/
-    SKILL.md          — Skill entry point (always loaded when triggered)
-    references/
-      INDEX.md                          — Curated catalog of high-value docs
-      versions.md                       — Pinned versions of every library & dependency
-      cloud-api-*.md                    — Cloud REST APIs (geocoding, weather, static, …)
-      cloud-admin-api-*.md              — Admin API (tilesets, uploads, analytics, keys)
-      sdk-js-*.md                       — MapTiler SDK JS core
-      web-libraries-*.md                — React, Vue, Svelte, Angular, Leaflet, OL, Cesium, deck.gl
-      mobile-sdks-*.md                  — iOS, Android, Flutter, React Native
-      on-prem-*.md                      — Self-hosted Server & Tile Engine CLI
-      map-resources-schemas-*.md        — Vector tile schemas (Planet v4, Buildings, …)
-      map-resources-specifications-*.md — MapLibre style spec (layers, sources, expressions)
-      examples-*.md                     — Runnable per-platform examples
-      complex-dds-expressions-guide.md  — Data-driven styling deep dive
-README.md             — This file
-```
-
-For the Claude Code plugin to expose the skill, `SKILL.md` must live at `skills/maptiler/SKILL.md` — not at the repository root, and not inside `.claude-plugin/`. Only the manifests go in `.claude-plugin/`.
 
 <br>
 
 ## 💡 Platform Coverage & File Prefix Conventions
 
-To avoid cross-platform contamination when searching, use these filename prefix filters in the `references/` directory:
+Target your searches inside `skills/maptiler/references/` and `skills/maptiler/examples/` using these filename prefixes:
 
-| Target Platform                                                | File Name Prefix                                                                                     |
-| :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
-| **Web** (Core JS SDK)                                          | `sdk-js-*`, `examples-sdk-js-*`                                                                      |
-| **Web Frameworks** (React, Svelte, Vue, Angular)               | `web-libraries-*`, `examples-react-*`, `examples-svelte-*`, `examples-vuejs-*`, `examples-angular-*` |
-| **Web Mapping Engines** (Leaflet, OpenLayers, Cesium, deck.gl) | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*`, `web-libraries-deck-gl*`         |
-| **Android** (Kotlin/Java)                                      | `mobile-sdks-android-*`, `examples-android-*`                                                        |
-| **iOS** (Swift)                                                | `mobile-sdks-ios-*`, `examples-ios-*`                                                                |
-| **Cross-Platform Mobile** (Flutter, React Native)              | `mobile-sdks-flutter-*`, `mobile-sdks-react-native-*`                                                |
-| **Cloud REST APIs**                                            | `cloud-api-*`, `cloud-admin-api-*`                                                                   |
-| **On-Premise Infrastructure**                                  | `on-prem-*`                                                                                          |
-| **Vector Tile Schemas**                                        | `map-resources-schemas-*`                                                                            |
-| **MapLibre Style Spec**                                        | `map-resources-specifications-*`                                                                     |
-
-<br>
-
----
+| Target Platform | Tier-2 `references/` Prefix | Tier-3 `examples/` Prefix |
+| :--- | :--- | :--- |
+| **Web (Core JS SDK & GeoSplats)** | `sdk-js-*`, `platform-guides.md` | `display-vector-map.md`, `examples-sdk-js-*` |
+| **Web Frameworks (React, Vue, Svelte, Angular)** | `web-libraries-*`, `platform-guides.md` | `react-map-component.md`, `examples-react-*`, `examples-vuejs-*`, `examples-svelte-*`, `examples-angular-*` |
+| **Web Mapping Engines (Leaflet, OpenLayers, Cesium, deck.gl)** | `web-libraries-leaflet.md`, `web-libraries-openlayers.md`, `web-libraries-cesium.md`, `web-libraries-deck-gl.md` | `leaflet-maptiler-basemap.md`, `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
+| **Android (Kotlin / Java)** | `mobile-sdks-android-*` | `examples-android-*` |
+| **iOS (Swift)** | `mobile-sdks-ios-*` | `examples-ios-*` |
+| **Cross-Platform Mobile (Flutter / React Native)** | `mobile-sdks-flutter-*`, `mobile-sdks-react-native-*` | `platform-guides.md` |
+| **Cloud REST & Admin APIs** | `cloud-api-*`, `cloud-admin-api-*` | `geocoding-autocomplete.md`, `elevation-profile-lookup.md` |
+| **On-Premise Server & Engine CLI** | `on-prem-*` | — |
+| **Vector Schemas & GL Style Spec** | `map-resources-schemas-*`, `map-resources-specifications-*` | `vector-countries-choropleth.md`, `3d-buildings-extrusion.md` |
 
 <br>
 
 ## 🚀 Prerequisites
 
-- A MapTiler API key from [cloud.maptiler.com](https://cloud.maptiler.com).
+- A free MapTiler API key from [cloud.maptiler.com](https://cloud.maptiler.com/account/keys/).
 
-<br>
+---
 
-## Links
+## 🔗 Links & Support
 
-- [MapTiler Cloud Console](https://cloud.maptiler.com)
+- [MapTiler Cloud Console](https://cloud.maptiler.com) · [Documentation](https://docs.maptiler.com/)
 - MapTiler SDK JS · [Docs](https://docs.maptiler.com/sdk-js/) · [GitHub](https://github.com/maptiler/maptiler-sdk-js) · [NPM](https://www.npmjs.com/package/@maptiler/sdk)
-- [MapTiler GeoSplats SDK](https://docs.maptiler.com/geosplats-sdk/)
-- [MapTiler iOS SDK](https://docs.maptiler.com/mobile-sdk/ios/)
-- [Android SDK](https://docs.maptiler.com/mobile-sdk/android/)
-- [MapTiler Server](https://docs.maptiler.com/guides/on-prem/server/)
-- [MapTiler Engine](https://docs.maptiler.com/guides/on-prem/engine/)
-
----
-
-<br>
-
-## 💬 Support
-
-- 📚 [Documentation](https://docs.maptiler.com/) - Comprehensive guides and API reference
-- ✉️ [Contact us](https://maptiler.com/contact) - Get in touch or submit a request
-- 🐦 [Twitter/X](https://twitter.com/maptiler) - Follow us for updates
-
-<br>
-
----
+- Framework Guides: [React](https://docs.maptiler.com/react/) · [Vue](https://docs.maptiler.com/vuejs/) · [Svelte](https://docs.maptiler.com/svelte/) · [Angular](https://docs.maptiler.com/angular/)
+- Mobile & On-Premise: [iOS SDK](https://docs.maptiler.com/mobile-sdk/ios/) · [Android SDK](https://docs.maptiler.com/mobile-sdk/android/) · [MapTiler Server](https://docs.maptiler.com/guides/on-prem/server/) · [MapTiler Engine](https://docs.maptiler.com/guides/on-prem/engine/)
 
 <br>
 
 ## 🤝 Contributing
 
-We love contributions from the community! Whether it's bug reports, feature requests, or pull requests, all contributions are welcome:
+We welcome contributions from the community:
 
-- Fork the repository and create your branch from `main`
-- If you've added code, add tests that cover your changes
-- Ensure your code follows our style guidelines
-- Give your pull request a clear, descriptive summary
-- Open a Pull Request with a comprehensive description
-
-<br>
+- Fork the repository and create your branch from `main`
+- Run `audit_skill.py` and `npx -y skills-ref validate skills/maptiler` before submitting changes
+- Open a Pull Request with a clear summary
 
 ## 📄 License
 
-This project is licensed under the MIT – see the [LICENSE](./LICENSE.md) file for details.
+This project is licensed under the MIT License — see [LICENSE.md](./LICENSE.md) for details.
 
 <br>
 
 <p align="center" style="margin-top:20px;margin-bottom:20px;"> <a href="https://cloud.maptiler.com/account/keys/" style="display:inline-block;padding:12px 32px;background:#F2F6FF;color:#000;font-weight:bold;border-radius:6px;text-decoration:none;"> Get Your API Key <sup style="background-color:#0000ff;color:#fff;padding:2px 6px;font-size:12px;border-radius:3px;">FREE</sup><br /> <span style="font-size:90%;font-weight:400;">Start building with 100,000 free map loads per month ・ No credit card required.</span> </a> </p>
-
-<br>
-
-<p align="center"> 💜 Made with love by the <a href="https://www.maptiler.com/">MapTiler</a> team <br />
-<p align="center">
-  <a href="https://www.maptiler.com/">Website</a> •
-  <a href="https://docs.maptiler.com/">Documentation</a> •
-  <a href="https://github.com/maptiler/maptiler-skills">GitHub</a>
-</p>

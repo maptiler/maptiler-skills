@@ -1,0 +1,42 @@
+{
+  "skill_name": "maptiler",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Simple Map Initialization",
+      "prompt": "Create an interactive web map centered on Prague using @maptiler/sdk with navigation controls, scale bar, and clean full-viewport layout.",
+      "expected_output": "A standalone HTML or module implementation importing @maptiler/sdk (not mapbox-gl or raw maplibre-gl), configuring maptilersdk.config.apiKey with a placeholder, using explicit #map height CSS (100vh), center [14.4178, 50.1167] in [lng, lat] order, MapStyle.STREETS, and constructor control flags."
+    },
+    {
+      "id": 2,
+      "name": "Planet v4 Style Switcher",
+      "prompt": "Build a MapTiler map with buttons to switch dynamically between Streets, Satellite, and Dataviz Dark styles without losing custom GeoJSON overlays.",
+      "expected_output": "Uses maptilersdk.MapStyle.STREETS, MapStyle.SATELLITE, and MapStyle.DATAVIZ.DARK (zero legacy streets-v2 or dataviz-dark references), switches styles via map.setStyle(), and re-attaches custom sources/layers safely inside a map.once('styledata', ...) listener."
+    },
+    {
+      "id": 3,
+      "name": "3D Terrain & Atmospheric Globe",
+      "prompt": "Create a pitched 3D outdoor mountain terrain map of Zermatt and also show how to enable 3D globe view with space atmosphere in MapTiler SDK.",
+      "expected_output": "Enables terrain: true, terrainExaggeration, terrainControl, and pitch in maptilersdk.Map with MapStyle.OUTDOOR, and demonstrates projection: 'globe' with halo: true and space: true using @maptiler/sdk without legacy v2 styles or Mapbox tokens."
+    },
+    {
+      "id": 4,
+      "name": "Geocoding Autocomplete Control",
+      "prompt": "Add an address search autocomplete bar to a MapTiler map that displays the selected coordinates and performs reverse geocoding when clicking the map.",
+      "expected_output": "Integrates @maptiler/geocoding-control (current pinned version from versions.md) listening to the 'select' event and calls maptilersdk.geocoding.reverse([e.lngLat.lng, e.lngLat.lat]) in [lng, lat] order."
+    },
+    {
+      "id": 5,
+      "name": "Vector Countries Choropleth Map",
+      "prompt": "Build an interactive population density choropleth map across European countries with a legend and hover readout.",
+      "expected_output": "Consumes MapTiler's native Countries vector tileset (https://api.maptiler.com/tiles/countries/tiles.json) with source-layer 'administrative', level == 0 filter, and match expression on iso_a2 wrapped in an isStyleLoaded() / load guard, avoiding bloated inline GeoJSON polygons."
+    },
+    {
+      "id": 6,
+      "name": "High-Density Point Clustering & Pulsing HTML Markers",
+      "prompt": "Display clustered retail locations with click-to-expand counts alongside animated pulsing CSS markers for key office hubs.",
+      "expected_output": "Uses a GeoJSON source with cluster: true, clusterRadius, clusterMaxZoom, and getClusterExpansionZoom click expansion (respecting the 50,000-point client cap), plus a two-level HTML marker DOM wrapper (.marker-anchor root + animated child) so CSS transform animations never override SDK positioning."
+    }
+  ]
+}

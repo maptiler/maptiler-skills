@@ -1,12 +1,13 @@
 {
   "name": "maptiler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Expert coding skill for the full MapTiler platform — Cloud REST APIs, MapTiler SDK JS (built on MapLibre GL JS), MapTiler GeoSplats SDK, web framework integrations, native iOS / Android / Flutter / React Native SDKs, on-premise Server & Engine, and vector tile schemas (Planet v4, Buildings, Contours, Outdoor, Ocean, Landcover, Cadastre).",
   "author": {
     "name": "MapTiler",
     "url": "https://www.maptiler.com/"
   },
   "homepage": "https://docs.maptiler.com/",
+  "repository": "https://github.com/maptiler/maptiler-skills",
   "license": "MIT",
   "keywords": [
     "maptiler",

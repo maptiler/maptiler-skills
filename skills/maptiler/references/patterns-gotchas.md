@@ -1,0 +1,156 @@
+# MapTiler Production Patterns, Negative Constraints & Gotchas
+
+> Authoritative runtime anti-patterns, hallucination guardrails, and cross-platform bug fixes derived from empirical headless browser benchmarking (CU-2110 / CU-2175) and MapTiler platform engineering.
+
+---
+
+## 1. Critical Runtime Anti-Patterns (Web & Cross-Platform)
+
+### A. Never Import `mapbox-gl` or Raw `maplibre-gl` for MapTiler Web SDK Tasks
+- **The Trap:** Coding assistants default to `import mapboxgl from 'mapbox-gl'` or `import maplibregl from 'maplibre-gl'`, missing `config.apiKey`, session billing, `MapStyle.*` constants, `terrain: true`, `helpers.*`, and built-in REST modules (`geocoding`, `elevation`, `staticMaps`, `geolocation`).
+- **Enforced Pattern:** Always import `@maptiler/sdk` and its stylesheet:
+  ```js
+  import * as maptilersdk from '@maptiler/sdk';
+  import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+  maptilersdk.config.apiKey = import.meta.env.VITE_MAPTILER_API_KEY;
+  ```
+- **Browser ESM vs. UMD:** When using `<script type="module">` or an import map in HTML without a bundler, target `maptiler-sdk.mjs` — named ES imports from `.umd.min.js` fail with module syntax errors. See [versions.md](versions.md) for current CDN URLs.
+
+---
+
+### B. Two-Level HTML Marker DOM Wrapper (Prevent Transform Collision)
+- **The Bug:** MapTiler SDK / MapLibre positions custom DOM markers by writing inline `style.transform = translate3d(x, y, 0)` onto the marker's root element. Applying CSS `@keyframes` containing `transform: scale(...)`, `rotate(...)`, or `translate(...)` directly to that root element overrides the SDK transform and snaps all markers to `(0, 0)` in the top-left corner of the viewport.
+- **Negative Constraint:** NEVER put CSS `transform` animations or keyframes on the root element passed to `new maptilersdk.Marker({ element })`.
+- **Enforced Pattern (Nested DOM Wrapper):**
+  ```html
+  <style>
+    .marker-anchor { cursor: pointer; }
+    .pulse-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #0084FF; border: 2px solid #ffffff;
+      animation: pulse-ring 1.8s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 132, 255, 0.65); }
+      70% { transform: scale(1.15); box-shadow: 0 0 0 14px rgba(0, 132, 255, 0); }
+      100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(0, 132, 255, 0); }
+    }
+  </style>
+  ```
+  ```js
+  // Root element: pure SDK positioning anchor (NO CSS transform animations)
+  const rootEl = document.createElement('div');
+  rootEl.className = 'marker-anchor';
+
+  // Child element: visual presentation & keyframe animations
+  const dotEl = document.createElement('div');
+  dotEl.className = 'pulse-dot';
+  rootEl.appendChild(dotEl);
+
+  new maptilersdk.Marker({ element: rootEl })
+    .setLngLat([14.4178, 50.1167])
+    .setPopup(new maptilersdk.Popup({ offset: 18 }).setHTML('<strong>Prague</strong>'))
+    .addTo(map);
+  ```
+
+---
+
+### C. Explicit Map Container Dimensions (0px Canvas Collapse)
+- **The Bug:** Creating `new maptilersdk.Map({ container: 'map' })` inside a `<div>` with no explicit CSS height defaults the container to `0px`, producing a completely blank page even though tiles download normally.
+- **Negative Constraint:** NEVER initialize a web map without explicit container dimensions on `#map` (and parent containers when using percentage heights).
+- **Enforced Pattern:**
+  ```css
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+  #map { position: relative; width: 100%; height: 100vh; }
+  ```
+
+---
+
+### D. Style-Load & Re-Style Race Condition Guards
+- **The Bug:** Calling `map.addSource()` or `map.addLayer()` immediately after `new maptilersdk.Map()` or inside an early UI event throws `Error: Style is not done loading`. Calling `map.setStyle()` also wipes all runtime custom sources and layers.
+- **Negative Constraint:** NEVER mutate sources or layers synchronously after map instantiation without guarding on style readiness.
+- **Enforced Pattern:**
+  ```js
+  const ensureCustomLayers = () => {
+    if (!map.getSource('my-data')) {
+      map.addSource('my-data', { type: 'geojson', data: geojson });
+    }
+    if (!map.getLayer('my-layer')) {
+      map.addLayer({ id: 'my-layer', type: 'circle', source: 'my-data' }, 'waterway-label');
+    }
+  };
+
+  if (map.isStyleLoaded()) {
+    ensureCustomLayers();
+  } else {
+    map.once('load', ensureCustomLayers);
+  }
+
+  // Re-apply custom layers after runtime basemap switch:
+  function switchBasemap(nextStyle) {
+    map.once('styledata', ensureCustomLayers);
+    map.setStyle(nextStyle);
+  }
+  ```
+
+---
+
+### E. Native Vector Tilesets vs. Bloated Inline GeoJSON & Client-Side Scale Caps
+- **Administrative Boundaries & Choropleths:** NEVER generate hundreds of lines of hallucinated or coarse inline GeoJSON polygons for countries or states. Use MapTiler's native **Countries Vector Tileset** (`https://api.maptiler.com/tiles/countries/tiles.json`) with `source-layer: 'administrative'`, `filter: ['==', ['get', 'level'], 0]`, and join metrics on `iso_a2`.
+  - See [map-resources-schemas-countries.md](map-resources-schemas-countries.md) and [`examples/vector-countries-choropleth.md`](../examples/vector-countries-choropleth.md).
+- **3D Buildings Priority Rule:** Prefer the specialized `buildings` vector tileset (`https://api.maptiler.com/tiles/buildings/tiles.json`) over standard `maptiler_planet_v4` for 3D extrusion, `facade_color`, `roof_color`, `roof_shape`, entrances, or `setFeatureState` (unique feature IDs at z14+).
+  - **Field Mapping Warning:** Standard Planet v4 uses `render_height` / `render_min_height`; specialized `buildings` uses `height` / `height_min`. Mixing these causes silent flat extrusions.
+  - **Key Auto-Injection:** Inside MapTiler SDK JS, `tiles/buildings/tiles.json` auto-injects `config.apiKey` — do NOT append `?key=` manually. Outside the SDK (raw MapLibre, mobile `style.json`, curl), append `?key=YOUR_MAPTILER_API_KEY`.
+- **50,000-Point Client-Side Clustering Cap:** Cap client-side GeoJSON clustering (`cluster: true`) at **<= 50,000 points**. For larger datasets (or > 100 MB GeoJSON files), recommend uploading to MapTiler Cloud via the [Admin Tilesets API](cloud-admin-api-tilesets.md) to serve pre-tiled vector tilesets instead of freezing the browser thread.
+
+---
+
+### F. Complete Ban on Legacy v2 Styles
+- **Negative Constraint:** NEVER emit deprecated `v2` style slugs (`streets-v2`, `streets-v2-dark`, `basic-v2*`, `outdoor-v2*`, `satellite-v2`, `hybrid-v2`, `topo-v2`, `dataviz-dark`, `toner-v2`, `voyager-v2`) in web SDK code, mobile apps, fallback XYZ tiles (`/tiles/streets-v2/...`), or style switchers.
+- **Enforced Pattern:** In MapTiler SDK JS use `maptilersdk.MapStyle.*` enums (`MapStyle.STREETS`, `MapStyle.BASE`, `MapStyle.OUTDOOR`, `MapStyle.SATELLITE`, `MapStyle.HYBRID`, `MapStyle.DATAVIZ.DARK`, `MapStyle.TOPO`). For raw REST/MapLibre/Leaflet/OpenLayers URLs use Planet v4 slugs (`streets-v4`, `base-v4`, `outdoor-v4`, `satellite-v4`, `hybrid-v4`, `dataviz-v4-dark`, `topo-v4`). Complete mapping in [versions.md](versions.md).
+
+---
+
+### G. Leaflet 512px Raster Tile Over-Fetching & URL Anti-Pattern
+- **The Bug:** MapTiler Cloud raster tiles are 512x512 px natively (`@2x` = 1024px). Omitting `tileSize: 512` and `zoomOffset: -1` in Leaflet `L.tileLayer` causes Leaflet to assume 256px tiles, tiny labels, and 3x redundant tile requests. Adding `/512/` to the URL path causes HTTP 404s.
+- **Negative Constraint:** NEVER put `/512/` in a MapTiler Cloud raster tile path, and ALWAYS set `tileSize: 512, zoomOffset: -1` for raster XYZ layers in Leaflet:
+  ```js
+  L.tileLayer('https://api.maptiler.com/maps/streets-v4/{z}/{x}/{y}.png?key=YOUR_MAPTILER_API_KEY', {
+    tileSize: 512,
+    zoomOffset: -1,
+    minZoom: 1,
+    attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+  }).addTo(map);
+  ```
+
+---
+
+### H. OpenMapTiles (OMT) -> Planet v4 Schema Migration Trap
+- **The Bug:** Legacy OMT tutorials reference a bundled `transportation` layer and `place` layer. Planet v4 splits these into separate top-level layers.
+- **Migration Reference:**
+  | OMT (Legacy) | Planet v4 (Current) |
+  | :--- | :--- |
+  | `transportation` (`class: motorway/.../residential`) | `road` (`class: motorway/trunk/primary/secondary/tertiary/minor/service/...`; use `minor` or `service` instead of `residential`) |
+  | `transportation_name` | `road_label` |
+  | `railway` / `aviation` / `ferry` (formerly bundled) | Separate top-level layers: `railway`, `aviation`, `aviation_line`, `ferry`, `aerialway` |
+  | `place` | Split into `country_label`, `city_label`, `island_label`, `continent_label` |
+- Always surface renames explicitly and verify against [map-resources-schemas-planet-v4.md](map-resources-schemas-planet-v4.md).
+
+---
+
+## 2. SDK, Framework, Mobile & CLI Hallucination Guardrails
+
+| Component | Hallucination / Failure Mode | Enforced Fix |
+| :--- | :--- | :--- |
+| **`ColorRamp`** | Calling non-existent `ColorRamp.getExpression()` or `ColorRamp.getCSSGradientDirection()` | Iterate `ColorRamp.getRawColorStops()` and construct a standard MapLibre `['interpolate', ...]` expression. |
+| **Control Names** | Inventing `MinimapControl` or `GeocodingBar` and calling `addControl()` needlessly | Prefer constructor flags (`navigationControl`, `geolocateControl`, `scaleControl`, `terrainControl`, `fullscreenControl`, `projectionControl`, `minimap`). If instantiating directly, verify exact name in [sdk-js-controls.md](sdk-js-controls.md) (e.g. `MaptilerMinimapControl`). |
+| **`mapbox-gl-draw`** | Drawing toolbar buttons unclickable (`pointer-events: none` from MapLibre control container) or missing crosshair/grabbing cursors | Add CSS rules: `.mapboxgl-ctrl, .mapboxgl-ctrl-group, .mapbox-gl-draw_ctrl-draw-btn { pointer-events: auto !important; }` and `.maplibregl-canvas.mouse-add { cursor: crosshair; } .maplibregl-canvas.mouse-drag { cursor: grabbing; }`. |
+| **React / Vue / Svelte / Angular** | Putting `map` in `useState` / `ref()` (Proxy crash), putting reactive deps in mount `useEffect` (WebGL context rebuild), stale closures, forgetting cleanup (16-context limit) | Store `map` in `useRef` / `shallowRef` / plain variable; empty mount deps; update via `map.setStyle` / `map.flyTo` in separate hooks; mirror callback state in `stateRef.current`; ALWAYS call `map.remove()` on unmount and null the ref. |
+| **GeoJSON Feature-State** | `map.setFeatureState()` silently fails on hover/click | Pass `generateId: true` (or `promoteId: 'iso_a2'`) on the `geojson` source definition. |
+| **Canvas Export (`toDataURL`)** | Screenshot export returns a transparent/black PNG | Enable `canvasContextAttributes: { preserveDrawingBuffer: true }` in the `Map` constructor. |
+| **iOS SDK (`Swift`)** | Every tile returns HTTP 403 | `MTConfig.shared.setAPIKey(_:)` is `async`. Call `await MTConfig.shared.setAPIKey(...)` inside a `.task` modifier or `Task` *before* initializing tiles. |
+| **Mobile 3D Buildings** | Buildings render flat with default style | Standard basemaps omit detailed building heights; add the specialized `buildings` vector source (`https://api.maptiler.com/tiles/buildings/tiles.json?key=YOUR_MAPTILER_API_KEY`). |
+| **MapTiler Engine CLI** | Engine refuses to start when `-o output` exists | Target path for `-o output_dir` / `-o file.mbtiles` must **not** already exist; delete first or choose a new path (there is no `-f`/`--force` flag). |
+| **GeoSplats SDK** | Blank screen on unsupported browsers | GeoSplats requires **WebGPU**. Guard with `if (!('gpu' in navigator))` and render a clear fallback message. |
+| **API Keys & Templates** | Echoing user-pasted keys, putting `service.maptiler.com` tokens in client JS, or leaking unresolved `{{ ... }}` placeholders | Flag leaked user keys (rotate at Cloud Console), use `YOUR_MAPTILER_API_KEY`, suggest `origins: ["*.example.com"]`, read service tokens from `process.env`, and resolve every template via [versions.md](versions.md). |
