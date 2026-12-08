@@ -21,6 +21,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import re
 import socketserver
 import sys
@@ -371,29 +372,230 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
     return report
 
 
-def eval_local_llm(skill_dir: Path, evals_data: dict, llm_url: str, model: str) -> dict:
-    print(f"\n=== Optional Local LLM Evaluation ({model} @ {llm_url}) ===")
+def fetch_mcp_openai_tools(timeout: int = 20) -> tuple[list[dict], set[str]]:
+    rpc_call(
+        "initialize",
+        {
+            "protocolVersion": "2025-03-26",
+            "capabilities": {},
+            "clientInfo": {"name": "maptiler-skill-eval", "version": "1.0"},
+        },
+        req_id=1,
+        timeout=timeout,
+    )
+    res = rpc_call("tools/list", {}, req_id=2, timeout=timeout)
+    oa_tools = []
+    names = set()
+    for t in res.get("result", {}).get("tools", []):
+        name = t["name"]
+        names.add(name)
+        schema = dict(t.get("inputSchema") or {"type": "object", "properties": {}})
+        schema.pop("$schema", None)
+        schema.pop("additionalProperties", None)
+        if "type" not in schema:
+            schema["type"] = "object"
+        oa_tools.append({
+            "type": "function",
+            "function": {
+                "name": name,
+                "description": (t.get("description") or name)[:1024],
+                "parameters": schema,
+            },
+        })
+    return oa_tools, names
+
+
+def call_mcp_tool_capped(name: str, arguments: dict, cap: int = 4000, timeout: int = 20) -> str:
+    try:
+        res = rpc_call("tools/call", {"name": name, "arguments": arguments}, req_id=int(time.time() * 1000) % 100000, timeout=timeout)
+        if "error" in res:
+            return f"MCP Error: {json.dumps(res['error'])}"[:cap]
+        chunks = res.get("result", {}).get("content", [])
+        text = "\n".join(c.get("text", "") for c in chunks if isinstance(c, dict))
+        return (text or json.dumps(res))[:cap]
+    except Exception as exc:
+        return f"MCP Exception: {exc}"[:cap]
+
+
+def extract_generated_html(text: str) -> str | None:
+    cleaned = re.sub(r"<think>[\s\S]*?</think>", "", text or "", flags=re.IGNORECASE).strip()
+    if not cleaned:
+        return None
+    fenced = re.findall(r"```(?:html|htm)?\s*\n([\s\S]*?)```", cleaned, re.IGNORECASE)
+    candidates = [b.strip() for b in fenced if "<html" in b.lower() or "<!doctype html" in b.lower()]
+    if candidates:
+        return max(candidates, key=len)
+    m = re.search(r"(<!doctype html[\s\S]*?</html>|<html[\s\S]*?</html>)", cleaned, re.IGNORECASE)
+    return m.group(1).strip() if m else None
+
+
+def verify_generated_html_playwright(html: str, api_key: str) -> tuple[bool, str]:
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        return False, f"playwright_missing: {exc}"
+
+    rendered_html = html
+    if api_key:
+        for ph in ("YOUR_MAPTILER_API_KEY", "YOUR_API_KEY", "MAPTILER_API_KEY", "your_maptiler_api_key"):
+            rendered_html = rendered_html.replace(ph, api_key)
+
+    class SingleHtmlHandler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = rendered_html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format, *args):
+            pass
+
+    page_errors: list[str] = []
+    console_errors: list[str] = []
+    http_failures: list[str] = []
+    bad_vendor: list[str] = []
+
+    with socketserver.TCPServer(("127.0.0.1", 0), SingleHtmlHandler) as httpd:
+        port = httpd.server_address[1]
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(headless=True, args=["--enable-webgl", "--ignore-gpu-blocklist"])
+                page = browser.new_page(viewport={"width": 1280, "height": 800})
+                page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+                def on_console(msg):
+                    if msg.type == "error":
+                        txt = msg.text
+                        if not api_key and any(t in txt for t in ("403", "401", "Failed to load resource", "Failed to fetch", "AJAXError")):
+                            return
+                        console_errors.append(txt)
+
+                def on_response(resp):
+                    u = resp.url
+                    if "api.mapbox.com" in u:
+                        bad_vendor.append(u)
+                    if resp.status in (401, 403, 404) and "favicon.ico" not in u:
+                        if api_key or "api.maptiler.com" not in u:
+                            http_failures.append(f"{resp.status} {u}")
+
+                page.on("console", on_console)
+                page.on("response", on_response)
+                page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="domcontentloaded", timeout=15000)
+                page.wait_for_timeout(2500 if api_key else 1500)
+                dom = page.evaluate("""() => {
+                    const el = document.getElementById('map') || document.querySelector('.maplibregl-map');
+                    const r = el ? el.getBoundingClientRect() : { width: 0, height: 0 };
+                    return {
+                        width: r.width,
+                        height: r.height,
+                        canvasCount: document.querySelectorAll('canvas').length,
+                        leafletCount: document.querySelectorAll('.leaflet-pane').length
+                    };
+                }""")
+                page.close()
+                browser.close()
+        finally:
+            httpd.shutdown()
+
+    size_ok = dom["width"] >= 300 and dom["height"] >= 300 and (dom["canvasCount"] > 0 or dom["leafletCount"] > 0)
+    ok = size_ok and not page_errors and not console_errors and not bad_vendor and (not api_key or not http_failures)
+    detail = (
+        f"pw({dom['width']:.0f}x{dom['height']:.0f}, canvas={dom['canvasCount']}, "
+        f"jsErr={len(page_errors) + len(console_errors)}, httpErr={len(http_failures)}, mapbox={len(bad_vendor)})"
+    )
+    return ok, detail
+
+
+def eval_local_llm(
+    skill_dir: Path,
+    evals_data: dict,
+    llm_url: str,
+    model: str,
+    reasoning_effort: str = "",
+    enable_mcp_tools: bool = False,
+    maptiler_api_key: str = "",
+    timeout: int = 240,
+) -> dict:
+    print(f"\n=== Optional Local LLM Evaluation ({model} @ {llm_url}, mcp_tools={enable_mcp_tools}) ===")
     report = {"passed": 0, "failed": 0, "checks": []}
     skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
 
+    oa_tools = None
+    mcp_names: set[str] = set()
+    if enable_mcp_tools:
+        try:
+            oa_tools, mcp_names = fetch_mcp_openai_tools()
+        except Exception as exc:
+            print(f"  WARN  Could not fetch live MCP tools, proceeding without tool schema: {exc}")
+
     for case in evals_data.get("evals", []):
         t0 = time.time()
-        payload = json.dumps({
-            "model": model,
-            "messages": [
-                {"role": "system", "content": f"Follow this MapTiler Agent Skill strictly:\n\n{skill_md}"},
-                {"role": "user", "content": case["prompt"]},
-            ],
-            "temperature": 0.1,
-        }).encode("utf-8")
-        req = urllib.request.Request(llm_url, data=payload, headers={"Content-Type": "application/json"})
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    f"Follow this MapTiler Agent Skill strictly. If asked to build a web map, return a "
+                    f"self-contained single-file HTML5 document inside a ```html ... ``` code block using "
+                    f"'YOUR_MAPTILER_API_KEY'.\n\n{skill_md}"
+                ),
+            },
+            {"role": "user", "content": case["prompt"]},
+        ]
+        out = ""
+        mcp_calls = 0
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            out = data["choices"][0]["message"]["content"]
+            max_turns = 4 if oa_tools else 1
+            for turn in range(1, max_turns + 1):
+                body: dict = {"model": model, "messages": messages, "temperature": 0.1}
+                if reasoning_effort:
+                    body["reasoning_effort"] = reasoning_effort
+                if oa_tools:
+                    body["tools"] = oa_tools
+                req = urllib.request.Request(
+                    llm_url,
+                    data=json.dumps(body).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                msg = (data.get("choices") or [{}])[0].get("message") or {}
+                out = msg.get("content") or ""
+                tool_calls = msg.get("tool_calls") or []
+                if tool_calls and oa_tools:
+                    messages.append({"role": "assistant", "content": out, "tool_calls": tool_calls})
+                    for tc in tool_calls:
+                        fn = tc.get("function") or {}
+                        tname = fn.get("name", "")
+                        try:
+                            targs = json.loads(fn.get("arguments") or "{}")
+                        except json.JSONDecodeError:
+                            targs = {}
+                        t_res = call_mcp_tool_capped(tname, targs, cap=4000) if tname in mcp_names else f"Unknown tool: {tname}"
+                        mcp_calls += 1
+                        messages.append({"role": "tool", "tool_call_id": tc.get("id", f"call_{turn}"), "content": t_res})
+                    continue
+                break
+
+            if not out and oa_tools:
+                messages.append({"role": "user", "content": "Output the complete final answer / single-file HTML now with no tool calls."})
+                body = {"model": model, "messages": messages, "temperature": 0.1}
+                if reasoning_effort:
+                    body["reasoning_effort"] = reasoning_effort
+                req = urllib.request.Request(llm_url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    out = (json.loads(resp.read().decode("utf-8")).get("choices") or [{}])[0].get("message", {}).get("content", "")
+
             bad = [p for p in case.get("forbidden_patterns", []) if p in out]
-            ok = len(out) > 100 and not bad
-            detail = f"{len(out)} chars, forbidden={bad}"
+            html_doc = extract_generated_html(out)
+            pw_ok = True
+            pw_detail = "no_html"
+            if html_doc:
+                pw_ok, pw_detail = verify_generated_html_playwright(html_doc, maptiler_api_key)
+            ok = len(out) > 100 and not bad and pw_ok
+            detail = f"{len(out)} chars, mcp={mcp_calls}, forbidden={bad}, {pw_detail}"
         except Exception as exc:
             ok = False
             detail = str(exc)
@@ -415,6 +617,10 @@ def main():
     parser.add_argument("--mode", choices=["all", "mcp", "fallback", "playwright"], default="all")
     parser.add_argument("--llm-url", default="", help="Optional OpenAI-compatible local LLM endpoint (Ollama/LM Studio)")
     parser.add_argument("--model", default="qwen2.5-coder:7b", help="Model ID when --llm-url is supplied")
+    parser.add_argument("--reasoning-effort", default="", help="Optional reasoning_effort (e.g., none, low) for local reasoning models")
+    parser.add_argument("--enable-mcp-tools", action="store_true", help="Expose live 7 maptiler-docs MCP tools during --llm-url evaluation")
+    parser.add_argument("--maptiler-api-key", default=os.environ.get("MAPTILER_API_KEY", ""), help="Optional MapTiler API key injected in memory for HTTP 401/403/404 checks")
+    parser.add_argument("--timeout", type=int, default=240, help="HTTP timeout in seconds per local LLM call")
     parser.add_argument("--report", default="", help="Optional path to save JSON evaluation report")
     args = parser.parse_args()
 
@@ -430,7 +636,16 @@ def main():
     if args.mode in ("all", "playwright"):
         summary["layers"]["playwright"] = eval_playwright_layer(skill_dir)
     if args.llm_url:
-        summary["layers"]["llm"] = eval_local_llm(skill_dir, evals_data, args.llm_url, args.model)
+        summary["layers"]["llm"] = eval_local_llm(
+            skill_dir,
+            evals_data,
+            args.llm_url,
+            args.model,
+            reasoning_effort=args.reasoning_effort,
+            enable_mcp_tools=args.enable_mcp_tools,
+            maptiler_api_key=args.maptiler_api_key,
+            timeout=args.timeout,
+        )
 
     total_passed = sum(v["passed"] for v in summary["layers"].values())
     total_failed = sum(v["failed"] for v in summary["layers"].values())
