@@ -141,6 +141,62 @@
       "fallback_files": ["SKILL.md", "references/patterns-gotchas.md", "references/guides-developer-api-eu-based-api-endpoint.md"],
       "required_patterns": ["useEuEndpoints", "api.maptiler.eu", "paid plans", "Service API"],
       "forbidden_patterns": ["mapbox-gl"]
+    },
+    {
+      "id": 11,
+      "name": "Static Map Images",
+      "prompt": "Generate a static PNG map image of Prague with a marker and a route line for an email newsletter.",
+      "expected_output": "Uses maptilersdk.staticMaps.automatic/centered with markers (plural) and path, v4 style, HiDPI; notes 15 requests per image; no v2 styles.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/cloud/api/static-maps/" },
+        "must_contain": ["static"]
+      },
+      "fallback_files": ["examples/static-map-image.md", "references/cloud-api-static-maps.md", "references/patterns-gotchas.md"],
+      "required_patterns": ["staticMaps.automatic", "markers:", "path:", "15 requests"],
+      "forbidden_patterns": ["mapbox-gl", "streets-v2"]
+    },
+    {
+      "id": 12,
+      "name": "IP Geolocation & Map Language",
+      "prompt": "Center the map on the visitor's approximate location without asking for permission and show labels in the visitor's language with a language switcher.",
+      "expected_output": "Uses geolocate: GeolocationType.POINT or geolocation.info(), language: Language.AUTO and map.setLanguage(); STYLE_LOCK only in constructor; IP is approximate.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/sdk-js/api/languages/" },
+        "must_contain": ["Language"]
+      },
+      "fallback_files": ["examples/ip-geolocation-language.md", "references/sdk-js-languages.md", "references/patterns-gotchas.md"],
+      "required_patterns": ["geolocation.info", "GeolocationType.POINT", "Language.AUTO", "setLanguage", "STYLE_LOCK"],
+      "forbidden_patterns": ["mapbox-gl"]
+    },
+    {
+      "id": 13,
+      "name": "Coordinate System Transform",
+      "prompt": "Convert clicked map coordinates from WGS84 to the Czech national grid (EPSG:5514) and display them.",
+      "expected_output": "Calls maptilersdk.coordinates.transform([lng, lat], { sourceCrs: 4326, targetCrs: 5514 }) and reads results[0].x/y; max 50 points per call.",
+      "mcp_check": {
+        "tool": "get_api_spec",
+        "arguments": { "service":  "cloud-api", "endpoint":  "coordinates" },
+        "must_contain": ["transform"]
+      },
+      "fallback_files": ["examples/coordinates-transform.md", "references/cloud-api-coordinates.md", "references/client-js.md"],
+      "required_patterns": ["coordinates.transform", "targetCrs", "sourceCrs", "s_srs"],
+      "forbidden_patterns": ["mapbox-gl"]
+    },
+    {
+      "id": 14,
+      "name": "Non-Georeferenced Image Viewer",
+      "prompt": "Display a zoomable floor plan image uploaded to MapTiler Cloud without a map background.",
+      "expected_output": "Uses new maptilersdk.ImageViewer({ container, imageUUID }) with imageviewerready handling; does not fake coordinates on a Map.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/cloud/api/images/" },
+        "must_contain": ["ImageViewer"]
+      },
+      "fallback_files": ["examples/image-viewer.md", "references/cloud-api-images.md", "references/sdk-js-image-viewer.md"],
+      "required_patterns": ["ImageViewer", "imageUUID", "imageviewerready"],
+      "forbidden_patterns": ["mapbox-gl"]
     }
   ]
 }

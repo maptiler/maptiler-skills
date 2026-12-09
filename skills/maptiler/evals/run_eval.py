@@ -348,7 +348,12 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
                             const leafletCount = document.querySelectorAll('.leaflet-pane').length;
                             const webGpuErr = document.getElementById('webGpuError');
                             const webGpuBannerVisible = webGpuErr ? !webGpuErr.classList.contains('hidden') : false;
+                            const staticImgCount = [...document.querySelectorAll('img')].filter((i) => /api\.maptiler\.(com|eu)\/maps\/[^/]+\/static\//.test(i.src)).length;
+                            const statusEl = document.getElementById('status');
+                            const statusText = statusEl ? statusEl.textContent : '';
                             return {
+                                staticImgCount,
+                                statusText,
                                 width: rect.width,
                                 height: rect.height,
                                 canvasCount,
@@ -361,6 +366,12 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
 
                         if md_name == "geosplats-3d-scene.md":
                             render_ok = dom["canvasCount"] > 0 or dom["webGpuBannerVisible"]
+                        elif md_name == "static-map-image.md":
+                            # Static Maps API output is <img> URLs, not a WebGL canvas
+                            render_ok = dom["staticImgCount"] >= 3
+                        elif md_name == "image-viewer.md":
+                            # Placeholder imageUUID cannot load: accept a canvas or a handled, visible status
+                            render_ok = dom["canvasCount"] > 0 or ("fail" in dom["statusText"].lower() or "error" in dom["statusText"].lower())
                         else:
                             render_ok = dom["canvasCount"] > 0 or dom["leafletCount"] > 0
 
@@ -369,7 +380,7 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
 
                         detail = (
                             f"{dom['width']:.0f}x{dom['height']:.0f}, canvas={dom['canvasCount']}, "
-                            f"leaflet={dom['leafletCount']}, pageErr={len(page_errors)}, "
+                            f"leaflet={dom['leafletCount']}, img={dom['staticImgCount']}, pageErr={len(page_errors)}, "
                             f"consoleErr={len(console_errors)}, cdn404={unexpected_404s}"
                         )
                         report["checks"].append({"name": md_name, "ok": ok, "detail": detail, "latency_ms": round(elapsed, 1)})

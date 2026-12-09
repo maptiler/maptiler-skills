@@ -1,16 +1,17 @@
 ---
 name: maptiler
 description: >-
-  Expert skill for the MapTiler platform — SDK JS, GeoSplats, Cloud REST/Admin APIs,
-  mobile SDKs, MapTiler Server/Engine, and vector schemas. USE WHEN adding web or mobile
-  maps, showing locations, routing and turn-by-turn directions, geocoding, reverse geocoding, elevation, IP
-  geolocation, weather, CRS/EPSG transforms, EU data residency (`api.maptiler.eu`), static maps, vector tilesets (Planet v4,
-  Buildings, Contours, Outdoor, Ocean, Landcover, Cadastre, Countries), data-driven
-  expressions, 3D terrain, globe view, 3D buildings, satellite imagery, markers, popups,
-  heatmaps, or clustering; integrating React, Vue, Svelte, Angular, Next.js, Leaflet,
-  OpenLayers, Cesium, or deck.gl; building iOS (Swift), Android (Kotlin), Flutter, or
-  React Native maps; or self-hosting MapTiler Server/Engine. Also USE WHEN mentioning
-  MapLibre GL JS.
+  Expert skill for the whole MapTiler platform — SDK JS v5, GeoSplats, Cloud REST and
+  Service APIs, Client/Upload JS, mobile SDKs, Server/Engine, schemas, and Map Designer.
+  USE WHEN building web or mobile maps; markers, popups, clustering, heatmaps; routing
+  and directions; geocoding; IP geolocation; map language; elevation; weather; CRS/EPSG
+  transforms; static map images; ImageViewer floor plans; uploading data or tilesets;
+  3D terrain, globe, buildings, satellite; styles, icons, attribution; tile schemas
+  (Planet v4, Buildings, Countries, Contours, Outdoor, Ocean, Landcover, Cadastre);
+  API keys, service tokens, sessions billing, EU data residency (api.maptiler.eu);
+  React, Vue, Svelte, Angular, Next.js, Leaflet, OpenLayers, MapLibre GL JS, Cesium,
+  deck.gl, Unity, Unreal, QGIS, Tableau; iOS, Android, Flutter, React Native; or
+  self-hosting MapTiler Server/Engine.
 license: MIT
 metadata:
   author: maptiler
@@ -107,35 +108,45 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 
 ## 4. Platform & Topic Router (`references/` & `examples/`)
 
-| Platform / Topic | Tier-2 Reference Entry | Tier-3 Examples / Search Prefix |
+Every docs.maptiler.com page has a 1:1 offline copy; the full catalog is in [references/INDEX.md](references/INDEX.md) and [examples/INDEX.md](examples/INDEX.md).
+
+| Docs Area | Tier-2 Reference Entry | Tier-3 Examples / Search Prefix |
 | :--- | :--- | :--- |
-| **Pinned Versions & v4 Styles** | [references/versions.md](references/versions.md) | Replace all unresolved `site.*` template variables |
-| **Anti-Patterns & Gotchas** | [references/patterns-gotchas.md](references/patterns-gotchas.md) | `ColorRamp`, `mapbox-gl-draw`, Engine `-o`, GeoSplats WebGPU |
-| **Core JS SDK & Helpers** | [references/sdk-js-map.md](references/sdk-js-map.md), [sdk-js-helpers.md](references/sdk-js-helpers.md) | `examples-sdk-js-*` |
-| **SDK v5 Markers & v4→v5 Migration** | [sdk-js-markers-popups.md](references/sdk-js-markers-popups.md), [v4-to-v5 guide](references/sdk-js-v4-to-v5-migration-guide.md) | `examples-sdk-js-marker-*` |
-| **Web Frameworks** | [references/platform-guides.md](references/platform-guides.md), [web-libraries-react.md](references/web-libraries-react.md) | `examples-react-*`, `examples-vuejs-*`, `examples-svelte-*`, `examples-angular-*` |
-| **Leaflet / OpenLayers / Cesium / deck.gl** | [web-libraries-leaflet.md](references/web-libraries-leaflet.md), [web-libraries-openlayers.md](references/web-libraries-openlayers.md) | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
-| **Mobile SDKs (iOS / Android / Flutter / RN)** | [mobile-sdks-ios.md](references/mobile-sdks-ios.md), [mobile-sdks-android.md](references/mobile-sdks-android.md), [flutter](references/mobile-sdks-flutter.md), [RN](references/mobile-sdks-react-native.md) | `examples-ios-*`, `examples-android-*` |
-| **Vector Schemas & Style Spec** | [planet-v4](references/map-resources-schemas-planet-v4.md), [migration](references/omt-planet-v4-migration.md), [countries](references/map-resources-schemas-countries.md), [buildings](references/map-resources-schemas-buildings.md) | `map-resources-schemas-*`, `map-resources-specifications-*`, [DDS](references/complex-dds-expressions-guide.md) |
-| **Cloud REST, Admin & Server APIs** | [cloud-api](references/cloud-api-index.md), [routing](references/cloud-api-routing.md) (SDK: `maptilersdk.routing.directionsPost`), [openapi-server](references/openapi-server-api.md), [auth](references/cloud-api-authentication.md) | `cloud-api-*`, `cloud-admin-api-*`, `openapi-*` |
-| **EU Data Residency (`api.maptiler.eu`)** | [EU endpoint guide](references/guides-developer-api-eu-based-api-endpoint.md) | SDK / Client JS: `config.useEuEndpoints = true`; raw URLs (Leaflet, OpenLayers, mobile, REST): swap `api.maptiler.com` → `api.maptiler.eu` |
-| **On-Premise Server & Engine** | [server](references/on-prem-server-getting-started.md), [engine](references/on-prem-engine-getting-started-cli.md) | `on-prem-*` |
+| **Pinned Versions, v4 Styles & Gotchas** | [versions](references/versions.md), [styles](references/styles-catalog.md), [gotchas](references/patterns-gotchas.md), [deprecated](references/updates-deprecated.md) | Replace every `site.*` template variable |
+| **SDK JS Core (v5)** | [map](references/sdk-js-map.md), [controls](references/sdk-js-controls.md), [helpers](references/sdk-js-helpers.md), [config](references/sdk-js-config.md), [API client](references/sdk-js-api-client.md); layers, sources, color ramp, animation: `sdk-js-*` | `examples-sdk-js-*` |
+| **Markers, Popups & v4→v5 Migration** | [markers](references/sdk-js-markers-popups.md), [v4→v5](references/sdk-js-v4-to-v5-migration-guide.md) | `examples-sdk-js-marker-*` |
+| **Map Language & Worldview** | [languages](references/sdk-js-languages.md), [worldview](references/guides-map-design-worldview.md) (language, units, borders) | `examples-sdk-js-language-*`, `examples-sdk-js-ip-*` |
+| **SDK Modules** | [3D objects](references/sdk-js-module-3d.md), [AR](references/sdk-js-module-ar.md), [elevation profile](references/sdk-js-module-elevation-profile.md), [geocoding control](references/sdk-js-module-geocoding.md), [marker layout](references/sdk-js-module-marker-layout.md), [weather](references/sdk-js-module-weather.md) | `sdk-js-module-*`, `sdk-js-modules-*-examples-index.md` |
+| **GeoSplats (WebGPU 3D scenes)** | [SDK](references/geosplats-sdk.md), [guides](references/guides-geosplats.md) | [examples](references/geosplats-sdk-examples-index.md), `guides-geosplats-*` |
+| **Web Frameworks & Bundlers** | [platform-guides](references/platform-guides.md), [React](references/web-libraries-react.md), [Vite](references/vite.md), [PWA](examples/examples-sdk-js-mobile-pwa.md); Vue/Svelte/Angular: `web-libraries-*` | `examples-react-*`, `examples-vuejs-*`, `examples-svelte-*`, `examples-angular-*` |
+| **3rd-Party Engines** | [Leaflet](references/web-libraries-leaflet.md), [OpenLayers](references/web-libraries-openlayers.md), [MapLibre](references/maplibre.md), [Unity](references/unity.md), [Unreal](references/unreal.md); deck.gl/Cesium: `web-libraries-*` | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
+| **Mobile SDKs** | [iOS](references/mobile-sdks-ios.md), [Android](references/mobile-sdks-android.md), [Flutter](references/mobile-sdks-flutter.md), [React Native](references/mobile-sdks-react-native.md) | `examples-ios-*`, `examples-android-*`, `mobile-sdks-*` |
+| **Cloud REST APIs** | [index](references/cloud-api-index.md); maps, static-maps, tiles, data, images, geocoding, routing, geolocation, coordinates, elevation, weather, other: `cloud-api-<name>.md` | `cloud-api-*`, `openapi-cloud-api.md` |
+| **Location Services Guides** | [overview](references/guides-developer-location-services.md) (geocoding search & batch, IP geolocation, elevation, coordinates) | `guides-developer-location-services-*` |
+| **API Clients (Client JS, Upload JS)** | [client-js](references/client-js.md), [upload-js](references/upload-js.md) | SDK re-exports Client JS: `maptilersdk.geocoding / routing / geolocation / coordinates / data / staticMaps / elevation` |
+| **Service APIs, Credentials & Billing** | [service API](references/cloud-admin-api-index.md) (ingest, tilesets, georeference, keys, analytics), [credentials](references/guides-developer-credentials.md), [sessions vs requests](references/guides-account-sessions-vs-requests.md), [GraphQL](references/guides-developer-api-graphql-api.md) | `cloud-admin-api-*`, `guides-developer-credentials-*`, `guides-account-*` |
+| **EU Data Residency (`api.maptiler.eu`)** | [EU endpoint guide](references/guides-developer-api-eu-based-api-endpoint.md) | SDK / Client JS: `config.useEuEndpoints = true`; raw URLs: swap `api.maptiler.com` → `api.maptiler.eu` |
+| **Use a Map without Code** | [using a map](references/guides-using-map.md) (link, iframe, ATAK), [desktop GIS](references/guides-maps-apis-maps-platform-how-to-load-maps-to-desktop-gis.md), [Tableau](references/guides-maps-apis-maps-platform-how-to-add-maps-to-tableau.md) | `guides-using-map-*`, `guides-maps-apis-*` |
+| **Map Design (Map Designer)** | [overview](references/guides-map-design.md), [editor](references/guides-map-design-editor.md), [icons](references/guides-map-design-icons.md), [attribution](references/guides-map-design-attribution-add-attribution.md); terrain, highlighting, tutorials: `guides-map-design-*` | `guides-map-design-*` |
+| **Add Your Data** | [overview](references/guides-adding-data.md), [formats & limits](references/guides-adding-data-upload-formats-and-limits.md), [georeferencer](references/guides-georeferencer.md), [data editor](references/guides-vector-data-editor.md) | `guides-adding-data-*`, `guides-vector-data-editor-*`, `guides-georeferencer-*` |
+| **Schemas, Data & Style Spec** | [datasets](references/guides-how-maps-work-maptiler-datasets.md), [planet-v4](references/map-resources-schemas-planet-v4.md), [OMT migration](references/omt-planet-v4-migration.md), [style spec](references/map-resources-specifications-overview.md), [DDS](references/complex-dds-expressions-guide.md), [tilestats](references/guides-map-reference-tilestats.md) | `map-resources-schemas-*`, `map-resources-specifications-*` |
+| **How Maps Work** | [overview](references/guides-how-maps-work.md), [map transformations](references/guides-georeferencer-map-transformations.md) | `map-resources-how-maps-work-*` |
+| **MapTiler Server (on-prem)** | [overview](references/guides-on-prem-server.md) (install: Docker, K8s, RPi), [getting started](references/on-prem-server-getting-started.md), [API](references/openapi-server-api.md) | `on-prem-server-*`, `guides-on-prem-*`, `openapi-server-*` |
+| **MapTiler Engine** | [overview](references/guides-on-prem-engine.md), [CLI](references/on-prem-engine-getting-started-cli.md) | `on-prem-engine-*`, `guides-map-tiling-*` |
+| **AI-Assisted Development** | [MCP server](references/guides-developer-ai-mcp.md), [core rules](references/mcp-core-rules.md), [gotchas](references/mcp-gotchas.md) | `maptiler-docs` MCP tools first (§ 1) |
 
 ---
 
-## 5. Highlighted Runnable Recipes (`examples/`)
+## 5. Task → Runnable Recipe (`examples/`)
 
-Browse **[examples/INDEX.md](examples/INDEX.md)** for all 19 flagship recipes and 357 platform docs examples:
-- [examples/display-vector-map.md](examples/display-vector-map.md) — Minimal `@maptiler/sdk` setup with Planet v4 Streets and constructor controls.
-- [examples/switch-map-styles.md](examples/switch-map-styles.md) — Runtime Planet v4 style switcher preserving overlays across `styledata`.
-- [examples/3d-terrain-elevation.md](examples/3d-terrain-elevation.md) — Single-flag 3D DEM terrain and pitch controls (`MapStyle.OUTDOOR`).
-- [examples/globe-projection.md](examples/globe-projection.md) — 3D globe view with atmospheric `halo`, `space`, and `projectionControl`.
-- [examples/3d-buildings-extrusion.md](examples/3d-buildings-extrusion.md) — Specialized `buildings` vector tileset extrusion (`height`, `facade_color`).
-- [examples/custom-html-markers.md](examples/custom-html-markers.md) — Two-level animated pulsing HTML markers and interactive popups.
-- [examples/marker-clustering.md](examples/marker-clustering.md) — High-density point clustering with count badges and click-to-zoom.
-- [examples/vector-countries-choropleth.md](examples/vector-countries-choropleth.md) — Thematic choropleth via native MapTiler Countries vector tileset (`iso_a2`).
-- [examples/routing-directions.md](examples/routing-directions.md) — Turn-by-turn directions with `maptilersdk.routing.directionsPost()`, route line, and instructions.
-- [examples/geocoding-autocomplete.md](examples/geocoding-autocomplete.md) — Address autocomplete control (`@maptiler/geocoding-control`) + reverse click lookup.
-- [examples/react-map-component.md](examples/react-map-component.md) — Strict-Mode React / Next.js lifecycle, `useRef` guards, and WebGL teardown.
-- [examples/leaflet-maptiler-basemap.md](examples/leaflet-maptiler-basemap.md) — Leaflet vector plugin + 512px raster fallback (`tileSize: 512, zoomOffset: -1`).
-- [examples/geosplats-3d-scene.md](examples/geosplats-3d-scene.md) — WebGPU 3D Gaussian Splatting (`@maptiler/geosplats`) with `navigator.gpu` guard.
+All 23 curated recipes are standalone, render-tested on SDK `v5.0.0`, and listed in [examples/INDEX.md](examples/INDEX.md) with 357 docs examples.
+
+| Task | Recipe |
+| :--- | :--- |
+| Basic map, style switching, camera | [display-vector-map](examples/display-vector-map.md) · [switch-map-styles](examples/switch-map-styles.md) · [fly-to-camera](examples/fly-to-camera.md) |
+| 3D terrain, globe, buildings, GeoSplats | [3d-terrain-elevation](examples/3d-terrain-elevation.md) · [globe-projection](examples/globe-projection.md) · [3d-buildings-extrusion](examples/3d-buildings-extrusion.md) · [geosplats-3d-scene](examples/geosplats-3d-scene.md) |
+| Markers, clustering, choropleth, hover, drawing | [custom-html-markers](examples/custom-html-markers.md) · [marker-clustering](examples/marker-clustering.md) · [vector-countries-choropleth](examples/vector-countries-choropleth.md) · [hover-feature-state](examples/hover-feature-state.md) · [draw-polygon-geojson](examples/draw-polygon-geojson.md) · [vector-layer-helpers](examples/vector-layer-helpers.md) |
+| Routing, geocoding, IP geolocation & language | [routing-directions](examples/routing-directions.md) · [geocoding-autocomplete](examples/geocoding-autocomplete.md) · [ip-geolocation-language](examples/ip-geolocation-language.md) |
+| Elevation, weather, CRS transforms | [elevation-profile-lookup](examples/elevation-profile-lookup.md) · [weather-wind-radar](examples/weather-wind-radar.md) · [coordinates-transform](examples/coordinates-transform.md) |
+| Static images & non-georeferenced images | [static-map-image](examples/static-map-image.md) · [image-viewer](examples/image-viewer.md) |
+| Frameworks & other engines | [react-map-component](examples/react-map-component.md) · [leaflet-maptiler-basemap](examples/leaflet-maptiler-basemap.md) |
