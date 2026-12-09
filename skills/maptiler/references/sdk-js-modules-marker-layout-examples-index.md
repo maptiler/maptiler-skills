@@ -8,16 +8,6 @@ description: "Learn to manage non-colliding markers with advanced layout techniq
 
 # MapTiler Marker Layout Examples
 
- [![Create custom marker overlays using the Marker Layout](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Non filtered Marker Layout
-
-Examples Sdk-js
-
-Create custom non-colliding marker overlays on your map using the Marker Layout on top of MapTiler SDK. .](https://docs.maptiler.com/sdk-js/examples/marker-layout-many/)
-
  [![Weather custom popup](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
@@ -27,6 +17,16 @@ Create custom non-colliding marker overlays on your map using the Marker Layout 
 Examples Sdk-js Weather
 
 Create highly customizable popups for weather maps using MarkerLayout.](https://docs.maptiler.com/sdk-js/examples/weather-custom-popup/)
+
+ [![Create custom marker overlays using the Marker Layout](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Non filtered Marker Layout
+
+Examples Sdk-js
+
+Create custom non-colliding marker overlays on your map using the Marker Layout on top of MapTiler SDK. .](https://docs.maptiler.com/sdk-js/examples/marker-layout-many/)
 
  [![How to create non-colliding marker overlays](https://docs.maptiler.com/assets/img/example-card.webp)
 

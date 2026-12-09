@@ -8,6 +8,16 @@ description: "Collection of Angular examples showcasing MapTiler mapping feature
 
 # Angular Examples
 
+ [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Learn the basics - Angular
+
+Tutorials Sdk-js
+
+Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
+
  [![Get Started with Angular and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
@@ -27,15 +37,5 @@ Display MapTiler maps in Angular using MapLibre GL JS.](https://docs.maptiler.co
 Tutorials Maplibre-gl-js
 
 Create Angular components to render maps with MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/how-to-use-maplibre-gl-js/)
-
- [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Learn the basics - Angular
-
-Tutorials Sdk-js
-
-Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
 
 Reset filter Founds X results.

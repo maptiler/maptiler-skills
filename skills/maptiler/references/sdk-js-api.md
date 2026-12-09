@@ -23,11 +23,11 @@ These are the main objects and classes.
 -   [Controls](https://docs.maptiler.com/sdk-js/api/controls/)
 -   [Coordinates](https://docs.maptiler.com/sdk-js/api/geography/)
 -   [Languages](https://docs.maptiler.com/sdk-js/api/languages/)
--   [Config](https://docs.maptiler.com/sdk-js/api/config/)
 -   [Color ramp (ColorRampCollection)](https://docs.maptiler.com/sdk-js/api/color-ramp/)
+-   [Config](https://docs.maptiler.com/sdk-js/api/config/)
 -   [ImageViewer](https://docs.maptiler.com/sdk-js/api/image-viewer/)
--   [API client](https://docs.maptiler.com/sdk-js/api/api-client/)
 -   [MaptilerAnimation](https://docs.maptiler.com/sdk-js/api/maptiler-animation/)
+-   [API client](https://docs.maptiler.com/sdk-js/api/api-client/)
 
 To learn about all classes or objects as well as their **properties, parameters, methods**, and associated **events** of the SDK, go to the [**full API reference**](https://docs.maptiler.com/sdk-js/api-reference/),
 
