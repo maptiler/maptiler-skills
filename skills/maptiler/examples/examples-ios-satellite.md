@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\satellite\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/satellite/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

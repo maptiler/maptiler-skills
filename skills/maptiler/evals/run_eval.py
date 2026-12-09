@@ -230,6 +230,24 @@ def eval_fallback_layer(skill_dir: Path, evals_data: dict) -> dict:
         ok = not hits and has_container_height and "{{site." not in txt
         record(f"fallback.recipe_{p.name}", ok, f"forbidden={hits}, container_height={has_container_height}")
 
+    # Catalog coverage: every offline file must be reachable from SKILL.md or a folder INDEX.md
+    reachable = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    for sub in ("references", "examples"):
+        reachable += (skill_dir / sub / "INDEX.md").read_text(encoding="utf-8")
+    orphans = [f"{p.parent.name}/{p.name}" for sub in ("references", "examples")
+               for p in sorted((skill_dir / sub).glob("*.md"))
+               if p.name != "INDEX.md" and f"({p.name})" not in reachable and f"/{p.name})" not in reachable]
+    record("fallback.catalog_coverage", not orphans, f"orphans={len(orphans)} {orphans[:5]}")
+
+    # Source headers must be valid docs URLs (no Windows backslashes)
+    bad_src = []
+    for p in sorted((skill_dir / "references").glob("*.md")) + sorted((skill_dir / "examples").glob("*.md")):
+        head = p.read_text(encoding="utf-8", errors="ignore")[:300]
+        m = re.search(r"^# Source: (\S+)", head, re.M)
+        if m and ("\\" in m.group(1) or not m.group(1).startswith("https://docs.maptiler.com/")):
+            bad_src.append(p.name)
+    record("fallback.source_headers", not bad_src, f"bad={len(bad_src)} {bad_src[:5]}")
+
     return report
 
 

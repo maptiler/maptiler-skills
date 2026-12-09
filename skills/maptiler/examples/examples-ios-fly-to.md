@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\fly-to\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/fly-to/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

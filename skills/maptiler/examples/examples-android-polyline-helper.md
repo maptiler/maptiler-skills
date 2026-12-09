@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\polyline-helper\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/polyline-helper/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

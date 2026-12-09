@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\switch-from-mapbox\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/switch-from-mapbox/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

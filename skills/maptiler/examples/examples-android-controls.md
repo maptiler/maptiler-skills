@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\controls\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/controls/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

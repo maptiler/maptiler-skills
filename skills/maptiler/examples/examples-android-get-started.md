@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\get-started\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/get-started/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

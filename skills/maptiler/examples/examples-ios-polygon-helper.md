@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\polygon-helper\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/polygon-helper/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

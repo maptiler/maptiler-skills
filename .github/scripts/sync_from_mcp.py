@@ -174,7 +174,7 @@ def is_valid_page_markdown(text: str) -> bool:
 
 
 def normalize_doc_path(url_or_path: str) -> str:
-    p = url_or_path.strip()
+    p = url_or_path.strip().replace("\\", "/")
     p = re.sub(r"^https?://docs\.maptiler\.com", "", p)
     p = p.split("#", 1)[0].split("?", 1)[0]
     if p.endswith(".md"):
@@ -192,7 +192,8 @@ def extract_docs_path(text: str) -> str | None:
         m = re.search(r"URL:\s*`?https?://docs\.maptiler\.com(/[^\s\r\n`>]+)`?", head)
     if not m:
         return None
-    return m.group(1).strip().rstrip("`")
+    # Windows-written headers may carry backslashes; always emit URL-style forward slashes
+    return m.group(1).strip().rstrip("`").replace("\\", "/")
 
 
 def write_if_changed(path: Path, new_content: str, dry_run: bool) -> str:
@@ -716,6 +717,15 @@ def main():
         rp = Path(args.report)
         rp.parent.mkdir(parents=True, exist_ok=True)
         rp.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    if not args.dry_run:
+        try:
+            from build_indexes import build_all
+        except ImportError:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from build_indexes import build_all
+        idx = build_all(skill_dir)
+        print(f"Indexes rebuilt: {idx}")
 
     total_ops = max(1, stage_d["targets"] + 42)
     if total_errors / total_ops > 0.05:

@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\controls\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/controls/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\3d-terrain\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/3d-terrain/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

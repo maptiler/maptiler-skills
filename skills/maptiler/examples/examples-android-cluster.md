@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\cluster\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/cluster/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

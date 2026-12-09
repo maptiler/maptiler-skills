@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\point-helper-cluster\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/point-helper-cluster/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

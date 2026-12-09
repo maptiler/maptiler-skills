@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\add-data\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/add-data/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

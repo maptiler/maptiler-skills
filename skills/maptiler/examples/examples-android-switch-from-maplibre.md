@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\switch-from-maplibre\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/switch-from-maplibre/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

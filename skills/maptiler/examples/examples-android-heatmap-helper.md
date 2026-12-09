@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\heatmap-helper\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/heatmap-helper/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

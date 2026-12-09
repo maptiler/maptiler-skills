@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\ios\examples\custom-style\
+# Source: https://docs.maptiler.com/mobile-sdk/ios/examples/custom-style/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

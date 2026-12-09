@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\custom-annotations\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/custom-annotations/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---

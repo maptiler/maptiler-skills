@@ -1,4 +1,4 @@
-# Source: https://docs.maptiler.com/mobile-sdk\android\examples\globe\
+# Source: https://docs.maptiler.com/mobile-sdk/android/examples/globe/
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
