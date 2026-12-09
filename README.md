@@ -27,7 +27,7 @@ An **Agent Skill** is on-demand expertise: your AI coding assistant discovers it
 
 When activated, this skill guides the agent to:
 
-- **Enforce `@maptiler/sdk` and eliminate runtime bugs** — prevents `mapbox-gl` hallucinations, 0px map container collapses, marker CSS `transform` collisions, unguarded `addSource`/`addLayer` race conditions, and Leaflet 512px tile over-fetching.
+- **Enforce `@maptiler/sdk` and eliminate common runtime bugs** — prevents 0px map container collapses, marker CSS `transform` collisions, unguarded `addSource`/`addLayer` race conditions, and Leaflet 512px tile over-fetching.
 - **Apply modern Planet v4 styles automatically** — upgrades deprecated `*-v2` style IDs (`streets-v2`, `basic-v2`) to modern Planet v4 styles (`MapStyle.STREETS`, `streets-v4`).
 - **Use native vector tilesets instead of heavy inline GeoJSON** — leverages MapTiler Countries (`tiles/countries/tiles.json`) for choropleths and the specialized `buildings` tileset for granular 3D extrusions.
 - **Generate platform-correct multi-stack code** — covers Web SDK JS, React/Next.js/Vue/Svelte/Angular lifecycle cleanup, Leaflet, OpenLayers, Cesium, deck.gl, iOS Swift, Android Kotlin, Flutter, React Native, Cloud REST/Admin APIs, and On-Premise Server & Engine.
