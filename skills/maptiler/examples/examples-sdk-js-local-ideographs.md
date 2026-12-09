@@ -21,11 +21,11 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Language, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
-config.primaryLanguage = maptilersdk.Language.NON_LATIN;
+config.primaryLanguage = Language.NON_LATIN;
 const map = new Map({
     container: 'map',
     style: MapStyle.STREETS, 
@@ -43,7 +43,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Use locally generated ideographs</title>
+  <title>Use locally generated ideographs | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, config } from '@maptiler/sdk';
+import { config, Map, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -42,7 +42,7 @@ async function loadMap() {
 });
 
 let hoveredStateId = null;
-const popup = new maptilersdk.Popup({closeOnClick: false});
+const popup = new Popup({closeOnClick: false});
 
 map.on('ready', async () => {
   
@@ -146,7 +146,7 @@ function createPopupContent(features) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Interact with cadastral map information effectively | NPM example</title>
+  <title>Add a map to a webpage | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

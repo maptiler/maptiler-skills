@@ -63,7 +63,7 @@ Find the latest version of MapTiler SDK Swift at [maptiler/maptiler-sdk-swift](h
 
 ## Replace Mapbox Classes With MapTiler SDK Types
 
-Search your app and replace Mapbox classes and helpers with MapTiler Swift equivalents. Some examples below.
+Search your app and replace Mapbox classes and helpers with MapTiler Swift equivalents. The following code blocks show some common replacements.
 
 ### Mapbox iOS SDK (UIKit)
 

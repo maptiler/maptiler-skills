@@ -19,22 +19,23 @@ npm install --save @maptiler/sdk @maptiler/geocoding-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, GeolocationType } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import { GeocodingControl } from '@maptiler/geocoding-control/maptilersdk';
+
+import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
   container: 'map', // container id
   style: MapStyle.STREETS.PASTEL,
-  geolocate: maptilersdk.GeolocationType.POINT
+  geolocate: GeolocationType.POINT
 });
 //set geocoding control search filter by type POIs
 const gc = new GeocodingControl({
   types: ['poi']
 });
 map.addControl(gc, 'top-left');
-map.on('load', function() {
+map.on('load', function () {
   //set higher priority for the results near the user's location.
   const userLocation = map.getCenter();
   gc.setOptions({
@@ -51,7 +52,7 @@ map.on('load', function() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler Geocoding control filter by types</title>
+  <title>MapTiler Geocoding control filter by types | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -68,6 +69,7 @@ body {
   margin: 0;
   padding: 0;
 }
+
 #map {
   position: absolute;
   top: 0;

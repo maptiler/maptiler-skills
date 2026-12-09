@@ -27,9 +27,9 @@ npm install --save @maptiler/sdk @maptiler/3d three
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, LngLat } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import { Layer3D, AltitudeReference } from '@maptiler/3d';
+import { Layer3D, AltitudeReference, SourceOrientation } from '@maptiler/3d';
 
 import * as THREE from 'three';
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -70,11 +70,11 @@ const map = new Map({
     altitude: modelAltitude,
     altitudeReference: AltitudeReference.MEAN_SEA_LEVEL,
     scale: 5,
-    sourceOrientation: maptiler3d.SourceOrientation.Y_UP,
+    sourceOrientation: SourceOrientation.Y_UP,
   });
 
   let mousedown = false;
-  let startLngLat = new maptilersdk.LngLat(0, 0);
+  let startLngLat = new LngLat(0, 0);
 
   anchor.on("mousedown", (e) => {
     map.dragPan.disable();
@@ -104,8 +104,8 @@ const map = new Map({
       // this is not an exact calculation but will suffice for the purposes of the demo.
       const eventLngLat = e.lngLat;
 
-      const diff = new maptilersdk.LngLat(eventLngLat.lng - startLngLat.lng, eventLngLat.lat - startLngLat.lat);
-      const newLngLat = new maptilersdk.LngLat(anchor.lngLat.lng + diff.lng, anchor.lngLat.lat + diff.lat);
+      const diff = new LngLat(eventLngLat.lng - startLngLat.lng, eventLngLat.lat - startLngLat.lat);
+      const newLngLat = new LngLat(anchor.lngLat.lng + diff.lng, anchor.lngLat.lat + diff.lat);
 
       anchor.setLngLat(newLngLat);
       shadowingAnchor.setPositionRelativeTo(anchor, { x: 100, y: 100, z: 100 }, "meters");
@@ -173,14 +173,12 @@ function addForm({ anchor, shadowingAnchor }) {
 ```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler 3D | moveBy and setPositionRelativeTo</title>
+  <title>MapTiler 3D | moveBy and setPositionRelativeTo | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
   <div id="map"></div>
   <div id="drag-instruction">
@@ -208,7 +206,6 @@ function addForm({ anchor, shadowingAnchor }) {
   </form>
   <script type="module" src="./main.js"></script>
 </body>
-
 </html>
 ```
 

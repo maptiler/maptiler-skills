@@ -296,3 +296,9 @@ Specify languages for geocoding response text and query weighting.
 Examples
 
 Limit geocoding search results to a specific bounding box area.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Circle](https://docs.maptiler.com/sdk-js/api/layers/#circle)

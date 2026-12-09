@@ -17,161 +17,162 @@ For this demo, we used [Meteocons](https://bas.dev/work/meteocons), a weather ic
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk @maptiler/marker-layout @maptiler/weather
+npm install --save @maptiler/sdk @maptiler/marker-layout @maptiler/weather suncalc
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MarkerLayout } from '@maptiler/marker-layout';
 import { WindLayer, PrecipitationLayer, TemperatureLayer, RadarLayer, ColorRamp } from '@maptiler/weather';
+import SunCalc from 'suncalc';
 
 const appContainer = document.getElementById('map');
 
-  config.apiKey = 'YOUR_MAPTILER_API_KEY';
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
-   // Creating a map
-   const map = new Map({
-    container: appContainer,
-    style: MapStyle.STREETS,
-    zoom: 4.5,
-    center: [2, 40],
-    hash: true,
-    projectionControl: true
+// Creating a map
+const map = new Map({
+  container: appContainer,
+  style: MapStyle.STREETS,
+  zoom: 4.5,
+  center: [2, 40],
+  hash: true,
+  projectionControl: true
+});
+
+// Creating the div that will contain all the markers
+const markerContainer = document.createElement("div");
+appContainer.appendChild(markerContainer);
+
+(async () => {
+  await map.onReadyAsync();
+
+  const markerManager = new MarkerLayout(map, {
+    layers: ["City labels", "Place labels", "Town labels"],
+    markerSize: [140, 80],
+    markerAnchor: "top",
+    offset: [0, -8], // so that the tip of the marker bottom pin lands on the city dot
+    sortingProperty: "rank",
+    filter: ((feature) => {
+      if (["City labels", "Town labels"].includes(feature.layer.id)) {
+        return true;
+      } else {
+        return ["village"].includes(feature.properties.class)
+      }
+    }),
   });
 
-  // Creating the div that will contain all the markers
-  const markerContainer = document.createElement("div");
-  appContainer.appendChild(markerContainer);
+  // Creating the weather layers...
+  // Temperature will be used as the main overlay
+  const temperatureLayer = new TemperatureLayer({
+    opacity: 0.7,
+  });
 
-  (async () => {
-    await map.onReadyAsync();
+  // Radar will be using the cloud color ramp and used as a cloud overlay
+  const radarLayer = new RadarLayer({
+    colorramp: ColorRamp.builtin.RADAR_CLOUD,
+  });
 
-    const markerManager = new MarkerLayout(map, {
-      layers: ["City labels", "Place labels", "Town labels"],
-      markerSize: [140, 80],
-      markerAnchor: "top",
-      offset: [0, -8], // so that the tip of the marker bottom pin lands on the city dot
-      sortingProperty: "rank",
-      filter: ((feature) => {
-        if (["City labels", "Town labels"].includes(feature.layer.id)) {
-          return true;
-        } else {
-          return ["village"].includes(feature.properties.class)
-        }
-      }),
+  // From the wind layer, we only display the particles (the background is using the NULL color ramp, which is transparent).
+  // The slower particles are transparent, the fastest are opaque white
+  const windLayer = new WindLayer({
+    colorramp: ColorRamp.builtin.NULL,
+    color: [255, 255, 255, 0],
+    fastColor: [255, 255, 255, 100],
+  });
+
+  // The precispitation layer is created but actually not displayed.
+  // It will only be used for picking precipitation metrics at the locations of the markers
+  const precipitationLayer = new PrecipitationLayer({
+    colorramp: ColorRamp.builtin.NULL,
+  });
+
+  // Setting the water layer partially transparent to increase the visual separation between land and water
+  map.setPaintProperty("Water", "fill-color", "rgba(0, 0, 0, 0.7)");
+  map.addLayer(temperatureLayer, "Place labels");
+  map.addLayer(windLayer);
+  map.addLayer(radarLayer);
+  map.addLayer(precipitationLayer);
+
+  // Waiting for weather data readyness
+  await temperatureLayer.onSourceReadyAsync();
+  await radarLayer.onSourceReadyAsync();
+  await windLayer.onSourceReadyAsync();
+  await precipitationLayer.onSourceReadyAsync();
+
+  // This object contains the marker DIV so that they can be updated rather than fully recreated every time
+  const markerLogicContainer = {};
+
+  let markerStatus = null;
+
+  // This function will be used as the callback for some map events
+  const updateMarkers = () => {
+    markerStatus = markerManager.update();
+
+    if (!markerStatus) return;
+
+    // Remove the div that corresponds to removed markers
+    markerStatus.removed.forEach((abstractMarker) => {
+      const markerDiv = markerLogicContainer[abstractMarker.id];
+      delete markerLogicContainer[abstractMarker.id];
+      markerContainer.removeChild(markerDiv);
     });
 
-    // Creating the weather layers...
-    // Temperature will be used as the main overlay
-    const temperatureLayer = new TemperatureLayer({
-      opacity: 0.7,
+    // Update the div that corresponds to updated markers
+    markerStatus.updated.forEach((abstractMarker) => {
+      const markerDiv = markerLogicContainer[abstractMarker.id];
+      updateMarkerDiv(abstractMarker, markerDiv);
     });
 
-    // Radar will be using the cloud color ramp and used as a cloud overlay
-    const radarLayer = new RadarLayer({
-      colorramp: ColorRamp.builtin.RADAR_CLOUD,
+    // Create the div that corresponds to the new markers
+    markerStatus.new.forEach((abstractMarker) => {
+      const markerDiv = makeMarker(abstractMarker,
+        temperatureLayer,
+        radarLayer,
+        precipitationLayer,
+        windLayer,
+        new Date()
+      );
+      markerLogicContainer[abstractMarker.id] = markerDiv;
+      markerContainer.appendChild(markerDiv);
     });
+  }
 
-    // From the wind layer, we only display the particles (the background is using the NULL color ramp, which is transparent).
-    // The slower particles are transparent, the fastest are opaque white
-    const windLayer = new WindLayer({
-      colorramp: ColorRamp.builtin.NULL,
-      color: [255, 255, 255, 0],
-      fastColor: [255, 255, 255, 100],
-    });
+  const softUpdateMarkers = () => {
+    // A previous run of .update() yieding no result or not being ran at all
+    // would stop the soft update
+    if (!markerStatus) return;
 
-    // The precispitation layer is created but actually not displayed.
-    // It will only be used for picking precipitation metrics at the locations of the markers
-    const precipitationLayer = new PrecipitationLayer({
-      colorramp: ColorRamp.builtin.NULL,
-    });
+    markerStatus.updated.forEach((abstractMarker) => {
+      markerManager.softUpdateAbstractMarker(abstractMarker);
+      const markerDiv = markerLogicContainer[abstractMarker.id];
+      updateMarkerDiv(abstractMarker, markerDiv);
+    })
 
-    // Setting the water layer partially transparent to increase the visual separation between land and water
-    map.setPaintProperty("Water", "fill-color", "rgba(0, 0, 0, 0.7)");
-    map.addLayer(temperatureLayer, "Place labels");
-    map.addLayer(windLayer);
-    map.addLayer(radarLayer);
-    map.addLayer(precipitationLayer);
+    markerStatus.new.forEach((abstractMarker) => {
+      markerManager.softUpdateAbstractMarker(abstractMarker);
+      const markerDiv = markerLogicContainer[abstractMarker.id];
+      updateMarkerDiv(abstractMarker, markerDiv);
+    })
+  }
 
-    // Waiting for weather data readyness
-    await temperatureLayer.onSourceReadyAsync();
-    await radarLayer.onSourceReadyAsync();
-    await windLayer.onSourceReadyAsync();
-    await precipitationLayer.onSourceReadyAsync();
+  // While moving the map, this event is triggered many times per seconds
+  // so we only perform a soft update (that could be debounced)
+  map.on("move", softUpdateMarkers);
 
-    // This object contains the marker DIV so that they can be updated rather than fully recreated every time
-    const markerLogicContainer = {};
+  // When done moving, we perform a full update
+  map.on("moveend", updateMarkers)
 
-    let markerStatus = null;
+  map.once("idle", () => {
+    updateMarkers();
+  });
 
-    // This function will be used as the callback for some map events
-    const updateMarkers = () => {
-      markerStatus = markerManager.update();
+})()
 
-      if (!markerStatus) return;
-
-      // Remove the div that corresponds to removed markers
-      markerStatus.removed.forEach((abstractMarker) => {
-        const markerDiv = markerLogicContainer[abstractMarker.id];
-        delete markerLogicContainer[abstractMarker.id];
-        markerContainer.removeChild(markerDiv);
-      });
-
-      // Update the div that corresponds to updated markers
-      markerStatus.updated.forEach((abstractMarker) => {
-        const markerDiv = markerLogicContainer[abstractMarker.id];
-        updateMarkerDiv(abstractMarker, markerDiv);
-      });
-
-      // Create the div that corresponds to the new markers
-      markerStatus.new.forEach((abstractMarker) => {
-        const markerDiv = makeMarker(abstractMarker,
-          temperatureLayer,
-          radarLayer,
-          precipitationLayer,
-          windLayer,
-          new Date()
-        );
-        markerLogicContainer[abstractMarker.id] = markerDiv;
-        markerContainer.appendChild(markerDiv);
-      });
-    }
-
-    const softUpdateMarkers = () => {
-      // A previous run of .update() yieding no result or not being ran at all
-      // would stop the soft update
-      if (!markerStatus) return;
-
-      markerStatus.updated.forEach((abstractMarker) => {
-        markerManager.softUpdateAbstractMarker(abstractMarker);
-        const markerDiv = markerLogicContainer[abstractMarker.id];
-        updateMarkerDiv(abstractMarker, markerDiv);
-      })
-
-      markerStatus.new.forEach((abstractMarker) => {
-        markerManager.softUpdateAbstractMarker(abstractMarker);
-        const markerDiv = markerLogicContainer[abstractMarker.id];
-        updateMarkerDiv(abstractMarker, markerDiv);
-      })
-    }
-
-    // While moving the map, this event is triggered many times per seconds
-    // so we only perform a soft update (that could be debounced)
-    map.on("move", softUpdateMarkers);
-
-    // When done moving, we perform a full update
-    map.on("moveend", updateMarkers)
-
-    map.once("idle", () => {
-      updateMarkers();
-    });
-
-  })()
-
-function makeMarker(abstractMarker, 
+function makeMarker(abstractMarker,
   temperatureLayer, radarLayer,
   precipitationLayer, windLayer, date) {
 
@@ -212,7 +213,7 @@ function makeMarker(abstractMarker,
     } else {
       mainWeatherIconURL += "clear-";
     }
-    
+
   } else if (radarDBz < 10) {
     mainWeatherIconURL += "cloudy-";
   } else if (radarDBz < 20) {
@@ -230,7 +231,7 @@ function makeMarker(abstractMarker,
   }
 
   mainWeatherIconURL += ".svg";
-  
+
   let windDiv = "";
   if (windSpeed > 5) {
     windDiv = `
@@ -263,7 +264,7 @@ function makeMarker(abstractMarker,
 
       <div class="markerBottom">
         <div class="markerBottomLeft">
-          ${temperature ? `<div class="markerTemperature">${temperature}°</div>`: `<div class="markerTemperature"></div>`}
+          ${temperature ? `<div class="markerTemperature">${temperature}°</div>` : `<div class="markerTemperature"></div>`}
           ${windDiv}
         </div>
 
@@ -292,7 +293,7 @@ function updateMarkerDiv(abstractMarker, marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Weather custom popup | NPM example</title>
+  <title>MapTiler Marker Layout | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -447,8 +448,13 @@ ul {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .fade-in-animation {

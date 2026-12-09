@@ -64,7 +64,7 @@ Read full SDK JS reference
 
 ## Get started
 
-To integrate a map using MapTiler SDK JS, simply use the code below the map.
+The following code block demonstrates how to integrate a map using MapTiler SDK JS.
 
 For a more detailed tutorial on how to initialize a map and load the style, see [Learn the basics – How to use the MapTiler SDK JS](https://docs.maptiler.com/sdk-js/examples/how-to-use/).
 

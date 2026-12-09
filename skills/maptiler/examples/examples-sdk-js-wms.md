@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -33,8 +33,8 @@ const map = new Map({
 map.on('load', function () {
     map.addSource('wms-test-source', {
         'type': 'raster',
-        // use the tiles option to specify a WMS tile source URL
-        // https://docs.maptiler.com/gl-style-specification/sources/
+        // A WMS server can act as a raster tile source: the SDK replaces {bbox-epsg-3857} with
+        // each tile's bounds. Request EPSG:3857 so the images match the map's projection.
         'tiles': [
             'https://img.nj.gov/imagerywms/Natural2020?bbox={bbox-epsg-3857}&format=image/png&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:3857&transparent=true&width=256&height=256&layers=Natural2020'
         ],
@@ -47,7 +47,7 @@ map.on('load', function () {
             'source': 'wms-test-source',
             'paint': {}
         },
-        'Aeroway'
+        'Aeroway' // insert the layer below the style's Aeroway layer, so labels and roads stay on top
     );
 });
 ```
@@ -55,18 +55,18 @@ map.on('load', function () {
 #### index.html
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
-    <title>Add a WMS source | NPM example</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <div id="map"></div>
-    <script type="module" src="./main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Add a WMS source | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
+</body>
 </html>
 ```
 
@@ -107,8 +107,8 @@ body {margin: 0; padding: 0;}
     map.on('load', function () {
         map.addSource('wms-test-source', {
             'type': 'raster',
-            // use the tiles option to specify a WMS tile source URL
-            // https://docs.maptiler.com/gl-style-specification/sources/
+            // A WMS server can act as a raster tile source: the SDK replaces {bbox-epsg-3857} with
+            // each tile's bounds. Request EPSG:3857 so the images match the map's projection.
             'tiles': [
                 'https://img.nj.gov/imagerywms/Natural2020?bbox={bbox-epsg-3857}&format=image/png&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:3857&transparent=true&width=256&height=256&layers=Natural2020'
             ],
@@ -121,7 +121,7 @@ body {margin: 0; padding: 0;}
                 'source': 'wms-test-source',
                 'paint': {}
             },
-            'Aeroway'
+            'Aeroway' // insert the layer below the style's Aeroway layer, so labels and roads stay on top
         );
     });
 </script>
@@ -148,3 +148,10 @@ Add a third-party raster source to the map.
 Tutorials
 
 Display your customized MapTiler map on any web page.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Raster](https://docs.maptiler.com/sdk-js/api/layers/#raster)
+-   [Raster tile](https://docs.maptiler.com/sdk-js/api/sources/#raster)

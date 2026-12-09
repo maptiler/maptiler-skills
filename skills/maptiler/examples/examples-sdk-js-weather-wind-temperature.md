@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk @maptiler/weather
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { WindLayer, TemperatureLayer, ColorRamp } from '@maptiler/weather';
 
@@ -143,26 +143,26 @@ map.on('mousemove', (e) => {
 #### index.html
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
-    <title>Weather wind and temperature layer | NPM example</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <div id="time-info">
-      <span id="time-text"></span>
-      <button id="play-pause-bt" class="button">Play 3600x</button>
-      <input type="range" id="time-slider" min="0" max="11" step="1" />
-    </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>MapTiler Wind + Temperature | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="time-info">
+    <span id="time-text"></span>
+    <button id="play-pause-bt" class="button">Play 3600x</button>
+    <input type="range" id="time-slider" min="0" max="11" step="1">
+  </div>
 
-    <div id="variable-name">Temperature + Wind</div>
-    <div id="pointer-data"></div>
-    <div id="map"></div>
-    <script type="module" src="./main.js"></script>
-  </body>
+  <div id="variable-name">Temperature + Wind</div>
+  <div id="pointer-data"></div>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
+</body>
 </html>
 ```
 

@@ -23,23 +23,24 @@ If you prefer to follow this example using TypeScript and ES modules, check out 
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk @maptiler/marker-layout @maptiler/weather
+npm install --save @maptiler/sdk @maptiler/marker-layout @maptiler/weather suncalc
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MarkerLayout } from '@maptiler/marker-layout';
 import { WindLayer, PrecipitationLayer, TemperatureLayer, RadarLayer, ColorRamp } from '@maptiler/weather';
+import SunCalc from 'suncalc';
 
 const appContainer = document.getElementById('map');
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
- // Creating a map
- const map = new Map({
+// Creating a map
+const map = new Map({
   container: appContainer,
   style: MapStyle.BASE,
   geolocate: true,
@@ -233,9 +234,9 @@ function makeMarker(
   mainWeatherIconURL += ".svg";
 
   marker.innerHTML = `
-  <img class="markerMainWeatherIcon" src=${mainWeatherIconURL}></img>
-  <div class="markerTemperature">${temperature ? `${temperature}°` : ''}</div>
-`;
+    <img class="markerMainWeatherIcon" src=${mainWeatherIconURL}></img>
+    <div class="markerTemperature">${temperature ? `${temperature}°` : ''}</div>
+  `;
   return marker;
 }
 
@@ -257,7 +258,7 @@ function updateMarkerDiv(abstractMarker, marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Weather map with custom icons, animated SVGs or Lotties via Marker Layout | NPM example</title>
+  <title>MapTiler Marker Layout | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -316,6 +317,7 @@ body {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

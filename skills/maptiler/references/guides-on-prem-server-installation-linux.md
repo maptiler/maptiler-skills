@@ -23,7 +23,7 @@ This page describes the installation of [MapTiler Server](https://www.maptiler.c
 
 When installed, start MapTiler Server:
 
-```text
+```bash
 maptiler-server
 ```
 
@@ -35,7 +35,7 @@ If you want to change the administration password or other settings, run `mapti
 
 Optionally, you can configure and start MapTiler Server as a `systemd` service, so that it keeps running on the machine even after the current user logs out:
 
-```text
+```bash
 sudo maptiler-server-servicify
 ```
 

@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 let lastLocationIndex = 0;
@@ -198,15 +198,15 @@ map.on('load', async () => {
         ['linear'],
         ['get', 'students'],
         2000 * 0, "rgba(68, 1, 84, 0)",
-        2000 * 0.01, "rgba(68, 1, 84, 20)",
-        2000 * 0.13, "rgba(71, 44, 122, 100)",
-        2000 * 0.25, "rgba(59, 81, 139, 100)",
-        2000 * 0.38, "rgba(44, 113, 142, 100)",
-        2000 * 0.5, "rgba(33, 144, 141, 100)",
-        2000 * 0.63, "rgba(39, 173, 129, 100)",
-        2000 * 0.75, "rgba(92, 200, 99, 100)",
-        2000 * 0.88, "rgba(170, 220, 50, 100)",
-        2000 * 1, "rgba(253, 231, 37, 100)",
+        2000 * 0.01, "rgba(68, 1, 84, 0.2)",
+        2000 * 0.13, "rgba(71, 44, 122, 1)",
+        2000 * 0.25, "rgba(59, 81, 139, 1)",
+        2000 * 0.38, "rgba(44, 113, 142, 1)",
+        2000 * 0.5, "rgba(33, 144, 141, 1)",
+        2000 * 0.63, "rgba(39, 173, 129, 1)",
+        2000 * 0.75, "rgba(92, 200, 99, 1)",
+        2000 * 0.88, "rgba(170, 220, 50, 1)",
+        2000 * 1, "rgba(253, 231, 37, 1)",
       ],
       // 'circle-stroke-color': 'white',
       'circle-stroke-width': 0,
@@ -236,7 +236,7 @@ map.on('load', async () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Creates an animated map to fly between different locations | NPM example</title>
+  <title>Create and style clusters | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -449,15 +449,15 @@ body {margin: 0; padding: 0;}
           ['linear'],
           ['get', 'students'],
           2000 * 0, "rgba(68, 1, 84, 0)",
-          2000 * 0.01, "rgba(68, 1, 84, 20)",
-          2000 * 0.13, "rgba(71, 44, 122, 100)",
-          2000 * 0.25, "rgba(59, 81, 139, 100)",
-          2000 * 0.38, "rgba(44, 113, 142, 100)",
-          2000 * 0.5, "rgba(33, 144, 141, 100)",
-          2000 * 0.63, "rgba(39, 173, 129, 100)",
-          2000 * 0.75, "rgba(92, 200, 99, 100)",
-          2000 * 0.88, "rgba(170, 220, 50, 100)",
-          2000 * 1, "rgba(253, 231, 37, 100)",
+          2000 * 0.01, "rgba(68, 1, 84, 0.2)",
+          2000 * 0.13, "rgba(71, 44, 122, 1)",
+          2000 * 0.25, "rgba(59, 81, 139, 1)",
+          2000 * 0.38, "rgba(44, 113, 142, 1)",
+          2000 * 0.5, "rgba(33, 144, 141, 1)",
+          2000 * 0.63, "rgba(39, 173, 129, 1)",
+          2000 * 0.75, "rgba(92, 200, 99, 1)",
+          2000 * 0.88, "rgba(170, 220, 50, 1)",
+          2000 * 1, "rgba(253, 231, 37, 1)",
         ],
         // 'circle-stroke-color': 'white',
         'circle-stroke-width': 0,

@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -191,3 +191,9 @@ Style polygon fill color based on zoom level.
 Examples
 
 Display a popup when a user clicks a polygon.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Fill](https://docs.maptiler.com/sdk-js/api/layers/#fill)

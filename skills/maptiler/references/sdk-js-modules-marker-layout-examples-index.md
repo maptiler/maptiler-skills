@@ -18,6 +18,16 @@ Examples Sdk-js Weather
 
 Create highly customizable popups for weather maps using MarkerLayout.](https://docs.maptiler.com/sdk-js/examples/weather-custom-popup/)
 
+ [![Weather map with custom icons, animated SVGs or Lotties via Marker Layout](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather icons Marker Layout
+
+Examples Sdk-js Weather
+
+Create a weather map using the Marker Layout to show your custom weather markers icons, animated SVGs or Lotties.](https://docs.maptiler.com/sdk-js/examples/marker-layout-weather/)
+
  [![Create custom marker overlays using the Marker Layout](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
@@ -37,15 +47,5 @@ Create custom non-colliding marker overlays on your map using the Marker Layout 
 Examples Sdk-js
 
 Create non-colliding marker overlays to display the information from the city and town label layers.](https://docs.maptiler.com/sdk-js/examples/marker-layout-basic/)
-
- [![Weather map with custom icons, animated SVGs or Lotties via Marker Layout](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather icons Marker Layout
-
-Examples Sdk-js Weather
-
-Create a weather map using the Marker Layout to show your custom weather markers icons, animated SVGs or Lotties.](https://docs.maptiler.com/sdk-js/examples/marker-layout-weather/)
 
 Reset filter Founds X results.

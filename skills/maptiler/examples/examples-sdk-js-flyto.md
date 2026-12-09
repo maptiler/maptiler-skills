@@ -19,29 +19,29 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.STREETS, 
-    center: [74.241, 41.201],
-    zoom: 6.16
+  container: 'map',
+  style: MapStyle.STREETS,
+  center: [74.241, 41.201],
+  zoom: 6.16
 });
 
 //
 
 document.getElementById('fly').addEventListener('click', function () {
-    // Fly to a random location by offsetting the point 74.241, 41.201
-    // by up to 5 degrees.
-    map.flyTo({
-        center: [
-        74.241 + (Math.random() - 0.5) * 10,
-        41.201 + (Math.random() - 0.5) * 10
-        ],
-        essential: true // this animation is considered essential with respect to prefers-reduced-motion
-    });
+  // Fly to a random location by offsetting the point 74.241, 41.201
+  // by up to 5 degrees.
+  map.flyTo({
+    center: [
+      74.241 + (Math.random() - 0.5) * 10,
+      41.201 + (Math.random() - 0.5) * 10
+    ],
+    essential: true // this animation is considered essential with respect to prefers-reduced-motion
+  });
 });
 ```
 
@@ -57,22 +57,6 @@ document.getElementById('fly').addEventListener('click', function () {
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #fly {
-      display: block;
-      position: relative;
-      margin: 0px auto;
-      width: 50%;
-      height: 40px;
-      padding: 10px;
-      border: none;
-      border-radius: 3px;
-      font-size: 12px;
-      text-align: center;
-      color: #fff;
-      background: #ee8a65;
-  }
-  </style>
   <div id="map"></div>
   <br />
   <button id="fly">Fly</button>
@@ -84,8 +68,32 @@ document.getElementById('fly').addEventListener('click', function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#fly {
+  display: block;
+  position: relative;
+  margin: 0px auto;
+  width: 50%;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  background: #ee8a65;
+}
 ```
 
 ### Basic JavaScript setup

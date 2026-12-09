@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, Popup } from '@maptiler/sdk';
+import { config, Map, MapStyle, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -31,6 +31,7 @@ const map = new Map({
 });
 
 map.on('load', async function () {
+    // An image must be added to the style before a layer can use it by name in icon-image.
     const image = await map.loadImage(
         'https://docs.maptiler.com/sdk-js/assets/custom_marker.png');
 
@@ -155,7 +156,8 @@ map.on('load', async function () {
         }
     });
 
-    // Create a popup, but don't add it to the map yet.
+    // Create one popup and reuse it for every hover. Without the close button and
+    // close-on-click, it only closes in the mouseleave handler.
     const popup = new Popup({
         closeButton: false,
         closeOnClick: false
@@ -168,15 +170,13 @@ map.on('load', async function () {
         const coordinates = e.features[0].geometry.coordinates.slice();
         const description = e.features[0].properties.description;
 
-        // Ensure that if the map is zoomed out such that multiple
-        // copies of the feature are visible, the popup appears
-        // over the copy being pointed to.
+        // When the map is zoomed out, the world repeats horizontally. Shift the longitude by 360°
+        // so the popup opens on the copy that was clicked, not on the original.
         while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
             coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
         }
 
-        // Populate the popup and set its coordinates
-        // based on the feature found.
+        // setHTML() renders the text as HTML: only use it with data you trust. For user input, use setText().
         popup.setLngLat(coordinates).setHTML(description).addTo(map);
     });
 
@@ -248,6 +248,7 @@ body {margin: 0; padding: 0;}
     });
 
     map.on('load', async function () {
+        // An image must be added to the style before a layer can use it by name in icon-image.
         const image = await map.loadImage(
             'https://docs.maptiler.com/sdk-js/assets/custom_marker.png');
 
@@ -372,7 +373,8 @@ body {margin: 0; padding: 0;}
             }
         });
 
-        // Create a popup, but don't add it to the map yet.
+        // Create one popup and reuse it for every hover. Without the close button and
+        // close-on-click, it only closes in the mouseleave handler.
         const popup = new maptilersdk.Popup({
             closeButton: false,
             closeOnClick: false
@@ -385,15 +387,13 @@ body {margin: 0; padding: 0;}
             const coordinates = e.features[0].geometry.coordinates.slice();
             const description = e.features[0].properties.description;
 
-            // Ensure that if the map is zoomed out such that multiple
-            // copies of the feature are visible, the popup appears
-            // over the copy being pointed to.
+            // When the map is zoomed out, the world repeats horizontally. Shift the longitude by 360°
+            // so the popup opens on the copy that was clicked, not on the original.
             while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
                 coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
             }
 
-            // Populate the popup and set its coordinates
-            // based on the feature found.
+            // setHTML() renders the text as HTML: only use it with data you trust. For user input, use setText().
             popup.setLngLat(coordinates).setHTML(description).addTo(map);
         });
 
@@ -432,3 +432,9 @@ Create highly customizable popups for weather maps using MarkerLayout.
 Examples
 
 Add an information popup to the map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Popup](https://docs.maptiler.com/sdk-js/api/markers/#popup)

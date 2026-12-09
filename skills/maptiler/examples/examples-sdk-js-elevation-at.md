@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, elevation, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -36,8 +36,8 @@ map.on('load', function () {
     map.on('click', async function (ev) {
       const {lng, lat} = ev.lngLat;
       //get the elevation at a given position
-      const elevatedPosition = await maptilersdk.elevation.at([lng, lat]);
-      const popup = new maptilersdk.Popup()
+      const elevatedPosition = await elevation.at([lng, lat]);
+      const popup = new Popup()
         .setLngLat([lng, lat])
         .setHTML(`<h2>Elevation</h2>
         <h3>${elevatedPosition[2].toFixed(0)} mts</h3>`)
@@ -54,7 +54,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Show elevation on click | NPM example</title>
+  <title>Elevation at point | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

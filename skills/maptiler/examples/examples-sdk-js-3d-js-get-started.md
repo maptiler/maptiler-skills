@@ -248,7 +248,7 @@ npm install --save @maptiler/sdk @maptiler/3d
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D } from '@maptiler/3d';
 
@@ -323,7 +323,7 @@ map.on('ready', async () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a 3D model on a map | NPM example</title>
+  <title>MapTiler AR Control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

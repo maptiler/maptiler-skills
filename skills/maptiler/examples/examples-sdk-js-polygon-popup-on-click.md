@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, Popup } from '@maptiler/sdk';
+import { config, Map, MapStyle, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -78,7 +78,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Show polygon information on click</title>
+  <title>Show polygon information on click | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -198,3 +198,9 @@ Create highly customizable popups for weather maps using MarkerLayout.
 Examples
 
 Add an information popup to the map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Fill](https://docs.maptiler.com/sdk-js/api/layers/#fill)

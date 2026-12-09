@@ -21,8 +21,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { config, ImageViewer, ImageViewerMarker } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, ImageViewer, ImageViewerMarker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const imageViewer = new ImageViewer({
@@ -31,7 +31,9 @@ const imageViewer = new ImageViewer({
 });
 
 imageViewer.on("imageviewerready", () => {
-  const marker = new ImageViewerMarker({}).setPosition([1000, 2000]).addTo(imageViewer);
+  const marker = new ImageViewerMarker({})
+    .setPosition([1000, 2000])
+    .addTo(imageViewer);
 
   const marker1 = new ImageViewerMarker({
     color: "#FF0000",
@@ -54,7 +56,7 @@ imageViewer.on("imageviewerready", () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add markers to a non-georeferenced image | NPM example</title>
+  <title>ImageViewer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -67,8 +69,17 @@ imageViewer.on("imageviewerready", () => {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -154,3 +165,10 @@ Learn how to add a default marker to your map.
 Examples
 
 Add custom marker icons to your map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [ImageViewer](https://docs.maptiler.com/sdk-js/api/image-viewer/)
+-   [ImageViewerMarker](https://docs.maptiler.com/sdk-js/api/markers/#imageviewermarker)

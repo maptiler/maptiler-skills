@@ -63,7 +63,7 @@ This tutorial addresses the common issue of blank images (missing maps) appearin
     
 2.  Insert your valid [MapTiler API key](https://cloud.maptiler.com/account/keys/) in place of `YOUR_MAPTILER_API_KEY`.
     
-3.  Insert the Ybug snippet. Copy this code into your webpage, right before the closing `</body>` tag or view the [Ybug installation guide](https://ybug.io/docs/installation)
+3.  Insert the Ybug snippet. Copy the following code block into your webpage, right before the closing `</body>` tag or view the [Ybug installation guide](https://ybug.io/docs/installation)
     
     ```html
     <script type='text/javascript'>

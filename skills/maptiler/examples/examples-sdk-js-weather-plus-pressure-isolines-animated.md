@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk @maptiler/weather-plus
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { PressureIsolineLayer } from '@maptiler/weather-plus';
 
@@ -154,7 +154,7 @@ map.on('mousemove', (e) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a pressure isolines layer</title>
+  <title>Display a pressure isolines layer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

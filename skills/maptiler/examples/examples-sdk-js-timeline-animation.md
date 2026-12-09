@@ -19,130 +19,130 @@ npm install --save @maptiler/sdk d3
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import * as d3 from 'd3';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.STREETS, 
-    center: [31.4606, 20.7927],
-    zoom: 0.5
+  container: 'map',
+  style: MapStyle.STREETS,
+  center: [31.4606, 20.7927],
+  zoom: 0.5
 });
 
 const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December'
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December'
 ];
 
 function filterBy(month) {
-    const filters = ['==', 'month', month];
-    map.setFilter('earthquake-circles', filters);
-    map.setFilter('earthquake-labels', filters);
+  const filters = ['==', 'month', month];
+  map.setFilter('earthquake-circles', filters);
+  map.setFilter('earthquake-labels', filters);
 
-    // Set the label to the month
-    document.getElementById('month').textContent = months[month];
+  // Set the label to the month
+  document.getElementById('month').textContent = months[month];
 }
 
 map.on('load', function () {
-    // Data courtesy of http://earthquake.usgs.gov/
-    // Query for significant earthquakes in 2015 URL request looked like this:
-    // http://earthquake.usgs.gov/fdsnws/event/1/query
-    //    ?format=geojson
-    //    &starttime=2015-01-01
-    //    &endtime=2015-12-31
-    //    &minmagnitude=6'
-    //
-    // Here we're using d3 to help us make the ajax request but you can use
-    // Any request method (library or otherwise) you wish.
-    d3.json(
-        'https://docs.maptiler.com/sdk-js/assets/significant-earthquakes-2015.geojson',
-        function (err, data) {
-            if (err) throw err;
+  // Data courtesy of http://earthquake.usgs.gov/
+  // Query for significant earthquakes in 2015 URL request looked like this:
+  // http://earthquake.usgs.gov/fdsnws/event/1/query
+  //    ?format=geojson
+  //    &starttime=2015-01-01
+  //    &endtime=2015-12-31
+  //    &minmagnitude=6'
+  //
+  // Here we're using d3 to help us make the ajax request but you can use
+  // Any request method (library or otherwise) you wish.
+  d3.json(
+    'https://docs.maptiler.com/sdk-js/assets/significant-earthquakes-2015.geojson',
+    function (err, data) {
+      if (err) throw err;
 
-            // Create a month property value based on time
-            // used to filter against.
-            data.features = data.features.map(function (d) {
-                d.properties.month = new Date(d.properties.time).getMonth();
-                return d;
-            });
+      // Create a month property value based on time
+      // used to filter against.
+      data.features = data.features.map(function (d) {
+        d.properties.month = new Date(d.properties.time).getMonth();
+        return d;
+      });
 
-            map.addSource('earthquakes', {
-                'type': 'geojson',
-                data: data
-            });
+      map.addSource('earthquakes', {
+        'type': 'geojson',
+        data: data
+      });
 
-            map.addLayer({
-                'id': 'earthquake-circles',
-                'type': 'circle',
-                'source': 'earthquakes',
-                'paint': {
-                    'circle-color': [
-                        'interpolate',
-                        ['linear'],
-                        ['get', 'mag'],
-                        6,
-                        '#FCA107',
-                        8,
-                        '#7F3121'
-                    ],
-                    'circle-opacity': 0.75,
-                    'circle-radius': [
-                        'interpolate',
-                        ['linear'],
-                        ['get', 'mag'],
-                        6,
-                        20,
-                        8,
-                        40
-                    ]
-                }
-            });
-
-            map.addLayer({
-                'id': 'earthquake-labels',
-                'type': 'symbol',
-                'source': 'earthquakes',
-                'layout': {
-                    'text-field': [
-                        'concat',
-                        ['to-string', ['get', 'mag']],
-                        'm'
-                    ],
-                    'text-font': [
-                        'Open Sans Bold',
-                        'Arial Unicode MS Bold'
-                    ],
-                    'text-size': 12
-                },
-                'paint': {
-                    'text-color': 'rgba(0,0,0,0.5)'
-                }
-            });
-
-            // Set filter to first month of the year
-            // 0 = January
-            filterBy(0);
-
-            document
-                .getElementById('slider')
-                .addEventListener('input', function (e) {
-                    const month = parseInt(e.target.value, 10);
-                    filterBy(month);
-                });
+      map.addLayer({
+        'id': 'earthquake-circles',
+        'type': 'circle',
+        'source': 'earthquakes',
+        'paint': {
+          'circle-color': [
+            'interpolate',
+            ['linear'],
+            ['get', 'mag'],
+            6,
+            '#FCA107',
+            8,
+            '#7F3121'
+          ],
+          'circle-opacity': 0.75,
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['get', 'mag'],
+            6,
+            20,
+            8,
+            40
+          ]
         }
-    );
+      });
+
+      map.addLayer({
+        'id': 'earthquake-labels',
+        'type': 'symbol',
+        'source': 'earthquakes',
+        'layout': {
+          'text-field': [
+            'concat',
+            ['to-string', ['get', 'mag']],
+            'm'
+          ],
+          'text-font': [
+            'Open Sans Bold',
+            'Arial Unicode MS Bold'
+          ],
+          'text-size': 12
+        },
+        'paint': {
+          'text-color': 'rgba(0,0,0,0.5)'
+        }
+      });
+
+      // Set filter to first month of the year
+      // 0 = January
+      filterBy(0);
+
+      document
+        .getElementById('slider')
+        .addEventListener('input', function (e) {
+          const month = parseInt(e.target.value, 10);
+          filterBy(month);
+        });
+    }
+  );
 });
 ```
 
@@ -158,60 +158,19 @@ map.on('load', function () {
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  .map-overlay {
-      font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
-      position: absolute;
-      width: 25%;
-      top: 0;
-      left: 0;
-      padding: 10px;
-  }
-
-  .map-overlay .map-overlay-inner {
-      background-color: #fff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-      border-radius: 3px;
-      padding: 10px;
-      margin-bottom: 10px;
-  }
-
-  .map-overlay h2 {
-      line-height: 24px;
-      display: block;
-      margin: 0 0 10px;
-  }
-
-  .map-overlay .legend .bar {
-      height: 10px;
-      width: 100%;
-      background: linear-gradient(to right, #fca107, #7f3121);
-  }
-
-  .map-overlay input {
-      background-color: transparent;
-      display: inline-block;
-      width: 100%;
-      position: relative;
-      margin: 0;
-      cursor: ew-resize;
-  }
-  </style>
-
   <div id="map"></div>
-
   <div class="map-overlay top">
-  <div class="map-overlay-inner">
+    <div class="map-overlay-inner">
       <h2>Significant earthquakes in 2015</h2>
       <label id="month"></label>
       <input id="slider" type="range" min="0" max="11" step="1" value="0" />
-  </div>
-  <div class="map-overlay-inner">
+    </div>
+    <div class="map-overlay-inner">
       <div id="legend" class="legend">
-          <div class="bar"></div>
-          <div>Magnitude (m)</div>
+        <div class="bar"></div>
+        <div>Magnitude (m)</div>
       </div>
-  </div>
+    </div>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -221,8 +180,55 @@ map.on('load', function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.map-overlay {
+  font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  position: absolute;
+  width: 25%;
+  top: 0;
+  left: 0;
+  padding: 10px;
+}
+
+.map-overlay .map-overlay-inner {
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.map-overlay h2 {
+  line-height: 24px;
+  display: block;
+  margin: 0 0 10px;
+}
+
+.map-overlay .legend .bar {
+  height: 10px;
+  width: 100%;
+  background: linear-gradient(to right, #fca107, #7f3121);
+}
+
+.map-overlay input {
+  background-color: transparent;
+  display: inline-block;
+  width: 100%;
+  position: relative;
+  margin: 0;
+  cursor: ew-resize;
+}
 ```
 
 ### Basic JavaScript setup
@@ -460,3 +466,10 @@ Add clustered point layer using MapTiler point helper.
 Examples
 
 Change an existing feature on your map in real-time by updating its data.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [LngLat](https://docs.maptiler.com/sdk-js/api/geography/#lnglat)
+-   [Circle](https://docs.maptiler.com/sdk-js/api/layers/#circle)

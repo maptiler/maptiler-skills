@@ -140,3 +140,9 @@ Integrate 3D models into your interactive globe map surface.
 Examples
 
 Create a 3D globe map featuring terrain elevation.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerProjectionControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilerprojectioncontrol)

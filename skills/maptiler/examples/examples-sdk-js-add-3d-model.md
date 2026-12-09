@@ -19,10 +19,11 @@ npm install --save @maptiler/sdk three
 #### main.js
 
 ```js
-import { Map, MapStyle, config, MercatorCoordinate } from '@maptiler/sdk';
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { config, Map, MapStyle, MercatorCoordinate } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = (window.map = new Map({
@@ -147,7 +148,7 @@ map.on('style.load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a 3D model with three.js | NPM example</title>
+  <title>Add a 3D model | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

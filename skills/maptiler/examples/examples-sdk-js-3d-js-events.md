@@ -27,7 +27,7 @@ npm install --save @maptiler/sdk @maptiler/3d three
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, LngLat } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D } from '@maptiler/3d';
 
@@ -116,7 +116,7 @@ map.on('ready', async () => {
     const initialScale = 20;
 
     layer3D.addMesh(shape.name, shape.mesh, {
-      lngLat: new maptilersdk.LngLat(shape.lngLat[0], shape.lngLat[1]),
+      lngLat: new LngLat(shape.lngLat[0], shape.lngLat[1]),
       heading: 0,
       scale: initialScale,
       altitude: shape.altitude,

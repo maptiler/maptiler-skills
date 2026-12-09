@@ -45,7 +45,7 @@ imageViewer.on('imageviewerready', () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a tiled, non-georeferenced image | NPM example</title>
+  <title>ImageViewer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -58,8 +58,17 @@ imageViewer.on('imageviewerready', () => {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -130,3 +139,9 @@ Add a raster image overlay to the map.
 Tutorials
 
 Display your customized MapTiler map on any web page.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [ImageViewer](https://docs.maptiler.com/sdk-js/api/image-viewer/)

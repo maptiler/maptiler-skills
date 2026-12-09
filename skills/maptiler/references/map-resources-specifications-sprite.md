@@ -52,7 +52,7 @@ You can also supply an array of `{ id: ..., url: ... }` pairs to load multiple s
 
 As you can see, each sprite has an id. All images contained within a sprite also have an id. When using multiple sprites, you need to prefix the id of the image with the id of the sprite it is contained within, followed by a colon. For example, to reference the `campsite` image on the outdoor sprite, you would need to use `outdoor:campsite`.
 
-The sprite with id `default` is special in that you do not need to prefix the images contained within it. For example, to reference the image with id `airport` in the default sprite above, you can simply use `airport`.
+The sprite with id `default` is special in that you do not need to prefix the images contained within it. For example, to reference the image with id `airport` in the `default` sprite from the previous code block, you can simply use `airport`.
 
 ## Sprite Source Format
 

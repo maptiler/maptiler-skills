@@ -21,18 +21,18 @@ npm install --save @maptiler/sdk @maptiler/marker-layout
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
-import { MarkerLayout } from "@maptiler/marker-layout";
+import { config, Map, MapStyle } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+import { MarkerLayout } from '@maptiler/marker-layout';
 
-config.apiKey = "YOUR_MAPTILER_API_KEY";
-const appContainer = document.getElementById("map");
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
+const appContainer = document.getElementById('map');
 const map = new Map({
   container: appContainer, // container's id or the HTML element to render the map
   style: MapStyle.STREETS,
   center: [-70.8, 0], // starting position [lng, lat]
   zoom: 1.5, // starting zoom
-  projection: "globe", //enable globe projection
+  projection: 'globe' //enable globe projection
 });
 
 // Creating the div that will contain all the markers
@@ -78,7 +78,7 @@ appContainer.appendChild(markerContainer);
       markerLogicContainer[abstractMarker.id] = markerDiv;
       markerContainer.appendChild(markerDiv);
     });
-  };
+  }
 
   // The "idle" event is triggered every second because of the particle layer being refreshed,
   // even though their is no new data loaded, so this approach proved to be the best for this scenario
@@ -86,21 +86,19 @@ appContainer.appendChild(markerContainer);
 
   map.on("moveend", () => {
     map.once("idle", updateMarkers);
-  });
+  })
 
   updateMarkers();
-})();
+})()
 
 function makeMarker(abstractMarker) {
+
   const marker = document.createElement("div");
   marker.classList.add("marker");
-  marker.classList.add("fade-in-animation");
+  marker.classList.add('fade-in-animation');
   marker.style.setProperty("width", `${abstractMarker.size[0]}px`);
   marker.style.setProperty("height", `${abstractMarker.size[1]}px`);
-  marker.style.setProperty(
-    "transform",
-    `translate(${abstractMarker.position[0]}px, ${abstractMarker.position[1]}px)`,
-  );
+  marker.style.setProperty("transform", `translate(${abstractMarker.position[0]}px, ${abstractMarker.position[1]}px)`);
 
   const feature = abstractMarker.features[0];
 
@@ -120,17 +118,14 @@ function makeMarker(abstractMarker) {
         </ul>
       </div>
     </div>
-  `;
+  `
   return marker;
 }
 
 function updateMarkerDiv(abstractMarker, marker) {
   marker.style.setProperty("width", `${abstractMarker.size[0]}px`);
   marker.style.setProperty("height", `${abstractMarker.size[1]}px`);
-  marker.style.setProperty(
-    "transform",
-    `translate(${abstractMarker.position[0]}px, ${abstractMarker.position[1]}px)`,
-  );
+  marker.style.setProperty("transform", `translate(${abstractMarker.position[0]}px, ${abstractMarker.position[1]}px)`);
 }
 ```
 
@@ -142,7 +137,7 @@ function updateMarkerDiv(abstractMarker, marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>3D globe with custom marker overlays | NPM example</title>
+  <title>MapTiler Globe projection | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -225,8 +220,13 @@ ul {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .fade-in-animation {

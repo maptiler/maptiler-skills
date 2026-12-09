@@ -27,7 +27,7 @@ npm install --save @maptiler/sdk @maptiler/3d lil-gui
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, math } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 import { GUI } from 'lil-gui';
@@ -103,7 +103,7 @@ config.apiKey = 'YOUR_MAPTILER_API_KEY';
       progress = 0;
     }
 
-    const position = maptilersdk.math.haversineIntermediateWgs84(paris, sydney, progress);
+    const position = math.haversineIntermediateWgs84(paris, sydney, progress);
     if (progress < 0.2) { //taking off
       mesh.modify({lngLat: position, altitude: progress*5000000});
     } else if (progress > 0.8) { //landing
@@ -135,7 +135,7 @@ config.apiKey = 'YOUR_MAPTILER_API_KEY';
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Animate a 3D plane flight in a globe using MapTiler 3D JS | NPM example</title>
+  <title>MapTiler Globe projection | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

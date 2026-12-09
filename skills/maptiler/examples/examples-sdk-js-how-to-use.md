@@ -84,15 +84,15 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
-config.apiKey = "YOUR_MAPTILER_API_KEY";
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-  container: "map", // container's id or the HTML element in which the SDK will render the map
+  container: 'map', // container's id or the HTML element in which the SDK will render the map
   style: MapStyle.STREETS,
   center: [16.62662018, 49.2125578], // starting position [lng, lat]
-  zoom: 14, // starting zoom
+  zoom: 14 // starting zoom
 });
 ```
 
@@ -104,7 +104,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to use the MapTiler SDK JS | NPM example</title>
+  <title>Display a map | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

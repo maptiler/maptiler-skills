@@ -24,25 +24,15 @@ Examples Geocoding
 
 Add a geocoding control to search places in MapLibre maps.](https://docs.maptiler.com/maplibre/examples/geocoding-control/)
 
- [![Get Started with Vue.js and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![How to display a map in Svelte using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
+![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
 
-## Get started - Vue.js
+## Learn the basics - Svelte
 
-Tutorials Vuejs
+Tutorials Svelte
 
-Display a map in Vue.js using MapLibre GL JS.](https://docs.maptiler.com/vuejs/maplibre-gl-js/get-started/)
-
- [![How to display a map in Vue.js using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
-
-## Learn the basics - Vue.js
-
-Tutorials Vuejs
-
-Create a Vue.js component for rendering MapLibre GL maps.](https://docs.maptiler.com/vuejs/maplibre-gl-js/how-to-use-maplibre-gl-js/)
+Create a Svelte component for MapLibre GL maps.](https://docs.maptiler.com/svelte/maplibre-gl-js/how-to-use-maplibre-gl-js/)
 
  [![Get Started with Svelte and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -64,15 +54,35 @@ Tutorials Svelte Geocoding
 
 Search places using Svelte and MapLibre geocoding control.](https://docs.maptiler.com/svelte/maplibre-gl-js/geocoding-control/)
 
- [![How to display a map in Svelte using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![How to display a map in Angular using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
+![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
 
-## Learn the basics - Svelte
+## Learn the basics - Angular
 
-Tutorials Svelte
+Tutorials Angular
 
-Create a Svelte component for MapLibre GL maps.](https://docs.maptiler.com/svelte/maplibre-gl-js/how-to-use-maplibre-gl-js/)
+Create Angular components to render maps with MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/how-to-use-maplibre-gl-js/)
+
+ [![Get Started with Angular and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
+
+## Get started - Angular
+
+Tutorials Angular
+
+Display MapTiler maps in Angular using MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/get-started/)
+
+ [![How to display MapLibre GL JS map using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Learn the basics - React
+
+Tutorials React
+
+Create React JS components for MapLibre GL JS maps.](https://docs.maptiler.com/react/maplibre-gl-js/how-to-use-maplibre-gl-js/)
 
  [![Get Started with React JS and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -94,34 +104,24 @@ Tutorials React Geocoding
 
 Search places using Geocoding control in React JS maps.](https://docs.maptiler.com/react/maplibre-gl-js/geocoding-control/)
 
- [![How to display MapLibre GL JS map using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![How to display a map in Vue.js using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
 
-## Learn the basics - React
+## Learn the basics - Vue.js
 
-Tutorials React
+Tutorials Vuejs
 
-Create React JS components for MapLibre GL JS maps.](https://docs.maptiler.com/react/maplibre-gl-js/how-to-use-maplibre-gl-js/)
+Create a Vue.js component for rendering MapLibre GL maps.](https://docs.maptiler.com/vuejs/maplibre-gl-js/how-to-use-maplibre-gl-js/)
 
- [![Get Started with Angular and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Get Started with Vue.js and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
+![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
 
-## Get started - Angular
+## Get started - Vue.js
 
-Tutorials Angular
+Tutorials Vuejs
 
-Display MapTiler maps in Angular using MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/get-started/)
-
- [![How to display a map in Angular using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
-
-## Learn the basics - Angular
-
-Tutorials Angular
-
-Create Angular components to render maps with MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/how-to-use-maplibre-gl-js/)
+Display a map in Vue.js using MapLibre GL JS.](https://docs.maptiler.com/vuejs/maplibre-gl-js/get-started/)
 
 Reset filter Founds X results.

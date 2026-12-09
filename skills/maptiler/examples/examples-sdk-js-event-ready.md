@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, MaptilerTerrainControl } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -37,7 +37,7 @@ const map = new Map({
 // when the map has finished loading.
 map.on('ready', function () {
   console.log('A ready event occurred.');
-  const terrainControl = new maptilersdk.MaptilerTerrainControl();
+  const terrainControl = new MaptilerTerrainControl();
   map.addControl(terrainControl);
 });
 ```
@@ -50,7 +50,7 @@ map.on('ready', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Ready event | NPM example | MapTiler SDK JS</title>
+  <title>Ready event | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

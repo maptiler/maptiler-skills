@@ -19,68 +19,68 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.STREETS, 
-    center: [-8.3226655, 53.7654751],
-    zoom: 8
+  container: 'map',
+  style: MapStyle.STREETS,
+  center: [-8.3226655, 53.7654751],
+  zoom: 8
 });
 
 const viewbutton = document.getElementById('viewbutton');
 
 async function buttonClickHandler() {
-    let fileHandle;
-    [fileHandle] = await window.showOpenFilePicker({
-        // allow only single file
-        multiple: false,
+  let fileHandle;
+  [fileHandle] = await window.showOpenFilePicker({
+    // allow only single file
+    multiple: false,
 
-        // apply filter for GeoJSON files
-        types: [
-            {
-                description: 'GeoJSON',
-                accept: { 'application/geo+json': ['.geojson'] }
-            }
-        ],
+    // apply filter for GeoJSON files
+    types: [
+      {
+        description: 'GeoJSON',
+        accept: { 'application/geo+json': ['.geojson'] }
+      }
+    ],
 
-        // start in download directory
-        startIn: 'downloads'
-    });
+    // start in download directory
+    startIn: 'downloads'
+  });
 
-    // get file handle and read content
-    const file = await fileHandle.getFile();
-    const contents = await file.text();
+  // get file handle and read content
+  const file = await fileHandle.getFile();
+  const contents = await file.text();
 
-    // parse file as json and add as source to the map
-    map.addSource('uploaded-source', {
-        'type': 'geojson',
-        'data': JSON.parse(contents)
-    });
+  // parse file as json and add as source to the map
+  map.addSource('uploaded-source', {
+    'type': 'geojson',
+    'data': JSON.parse(contents)
+  });
 
-    map.addLayer({
-        'id': 'uploaded-polygons',
-        'type': 'fill',
-        'source': 'uploaded-source',
-        'paint': {
-            'fill-color': '#888888',
-            'fill-outline-color': 'red',
-            'fill-opacity': 0.4
-        },
-        // filter for (multi)polygons; for also displaying linestrings
-        // or points add more layers with different filters
-        'filter': ['==', '$type', 'Polygon']
-    });
+  map.addLayer({
+    'id': 'uploaded-polygons',
+    'type': 'fill',
+    'source': 'uploaded-source',
+    'paint': {
+      'fill-color': '#888888',
+      'fill-outline-color': 'red',
+      'fill-opacity': 0.4
+    },
+    // filter for (multi)polygons; for also displaying linestrings
+    // or points add more layers with different filters
+    'filter': ['==', '$type', 'Polygon']
+  });
 }
 
 if ('showOpenFilePicker' in window) {
-    viewbutton.addEventListener('click', buttonClickHandler);
+  viewbutton.addEventListener('click', buttonClickHandler);
 } else {
-    viewbutton.innerText =
-        'Your browser does not support File System Access API';
-    // If you want a fallback, try <input type="file">; but this uses classical file upload
+  viewbutton.innerText =
+    'Your browser does not support File System Access API';
+  // If you want a fallback, try <input type="file">; but this uses classical file upload
 }
 ```
 
@@ -92,17 +92,10 @@ if ('showOpenFilePicker' in window) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>View local GeoJSON (experimental)</title>
+  <title>View local GeoJSON (experimental) | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #viewbutton {
-      position: absolute;
-      top: 0;
-      left: 0;
-  }
-  </style>
   <div id="map"></div>
   <button id="viewbutton">View local GeoJSON file</button>
   <script type="module" src="./main.js"></script>
@@ -113,8 +106,23 @@ if ('showOpenFilePicker' in window) {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#viewbutton {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
 ```
 
 ### Basic JavaScript setup

@@ -23,36 +23,37 @@ npm install --save @maptiler/sdk @maptiler/ar-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MaptilerARControl } from '@maptiler/ar-control';
 
+window.maptilersdk = maptilersdk;
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-// Creating a map
-const map = new Map({
-  container: 'map',
-  style: MapStyle.OUTDOOR,
-  zoom: 12,
-  center: [-116.22335, 51.4117],
-});
-
-// Waiting for the map to be ready
-map.on("load", (e) => {
-  const arControl = new MaptilerARControl({
-    activateAR: true //When the platform allows automatically activates the AR mode as soon as the data is ready
+  
+  // Creating a map
+  const map = new Map({
+    container: 'map',
+    style: MapStyle.OUTDOOR,
+    zoom: 12,
+    center: [-116.22335, 51.4117],
   });
 
-  arControl.on("computeStart", (e) => {
-    overlay.style.display = "inherit";
-  })
+  // Waiting for the map to be ready
+  map.on("load", (e) => {
+    const arControl = new MaptilerARControl({
+      activateAR: true //When the platform allows automatically activates the AR mode as soon as the data is ready
+    });
 
-  arControl.on("computeEnd", (e) => {
-    overlay.style.display = "none";
-  })
+    arControl.on("computeStart", (e) => {
+      overlay.style.display = "inherit";
+    })
 
-  map.addControl(arControl, "top-left");
-})
+    arControl.on("computeEnd", (e) => {
+      overlay.style.display = "none";
+    })
+
+    map.addControl(arControl, "top-left");
+  })
 ```
 
 #### index.html
@@ -63,7 +64,7 @@ map.on("load", (e) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Getting started with AR maps: Display an AR control on your maps | NPM example</title>
+  <title>MapTiler AR Control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

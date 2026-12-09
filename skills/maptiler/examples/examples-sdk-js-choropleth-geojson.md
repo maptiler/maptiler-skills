@@ -569,3 +569,9 @@ Use events and feature states to create a interactive choropleth map.
 Tutorials
 
 Filter MapTiler Countries data to create choropleth maps.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Fill](https://docs.maptiler.com/sdk-js/api/layers/#fill)

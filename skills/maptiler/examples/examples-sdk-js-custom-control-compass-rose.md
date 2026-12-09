@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 // Initialize MapTiler SDK
@@ -46,7 +46,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler Compass Control</title>
+  <title>MapTiler Compass Control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

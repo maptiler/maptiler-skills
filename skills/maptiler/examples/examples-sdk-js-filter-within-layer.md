@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, helpers } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -34,7 +34,7 @@ const map = new Map({
 });
 
 map.on('load', async function () {
-  await maptilersdk.helpers.addPoint(map, {
+  await helpers.addPoint(map, {
     layerId: 'earthquakes',
     data: 'YOUR_MAPTILER_DATASET_ID_HERE',
     pointColor: '#FB3A1B',
@@ -107,93 +107,64 @@ document.getElementById('nav-filter').addEventListener('change', (e) => {
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  .map-overlay {
-    font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
-    position: absolute;
-    width: 31.8%;
-    top: 0;
-    left: 0;
-    padding: 10px;
-  }
-
-  .map-overlay .map-overlay-inner {
-    background-color: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-    border-radius: 3px;
-    padding: 10px;
-    margin-bottom: 10px;
-  }
-
-  .map-overlay input {
-    margin: 2px;
-  }
-
-  input[type=number] {
-    width: 25%
-  }
-
-  #filter-result {
-    font-size: 8px;
-    font-family: "Courier New";
-  }
-  </style>
   <div id="map"></div>
   <div class="map-overlay top">
-  <div class="map-overlay-inner">
+    <div class="map-overlay-inner">
       <nav id="nav-filter">
-          <fieldset>
-              <legend>🫨 Earthquake <code>felt</code>?</legend>
+        <fieldset>
+          <legend>🫨 Earthquake <code>felt</code>?</legend>
+          <div>
+            <input id="felt" type="checkbox" />
+            <label for="felt">Apply <code>felt</code> Filter</label>
+            <div>
               <div>
-                  <input id="felt" type="checkbox" />
-                  <label for="felt">Apply <code>felt</code> Filter</label>
-                  <div>
-                      <div>
-                          <label for="operator-select">Operator:</label>
-                          <select name="operator" id="operator-felt">
-                              <option value=">">></option>
-                              <option value="==" selected>==</option>
-                              <option value="<"><</option>
-                          </select>
-                          <br>
-                          <label for="range">Felt:</label>
-                          <input type="number" id="range-felt" name="range" value="4" min="1.0" max="10000" />
-                      </div>
-                  </div>
-          </fieldset>
-
-          <fieldset>
-              <legend>📈 Magnitude</legend>
-              <div>
-                  <input id="mag" type="checkbox" />
-                  <label for="mag">Apply <code>magnitude</code> Filter</label>
-                  <div>
-                      <div>
-                          <label for="operator-select">Operator:</label>
-                          <select name="operator" id="operator-mag">
-                              <option value=">">></option>
-                              <option value="==" selected>==</option>
-                              <option value="<"><</option>
-                          </select>
-                          <br>
-                          <label for="range">Magnitude:</label>
-                          <input type="number" id="range-mag" name="range" value="2.71" min="0.0" max="100" />
-                      </div>
-                  </div>
-          </fieldset>
-
-          <fieldset>
-              <legend>🌊 Tsunami (0 or 1)</legend>
-              <input id="tsunami" type="checkbox" /> <label>Apply <code>tsunami</code> filter</label>
-              <div id="radio-tsunamis">
-                  <input type="radio" id="t0" name="tsunami" value="0" /><label>0</label>
-                  <input type="radio" id="t1" name="tsunami" value="1" /><label>1</label>
+                <label for="operator-select">Operator:</label>
+                <select name="operator" id="operator-felt">
+                  <option value=">">></option>
+                  <option value="==" selected>==</option>
+                  <option value="<">
+                    << /option>
+                </select>
+                <br>
+                <label for="range">Felt:</label>
+                <input type="number" id="range-felt" name="range" value="4" min="1.0" max="10000" />
               </div>
-          </fieldset>
+            </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📈 Magnitude</legend>
+          <div>
+            <input id="mag" type="checkbox" />
+            <label for="mag">Apply <code>magnitude</code> Filter</label>
+            <div>
+              <div>
+                <label for="operator-select">Operator:</label>
+                <select name="operator" id="operator-mag">
+                  <option value=">">></option>
+                  <option value="==" selected>==</option>
+                  <option value="<">
+                    << /option>
+                </select>
+                <br>
+                <label for="range">Magnitude:</label>
+                <input type="number" id="range-mag" name="range" value="2.71" min="0.0" max="100" />
+              </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>🌊 Tsunami (0 or 1)</legend>
+          <input id="tsunami" type="checkbox" /> <label>Apply <code>tsunami</code> filter</label>
+          <div id="radio-tsunamis">
+            <input type="radio" id="t0" name="tsunami" value="0" /><label>0</label>
+            <input type="radio" id="t1" name="tsunami" value="1" /><label>1</label>
+          </div>
+        </fieldset>
       </nav>
       <hr />
       <div id='filter-result'>["all"]</div>
-  </div>
+    </div>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -203,8 +174,47 @@ document.getElementById('nav-filter').addEventListener('change', (e) => {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.map-overlay {
+  font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  position: absolute;
+  width: 31.8%;
+  top: 0;
+  left: 0;
+  padding: 10px;
+}
+
+.map-overlay .map-overlay-inner {
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.map-overlay input {
+  margin: 2px;
+}
+
+input[type=number] {
+  width: 25%
+}
+
+#filter-result {
+  font-size: 8px;
+  font-family: "Courier New";
+}
 ```
 
 ### Basic JavaScript setup

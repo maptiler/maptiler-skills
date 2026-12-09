@@ -19,23 +19,25 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, Language } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.BASE, 
-    center: [16.05, 48],
-    zoom: 2.9
+  container: 'map',
+  style: MapStyle.BASE,
+  center: [16.05, 48],
+  zoom: 2.9
 });
 
 document
-    .getElementById('buttons')
-    .addEventListener('click', function (event) {
-        const language = event.target.id;
-        map.setLanguage(maptilersdk.Language[language]);
-    });
+  .getElementById('buttons')
+  .addEventListener('click', function (event) {
+    // Each button's id is a key of the Language object (FRENCH, GERMAN, ...),
+    // so one listener on the button container handles every button.
+    const language = event.target.id;
+    map.setLanguage(Language[language]);
+  });
 ```
 
 #### index.html
@@ -50,33 +52,12 @@ document
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #buttons {
-      width: 90%;
-      margin: 0 auto;
-  }
-  .button {
-      display: inline-block;
-      position: relative;
-      cursor: pointer;
-      width: 20%;
-      padding: 8px;
-      border-radius: 3px;
-      margin-top: 10px;
-      font-size: 12px;
-      text-align: center;
-      color: #fff;
-      background: #ee8a65;
-      font-family: sans-serif;
-      font-weight: bold;
-  }
-  </style>
   <div id="map"></div>
   <ul id="buttons">
-  <li id="FRENCH" class="button">French</li>
-  <li id="RUSSIAN" class="button">Russian</li>
-  <li id="GERMAN" class="button">German</li>
-  <li id="SPANISH" class="button">Spanish</li>
+    <li id="FRENCH" class="button">French</li>
+    <li id="RUSSIAN" class="button">Russian</li>
+    <li id="GERMAN" class="button">German</li>
+    <li id="SPANISH" class="button">Spanish</li>
   </ul>
   <script type="module" src="./main.js"></script>
 </body>
@@ -86,8 +67,38 @@ document
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#buttons {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.button {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  width: 20%;
+  padding: 8px;
+  border-radius: 3px;
+  margin-top: 10px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  background: #ee8a65;
+  font-family: sans-serif;
+  font-weight: bold;
+}
 ```
 
 ### Basic JavaScript setup
@@ -158,6 +169,8 @@ body {margin: 0; padding: 0;}
     document
       .getElementById('buttons')
       .addEventListener('click', function (event) {
+        // Each button's id is a key of the Language object (FRENCH, GERMAN, ...),
+        // so one listener on the button container handles every button.
         const language = event.target.id;
         map.setLanguage(maptilersdk.Language[language]);
       });
@@ -192,3 +205,9 @@ Display multilingual rich text labels using format expressions.
 Tutorials
 
 This tutorial shows how to change the default map labels language.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Languages](https://docs.maptiler.com/sdk-js/api/languages/)

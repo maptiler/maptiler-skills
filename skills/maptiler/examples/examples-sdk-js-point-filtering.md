@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -157,8 +157,9 @@ function filterBy(min, max) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Point filtering by property | NPM example</title>
+  <title>Point filtering | NPM example</title>
   <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/css/ion.rangeSlider.min.css">
 </head>
 <body>
   <div class="infoContainer"></div>

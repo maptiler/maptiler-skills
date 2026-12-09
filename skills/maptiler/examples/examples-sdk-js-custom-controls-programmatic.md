@@ -21,20 +21,22 @@ npm install --save @maptiler/sdk bootstrap
 #### main.js
 
 ```js
-import { Map, MapStyle, config, MaptilerCustomControl } from '@maptiler/sdk';
+import { config, Map, MapStyle, MaptilerCustomControl } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
+import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
   container: 'map', // container's id or the HTML element to render the map
   style: MapStyle.STREETS,
-  navigationControl: false,
+  navigationControl: false, // turn off the built-in controls that the custom ones replace
   geolocateControl: false,
-  terrainExaggeration: 4,
+  terrainExaggeration: 4, // applies when the custom terrain control turns terrain on
 });
 
-//custom navigation controls
+// MaptilerCustomControl turns existing HTML into a map control. The first callback runs on click;
+// the second runs on every map render, so the control can show the current map state.
 const compassControlElement = document.querySelector(".compass-control");
 const navigationControl = new MaptilerCustomControl(
   ".navigation-controls",
@@ -51,7 +53,7 @@ map.addControl(navigationControl);
 document.querySelector(".zoom-out-control")?.addEventListener("click", () => map.zoomOut());
 compassControlElement.addEventListener("click", () => map.resetNorthPitch());
 
-//custom projection control
+// Custom projection control
 function toggleProjection() {
   if (map.isGlobeProjection()) {
     map.setProjection({ type: "mercator" });
@@ -66,7 +68,7 @@ const projectionControl = new MaptilerCustomControl(projectionControlElement, to
 });
 map.addControl(projectionControl, "top-left");
 
-//custom terrain control
+// Custom terrain control, built from an element created in JavaScript
 function toggleTerrain() {
   if (map.hasTerrain()) {
     map.disableTerrain();
@@ -86,7 +88,7 @@ const terrainControl = new MaptilerCustomControl(terrainControlElement, toggleTe
 });
 map.addControl(terrainControl, "top-left");
 
-//custom control (center map)
+// Custom home control: it's highlighted while the map is close to the home position
 const home = { lng: 15.4, lat: 49.8 };
 map.addControl(
   new MaptilerCustomControl(
@@ -115,7 +117,7 @@ map.addControl(
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a custom control programmatically | NPM example</title>
+  <title>MapTiler custom controls | NPM example</title>
   <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1">
 </head>
@@ -220,12 +222,13 @@ body { margin: 0; padding: 0; }
     const map = new maptilersdk.Map({
       container: 'map', // container's id or the HTML element to render the map
       style: maptilersdk.MapStyle.STREETS,
-      navigationControl: false,
+      navigationControl: false, // turn off the built-in controls that the custom ones replace
       geolocateControl: false,
-      terrainExaggeration: 4,
+      terrainExaggeration: 4, // applies when the custom terrain control turns terrain on
     });
     
-    //custom navigation controls
+    // MaptilerCustomControl turns existing HTML into a map control. The first callback runs on click;
+    // the second runs on every map render, so the control can show the current map state.
     const compassControlElement = document.querySelector(".compass-control");
     const navigationControl = new maptilersdk.MaptilerCustomControl(
       ".navigation-controls",
@@ -242,7 +245,7 @@ body { margin: 0; padding: 0; }
     document.querySelector(".zoom-out-control")?.addEventListener("click", () => map.zoomOut());
     compassControlElement.addEventListener("click", () => map.resetNorthPitch());
 
-    //custom projection control
+    // Custom projection control
     function toggleProjection() {
       if (map.isGlobeProjection()) {
         map.setProjection({ type: "mercator" });
@@ -257,7 +260,7 @@ body { margin: 0; padding: 0; }
     });
     map.addControl(projectionControl, "top-left");
 
-    //custom terrain control
+    // Custom terrain control, built from an element created in JavaScript
     function toggleTerrain() {
       if (map.hasTerrain()) {
         map.disableTerrain();
@@ -277,7 +280,7 @@ body { margin: 0; padding: 0; }
     });
     map.addControl(terrainControl, "top-left");
 
-    //custom control (center map)
+    // Custom home control: it's highlighted while the map is close to the home position
     const home = { lng: 15.4, lat: 49.8 };
     map.addControl(
       new maptilersdk.MaptilerCustomControl(
@@ -330,3 +333,10 @@ Hide the map navigation and zoom controls.
 Tutorials
 
 Learn to add and display map scale control.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Custom controls](https://docs.maptiler.com/sdk-js/api/controls/#custom-controls)
+-   [MaptilerCustomControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilercustomcontrol)

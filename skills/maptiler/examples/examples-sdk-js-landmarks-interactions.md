@@ -14,7 +14,7 @@ Click on a landmark to open a popup with the landmark information
 
 1.  Check out the step-by-step guide on [Creating a Custom Dataset (GeoJSON)](https://docs.maptiler.com/guides/vector-data-editor/) to create your desired landmarks.
 2.  Follow the tutorial [How to Add Custom Landmarks to Your Map](https://docs.maptiler.com/guides/map-design/icons/), to create a map with the desired landmarks.
-3.  We already have our map designed, now we are going to use it to create an interactive web map with our landmarks and get their information when you click on them. Just copy the below code:
+3.  We already have our map designed, now we are going to use it to create an interactive web map with our landmarks and get their information when you click on them. The following code block shows the complete code for this interactive map:
 
 ### NPM module setup
 
@@ -25,7 +25,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, config } from '@maptiler/sdk';
+import { config, Map, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY'; // Replace with your MapTiler API key.
@@ -61,7 +61,7 @@ map.on('load', function () {
     `;
 
     // Adjust the offset as needed based on the styling of the landmark layer.
-    new maptilersdk.Popup({ offset: 40 })
+    new Popup({ offset: 40 })
       .setLngLat(coordinates)
       .setHTML(content)
       .addTo(map);
@@ -87,7 +87,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add interaction to landmarks | NPM example</title>
+  <title>Landmark interactions | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

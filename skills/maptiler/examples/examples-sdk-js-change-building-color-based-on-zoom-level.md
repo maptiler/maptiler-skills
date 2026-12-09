@@ -19,41 +19,41 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.BASE,
-    center: [-90.73414, 14.55524],
-    zoom: 13
+  container: 'map',
+  style: MapStyle.BASE,
+  center: [-90.73414, 14.55524],
+  zoom: 13
 });
 
 map.on('load', function () {
-    map.setPaintProperty('Building', 'fill-color', [
-        'interpolate',
-        ['exponential', 0.5],
-        ['zoom'],
-        15,
-        '#e2714b',
-        22,
-        '#eee695'
-    ]);
+  map.setPaintProperty('Building', 'fill-color', [
+    'interpolate',
+    ['exponential', 0.5],
+    ['zoom'],
+    15,
+    '#e2714b',
+    22,
+    '#eee695'
+  ]);
 
-    map.setPaintProperty('Building', 'fill-opacity', [
-        'interpolate',
-        ['exponential', 0.5],
-        ['zoom'],
-        15,
-        0,
-        22,
-        1
-    ]);
+  map.setPaintProperty('Building', 'fill-opacity', [
+    'interpolate',
+    ['exponential', 0.5],
+    ['zoom'],
+    15,
+    0,
+    22,
+    1
+  ]);
 });
 
 document.getElementById('zoom').addEventListener('click', function () {
-    map.zoomTo(19, { duration: 9000 });
+  map.zoomTo(19, { duration: 9000 });
 });
 ```
 
@@ -65,26 +65,10 @@ document.getElementById('zoom').addEventListener('click', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Change building color based on zoom level</title>
+  <title>Change building color based on zoom level | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #zoom {
-      display: block;
-      position: relative;
-      margin: 20px auto;
-      width: 50%;
-      height: 40px;
-      padding: 10px;
-      border: none;
-      border-radius: 3px;
-      font-size: 12px;
-      text-align: center;
-      color: #fff;
-      background: #ee8a65;
-  }
-  </style>
   <div id="map"></div>
   <button id="zoom">Zoom to buildings</button>
   <script type="module" src="./main.js"></script>
@@ -95,8 +79,32 @@ document.getElementById('zoom').addEventListener('click', function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#zoom {
+  display: block;
+  position: relative;
+  margin: 20px auto;
+  width: 50%;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  background: #ee8a65;
+}
 ```
 
 ### Basic JavaScript setup

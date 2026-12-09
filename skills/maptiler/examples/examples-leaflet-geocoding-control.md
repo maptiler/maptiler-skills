@@ -208,7 +208,7 @@ map.addControl(gc);
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a map</title>
+  <title>How to search places using Leaflet geocoding control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -15,7 +15,7 @@ To get a simple non-interactive map, it’s typically much easier and more light
 -   You already have a complex interactive map implemented and just want a simple way to switch it to non-interactive.
 -   You need to add special features and custom data to your map, so the [markers](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-markers/) and [lines](https://docs.maptiler.com/guides/maps-apis/static-maps/static-map-with-lines/) that a static map allows aren’t sufficient.
 
-To make your map non-interactive with MapTiler SDK JS, build your map as usual and then add the parameter `interactive: false`. See the result and code below.
+To make your map non-interactive with MapTiler SDK JS, build your map as usual and then add the parameter `interactive: false`. The following map and code block show the result and the complete code.
 
 ### NPM module setup
 
@@ -26,7 +26,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -51,7 +51,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Create a non-interactive map | NPM example</title>
+  <title>Display a non-interactive map | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

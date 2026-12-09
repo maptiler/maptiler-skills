@@ -21,21 +21,22 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const map = new Map({
-  container: "map", // container's id or the HTML element to render the map
+  container: "map",
   style: MapStyle.STREETS,
-  center: [12.550343, 55.665957], // starting position [lng, lat]
-  zoom: 9, // starting zoom
+  center: [12.550343, 55.665957], // [longitude, latitude]: longitude goes first
+  zoom: 9,
 });
 const marker = new Marker().setLngLat([12.550343, 55.665957]);
-
+// Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
 map.addMarker(marker);
 
 map.on("click", (evt) => {
+  // Move the existing marker instead of adding a new one on every click.
   marker.setLngLat(evt.lngLat);
 });
 ```
@@ -48,7 +49,7 @@ map.on("click", (evt) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Moving marker on click | NPM example</title>
+  <title>Move a marker | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -106,15 +107,17 @@ body {
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
     maptilersdk.config.apiKey = "YOUR_MAPTILER_API_KEY";
     const map = new maptilersdk.Map({
-      container: "map", // container's id or the HTML element to render the map
+      container: "map",
       style: maptilersdk.MapStyle.STREETS,
-      center: [12.550343, 55.665957], // starting position [lng, lat]
-      zoom: 9, // starting zoom
+      center: [12.550343, 55.665957], // [longitude, latitude]: longitude goes first
+      zoom: 9,
     });
     const marker = new maptilersdk.Marker().setLngLat([12.550343, 55.665957]);
+    // Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
     map.addMarker(marker);
 
     map.on("click", (evt) => {
+      // Move the existing marker instead of adding a new one on every click.
       marker.setLngLat(evt.lngLat);
     });
   </script>
@@ -148,3 +151,9 @@ Attach and display a popup to a map marker.
 Examples
 
 Create non-colliding marker overlays to display the information from the city and town label layers.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Marker](https://docs.maptiler.com/sdk-js/api/markers/#marker)

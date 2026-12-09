@@ -19,53 +19,53 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
-const map = new Map({
-  container: 'map',
-  style: MapStyle.BASE,
-  center: [-73.9066, 40.7314], // starting position [lng, lat]
-  zoom: 10.21, // starting zoom
-});
+  const map = new Map({
+    container: 'map',
+    style: MapStyle.BASE,
+    center: [-73.9066, 40.7314], // starting position [lng, lat]
+    zoom: 10.21, // starting zoom
+  });
 
-// Create an image from SVG
-const svgImage = new Image(35, 42);
-svgImage.onload = () => {
+  // Create an image from SVG
+  const svgImage = new Image(35, 42);
+  svgImage.onload = () => {
     map.addImage('svg', svgImage)
-}
-function svgStringToImageSrc (svgString) {
+  }
+  function svgStringToImageSrc(svgString) {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString)
-}
+  }
 
-const pin = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 85" fill="#0000ff">
+  const pin = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 85" fill="#0000ff">
   <path stroke-width="4" d="M 5,33.103579 C 5,17.607779 18.457,5 35,5 C 51.543,5 65,17.607779 65,33.103579 C 65,56.388679 40.4668,76.048179 36.6112,79.137779 C 36.3714,79.329879 36.2116,79.457979 36.1427,79.518879 C 35.8203,79.800879 35.4102,79.942779 35,79.942779 C 34.5899,79.942779 34.1797,79.800879 33.8575,79.518879 C 33.7886,79.457979 33.6289,79.330079 33.3893,79.138079 C 29.5346,76.049279 5,56.389379 5,33.103579 Z M 35.0001,49.386379 C 43.1917,49.386379 49.8323,42.646079 49.8323,34.331379 C 49.8323,26.016779 43.1917,19.276479 35.0001,19.276479 C 26.8085,19.276479 20.1679,26.016779 20.1679,34.331379 C 20.1679,42.646079 26.8085,49.386379 35.0001,49.386379 Z"></path>
 </svg>`;
 
-svgImage.src = svgStringToImageSrc(pin);
+  svgImage.src = svgStringToImageSrc(pin);
 
-map.on('load', function() {
-  
-  map.addSource('points', {
-    type: 'vector',
-    url: "https://api.maptiler.com/tiles/YOUR_MAPTILER_TILESET_ID_HERE/tiles.json"
+  map.on('load', function () {
+
+    map.addSource('points', {
+      type: 'vector',
+      url: "https://api.maptiler.com/tiles/YOUR_MAPTILER_TILESET_ID_HERE/tiles.json"
+    });
+
+    map.addLayer({
+      'id': 'points',
+      'type': 'symbol',
+      'source': 'points',
+      'source-layer': 'YOUR_TILESET_LAYER_HERE',
+      'layout': {
+        'icon-image': 'svg',
+        'icon-size': 1.0,
+      },
+      'paint': {}
+    });
+
   });
-
-  map.addLayer({
-    'id': 'points',
-    'type': 'symbol',
-    'source': 'points',
-    'source-layer': 'YOUR_TILESET_LAYER_HERE',
-    'layout': {
-      'icon-image': 'svg',
-      'icon-size': 1.0,
-    },
-    'paint': {}
-  });
-
-});
 ```
 
 #### index.html
@@ -76,7 +76,7 @@ map.on('load', function() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add custom icon (SVG) to a point layer</title>
+  <title>Add custom icon (SVG) to a point layer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -89,8 +89,17 @@ map.on('load', function() {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup

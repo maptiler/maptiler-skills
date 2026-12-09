@@ -17,15 +17,17 @@ Utilize the provided time animation bar to explore the weather forecast for the 
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk @maptiler/weather
+npm install --save @maptiler/sdk @maptiler/weather bootstrap
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import { WindLayer, PressureIsolineLayer, PrecipitationLayer, TemperatureLayer, PressureLayer, RadarLayer, WindArrowLayer, ColorRamp } from '@maptiler/weather';
+import { WindLayer, PrecipitationLayer, TemperatureLayer, PressureLayer, RadarLayer, ColorRamp } from '@maptiler/weather';
+import 'bootstrap';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -277,7 +279,7 @@ function initWeatherMap(type) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Weather layer switcher | NPM example</title>
+  <title>Maptiler weather layers | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

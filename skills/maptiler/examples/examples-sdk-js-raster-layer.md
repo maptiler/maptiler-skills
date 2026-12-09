@@ -197,15 +197,17 @@ This tutorial provides step-by-step instructions on how to incorporate a raster 
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
         maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
         const map = new maptilersdk.Map({
-            container: 'map', // container's id or the HTML element to render the map
+            container: 'map',
             style: maptilersdk.MapStyle.STREETS,
-            center: [4.64086758, 50.9001362], // starting position [lng, lat]
-            zoom: 17, // starting zoom
+            center: [4.64086758, 50.9001362], // [longitude, latitude]: longitude goes first
+            zoom: 17,
         });
         map.on('load', function() {
             map.addSource("aerial-source", {
                 "type": "image",
                 "url": "./aerial_wgs84.png",
+                // The image corners as [longitude, latitude], in this order: top left, top right,
+                // bottom right, bottom left. The image is stretched to fit them.
                 "coordinates": [
                     [4.639663696289062, 50.900867668253724],
                     [4.642066955566406, 50.900867668253724],
@@ -218,7 +220,7 @@ This tutorial provides step-by-step instructions on how to incorporate a raster 
                 "source": "aerial-source",
                 "type": "raster",
                 "paint": {
-                    "raster-opacity": 0.85
+                    "raster-opacity": 0.85 // keep the basemap slightly visible under the image
                 }
             });
         });
@@ -252,3 +254,9 @@ Display a satellite raster map baselayer.
 Examples
 
 Add raster hillshading effect to a MapTiler map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Raster](https://docs.maptiler.com/sdk-js/api/layers/#raster)

@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -131,7 +131,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Animate a line | NPM example | MapTiler SDK JS</title>
+  <title>Animate a line | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -310,3 +310,9 @@ Change an existing feature on your map in real-time by updating its data.
 Tutorials
 
 Add a GeoJSON line overlay to the map application.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Line](https://docs.maptiler.com/sdk-js/api/layers/#line)

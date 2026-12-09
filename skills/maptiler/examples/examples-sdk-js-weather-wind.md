@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk @maptiler/weather
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { WindLayer } from '@maptiler/weather';
 
@@ -35,6 +35,7 @@ const map = (window.map = new Map({
   projectionControl: true
 }));
 
+const timeInfoContainer = document.getElementById("time-info");
 const timeTextDiv = document.getElementById("time-text");
 const timeSlider = document.getElementById("time-slider");
 const playPauseButton = document.getElementById("play-pause-bt");
@@ -123,25 +124,25 @@ map.on('mousemove', (e) => {
 #### index.html
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
-    <title>Weather wind layer | NPM example</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <div id="time-info">
-      <span id="time-text"></span>
-      <button id="play-pause-bt" class="button">Play 3600x</button>
-      <input type="range" id="time-slider" min="0" max="11" step="1" />
-    </div>
-    <div id="variable-name">Wind</div>
-    <div id="pointer-data"></div>
-    <div id="map"></div>
-    <script type="module" src="./main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Display a wind layer | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="time-info">
+    <span id="time-text"></span>
+    <button id="play-pause-bt" class="button">Play 3600x</button>
+    <input type="range" id="time-slider" min="0" max="11" step="1">
+  </div>
+  <div id="variable-name">Wind</div>
+  <div id="pointer-data"></div>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
+</body>
 </html>
 ```
 

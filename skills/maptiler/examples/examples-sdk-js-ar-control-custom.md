@@ -21,42 +21,43 @@ npm install --save @maptiler/sdk @maptiler/ar-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MaptilerARControl } from '@maptiler/ar-control';
 
+window.maptilersdk = maptilersdk;
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-// Creating a map
-const map = new Map({
-  container: 'map',
-  style: MapStyle.STREETS.DARK,
-  zoom: 12,
-  center: [-116.22335, 51.4117],
-});
-
-// Waiting for the map to be ready
-map.on("load", (e) => {
-  const arControl = new MaptilerARControl({
-    background: `radial-gradient(circle, rgba(230,240,244,1) 1%, rgba(165,184,190,1) 73%, rgba(98,116,121,1) 100%)`,
-    edgeColor: "#456992",
-    arButtonContent: `<img src="https://docs.maptiler.com/sdk-js/assets/box-icon.svg"/>`,
-    closeButtonContent: `<img src="https://docs.maptiler.com/sdk-js/assets/close-icon.svg"/>`,
-    arButtonClassName: "maptiler-ar-enable-button",
-    closeButtonClassName: "maptiler-ar-close-button",
-    activateAR: true //When the platform allows automatically activates the AR mode as soon as the data is ready
+  
+  // Creating a map
+  const map = new Map({
+    container: 'map',
+    style: MapStyle.STREETS.DARK,
+    zoom: 12,
+    center: [-116.22335, 51.4117],
   });
 
-  arControl.on("computeStart", (e) => {
-    overlay.style.display = "inherit";
-  })
+  // Waiting for the map to be ready
+  map.on("load", (e) => {
+    const arControl = new MaptilerARControl({
+      background: `radial-gradient(circle, rgba(230,240,244,1) 1%, rgba(165,184,190,1) 73%, rgba(98,116,121,1) 100%)`,
+      edgeColor: "#456992",
+      arButtonContent: `<img src="https://docs.maptiler.com/sdk-js/assets/box-icon.svg"/>`,
+      closeButtonContent: `<img src="https://docs.maptiler.com/sdk-js/assets/close-icon.svg"/>`,
+      arButtonClassName: "maptiler-ar-enable-button",
+      closeButtonClassName: "maptiler-ar-close-button",
+      activateAR: true //When the platform allows automatically activates the AR mode as soon as the data is ready
+    });
 
-  arControl.on("computeEnd", (e) => {
-    overlay.style.display = "none";
-  })
+    arControl.on("computeStart", (e) => {
+      overlay.style.display = "inherit";
+    })
 
-  map.addControl(arControl, "top-left");
-})
+    arControl.on("computeEnd", (e) => {
+      overlay.style.display = "none";
+    })
+
+    map.addControl(arControl, "top-left");
+  })
 ```
 
 #### index.html
@@ -67,7 +68,7 @@ map.on("load", (e) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Customize the AR experience. | NPM example</title>
+  <title>MapTiler AR Control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -254,3 +254,9 @@ Display multilingual rich text labels using format expressions.
 Examples
 
 Use setLanguage function to switch languages dynamically.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Languages](https://docs.maptiler.com/sdk-js/api/languages/)

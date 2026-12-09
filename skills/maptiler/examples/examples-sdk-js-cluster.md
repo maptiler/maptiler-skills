@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -36,8 +36,8 @@ const map = new Map({
       'type': 'geojson',
       'data': 'https://docs.maptiler.com/sdk-js/assets/earthquakes.geojson',
       cluster: true,
-      clusterMaxZoom: 14, // Max zoom to cluster points on
-      clusterRadius: 50 // Radius of each cluster when clustering points (defaults to 50)
+      clusterMaxZoom: 14, // above this zoom, points are never clustered
+      clusterRadius: 50 // in pixels: a larger radius merges more points into each cluster
     });
 
     map.addLayer({
@@ -97,7 +97,7 @@ const map = new Map({
       }
     });
 
-    // inspect a cluster on click
+    // Zoom to the level where the clicked cluster splits apart, instead of a fixed zoom step.
     map.on('click', 'clusters', async function (e) {
       const features = map.queryRenderedFeatures(e.point, {
         layers: ['clusters']
@@ -110,10 +110,7 @@ const map = new Map({
       });
     });
 
-    // When a click event occurs on a feature in
-    // the unclustered-point layer, open a popup at
-    // the location of the feature, with
-    // description HTML from its properties.
+    // Unclustered points are single earthquakes: show their details in a popup.
     map.on('click', 'unclustered-point', function (e) {
       const coordinates = e.features[0].geometry.coordinates.slice();
       const mag = e.features[0].properties.mag;
@@ -125,14 +122,13 @@ const map = new Map({
         tsunami = 'no';
       }
 
-      // Ensure that if the map is zoomed out such that
-      // multiple copies of the feature are visible, the
-      // popup appears over the copy being pointed to.
+      // When the map is zoomed out, the world repeats horizontally. Shift the longitude by 360°
+      // so the popup opens on the copy that was clicked, not on the original.
       while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
         coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
       }
 
-      new maptilersdk.Popup()
+      new Popup()
         .setLngLat(coordinates)
         .setHTML(
           'magnitude: ' + mag + '<br>Was there a tsunami?: ' + tsunami
@@ -214,8 +210,8 @@ body {margin: 0; padding: 0;}
           'type': 'geojson',
           'data': 'https://docs.maptiler.com/sdk-js/assets/earthquakes.geojson',
           cluster: true,
-          clusterMaxZoom: 14, // Max zoom to cluster points on
-          clusterRadius: 50 // Radius of each cluster when clustering points (defaults to 50)
+          clusterMaxZoom: 14, // above this zoom, points are never clustered
+          clusterRadius: 50 // in pixels: a larger radius merges more points into each cluster
         });
 
         map.addLayer({
@@ -275,7 +271,7 @@ body {margin: 0; padding: 0;}
           }
         });
 
-        // inspect a cluster on click
+        // Zoom to the level where the clicked cluster splits apart, instead of a fixed zoom step.
         map.on('click', 'clusters', async function (e) {
           const features = map.queryRenderedFeatures(e.point, {
             layers: ['clusters']
@@ -288,10 +284,7 @@ body {margin: 0; padding: 0;}
           });
         });
 
-        // When a click event occurs on a feature in
-        // the unclustered-point layer, open a popup at
-        // the location of the feature, with
-        // description HTML from its properties.
+        // Unclustered points are single earthquakes: show their details in a popup.
         map.on('click', 'unclustered-point', function (e) {
           const coordinates = e.features[0].geometry.coordinates.slice();
           const mag = e.features[0].properties.mag;
@@ -303,9 +296,8 @@ body {margin: 0; padding: 0;}
             tsunami = 'no';
           }
 
-          // Ensure that if the map is zoomed out such that
-          // multiple copies of the feature are visible, the
-          // popup appears over the copy being pointed to.
+          // When the map is zoomed out, the world repeats horizontally. Shift the longitude by 360°
+          // so the popup opens on the copy that was clicked, not on the original.
           while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
             coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
           }
@@ -362,3 +354,10 @@ Quickly add a heatmap layer using the heatmap helper.
 Examples
 
 Filter features in real time by property.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Circle](https://docs.maptiler.com/sdk-js/api/layers/#circle)
+-   [GeoJSON](https://docs.maptiler.com/sdk-js/api/sources/#geojsonsource)

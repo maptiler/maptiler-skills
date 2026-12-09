@@ -19,22 +19,23 @@ For this demo, we used [Meteocons](https://bas.dev/work/meteocons), a weather ic
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk @maptiler/marker-layout @maptiler/weather
+npm install --save @maptiler/sdk @maptiler/marker-layout @maptiler/weather suncalc
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MarkerLayout } from '@maptiler/marker-layout';
 import { WindLayer, PrecipitationLayer, TemperatureLayer, RadarLayer, ColorRamp } from '@maptiler/weather';
+import SunCalc from 'suncalc';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const appContainer = document.getElementById('map');
 const map = new Map({
   container: appContainer, // container's id or the HTML element to render the map
-  style:  MapStyle.BASE,
+  style: MapStyle.BASE,
   center: [45, 25], // starting position [lng, lat]
   zoom: 2.5, // starting zoom
   projection: 'globe' //enable globe projection
@@ -254,7 +255,7 @@ function updateMarkerDiv(abstractMarker, marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>3D globe with custom weather markers | NPM example</title>
+  <title>MapTiler Globe projection | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -314,6 +315,7 @@ body {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

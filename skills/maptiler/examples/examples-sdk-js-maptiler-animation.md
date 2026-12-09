@@ -23,13 +23,13 @@ npm install --save @maptiler/sdk @maptiler/3d
 #### main.js
 
 ```js
-import { Map, MapStyle, config, MaptilerAnimation } from "@maptiler/sdk";
-import { Layer3D } from "@maptiler/3d";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, MaptilerAnimation } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+import { Layer3D } from '@maptiler/3d';
 
-config.apiKey = "ivHgEpo8G3yNUmHYHp61";
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-  container: "map",
+  container: 'map',
   style: MapStyle.STREETS.DARK,
   hash: false,
   geolocateControl: false,
@@ -49,7 +49,7 @@ function getElementsByIds(ids) {
   return ids.map((id) => document.getElementById(id));
 }
 
-map.on("load", async function () {
+map.on('load', async function () {
   const animation = new MaptilerAnimation({
     keyframes: getKeyframes(),
     duration: 2500,
@@ -60,8 +60,13 @@ map.on("load", async function () {
   map.addLayer(layer3D);
 
   await layer3D.addMeshFromURL(
+    // ID to give to this mesh, unique within this Layer3D instance
     "khalifa",
+
+    // The URL of the mesh
     "https://docs-media.maptiler.com/docs/models/burj_khalifa/scene.gltf",
+
+    // A set of options, these can be modified later
     {
       lngLat: [55.2743164, 25.1973882],
       heading: -2,
@@ -70,8 +75,13 @@ map.on("load", async function () {
   );
 
   await layer3D.addMeshFromURL(
+    // ID to give to this mesh, unique within this Layer3D instance
     "ufo",
+
+    // The URL of the mesh
     "https://docs-media.maptiler.com/docs/models/ufo/scene.gltf",
+
+    // A set of options, these can be modified later
     {
       lngLat: [55.273, 25.197],
       altitude: 500,
@@ -96,8 +106,7 @@ map.on("load", async function () {
     playbackRateElement.innerText = e.playbackRate.toFixed(1) + "x";
   });
 
-  const [playButton, pauseButton, fasterButton, slowerButton, frameAdvanceButton] =
-    getElementsByIds(["play", "pause", "faster", "slower", "frame-advance"]);
+  const [playButton, pauseButton, fasterButton, slowerButton, frameAdvanceButton] = getElementsByIds(["play", "pause", "faster", "slower", "frame-advance"]);
 
   playButton?.addEventListener("click", () => {
     animation.play();
@@ -121,6 +130,7 @@ map.on("load", async function () {
     animation.setCurrentDelta(animation.getCurrentDelta() + 0.01);
   });
 
+  // Start animation by default
   animation.play();
 });
 
@@ -169,27 +179,38 @@ function getKeyframes() {
 #### index.html
 
 ```html
-<html lang='en'>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset='UTF-8'>
-  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-  <title>MaptilerAnimation with MapTiler 3D Module</title>
-  <link href='style.css' rel='stylesheet' />
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>MaptilerAnimation with MapTiler 3D Module | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class='controls-container'>
-    <div class='controls'>
-      <button id='play'>Play</button>
-      <button id='pause'>Pause</button>
-      <button id='faster'>Faster</button>
-      <button id='slower'>Slower</button>
-      <button id='frame-advance'>Frame Advance</button>
-      <div id='playbackRate' class='padded'>1.0x</div>
+  <div class="controls-container">
+    <div class="controls">
+      <button id="play">
+        Play
+      </button>
+      <button id="pause">
+        Pause
+      </button>
+      <button id="faster">
+        Faster
+      </button>
+      <button id="slower">
+        Slower
+      </button>
+      <button id="frame-advance">
+        Frame Advance
+      </button>
+      <div id="playbackRate" class="padded">1.0x</div>
     </div>
-    <div id='keyframeName' class='padded' style='display: none'></div>
+    <div id="keyframeName" class="padded" style="display: none">
+    </div>
   </div>
-  <div id='map'></div>
+  <div id="map"></div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
@@ -501,3 +522,9 @@ Customize map camera animations using the AnimationOptions property.
 Examples
 
 Animate multidimensional routes with a dynamic camera that follows the journey in real-time.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerAnimation](https://docs.maptiler.com/sdk-js/api/maptiler-animation/)

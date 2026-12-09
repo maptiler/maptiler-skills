@@ -14,7 +14,7 @@ For a better developer experience and easier integration with MapTiler [maps](ht
 
 ## Get started
 
-This is the way to use your MapTiler maps in MapLibre GL JS. Simply use the code below the map.
+This is the way to use your MapTiler maps in MapLibre GL JS. The following code block demonstrates how to display a MapTiler map in MapLibre GL JS.
 
 ### NPM module setup
 
@@ -68,10 +68,10 @@ body {
 }
 
 #map {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
 }
 ```
 

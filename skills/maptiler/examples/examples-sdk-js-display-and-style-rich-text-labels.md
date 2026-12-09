@@ -19,34 +19,34 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
 const map = new Map({
-    container: 'map', // container id
-    style: MapStyle.BASE,
-    center: [9.49, 49.01], // starting position [lng, lat]
-    zoom: 4 // starting zoom
+  container: 'map', // container id
+  style: MapStyle.BASE,
+  center: [9.49, 49.01], // starting position [lng, lat]
+  zoom: 4 // starting zoom
 });
 
 map.on('load', function () {
-    map.setLayoutProperty('Country labels', 'text-field', [
-        'format',
-        ['get', 'name:en'],
-        { 'font-scale': 1.2 },
-        '\n',
-        {},
-        ['get', 'name:de'],
-        {
-            'font-scale': 0.8,
-            'text-font': [
-                'literal',
-                ['DIN Offc Pro Italic', 'Arial Unicode MS Regular']
-            ]
-        }
-    ]);
+  map.setLayoutProperty('Country labels', 'text-field', [
+    'format',
+    ['get', 'name:en'],
+    { 'font-scale': 1.2 },
+    '\n',
+    {},
+    ['get', 'name:de'],
+    {
+      'font-scale': 0.8,
+      'text-font': [
+        'literal',
+        ['DIN Offc Pro Italic', 'Arial Unicode MS Regular']
+      ]
+    }
+  ]);
 });
 ```
 
@@ -58,7 +58,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display and style rich text labels</title>
+  <title>Display and style rich text labels | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -71,8 +71,17 @@ map.on('load', function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -162,3 +171,9 @@ This tutorial shows how to change the default map labels language.
 Examples
 
 Use stretchable images as background for map text labels.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Languages](https://docs.maptiler.com/sdk-js/api/languages/)

@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -115,7 +115,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Style lines with a data-driven property</title>
+  <title>Style lines with a data-driven property | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -264,3 +264,9 @@ Style GeoJSON line layer using MapTiler polyline helper.
 Examples
 
 Style line color based on map zoom level.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Line](https://docs.maptiler.com/sdk-js/api/layers/#line)

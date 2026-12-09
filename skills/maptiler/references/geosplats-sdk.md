@@ -36,7 +36,7 @@ Read full SDK reference
 
 ## Get started
 
-To get started with a basic integration, first you need to **georeference** your splat model in our [3D Editor](https://docs.maptiler.com/guides/geosplats/3d-editor/). Then you can integrate it into a map with GeoSplats SDK: Just copy and use the code below the map.
+To get started with a basic integration, first you need to **georeference** your splat model in our [3D Editor](https://docs.maptiler.com/guides/geosplats/3d-editor/). Then you can integrate it into a map with GeoSplats SDK. The following code block demonstrates a basic integration.
 
 ### NPM module setup
 
@@ -47,8 +47,9 @@ npm install --save @maptiler/geosplats
 #### main.js
 
 ```js
-import { SplatModel, Map, config } from "@maptiler/geosplats";
 import '@maptiler/geosplats/dist/maptiler-geosplats.css';
+
+import { SplatModel, Map, config } from "@maptiler/geosplats";
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
@@ -71,18 +72,16 @@ map.on("load", () => {
 ```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <title>Basic SplatModel Load</title>
+  <meta name="robots" content="noindex">
+  <title>Basic SplatModel Load | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
   <div id="map"></div>
   <script type="module" src="./main.js"></script>
 </body>
-
 </html>
 ```
 
@@ -130,13 +129,13 @@ body {
 <body>
   <div id="map"></div>
   <script type="module">
-    import { SplatModel, Map, config } from "https://cdn.maptiler.com/maptiler-geosplats/v1.2.1/maptiler-geosplats.mjs";;
+    import { SplatModel, Map, config } from "https://cdn.maptiler.com/maptiler-geosplats/v1.2.1/maptiler-geosplats.mjs";
 
     config.apiKey = 'YOUR_MAPTILER_API_KEY';
     const map = new Map({
       apiKey: config.apiKey,
       container: "map",
-      center: [7.86040, 46.686488],
+      center: [-80.27822, 25.74077],
       zoom: 17.26
     });
 

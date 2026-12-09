@@ -310,4 +310,4 @@ maptiler-engine -o mymap.mbtiles \
     -field number Num
 ```
 
-The example above creates two new output layers: **streets** with attributes keys _id_, _name_, and _is\_main_; and **buildings** layer with attributes keys _id_, _name_, and _number_.
+This command creates two new output layers: **streets** with attributes keys _id_, _name_, and _is\_main_; and **buildings** layer with attributes keys _id_, _name_, and _number_.

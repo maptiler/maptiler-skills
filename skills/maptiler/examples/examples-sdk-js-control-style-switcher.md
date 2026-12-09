@@ -544,3 +544,9 @@ Change map style to dark mode when entering tunnels.
 Examples
 
 Use setLanguage function to switch languages dynamically.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Map styles](https://docs.maptiler.com/sdk-js/api/map-styles/)

@@ -25,7 +25,7 @@ npm install --save @maptiler/sdk @maptiler/3d three
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 
@@ -187,7 +187,7 @@ function addDebugCheckBox(objects) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler 3D | Item3D Intersections</title>
+  <title>MapTiler 3D | Item3D Intersections | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

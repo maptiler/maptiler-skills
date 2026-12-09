@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, helpers } from '@maptiler/sdk';
+import { config, Map, MapStyle, helpers } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -49,7 +49,7 @@ map.on('load', async function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Heatmap layer (heatmap helper) | NPM example</title>
+  <title>Heatmap helper | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

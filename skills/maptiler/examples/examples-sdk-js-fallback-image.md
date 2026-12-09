@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -236,3 +236,9 @@ Use the localIdeographFontFamily setting to speed up map load times by using loc
 Examples
 
 Dynamically shift label positions to keep them visible.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Symbol](https://docs.maptiler.com/sdk-js/api/layers/#symbol)

@@ -18,7 +18,7 @@ Deck.gl is **not a map library**. Instead, it is a high-performance data visuali
 
 This is the easiest and fastest way to use your MapTiler maps in Deck.gl in interleaved mode. For reverse-controlled mode see: [How to use Vector Tiles in Deck.gl](https://docs.maptiler.com/deck-gl/examples/interleaved/)
 
-Deck.gl allows a great diversification of visualizations. Like the one shown in the following example, where the `ArcLayer` is used to represent raised arc linking source and destination coordinate pair and `ScatterplotLayer` is used to show affected area. Simply use the code below the map.
+Deck.gl allows a great diversification of visualizations. Like the one shown in the following example, where the `ArcLayer` is used to represent raised arc linking source and destination coordinate pair and `ScatterplotLayer` is used to show affected area. The following code block demonstrates how to combine both layers on a MapTiler map.
 
 main.js
 

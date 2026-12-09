@@ -19,39 +19,39 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.BASE,
-    center: [12.338, 45.4385],
-    zoom: 17.4
+  container: 'map',
+  style: MapStyle.BASE,
+  center: [12.338, 45.4385],
+  zoom: 17.4
 });
 
 const swatches = document.getElementById('swatches');
 const layer = document.getElementById('layer');
 const colors = [
-    '#ffffcc',
-    '#a1dab4',
-    '#41b6c4',
-    '#2c7fb8',
-    '#253494',
-    '#fed976',
-    '#feb24c',
-    '#fd8d3c',
-    '#f03b20',
-    '#bd0026'
+  '#ffffcc',
+  '#a1dab4',
+  '#41b6c4',
+  '#2c7fb8',
+  '#253494',
+  '#fed976',
+  '#feb24c',
+  '#fd8d3c',
+  '#f03b20',
+  '#bd0026'
 ];
 
 colors.forEach(function (color) {
-    const swatch = document.createElement('button');
-    swatch.style.backgroundColor = color;
-    swatch.addEventListener('click', function () {
-        map.setPaintProperty(layer.value, 'fill-color', color);
-    });
-    swatches.appendChild(swatch);
+  const swatch = document.createElement('button');
+  swatch.style.backgroundColor = color;
+  swatch.addEventListener('click', function () {
+    map.setPaintProperty(layer.value, 'fill-color', color);
+  });
+  swatches.appendChild(swatch);
 });
 ```
 
@@ -63,80 +63,25 @@ colors.forEach(function (color) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Change a layer's color with buttons</title>
+  <title>Change a layer's color with buttons | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  .map-overlay {
-      font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
-      position: absolute;
-      width: 200px;
-      top: 0;
-      left: 0;
-      padding: 10px;
-  }
-
-  .map-overlay .map-overlay-inner {
-      background-color: #fff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-      border-radius: 3px;
-      padding: 10px;
-      margin-bottom: 10px;
-  }
-
-  .map-overlay-inner fieldset {
-      border: none;
-      padding: 0;
-      margin: 0 0 10px;
-  }
-
-  .map-overlay-inner fieldset:last-child {
-      margin: 0;
-  }
-
-  .map-overlay-inner select {
-      width: 100%;
-  }
-
-  .map-overlay-inner label {
-      display: block;
-      font-weight: bold;
-      margin: 0 0 5px;
-  }
-
-  .map-overlay-inner button {
-      display: inline-block;
-      width: 36px;
-      height: 20px;
-      border: none;
-      cursor: pointer;
-  }
-
-  .map-overlay-inner button:focus {
-      outline: none;
-  }
-
-  .map-overlay-inner button:hover {
-      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.1);
-  }
-  </style>
-
   <div id="map"></div>
   <div class="map-overlay top">
-  <div class="map-overlay-inner">
+    <div class="map-overlay-inner">
       <fieldset>
-          <label>Select layer</label>
-          <select id="layer" name="layer">
-              <option value="Water">Water</option>
-              <option value="Building">Buildings</option>
-          </select>
+        <label>Select layer</label>
+        <select id="layer" name="layer">
+          <option value="Water">Water</option>
+          <option value="Building">Buildings</option>
+        </select>
       </fieldset>
       <fieldset>
-          <label>Choose a color</label>
-          <div id="swatches"></div>
+        <label>Choose a color</label>
+        <div id="swatches"></div>
       </fieldset>
-  </div>
+    </div>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -146,8 +91,70 @@ colors.forEach(function (color) {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.map-overlay {
+  font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  position: absolute;
+  width: 200px;
+  top: 0;
+  left: 0;
+  padding: 10px;
+}
+
+.map-overlay .map-overlay-inner {
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.map-overlay-inner fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 10px;
+}
+
+.map-overlay-inner fieldset:last-child {
+  margin: 0;
+}
+
+.map-overlay-inner select {
+  width: 100%;
+}
+
+.map-overlay-inner label {
+  display: block;
+  font-weight: bold;
+  margin: 0 0 5px;
+}
+
+.map-overlay-inner button {
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.map-overlay-inner button:focus {
+  outline: none;
+}
+
+.map-overlay-inner button:hover {
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
 ```
 
 ### Basic JavaScript setup

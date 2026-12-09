@@ -18,26 +18,6 @@ Examples Sdk-js
 
 Display GeoJSON biking or hiking routes in AR maps.](https://docs.maptiler.com/sdk-js/examples/ar-control-geojson-line/)
 
- [![Include a QR code to access your augmented reality (AR) maps on a mobile device](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## QR code to access AR maps
-
-Examples Sdk-js
-
-Provide a QR code to access mobile AR maps.](https://docs.maptiler.com/sdk-js/examples/ar-control-qr/)
-
- [![Getting started with AR maps: Display an AR control on your maps](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Start with AR maps
-
-Examples Sdk-js
-
-Add an AR control button to map 3D viewports.](https://docs.maptiler.com/sdk-js/examples/ar-control/)
-
  [![Customize the AR experience.](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
@@ -57,5 +37,25 @@ Customize the appearance of the augmented reality map control.](https://docs.map
 Examples Sdk-js
 
 Trigger AR map control actions using keyboard input.](https://docs.maptiler.com/sdk-js/examples/ar-control-no-button/)
+
+ [![Include a QR code to access your augmented reality (AR) maps on a mobile device](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## QR code to access AR maps
+
+Examples Sdk-js
+
+Provide a QR code to access mobile AR maps.](https://docs.maptiler.com/sdk-js/examples/ar-control-qr/)
+
+ [![Getting started with AR maps: Display an AR control on your maps](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Start with AR maps
+
+Examples Sdk-js
+
+Add an AR control button to map 3D viewports.](https://docs.maptiler.com/sdk-js/examples/ar-control/)
 
 Reset filter Founds X results.

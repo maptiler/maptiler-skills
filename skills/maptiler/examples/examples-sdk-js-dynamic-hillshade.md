@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { MapStyle, config, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 // Function to update hillshade layer properties based on UI controls
@@ -58,6 +58,7 @@ const map = new Map({
 map.once('styledata', function () {
   update();
 });
+  window.update = update;
 ```
 
 #### index.html
@@ -68,7 +69,7 @@ map.once('styledata', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add dynamic hillshading | NPM example</title>
+  <title>Create dynamic hillshade | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -239,3 +240,9 @@ Create and display 3D terrain maps on web pages.
 Tutorials
 
 Add a raster image overlay to the map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Hillshade](https://docs.maptiler.com/sdk-js/api/layers/#hillshade)

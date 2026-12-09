@@ -248,3 +248,9 @@ Show elevation profiles for GeoJSON traces using MapTiler.
 Tutorials
 
 This tutorial demonstrates how to enable/disable the 3D terrain map programmatically using SDK functions.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerTerrainControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilerterraincontrol)

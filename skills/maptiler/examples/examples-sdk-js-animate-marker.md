@@ -19,8 +19,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const map = new Map({
@@ -31,16 +31,20 @@ const map = new Map({
 });
 
 const marker = new Marker();
+// Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
 map.addMarker(marker);
 
 function animateMarker(timestamp) {
   const radius = 20;
 
-  // Update the data to a new position based on the animation timestamp. The
-  // divisor in the expression `timestamp / 1000` controls the animation speed.
-  marker.setLngLat([Math.cos(timestamp / 1000) * radius, Math.sin(timestamp / 1000) * radius]);
+  // Move the same marker instead of creating a new one on every frame.
+  // Dividing the timestamp (in milliseconds) by 1000 sets the speed to one radian per second.
+  marker.setLngLat([
+    Math.cos(timestamp / 1000) * radius,
+    Math.sin(timestamp / 1000) * radius,
+  ]);
 
-  // Request the next frame of the animation.
+  // requestAnimationFrame runs once per screen repaint and pauses in background tabs, unlike setInterval.
   requestAnimationFrame(animateMarker);
 }
 
@@ -69,8 +73,17 @@ requestAnimationFrame(animateMarker);
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -112,19 +125,20 @@ body {margin: 0; padding: 0;}
     });
 
     const marker = new maptilersdk.Marker();
+    // Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
     map.addMarker(marker);
 
     function animateMarker(timestamp) {
       const radius = 20;
 
-      // Update the data to a new position based on the animation timestamp. The
-      // divisor in the expression `timestamp / 1000` controls the animation speed.
+      // Move the same marker instead of creating a new one on every frame.
+      // Dividing the timestamp (in milliseconds) by 1000 sets the speed to one radian per second.
       marker.setLngLat([
         Math.cos(timestamp / 1000) * radius,
         Math.sin(timestamp / 1000) * radius,
       ]);
 
-      // Request the next frame of the animation.
+      // requestAnimationFrame runs once per screen repaint and pauses in background tabs, unlike setInterval.
       requestAnimationFrame(animateMarker);
     }
 
@@ -155,3 +169,9 @@ Add animated icons generated at runtime using Canvas API.
 Examples
 
 Smoothly animate a point along a route using Turf.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Marker](https://docs.maptiler.com/sdk-js/api/markers/#marker)

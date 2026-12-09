@@ -186,3 +186,9 @@ Add a third-party raster source to the map.
 Examples
 
 Show a detailed 3D ocean bathymetry map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Map styles](https://docs.maptiler.com/sdk-js/api/map-styles/)

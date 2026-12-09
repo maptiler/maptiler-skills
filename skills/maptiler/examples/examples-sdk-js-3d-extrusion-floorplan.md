@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -72,7 +72,7 @@ map.on('load', function() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Extrude polygons for 3D indoor mapping</title>
+  <title>Extrude polygons for 3D indoor mapping | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -165,3 +165,9 @@ Use extrusions to display height of buildings in 3D.
 Examples
 
 Add 3D models using custom layers and three.js.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Fill-extrusion](https://docs.maptiler.com/sdk-js/api/layers/#fill-extrusion)

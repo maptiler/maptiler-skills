@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, NavigationControl } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -63,7 +63,7 @@ map.on('load', function () {
     );
 });
 
-map.addControl(new maptilersdk.NavigationControl());
+map.addControl(new NavigationControl());
 ```
 
 #### index.html
@@ -74,7 +74,7 @@ map.addControl(new maptilersdk.NavigationControl());
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a third party vector tile source</title>
+  <title>Add a third party vector tile source | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -168,3 +168,10 @@ Add and display custom vector tile sources on maps.
 Tutorials
 
 Display your customized MapTiler map on any web page.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerNavigationControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilernavigationcontrol)
+-   [Vector tile](https://docs.maptiler.com/sdk-js/api/sources/#vector)

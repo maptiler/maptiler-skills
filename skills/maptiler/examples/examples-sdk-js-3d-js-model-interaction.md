@@ -19,13 +19,13 @@ This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk @maptiler/3d
+npm install --save @maptiler/sdk @maptiler/3d three
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config, Popup, Marker } from '@maptiler/sdk';
+import { config, Map, MapStyle, Marker, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 
@@ -349,7 +349,7 @@ function hideBuildingsInPolygon(map) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler 3D | Item3D UI States</title>
+  <title>MapTiler 3D | Item3D UI States | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

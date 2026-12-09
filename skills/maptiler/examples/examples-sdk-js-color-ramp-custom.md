@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, ColorRamp, helpers } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -30,7 +30,7 @@ const map = new Map({
     style: MapStyle.DATAVIZ.DARK
 });
 
-const myCustomRamp = new maptilersdk.ColorRamp({
+const myCustomRamp = new ColorRamp({
   stops: [
     { value: 100, color: [252, 222, 156] },
     { value: 500, color: [250, 164, 118] },
@@ -43,7 +43,7 @@ const myCustomRamp = new maptilersdk.ColorRamp({
 });
 
 map.on('load', async function () {
-  await maptilersdk.helpers.addPoint(map, {
+  await helpers.addPoint(map, {
     data: 'https://docs.maptiler.com/sdk-js/assets/schools.geojson',
     property: "students",
     pointColor: myCustomRamp,
@@ -63,7 +63,7 @@ map.on('load', async function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Custom color ramp (color ramp) | NPM example</title>
+  <title>Color ramp | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

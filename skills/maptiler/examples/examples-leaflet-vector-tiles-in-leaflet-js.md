@@ -8,7 +8,7 @@ description: "Display MapTiler vector tiles in Leaflet using maptilersdk plugin.
 
 # Use Leaflet JS with Vector Tiles
 
-Leaflet doesn’t support vector tiles by default. You can use one of the available plugins to display vector tiles, but the best and easiest way is by using the [leaflet-maptilersdk](https://github.com/maptiler/leaflet-maptilersdk) plugin. Simply use the code below the map.
+Leaflet doesn’t support vector tiles by default. You can use one of the available plugins to display vector tiles, but the best and easiest way is by using the [leaflet-maptilersdk](https://github.com/maptiler/leaflet-maptilersdk) plugin. The following code block demonstrates how to display MapTiler vector tiles in Leaflet with this plugin.
 
 Use your MapTiler vector tiles basemaps in Leaflet using the [**L.maptiler.maptilerLayer**](https://github.com/maptiler/leaflet-maptilersdk). For basemaps, you can also use traditional [raster tiles](https://docs.maptiler.com/leaflet/examples/raster-tiles-in-leaflet-js/) without the need to use any plugins.
 

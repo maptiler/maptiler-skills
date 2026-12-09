@@ -19,12 +19,13 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, config } from '@maptiler/sdk';
+import { config, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map', // container id
+    container: 'map',
+    // An inline style object instead of a style URL: useful when the map only needs your own tiles.
     style: {
         'version': 8,
         'sources': {
@@ -33,7 +34,8 @@ const map = new Map({
                 'tiles': [
                     `https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg`
                 ],
-                'tileSize': 256,
+                'tileSize': 256, // must match the size of the tile images, or they are drawn at the wrong scale
+                // Attribution is required by the data providers; the SDK shows it in the attribution control.
                 'attribution':
                     '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
             }
@@ -48,8 +50,8 @@ const map = new Map({
             }
         ]
     },
-    center: [-74.5, 40], // starting position
-    zoom: 2 // starting zoom
+    center: [-74.5, 40], // [longitude, latitude]: longitude goes first
+    zoom: 2
 });
 ```
 
@@ -99,7 +101,8 @@ body {margin: 0; padding: 0;}
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
     const map = new maptilersdk.Map({
-        container: 'map', // container id
+        container: 'map',
+        // An inline style object instead of a style URL: useful when the map only needs your own tiles.
         style: {
             'version': 8,
             'sources': {
@@ -108,7 +111,8 @@ body {margin: 0; padding: 0;}
                     'tiles': [
                         `https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg`
                     ],
-                    'tileSize': 256,
+                    'tileSize': 256, // must match the size of the tile images, or they are drawn at the wrong scale
+                    // Attribution is required by the data providers; the SDK shows it in the attribution control.
                     'attribution':
                         '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
                 }
@@ -123,8 +127,8 @@ body {margin: 0; padding: 0;}
                 }
             ]
         },
-        center: [-74.5, 40], // starting position
-        zoom: 2 // starting zoom
+        center: [-74.5, 40], // [longitude, latitude]: longitude goes first
+        zoom: 2
     });
 </script>
 </body>
@@ -156,3 +160,10 @@ Display a satellite raster map baselayer.
 Examples
 
 Add raster hillshading effect to a MapTiler map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Raster](https://docs.maptiler.com/sdk-js/api/layers/#raster)
+-   [Raster tile](https://docs.maptiler.com/sdk-js/api/sources/#raster)

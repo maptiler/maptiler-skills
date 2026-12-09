@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, helpers } from '@maptiler/sdk';
+import { config, Map, MapStyle, helpers } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -52,7 +52,7 @@ map.on('ready', () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to download a map screenshot as a PNG file (screenshot helper) | NPM example</title>
+  <title>Point helper | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

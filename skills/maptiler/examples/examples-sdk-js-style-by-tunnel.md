@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk @turf/turf
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, data } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import * as turf from '@turf/turf';
 
@@ -59,6 +59,8 @@ function tunnelExit(counter) {
 }
 
 let playing = true;
+let animationFrameId = null;
+let isLoadingLayers = false;
 
 const origin = [6.856344820704434, 45.90164121615423];
 // A single point that animates along the route.
@@ -81,11 +83,9 @@ const point = {
 // a smoother animation, but too many steps will result in a
 // low frame rate
 const steps = 1500;
-let animationFrameId = null;
-let isLoadingLayers = false;
 
 //load the route GeoJSON form MapTiler Cloud
-maptilersdk.data.get('YOUR_MAPTILER_DATASET_ID_HERE')
+data.get('YOUR_MAPTILER_DATASET_ID_HERE')
 .then((data) => {
   route = data;
 
@@ -275,7 +275,7 @@ document.getElementById('replay').addEventListener('click', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to change the style (light/dark) of the map based on the position in a route</title>
+  <title>How to change the style (light/dark) of the map based on the position in a route | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

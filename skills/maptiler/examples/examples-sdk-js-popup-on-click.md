@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, Popup } from '@maptiler/sdk';
+import { config, Map, MapStyle, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -153,24 +153,24 @@ map.on('load', function () {
         'type': 'symbol',
         'source': 'places',
         'layout': {
-            'icon-image': '{icon}',
-            'icon-overlap': 'always'
+            'icon-image': '{icon}', // {icon} reads each feature's icon property, so one layer shows different icons
+            'icon-overlap': 'always' // show every icon, even where icons overlap
         }
     });
 
-    // When a click event occurs on a feature in the places layer, open a popup at the
-    // location of the feature, with description HTML from its properties.
+    // Passing the layer id to map.on() runs the handler only for clicks on that layer's
+    // features, and puts the clicked features in e.features.
     map.on('click', 'places', function (e) {
         const coordinates = e.features[0].geometry.coordinates.slice();
         const description = e.features[0].properties.description;
 
-        // Ensure that if the map is zoomed out such that multiple
-        // copies of the feature are visible, the popup appears
-        // over the copy being pointed to.
+        // When the map is zoomed out, the world repeats horizontally. Shift the longitude by 360°
+        // so the popup opens on the copy that was clicked, not on the original.
         while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
             coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
         }
 
+        // setHTML() renders the text as HTML: only use it with data you trust. For user input, use setText().
         new Popup()
             .setLngLat(coordinates)
             .setHTML(description)
@@ -182,7 +182,7 @@ map.on('load', function () {
         map.getCanvas().style.cursor = 'pointer';
     });
 
-    // Change it back to a pointer when it leaves.
+    // Reset the cursor when the mouse leaves the layer.
     map.on('mouseleave', 'places', function () {
         map.getCanvas().style.cursor = '';
     });
@@ -373,24 +373,24 @@ body {margin: 0; padding: 0;}
             'type': 'symbol',
             'source': 'places',
             'layout': {
-                'icon-image': '{icon}',
-                'icon-overlap': 'always'
+                'icon-image': '{icon}', // {icon} reads each feature's icon property, so one layer shows different icons
+                'icon-overlap': 'always' // show every icon, even where icons overlap
             }
         });
 
-        // When a click event occurs on a feature in the places layer, open a popup at the
-        // location of the feature, with description HTML from its properties.
+        // Passing the layer id to map.on() runs the handler only for clicks on that layer's
+        // features, and puts the clicked features in e.features.
         map.on('click', 'places', function (e) {
             const coordinates = e.features[0].geometry.coordinates.slice();
             const description = e.features[0].properties.description;
 
-            // Ensure that if the map is zoomed out such that multiple
-            // copies of the feature are visible, the popup appears
-            // over the copy being pointed to.
+            // When the map is zoomed out, the world repeats horizontally. Shift the longitude by 360°
+            // so the popup opens on the copy that was clicked, not on the original.
             while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
                 coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
             }
 
+            // setHTML() renders the text as HTML: only use it with data you trust. For user input, use setText().
             new maptilersdk.Popup()
                 .setLngLat(coordinates)
                 .setHTML(description)
@@ -402,7 +402,7 @@ body {margin: 0; padding: 0;}
             map.getCanvas().style.cursor = 'pointer';
         });
 
-        // Change it back to a pointer when it leaves.
+        // Reset the cursor when the mouse leaves the layer.
         map.on('mouseleave', 'places', function () {
             map.getCanvas().style.cursor = '';
         });
@@ -437,3 +437,9 @@ Create highly customizable popups for weather maps using MarkerLayout.
 Examples
 
 Add an information popup to the map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Popup](https://docs.maptiler.com/sdk-js/api/markers/#popup)

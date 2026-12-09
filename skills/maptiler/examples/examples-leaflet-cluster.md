@@ -15,7 +15,7 @@ In this Leaflet example, we use the Leaflet.markercluster plugin to create a clu
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/leaflet-maptilersdk leaflet leaflet.markercluster
+npm install --save @maptiler/leaflet-maptilersdk leaflet leaflet.markercluster@1
 ```
 
 #### main.js
@@ -24,7 +24,7 @@ npm install --save @maptiler/leaflet-maptilersdk leaflet leaflet.markercluster
 import { MaptilerLayer, MapStyle } from '@maptiler/leaflet-maptilersdk';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import L from 'leaflet.markercluster';
+import 'leaflet.markercluster';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 

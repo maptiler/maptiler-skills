@@ -557,7 +557,7 @@ const geojson = new L.GeoJSON.AJAX(`https://api.maptiler.com/data/55336072-ef0f-
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a choropleth Map from GeoJSON</title>
+  <title>Display a choropleth Map from GeoJSON | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, ColorRampCollection } from '@maptiler/sdk';
+import { config, Map, MapStyle, ColorRampCollection, helpers } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -62,7 +62,7 @@ document.getElementById('resample-method').addEventListener('change', function(e
 });
 
 async function createColorRampLayer(colorRamp, name) { 
-  const rampLayers = await maptilersdk.helpers.addPoint(map, {
+  const rampLayers = await helpers.addPoint(map, {
     layerId: `school_color_ramp_${name}`,
     data: 'https://docs.maptiler.com/sdk-js/assets/schools.geojson',
     property: "students",
@@ -91,7 +91,7 @@ function mapRemoveLayers() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Color ramp resampling (color ramp) | NPM example</title>
+  <title>Color ramp | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

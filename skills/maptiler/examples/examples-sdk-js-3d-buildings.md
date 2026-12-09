@@ -19,57 +19,56 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.BASE, 
-    center: [-74.0066, 40.7135],
-    zoom: 15.5,
-    pitch: 45,
-    bearing: -17.6
+  container: 'map',
+  style: MapStyle.BASE,
+  center: [-74.0066, 40.7135],
+  zoom: 15.5,
+  pitch: 45,
+  bearing: -17.6,
 });
 
-    // The 'building' layer in the streets vector source contains building-height
-    // data from MapTiler Planet: https://www.maptiler.com/planet/.
+// The 'building' layer in the MapTiler Planet vector source contains building-height data.
+// MapTiler Planet: https://www.maptiler.com/planet/.
 map.on('load', function () {
-    // Insert the layer beneath any symbol layer. 
-    // Learn how to find specific layer id https://docs.maptiler.com/sdk-js/examples/geojson-layer-in-stack/#learn-more
-    const layers = map.getStyle().layers;
+  // Find the first label layer, so the buildings can be inserted below it and labels stay readable.
+  // Learn how to find specific layer id https://docs.maptiler.com/sdk-js/examples/geojson-layer-in-stack/#learn-more
+  const layers = map.getStyle().layers;
 
-    let labelLayerId;
-    for (let i = 0; i < layers.length; i++) {
-        if (layers[i].type === 'symbol' && layers[i].layout['text-field']) {
-            labelLayerId = layers[i].id;
-            break;
-        }
+  let labelLayerId;
+  for (let i = 0; i < layers.length; i++) {
+    if (layers[i].type === 'symbol' && layers[i].layout['text-field']) {
+      labelLayerId = layers[i].id;
+      break;
     }
+  }
 
-    map.addLayer(
+  map.addLayer(
     {
-        "id": "Building 3D",
-        "source": "maptiler_planet", // read more about MapTiler Planet: https://docs.maptiler.com/schema/planet/
-        "type": "fill-extrusion",
-        "source-layer": "building",
-        "filter": [
-            "!has",
-            "hide_3d"
-        ], // filter out buildings that should not be displayed in 3D
-        "minzoom": 15,
-        "paint": {
-            "fill-extrusion-color": "hsl(44,14%,79%)",
-            "fill-extrusion-height": {
-                "property": "height",
-                "type": "identity"
-            },
-            "fill-extrusion-opacity": 0.6
+      "id": "Building 3D",
+      "source": "maptiler_planet", // read more about MapTiler Planet: https://docs.maptiler.com/schema/planet/
+      "type": "fill-extrusion",
+      "source-layer": "building",
+      "filter": [
+        "!has",
+        "hide_3d"
+      ], // filter out buildings that should not be displayed in 3D
+      "minzoom": 15, // buildings are only drawn at street level, where they're big enough to see
+      "paint": {
+        "fill-extrusion-color": "hsl(44,14%,79%)",
+        "fill-extrusion-height": {
+          "property": "height",
+          "type": "identity"
         },
+        "fill-extrusion-opacity": 0.6
+      },
 
     }, labelLayerId
-);
-       
+  );
 });
 ```
 
@@ -94,8 +93,17 @@ map.on('load', function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -138,10 +146,10 @@ body {margin: 0; padding: 0;}
       bearing: -17.6,
     });
 
-    // The 'building' layer in the MapTiler Planet vector source contains building-height
+    // The 'building' layer in the MapTiler Planet vector source contains building-height data.
     // MapTiler Planet: https://www.maptiler.com/planet/.
     map.on('load', function () {
-      // Insert the layer beneath any symbol layer. 
+      // Find the first label layer, so the buildings can be inserted below it and labels stay readable.
       // Learn how to find specific layer id https://docs.maptiler.com/sdk-js/examples/geojson-layer-in-stack/#learn-more
       const layers = map.getStyle().layers;
 
@@ -163,7 +171,7 @@ body {margin: 0; padding: 0;}
             "!has",
             "hide_3d"
           ], // filter out buildings that should not be displayed in 3D
-          "minzoom": 15,
+          "minzoom": 15, // buildings are only drawn at street level, where they're big enough to see
           "paint": {
             "fill-extrusion-color": "hsl(44,14%,79%)",
             "fill-extrusion-height": {
@@ -181,3 +189,23 @@ body {margin: 0; padding: 0;}
 
 </html>
 ```
+
+## Related examples
+
+### [Extrude polygons for 3D indoor mapping](https://docs.maptiler.com/sdk-js/examples/3d-extrusion-floorplan/)
+
+Examples
+
+Create a 3D indoor map with fill extrude height.
+
+### [Add a 3D model with three.js](https://docs.maptiler.com/sdk-js/examples/add-3d-model/)
+
+Examples
+
+Add 3D models using custom layers and three.js.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Fill-extrusion](https://docs.maptiler.com/sdk-js/api/layers/#fill-extrusion)

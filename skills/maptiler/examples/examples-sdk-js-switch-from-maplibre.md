@@ -64,7 +64,7 @@ Starting with MapLibre GL JS v6 and MapTiler SDK JS v5, both libraries distribut
 
 ## Replace maplibregl with maptilersdk
 
-Look in your application and replace `maplibregl` with `maptilersdk` in your TypeScript, JavaScript and HTML/CSS files. Some examples below:
+Look in your application and replace `maplibregl` with `maptilersdk` in your TypeScript, JavaScript and HTML/CSS files. The following code blocks show some common replacements:
 
 ##### MapLibre GL JS
 

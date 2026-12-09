@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -78,7 +78,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Animate a point | NPM example | MapTiler SDK JS</title>
+  <title>Animate a point | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -184,3 +184,9 @@ Animate map marker positions by updating locations each frame.
 Examples
 
 Smoothly animate a point along a route using Turf.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Circle](https://docs.maptiler.com/sdk-js/api/layers/#circle)

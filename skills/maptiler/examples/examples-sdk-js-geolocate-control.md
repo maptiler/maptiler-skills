@@ -141,3 +141,9 @@ This tutorial shows how to automatically change the map labels language based on
 Examples
 
 Toggle light and dark map modes based on time.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerGeolocateControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilergeolocatecontrol)

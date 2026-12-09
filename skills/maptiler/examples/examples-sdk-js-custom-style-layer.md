@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, MercatorCoordinate } from '@maptiler/sdk';
+import { config, Map, MapStyle, MercatorCoordinate } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -306,3 +306,9 @@ Add custom map icons generated dynamically at runtime.
 Examples
 
 Dynamically generate and add missing icons to the map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MercatorCoordinate](https://docs.maptiler.com/sdk-js/api/geography/#mercatorcoordinate)

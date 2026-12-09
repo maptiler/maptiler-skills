@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -31,7 +31,7 @@ const map = new Map({
 });
 
 map.on('load', function () {
-  // add a clustered GeoJSON source for a sample set of earthquakes
+  // Public school locations. A heatmap aggregates the points itself, so no clustering is needed.
   map.addSource('school_source', {
     'type': 'geojson',
     'data': 'https://docs.maptiler.com/sdk-js/assets/Public_School_Characteristics_2020-21_no_prop.geojson',
@@ -44,7 +44,7 @@ map.on('load', function () {
     maxzoom: 14,
     paint: {
 
-      // Increase the heatmap weight based on frequency and property magnitude
+      // Weight each school by its number of students: 20,000 students give the maximum weight (1).
       'heatmap-weight': [
         'interpolate',
         ['linear'],
@@ -55,8 +55,8 @@ map.on('load', function () {
         1
       ],
 
-      // Increase the heatmap color weight weight by zoom level
-      // heatmap-intensity is a multiplier on top of heatmap-weight
+      // heatmap-intensity multiplies the weight. Raising it with the zoom compensates for
+      // the points spreading apart as you zoom in.
       'heatmap-intensity': [
         'interpolate',
         ['linear'],
@@ -67,9 +67,8 @@ map.on('load', function () {
         3
       ],
 
-      // Color ramp for heatmap.  Domain is 0 (low) to 1 (high).
-      // Begin color ramp at 0-stop with a 0-transparancy color
-      // to create a blur-like effect.
+      // The color ramp maps heatmap density from 0 (low) to 1 (high). A transparent color
+      // at 0 lets the basemap show through where there are no schools.
       'heatmap-color': [
         'interpolate',
         ['linear'],
@@ -86,7 +85,7 @@ map.on('load', function () {
         1, "rgba(253, 231, 37, 1)",
       ],
 
-      // Adjust the heatmap radius by zoom level
+      // A larger radius at higher zooms keeps the heatmap smooth as the points spread apart.
       'heatmap-radius': [
         'interpolate',
         ['linear'],
@@ -96,7 +95,7 @@ map.on('load', function () {
         9,
         20
       ],
-      // Transition from heatmap to circle layer by zoom level
+      // Fade the heatmap out at high zooms, where the circle layer shows individual schools.
       'heatmap-opacity': [
         'interpolate',
         ['linear'],
@@ -116,7 +115,7 @@ map.on('load', function () {
     'minzoom': 8,
     'paint': {
       'circle-pitch-alignment': "map",
-      // Size circle radius by earthquake magnitude and zoom level
+      // Size the circles by number of students and by zoom level.
       'circle-radius': [
         'interpolate',
         ['linear'],
@@ -126,25 +125,25 @@ map.on('load', function () {
         16,
         ['interpolate', ['linear'], ['get', 'students'], 10, 1 * 5, 4000, 20 * 2.5]
       ],
-      // Color circle by earthquake magnitude
+      // Color the circles by number of students, with the same colors as the heatmap.
       'circle-color': [
         'interpolate',
         ['linear'],
         ['get', 'students'],
         2000 * 0, "rgba(68, 1, 84, 0)",
-        2000 * 0.01, "rgba(68, 1, 84, 20)",
-        2000 * 0.13, "rgba(71, 44, 122, 100)",
-        2000 * 0.25, "rgba(59, 81, 139, 100)",
-        2000 * 0.38, "rgba(44, 113, 142, 100)",
-        2000 * 0.5, "rgba(33, 144, 141, 100)",
-        2000 * 0.63, "rgba(39, 173, 129, 100)",
-        2000 * 0.75, "rgba(92, 200, 99, 100)",
-        2000 * 0.88, "rgba(170, 220, 50, 100)",
-        2000 * 1, "rgba(253, 231, 37, 100)",
+        2000 * 0.01, "rgba(68, 1, 84, 0.2)",
+        2000 * 0.13, "rgba(71, 44, 122, 1)",
+        2000 * 0.25, "rgba(59, 81, 139, 1)",
+        2000 * 0.38, "rgba(44, 113, 142, 1)",
+        2000 * 0.5, "rgba(33, 144, 141, 1)",
+        2000 * 0.63, "rgba(39, 173, 129, 1)",
+        2000 * 0.75, "rgba(92, 200, 99, 1)",
+        2000 * 0.88, "rgba(170, 220, 50, 1)",
+        2000 * 1, "rgba(253, 231, 37, 1)",
       ],
       // 'circle-stroke-color': 'white',
       'circle-stroke-width': 0,
-      // Transition from heatmap to circle layer by zoom level
+      // Fade the circles in while the heatmap fades out.
       'circle-opacity': [
         'interpolate',
         ['linear'],
@@ -167,7 +166,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Create a heatmap layer | NPM example</title>
+  <title>Create and style clusters | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -213,7 +212,7 @@ body {margin: 0; padding: 0;}
     });
 
     map.on('load', function () {
-      // add a clustered GeoJSON source for a sample set of earthquakes
+      // Public school locations. A heatmap aggregates the points itself, so no clustering is needed.
       map.addSource('school_source', {
         'type': 'geojson',
         'data': 'https://docs.maptiler.com/sdk-js/assets/Public_School_Characteristics_2020-21_no_prop.geojson',
@@ -226,7 +225,7 @@ body {margin: 0; padding: 0;}
         maxzoom: 14,
         paint: {
 
-          // Increase the heatmap weight based on frequency and property magnitude
+          // Weight each school by its number of students: 20,000 students give the maximum weight (1).
           'heatmap-weight': [
             'interpolate',
             ['linear'],
@@ -237,8 +236,8 @@ body {margin: 0; padding: 0;}
             1
           ],
 
-          // Increase the heatmap color weight weight by zoom level
-          // heatmap-intensity is a multiplier on top of heatmap-weight
+          // heatmap-intensity multiplies the weight. Raising it with the zoom compensates for
+          // the points spreading apart as you zoom in.
           'heatmap-intensity': [
             'interpolate',
             ['linear'],
@@ -249,9 +248,8 @@ body {margin: 0; padding: 0;}
             3
           ],
 
-          // Color ramp for heatmap.  Domain is 0 (low) to 1 (high).
-          // Begin color ramp at 0-stop with a 0-transparancy color
-          // to create a blur-like effect.
+          // The color ramp maps heatmap density from 0 (low) to 1 (high). A transparent color
+          // at 0 lets the basemap show through where there are no schools.
           'heatmap-color': [
             'interpolate',
             ['linear'],
@@ -268,7 +266,7 @@ body {margin: 0; padding: 0;}
             1, "rgba(253, 231, 37, 1)",
           ],
 
-          // Adjust the heatmap radius by zoom level
+          // A larger radius at higher zooms keeps the heatmap smooth as the points spread apart.
           'heatmap-radius': [
             'interpolate',
             ['linear'],
@@ -278,7 +276,7 @@ body {margin: 0; padding: 0;}
             9,
             20
           ],
-          // Transition from heatmap to circle layer by zoom level
+          // Fade the heatmap out at high zooms, where the circle layer shows individual schools.
           'heatmap-opacity': [
             'interpolate',
             ['linear'],
@@ -298,7 +296,7 @@ body {margin: 0; padding: 0;}
         'minzoom': 8,
         'paint': {
           'circle-pitch-alignment': "map",
-          // Size circle radius by earthquake magnitude and zoom level
+          // Size the circles by number of students and by zoom level.
           'circle-radius': [
             'interpolate',
             ['linear'],
@@ -308,25 +306,25 @@ body {margin: 0; padding: 0;}
             16,
             ['interpolate', ['linear'], ['get', 'students'], 10, 1 * 5, 4000, 20 * 2.5]
           ],
-          // Color circle by earthquake magnitude
+          // Color the circles by number of students, with the same colors as the heatmap.
           'circle-color': [
             'interpolate',
             ['linear'],
             ['get', 'students'],
             2000 * 0, "rgba(68, 1, 84, 0)",
-            2000 * 0.01, "rgba(68, 1, 84, 20)",
-            2000 * 0.13, "rgba(71, 44, 122, 100)",
-            2000 * 0.25, "rgba(59, 81, 139, 100)",
-            2000 * 0.38, "rgba(44, 113, 142, 100)",
-            2000 * 0.5, "rgba(33, 144, 141, 100)",
-            2000 * 0.63, "rgba(39, 173, 129, 100)",
-            2000 * 0.75, "rgba(92, 200, 99, 100)",
-            2000 * 0.88, "rgba(170, 220, 50, 100)",
-            2000 * 1, "rgba(253, 231, 37, 100)",
+            2000 * 0.01, "rgba(68, 1, 84, 0.2)",
+            2000 * 0.13, "rgba(71, 44, 122, 1)",
+            2000 * 0.25, "rgba(59, 81, 139, 1)",
+            2000 * 0.38, "rgba(44, 113, 142, 1)",
+            2000 * 0.5, "rgba(33, 144, 141, 1)",
+            2000 * 0.63, "rgba(39, 173, 129, 1)",
+            2000 * 0.75, "rgba(92, 200, 99, 1)",
+            2000 * 0.88, "rgba(170, 220, 50, 1)",
+            2000 * 1, "rgba(253, 231, 37, 1)",
           ],
           // 'circle-stroke-color': 'white',
           'circle-stroke-width': 0,
-          // Transition from heatmap to circle layer by zoom level
+          // Fade the circles in while the heatmap fades out.
           'circle-opacity': [
             'interpolate',
             ['linear'],
@@ -370,3 +368,10 @@ Quickly add a heatmap layer using the heatmap helper.
 Examples
 
 Filter features in real time by property.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Heatmap](https://docs.maptiler.com/sdk-js/api/layers/#heatmap)
+-   [GeoJSON](https://docs.maptiler.com/sdk-js/api/sources/#geojsonsource)

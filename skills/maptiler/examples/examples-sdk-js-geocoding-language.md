@@ -19,9 +19,10 @@ npm install --save @maptiler/sdk @maptiler/geocoding-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import { GeocodingControl } from '@maptiler/geocoding-control/maptilersdk';
+
+import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
@@ -37,7 +38,7 @@ const gc = new GeocodingControl({
 map.addControl(gc, 'top-right');
 document.getElementById('buttons').addEventListener('click', function (event) {
   // Retrieve language based on button id
-  gc.setOptions({ 
+  gc.setOptions({
     language: event.target.id,
     placeholder: setPlaceHolder(event.target.id)
   });
@@ -58,7 +59,7 @@ function setPlaceHolder(language) {
       break;
     case 'es':
       return 'Buscar';
-      break;  
+      break;
     default:
       return 'Search';
       break;
@@ -74,14 +75,14 @@ function setPlaceHolder(language) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler Geocoding control language</title>
+  <title>MapTiler Geocoding control language | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div id="map"></div>
   <ul id="buttons">
     <li id="en" class="button">English</li>
-    <li id="fr" class="button">French</li> 
+    <li id="fr" class="button">French</li>
     <li id="de" class="button">German</li>
     <li id="ja" class="button">Japanese</li>
     <li id="es" class="button">Spanish</li>
@@ -98,21 +99,24 @@ body {
   margin: 0;
   padding: 0;
 }
+
 #map {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 100%;
 }
+
 #buttons {
   width: auto;
   margin: 0 1em;
-  padding:0;
-  position:absolute;
-  top:0;
-  left:0;
-  z-index:99;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 99;
 }
+
 .button {
   display: block;
   position: relative;

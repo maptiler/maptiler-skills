@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -46,7 +46,6 @@ const map = new Map({
     preset: "milkyway-bright",
   }
 });
-
 map.on('load', () => {
   map.flyTo({ //zoom out the map so that the background of the stars can be seen better.
     zoom: -1,
@@ -63,7 +62,7 @@ map.on('load', () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a custom milkyway, stars and halo background to the globe | NPM example</title>
+  <title>Globe with space background | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

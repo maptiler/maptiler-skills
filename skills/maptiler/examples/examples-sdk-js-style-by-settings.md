@@ -21,9 +21,11 @@ npm install --save @maptiler/sdk bootstrap bootstrap-icons
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, MapStyle, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
+import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -72,7 +74,7 @@ document.getElementById("modeSwitch").addEventListener('change', function() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to change the style (light/dark) of the map based on system settings</title>
+  <title>How to change the style (light/dark) of the map based on system settings | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

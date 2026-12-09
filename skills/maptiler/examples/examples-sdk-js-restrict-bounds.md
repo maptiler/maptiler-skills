@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -46,7 +46,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Restrict map panning to an area</title>
+  <title>Restrict map panning to an area | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

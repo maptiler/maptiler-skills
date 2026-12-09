@@ -21,13 +21,13 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
   container: 'map', // container's id or the HTML element to render the map
-  style:  MapStyle.SATELLITE,
+  style: MapStyle.SATELLITE,
   center: [-70.8, 0], // starting position [lng, lat]
   zoom: 1, // starting zoom
   projection: 'globe' //enable globe projection
@@ -51,7 +51,7 @@ document.getElementById('projection').addEventListener('click', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to switch map projection programmatically | NPM example</title>
+  <title>MapTiler Globe projection | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -65,8 +65,18 @@ document.getElementById('projection').addEventListener('click', function () {
 #### style.css
 
 ```css
-body { margin: 0; padding: 0; }
-#map { position: absolute; top: 0; bottom: 0; width: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
 #projection {
   display: block;
   position: relative;

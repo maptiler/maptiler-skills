@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, config } from '@maptiler/sdk';
+import { config, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -94,7 +94,7 @@ map.on('click', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a video | NPM example | MapTiler SDK JS</title>
+  <title>Add a video | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -222,3 +222,10 @@ Visualize weather wind layer and get wind speed.
 Examples
 
 Change an existing feature on your map in real-time by updating its data.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Raster](https://docs.maptiler.com/sdk-js/api/layers/#raster)
+-   [Video](https://docs.maptiler.com/sdk-js/api/sources/#videosource)

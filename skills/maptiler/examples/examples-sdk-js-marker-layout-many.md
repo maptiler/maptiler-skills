@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk @maptiler/marker-layout
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MarkerLayout } from '@maptiler/marker-layout';
 
@@ -161,7 +161,7 @@ function updateMarkerDiv(abstractMarker, marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Create custom marker overlays using the Marker Layout | NPM example</title>
+  <title>MapTiler Marker Layout | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, Popup } from '@maptiler/sdk';
+import { config, Map, MapStyle, Popup } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -30,6 +30,8 @@ const map = new Map({
     zoom: 3
 });
 
+// closeOnClick: false keeps the popup open when the user clicks elsewhere on the map.
+// A popup that isn't attached to a marker is shown with addTo(map).
 const popup = new Popup({ closeOnClick: false })
     .setLngLat([-96, 37.8])
     .setHTML('<h1>Hello World!</h1>')
@@ -44,7 +46,7 @@ const popup = new Popup({ closeOnClick: false })
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a popup | NPM example | MapTiler SDK JS</title>
+  <title>Display a popup | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -89,6 +91,8 @@ body {margin: 0; padding: 0;}
         zoom: 3
     });
 
+    // closeOnClick: false keeps the popup open when the user clicks elsewhere on the map.
+    // A popup that isn't attached to a marker is shown with addTo(map).
     const popup = new maptilersdk.Popup({ closeOnClick: false })
         .setLngLat([-96, 37.8])
         .setHTML('<h1>Hello World!</h1>')
@@ -123,3 +127,10 @@ Create highly customizable popups for weather maps using MarkerLayout.
 Examples
 
 Attach and display a popup to a map marker.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [LngLat](https://docs.maptiler.com/sdk-js/api/geography/#lnglat)
+-   [Popup](https://docs.maptiler.com/sdk-js/api/markers/#popup)

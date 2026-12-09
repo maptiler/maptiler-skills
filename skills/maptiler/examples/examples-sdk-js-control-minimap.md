@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -47,7 +47,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a minimap control to aid the map navigation</title>
+  <title>Display a minimap control to aid the map navigation | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -160,3 +160,9 @@ To calculate distances on the map, simply click on different points to create li
 Examples
 
 Position map attribution in the top-left corner on initialization.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerMinimapControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilerminimapcontrol)

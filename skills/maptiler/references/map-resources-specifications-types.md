@@ -153,7 +153,7 @@ output at zoom 11.1: "mercator"
 
 ### Animate between different projections based on zoom level
 
-Use a `camera expression`, to animate between projections based on zoom, using `interpolate` function. The example below will yield an adaptive globe that interpolates from `vertical-perspective` to `mercator` between zoom 10 and 12.
+Use a `camera expression`, to animate between projections based on zoom, using `interpolate` function. The following code block yields an adaptive globe that interpolates from `vertical-perspective` to `mercator` between zoom 10 and 12.
 
 ```json
 type: ["interpolate", ["linear"], ["zoom"],

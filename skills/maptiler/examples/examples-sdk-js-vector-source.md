@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -33,6 +33,7 @@ const map = new Map({
 });
 
 map.on('load', function () {
+    // A TileJSON URL lets the SDK read the tile URLs, zoom range, and attribution from the tileset.
     map.addSource('contours', {
         type: 'vector',
         url:
@@ -42,7 +43,7 @@ map.on('load', function () {
         'id': 'terrain-data',
         'type': 'line',
         'source': 'contours',
-        'source-layer': 'contour',
+        'source-layer': 'contour', // the layer to draw from the tileset: a vector tileset can hold several layers
         'layout': {
             'line-join': 'round',
             'line-cap': 'round'
@@ -109,6 +110,7 @@ body {margin: 0; padding: 0;}
     });
 
     map.on('load', function () {
+        // A TileJSON URL lets the SDK read the tile URLs, zoom range, and attribution from the tileset.
         map.addSource('contours', {
             type: 'vector',
             url:
@@ -118,7 +120,7 @@ body {margin: 0; padding: 0;}
             'id': 'terrain-data',
             'type': 'line',
             'source': 'contours',
-            'source-layer': 'contour',
+            'source-layer': 'contour', // the layer to draw from the tileset: a vector tileset can hold several layers
             'layout': {
                 'line-join': 'round',
                 'line-cap': 'round'
@@ -147,3 +149,10 @@ Add and render third-party vector data sources on maps.
 Tutorials
 
 Display your customized MapTiler map on any web page.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Line](https://docs.maptiler.com/sdk-js/api/layers/#line)
+-   [Vector tile](https://docs.maptiler.com/sdk-js/api/sources/#vector)

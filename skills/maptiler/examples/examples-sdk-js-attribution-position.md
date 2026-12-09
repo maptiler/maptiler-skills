@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, AttributionControl } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -30,7 +30,7 @@ const map = new Map({
     zoom: 11.15,
     attributionControl: false
 });
-map.addControl(new maptilersdk.AttributionControl(), 'top-left');
+map.addControl(new AttributionControl(), 'top-left');
 ```
 
 #### index.html
@@ -41,7 +41,7 @@ map.addControl(new maptilersdk.AttributionControl(), 'top-left');
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Change the default position for attribution</title>
+  <title>Change the default position for attribution | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

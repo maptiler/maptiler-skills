@@ -25,9 +25,10 @@ npm install --save @maptiler/sdk @maptiler/geocoding-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import { GeocodingControl } from '@maptiler/geocoding-control/maptilersdk';
+
+import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -53,7 +54,7 @@ map.addControl(gc, 'top-left');
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler Geocoding control reverse geocoding</title>
+  <title>MapTiler Geocoding control reverse geocoding | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -70,6 +71,7 @@ body {
   margin: 0;
   padding: 0;
 }
+
 #map {
   position: absolute;
   top: 0;

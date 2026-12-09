@@ -191,12 +191,14 @@ This step-by-step tutorial provides a detailed guide on how to incorporate a Geo
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
       maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
       const map = new maptilersdk.Map({
-        container: 'map', // container's id or the HTML element to render the map
+        container: 'map',
         style: maptilersdk.MapStyle.OUTDOOR,
-        center: [-110.75954, 43.72874], // starting position [lng, lat]
-        zoom: 13.5, // starting zoom
+        center: [-110.75954, 43.72874], // [longitude, latitude]: longitude goes first
+        zoom: 13.5,
       });
+      // Add sources and layers in the load event: before it fires, the style isn't ready for them.
       map.on('load', async function() {
+        // Load a dataset from your MapTiler account: replace the placeholder with your dataset ID.
         const geojson = await maptilersdk.data.get('YOUR_MAPTILER_DATASET_ID_HERE');
         map.addSource('gps_tracks', {
           'type': 'geojson',
@@ -243,3 +245,10 @@ Add minimal line layer using MapTiler polyline helper.
 Examples
 
 Display GeoJSON biking or hiking routes in AR maps.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Line](https://docs.maptiler.com/sdk-js/api/layers/#line)
+-   [GeoJSON](https://docs.maptiler.com/sdk-js/api/sources/#geojsonsource)

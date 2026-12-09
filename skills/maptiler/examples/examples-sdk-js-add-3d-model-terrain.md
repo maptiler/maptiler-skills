@@ -19,9 +19,8 @@ npm install --save @maptiler/sdk three
 #### main.js
 
 ```js
-import { Map, MapStyle, config, MercatorCoordinate } from '@maptiler/sdk';
+import { config, Map, MapStyle, LngLat, MercatorCoordinate } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import GLTFLoader from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -56,9 +55,9 @@ async function loadModel() {
 }
 
 // Known locations. We'll infer the elevation of those locations once terrain is loaded.
-const sceneOrigin = new maptilersdk.LngLat(11.5255, 47.6677);
-const model1Location = new maptilersdk.LngLat(11.527, 47.6678);
-const model2Location = new maptilersdk.LngLat(11.5249, 47.6676);
+const sceneOrigin = new LngLat(11.5255, 47.6677);
+const model1Location = new LngLat(11.527, 47.6678);
+const model2Location = new LngLat(11.5249, 47.6676);
 
 // Configuration of the custom layer for a 3D model, implementing `CustomLayerInterface`.
 const customLayer = {
@@ -164,7 +163,7 @@ map.once('loadWithTerrain', async function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a 3D model on terrain with three.js | NPM example</title>
+  <title>Add a 3D model | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

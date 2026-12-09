@@ -21,15 +21,16 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
+// Set the key once: the SDK reads it for every style, tile, and service request.
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-  container: 'map', // container id
+  container: 'map', // the element needs a height in CSS, or the map has no space to render
   style: MapStyle.STREETS, 
-  center: [16.62662018, 49.2125578], // starting position [lng, lat]
-  zoom: 10 // starting zoom
+  center: [16.62662018, 49.2125578], // [longitude, latitude]: longitude goes first
+  zoom: 10
 });
 ```
 
@@ -78,14 +79,47 @@ body {margin: 0; padding: 0;}
 <div id="map"></div>
   <script type="module">
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    // Set the key once: the SDK reads it for every style, tile, and service request.
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
     const map = new maptilersdk.Map({
-      container: 'map', // container id
+      container: 'map', // the element needs a height in CSS, or the map has no space to render
       style: maptilersdk.MapStyle.STREETS, 
-      center: [16.62662018, 49.2125578], // starting position [lng, lat]
-      zoom: 10 // starting zoom
+      center: [16.62662018, 49.2125578], // [longitude, latitude]: longitude goes first
+      zoom: 10
     });
   </script>
 </body>
 </html>
 ```
+
+## Related examples
+
+### [Learn the basics](https://docs.maptiler.com/sdk-js/examples/how-to-use/)
+
+Tutorials
+
+This tutorial shows how to create a map and display it on a web page using MapTiler.
+
+### [Maps SDK TypeScript](https://docs.maptiler.com/sdk-js/examples/ts-get-started/)
+
+Tutorials
+
+Create maps using TypeScript for type safety and completion.
+
+### [Display marker](https://docs.maptiler.com/sdk-js/examples/default-marker/)
+
+Tutorials
+
+Learn how to add a default marker to your map.
+
+### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+
+Tutorials
+
+Create and display 3D terrain maps on web pages.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Map](https://docs.maptiler.com/sdk-js/api/map/)

@@ -19,8 +19,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const center = [-77.01866, 38.888];
@@ -69,6 +69,7 @@ function toggleSidebar(id) {
 map.on("load", function () {
   toggleSidebar("left");
 });
+window.toggleSidebar = toggleSidebar;
 ```
 
 #### index.html
@@ -79,106 +80,24 @@ map.on("load", function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Offset the vanishing point using padding</title>
+  <title>Offset the vanishing point using padding | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-    .rounded-rect {
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 0 50px -25px black;
-    }
-
-    .flex-center {
-        position: absolute;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .flex-center.left {
-        left: 0px;
-    }
-
-    .flex-center.right {
-        right: 0px;
-    }
-
-    .sidebar-content {
-        position: absolute;
-        width: 95%;
-        height: 95%;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 32px;
-        color: gray;
-    }
-
-    .sidebar-toggle {
-        position: absolute;
-        width: 1.3em;
-        height: 1.3em;
-        overflow: visible;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .sidebar-toggle.left {
-        right: -1.5em;
-    }
-
-    .sidebar-toggle.right {
-        left: -1.5em;
-    }
-
-    .sidebar-toggle:hover {
-        color: #0aa1cf;
-        cursor: pointer;
-    }
-
-    .sidebar {
-        transition: transform 1s;
-        z-index: 1;
-        width: 300px;
-        height: 100%;
-    }
-
-    /*
-  The sidebar styling has them "expanded" by default, we use CSS transforms to push them offscreen
-  The toggleSidebar() function removes this class from the element in order to expand it.
-  */
-    .left.collapsed {
-        transform: translateX(-295px);
-    }
-
-    .right.collapsed {
-        transform: translateX(295px);
-    }
-  </style>
-
   <div id="map">
     <div id="left" class="sidebar flex-center left collapsed">
-        <div class="sidebar-content rounded-rect flex-center">
-            Left Sidebar
-            <div
-                class="sidebar-toggle rounded-rect left"
-                onclick="toggleSidebar('left')"
-            >
-                &rarr;
-            </div>
-        </div>
+      <div class="sidebar-content rounded-rect flex-center">
+        Left Sidebar
+        <div class="sidebar-toggle rounded-rect left" onclick="toggleSidebar('left')">&rarr;</div>
+      </div>
     </div>
     <div id="right" class="sidebar flex-center right collapsed">
-        <div class="sidebar-content rounded-rect flex-center">
-            Right Sidebar
-            <div
-                class="sidebar-toggle rounded-rect right"
-                onclick="toggleSidebar('right')"
-            >
-                &larr;
-            </div>
+      <div class="sidebar-content rounded-rect flex-center">
+        Right Sidebar
+        <div class="sidebar-toggle rounded-rect right" onclick="toggleSidebar('right')">
+          &larr;
         </div>
+      </div>
     </div>
   </div>
   <script type="module" src="./main.js"></script>
@@ -189,8 +108,89 @@ map.on("load", function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+    margin: 0;
+    padding: 0;
+  }
+
+  #map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+  }
+
+  .rounded-rect {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 50px -25px black;
+  }
+
+  .flex-center {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .flex-center.left {
+    left: 0px;
+  }
+
+  .flex-center.right {
+    right: 0px;
+  }
+
+  .sidebar-content {
+    position: absolute;
+    width: 95%;
+    height: 95%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 32px;
+    color: gray;
+  }
+
+  .sidebar-toggle {
+    position: absolute;
+    width: 1.3em;
+    height: 1.3em;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sidebar-toggle.left {
+    right: -1.5em;
+  }
+
+  .sidebar-toggle.right {
+    left: -1.5em;
+  }
+
+  .sidebar-toggle:hover {
+    color: #0aa1cf;
+    cursor: pointer;
+  }
+
+  .sidebar {
+    transition: transform 1s;
+    z-index: 1;
+    width: 300px;
+    height: 100%;
+  }
+
+  /*
+The sidebar styling has them "expanded" by default, we use CSS transforms to push them offscreen
+The toggleSidebar() function removes this class from the element in order to expand it.
+*/
+  .left.collapsed {
+    transform: translateX(-295px);
+  }
+
+  .right.collapsed {
+    transform: translateX(295px);
+  }
 ```
 
 ### Basic JavaScript setup

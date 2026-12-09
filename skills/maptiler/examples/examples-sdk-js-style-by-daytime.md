@@ -21,10 +21,12 @@ npm install --save @maptiler/sdk suncalc bootstrap bootstrap-icons
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, MapStyle, geolocation, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import * as SunCalc from 'suncalc';
+import SunCalc from 'suncalc';
+import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -63,26 +65,26 @@ function isDay(date) {
 }
 
 //call IP geolocation API see https://docs.maptiler.com/cloud/api/geolocation/
-maptilersdk.geolocation.info()
-.then((data) => {
-  const userLngLat = [data.longitude, data.latitude];
-  times = SunCalc.getTimes(now, data.latitude, data.longitude);
-  document.getElementById('sun').innerText = timeFormat(times.sunriseEnd);
-  document.getElementById('moon').innerText = timeFormat(times.sunset);
-  document.getElementById('location').innerText = ` ${data.city}, ${data.country}`;
-  document.getElementById('appt').value = timeFormat(now).substring(0,5);
-  activeMode = isDay(now) ? 'light' : 'dark';
-  
-  map = map = new Map({
-    container: 'map',
-    style: getStyleByMode(activeMode),
-    center: userLngLat,
-    zoom: 12,
-    hash: true
-  });
-});
+geolocation.info()
+  .then((data) => {
+    const userLngLat = [data.longitude, data.latitude];
+    times = SunCalc.getTimes(now, data.latitude, data.longitude);
+    document.getElementById('sun').innerText = timeFormat(times.sunriseEnd);
+    document.getElementById('moon').innerText = timeFormat(times.sunset);
+    document.getElementById('location').innerText = ` ${data.city}, ${data.country}`;
+    document.getElementById('appt').value = timeFormat(now).substring(0, 5);
+    activeMode = isDay(now) ? 'light' : 'dark';
 
-document.getElementById("appt").addEventListener('change', function() {
+    map = map = new Map({
+      container: 'map',
+      style: getStyleByMode(activeMode),
+      center: userLngLat,
+      zoom: 12,
+      hash: true
+    });
+  });
+
+document.getElementById("appt").addEventListener('change', function () {
   const hours = dateFromHours(this.value);
   if (isDay(hours) && activeMode == "dark") {
     switchMode("light");
@@ -100,26 +102,26 @@ document.getElementById("appt").addEventListener('change', function() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to change the style (light/dark) of the map based on the time of day</title>
+  <title>How to change the style (light/dark) of the map based on the time of day | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div id="map">
-  <div class="btns hero-card rounded-3 shadow-lg">
-    <form>
-      <div>
-        <label for="appt" class="form-label">Select a time:</label>
-        <input type="time" class="form-control" id="appt" name="appt">
-      </div>
-      <div class="mt-1">
-        <div><i class="bi bi-geo-alt"></i></i><span id="location"></span></div>
-      </div>
-      <div class="hours mt-1">
-        <div><i class="bi bi-sun"></i><span id="sun"></span></div>
-        <div><i class="bi bi-moon"></i><span id="moon"></span></div>
-      </div>
-    </form>
-  </div>
+    <div class="btns hero-card rounded-3 shadow-lg">
+      <form>
+        <div>
+          <label for="appt" class="form-label">Select a time:</label>
+          <input type="time" class="form-control" id="appt" name="appt">
+        </div>
+        <div class="mt-1">
+          <div><i class="bi bi-geo-alt"></i></i><span id="location"></span></div>
+        </div>
+        <div class="hours mt-1">
+          <div><i class="bi bi-sun"></i><span id="sun"></span></div>
+          <div><i class="bi bi-moon"></i><span id="moon"></span></div>
+        </div>
+      </form>
+    </div>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -129,8 +131,18 @@ document.getElementById("appt").addEventListener('change', function() {
 #### style.css
 
 ```css
-body { margin: 0; padding: 0; }
-#map { position: absolute; top: 0; bottom: 0; width: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
 .btns {
   z-index: 1000;
   position: relative;
@@ -138,7 +150,8 @@ body { margin: 0; padding: 0; }
   width: fit-content;
   padding: 10px;
 }
-.hours{
+
+.hours {
   display: flex;
   justify-content: space-around;
 }

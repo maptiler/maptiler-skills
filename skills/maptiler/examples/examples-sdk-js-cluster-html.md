@@ -19,8 +19,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const map = new Map({
@@ -170,7 +170,13 @@ function createDonutChart(props) {
     'px sans-serif; display: block">';
 
   for (i = 0; i < counts.length; i++) {
-    html += donutSegment(offsets[i] / total, (offsets[i] + counts[i]) / total, r, r0, colors[i]);
+    html += donutSegment(
+      offsets[i] / total,
+      (offsets[i] + counts[i]) / total,
+      r,
+      r0,
+      colors[i],
+    );
   }
   html +=
     '<circle cx="' +
@@ -241,7 +247,7 @@ function donutSegment(start, end, r, r0, color) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display HTML clusters with custom properties</title>
+  <title>Display HTML clusters with custom properties | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -254,8 +260,17 @@ function donutSegment(start, end, r, r0, color) {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -535,3 +550,10 @@ Quickly add a heatmap layer using the heatmap helper.
 Examples
 
 Filter features in real time by property.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Symbol](https://docs.maptiler.com/sdk-js/api/layers/#symbol)
+-   [Marker](https://docs.maptiler.com/sdk-js/api/markers/#marker)

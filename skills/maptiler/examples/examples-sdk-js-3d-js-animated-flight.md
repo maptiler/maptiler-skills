@@ -27,7 +27,7 @@ npm install --save @maptiler/sdk @maptiler/3d lil-gui
 #### main.js
 
 ```js
-import { Map, MapStyle, config, math } from '@maptiler/sdk';
+import { config, math, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 import { GUI } from 'lil-gui';
@@ -129,7 +129,7 @@ map.on('ready', async () => {
     [speed]: 0.0005,
   };
 
-  const gui = new GUI({ width: 500 });
+  const gui = new GUI({ width: 250 });
 
   gui.add(guiObj, migrate);
 
@@ -234,7 +234,7 @@ map.on('ready', async () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Import and play GLTF animations from GLTF files | NPM example</title>
+  <title>Add an animated 3D model | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

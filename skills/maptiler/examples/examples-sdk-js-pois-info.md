@@ -21,9 +21,9 @@ npm install --save @maptiler/sdk blueimp-md5
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
-import md5 from "blueimp-md5";
+import { config, Map, MapStyle, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
+import md5 from 'blueimp-md5';
 
 import queryString from "https://cdn.jsdelivr.net/npm/query-string@8.1.0/+esm";
 
@@ -131,6 +131,7 @@ async function getOMSInfo(id) {
       accept: "application/json",
     },
   });
+  if (!response.ok) return null;
   const info = await response.json();
   return info?.elements[0] ? info.elements[0] : null;
 }
@@ -184,7 +185,12 @@ function showPoiInfo(feature, osmInfo, wikidata) {
     textHtml.push(`<h4>${feature.properties.class}</h4>`);
   }
   if (osmInfo && osmInfo?.tags) {
-    const { opening_hours, "contact:website": contact_website, website, ...tags } = osmInfo.tags;
+    const {
+      opening_hours,
+      "contact:website": contact_website,
+      website,
+      ...tags
+    } = osmInfo.tags;
     if (contact_website || website) {
       let web = website ?? contact_website;
       textHtml.push(`<div><a href="${web}">${web}</a></div>`);
@@ -240,21 +246,19 @@ document.querySelector(".sidebar-toggle").addEventListener("click", function () 
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Offset the vanishing point using padding</title>
+  <title>Offset the vanishing point using padding | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div id="map">
-  <div id="left" class="sidebar flex-center left collapsed">
+    <div id="left" class="sidebar flex-center left collapsed">
       <div class="sidebar-content rounded-rect flex-center">
-          <div class="sidebar-content-info">Left Sidebar</div>
-          <div
-              class="sidebar-toggle rounded-rect left"
-          >
+        <div class="sidebar-content-info">Left Sidebar</div>
+        <div class="sidebar-toggle rounded-rect left">
           <span class="icon"></span>
-          </div>
+        </div>
       </div>
-  </div>
+    </div>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -264,125 +268,134 @@ document.querySelector(".sidebar-toggle").addEventListener("click", function () 
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
 .rounded-rect {
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 0 50px -25px black;
-  }
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 50px -25px black;
+}
 
-  .flex-center {
-      position: absolute;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-  }
+.flex-center {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  .flex-center.left {
-      left: 0px;
-  }
+.flex-center.left {
+  left: 0px;
+}
 
-  .sidebar-content-info {
-      position: absolute;
-      top: 0px;
-      font-size: 1rem;
-      padding: 16px;
-      box-sizing: border-box;
-      width: 100%;
-      word-break: break-word;
-      overflow-y: auto;
-      height: 100%;
-  }
+.sidebar-content-info {
+  position: absolute;
+  top: 0px;
+  font-size: 1rem;
+  padding: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  word-break: break-word;
+  overflow-y: auto;
+  height: 100%;
+}
 
-  .sidebar-content-info img {
-    width: 100%;
-  }
+.sidebar-content-info img {
+  width: 100%;
+}
 
-  .sidebar-content-info h1 {
-    line-height: 1em;
-  }
+.sidebar-content-info h1 {
+  line-height: 1em;
+}
 
-  .sidebar-content-info label {
-    margin-right: 8px;
-    color: #6B7C92;
-    font-weight: 600;
-  }
+.sidebar-content-info label {
+  margin-right: 8px;
+  color: #6b7c92;
+  font-weight: 600;
+}
 
-  .sidebar-content-info .details-info {
-    font-size: 0.8em;
-  }
+.sidebar-content-info .details-info {
+  font-size: 0.8em;
+}
 
-  .sidebar-content {
-      position: absolute;
-      width: 95%;
-      height: 95%;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 32px;
-      color: #AEB6C7;
-  }
+.sidebar-content {
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  color: #aeb6c7;
+}
 
-  .sidebar-toggle {
-      position: absolute;
-      width: 1.3em;
-      height: 1.3em;
-      overflow: visible;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-  }
+.sidebar-toggle {
+  position: absolute;
+  width: 1.3em;
+  height: 1.3em;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  .sidebar-toggle.left {
-      right: -1.5em;
-  }
+.sidebar-toggle.left {
+  right: -1.5em;
+}
 
-  .sidebar.left .sidebar-toggle.left .icon {
-	    background-image: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctitle%3Ekeyboard_arrow_left%3C/title%3E%3Cpath fill='currentColor' d='M15.422 16.594l-1.406 1.406-6-6 6-6 1.406 1.406-4.594 4.594z'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    
-  }
+.sidebar.left .sidebar-toggle.left .icon {
+  background-image: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctitle%3Ekeyboard_arrow_left%3C/title%3E%3Cpath fill='currentColor' d='M15.422 16.594l-1.406 1.406-6-6 6-6 1.406 1.406-4.594 4.594z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
 
-  .sidebar.left.collapsed .sidebar-toggle.left .icon {
-	    background-image: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctitle%3Ekeyboard_arrow_right%3C/title%3E%3Cpath fill='currentColor' d='M8.578 16.594l4.594-4.594-4.594-4.594 1.406-1.406 6 6-6 6z'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-  }
+.sidebar.left.collapsed .sidebar-toggle.left .icon {
+  background-image: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctitle%3Ekeyboard_arrow_right%3C/title%3E%3Cpath fill='currentColor' d='M8.578 16.594l4.594-4.594-4.594-4.594 1.406-1.406 6 6-6 6z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
 
-  .icon {
-    display: inline-block;
-    width: 70%;
-    height: 70%;
-    background-size: cover;
-  }
+.icon {
+  display: inline-block;
+  width: 70%;
+  height: 70%;
+  background-size: cover;
+}
 
-  .icon:hover {
-    filter: invert(71%) sepia(45%) saturate(7285%) hue-rotate(158deg) brightness(90%) contrast(92%);
-  }
+.icon:hover {
+  filter: invert(71%) sepia(45%) saturate(7285%) hue-rotate(158deg) brightness(90%) contrast(92%);
+}
 
-  .sidebar-toggle:hover {
-      color: #0aa1cf;
-      cursor: pointer;
-  }
+.sidebar-toggle:hover {
+  color: #0aa1cf;
+  cursor: pointer;
+}
 
-  .sidebar {
-      transition: transform 1s;
-      z-index: 1;
-      width: 300px;
-      height: 100%;
-  }
+.sidebar {
+  transition: transform 1s;
+  z-index: 1;
+  width: 300px;
+  height: 100%;
+}
 
-  /*
-    The sidebar styling has them "expanded" by default, we use CSS transforms to push them offscreen
-    The toggleSidebar() function removes this class from the element in order to expand it.
-  */
-  .left.collapsed {
-      transform: translateX(-295px);
-  }
+/*
+  The sidebar styling has them "expanded" by default, we use CSS transforms to push them offscreen
+  The toggleSidebar() function removes this class from the element in order to expand it.
+*/
+.left.collapsed {
+  transform: translateX(-295px);
+}
 
-  .right.collapsed {
-      transform: translateX(295px);
-  }
+.right.collapsed {
+  transform: translateX(295px);
+}
 ```
 
 ### Basic JavaScript setup

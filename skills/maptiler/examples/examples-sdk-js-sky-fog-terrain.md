@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -75,7 +75,7 @@ map.on('load', () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Set Sky, Fog, Terrain</title>
+  <title>Set Sky, Fog, Terrain | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

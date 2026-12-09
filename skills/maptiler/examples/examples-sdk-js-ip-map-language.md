@@ -231,3 +231,9 @@ Use setLanguage function to switch languages dynamically.
 Tutorials
 
 This tutorial shows how to center map based on the visitor’s country bounds using the MapTiler Geolocation API.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Languages](https://docs.maptiler.com/sdk-js/api/languages/)

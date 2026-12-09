@@ -335,3 +335,9 @@ Switch map light/dark mode based on system color settings.
 Tutorials
 
 This tutorial shows how to change the default map labels language.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Map styles](https://docs.maptiler.com/sdk-js/api/map-styles/)

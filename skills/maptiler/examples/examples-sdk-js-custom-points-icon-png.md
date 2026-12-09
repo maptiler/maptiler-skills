@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -33,29 +33,29 @@ const map = new Map({
   zoom: 10.21, // starting zoom
 });
 
-map.on('load', async function() {
-    const image = await map.loadImage('https://docs.maptiler.com/sdk-js/examples/custom-points-icon-png/underground.png');
+map.on('load', async function () {
+  const image = await map.loadImage('https://docs.maptiler.com/sdk-js/examples/custom-points-icon-png/underground.png');
 
-    map.addImage('pinMetro', image.data);
+  map.addImage('pinMetro', image.data);
 
-    map.addSource('points', {
-      type: 'vector',
-      url: "https://api.maptiler.com/tiles/YOUR_MAPTILER_TILESET_ID_HERE/tiles.json"
-    });
-
-    map.addLayer({
-      'id': 'points',
-      'type': 'symbol',
-      'source': 'points',
-      'source-layer': 'YOUR_TILESET_LAYER_HERE',
-      'layout': {
-        'icon-image': 'pinMetro',
-        'icon-size': ['*', ['get', 'scalerank'] ,0.01]
-      },
-      'paint': {}
-    });
-
+  map.addSource('points', {
+    type: 'vector',
+    url: "https://api.maptiler.com/tiles/YOUR_MAPTILER_TILESET_ID_HERE/tiles.json"
   });
+
+  map.addLayer({
+    'id': 'points',
+    'type': 'symbol',
+    'source': 'points',
+    'source-layer': 'YOUR_TILESET_LAYER_HERE',
+    'layout': {
+      'icon-image': 'pinMetro',
+      'icon-size': ['*', ['get', 'scalerank'], 0.01]
+    },
+    'paint': {}
+  });
+
+});
 ```
 
 #### index.html
@@ -66,7 +66,7 @@ map.on('load', async function() {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add custom icon (PNG) to a point layer</title>
+  <title>Add custom icon (PNG) to a point layer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -79,8 +79,17 @@ map.on('load', async function() {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup

@@ -19,64 +19,64 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    zoom: 3,
-    center: [19.43, 49.49],
-    pitch: 60,
-    style: MapStyle.BASE,
-    hash: false
+  container: 'map',
+  zoom: 3,
+  center: [19.43, 49.49],
+  pitch: 60, // tilt the map, or the extrusions look flat
+  style: MapStyle.BASE,
+  hash: false
 });
 
-  map.on('load', function () {
-    map.addSource('countries', {
-      'type': 'geojson',
-      'data': 'https://docs.maptiler.com/sdk-js/assets/Mean_age_of_women_at_first_marriage_in_2019.geojson',
-    });
-
-    map.addLayer(
-      {
-        'id': 'eu-countries',
-        'source': 'countries',
-        'type': 'fill-extrusion',
-        'paint': {
-          'fill-extrusion-color': [
-            'interpolate',
-            ['linear'],
-            ['get', 'age'],
-            23.0,
-            '#fff5eb',
-            24.0,
-            '#fee6ce',
-            25.0,
-            '#fdd0a2',
-            26.0,
-            '#fdae6b',
-            27.0,
-            '#fd8d3c',
-            28.0,
-            '#f16913',
-            29.0,
-            '#d94801',
-            30.0,
-            '#8c2d04'
-          ],
-          'fill-extrusion-opacity': 1,
-          'fill-extrusion-height': ['*', ['get', 'age'], 5000]
-        }
-      }, 'Airport labels'
-    );
-
-    //Hide country borders for better visualization
-    map.setLayoutProperty('Other border', 'visibility', 'none');
-    map.setLayoutProperty('Disputed border', 'visibility', 'none');
-    map.setLayoutProperty('Country border', 'visibility', 'none');
-
+map.on('load', function () {
+  map.addSource('countries', {
+    'type': 'geojson',
+    'data': 'https://docs.maptiler.com/sdk-js/assets/Mean_age_of_women_at_first_marriage_in_2019.geojson',
   });
+
+  map.addLayer(
+    {
+      'id': 'eu-countries',
+      'source': 'countries',
+      'type': 'fill-extrusion',
+      'paint': {
+        'fill-extrusion-color': [
+          'interpolate',
+          ['linear'],
+          ['get', 'age'],
+          23.0,
+          '#fff5eb',
+          24.0,
+          '#fee6ce',
+          25.0,
+          '#fdd0a2',
+          26.0,
+          '#fdae6b',
+          27.0,
+          '#fd8d3c',
+          28.0,
+          '#f16913',
+          29.0,
+          '#d94801',
+          30.0,
+          '#8c2d04'
+        ],
+        'fill-extrusion-opacity': 1,
+        'fill-extrusion-height': ['*', ['get', 'age'], 5000] // height in meters: the age is scaled up so the differences are visible
+      }
+    }, 'Airport labels' // insert the layer below the labels, so they stay readable
+  );
+
+  // Hide the style's country borders, which would clutter the extruded countries.
+  map.setLayoutProperty('Other border', 'visibility', 'none');
+  map.setLayoutProperty('Disputed border', 'visibility', 'none');
+  map.setLayoutProperty('Country border', 'visibility', 'none');
+
+});
 ```
 
 #### index.html
@@ -87,7 +87,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Create a 3D choropleth map of Europe with countries extruded | NPM example</title>
+  <title>Create and style clusters | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -100,8 +100,17 @@ const map = new Map({
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup
@@ -140,7 +149,7 @@ body {margin: 0; padding: 0;}
       container: 'map',
       zoom: 3,
       center: [19.43, 49.49],
-      pitch: 60,
+      pitch: 60, // tilt the map, or the extrusions look flat
       style: maptilersdk.MapStyle.BASE,
       hash: false
     });
@@ -179,12 +188,12 @@ body {margin: 0; padding: 0;}
               '#8c2d04'
             ],
             'fill-extrusion-opacity': 1,
-            'fill-extrusion-height': ['*', ['get', 'age'], 5000]
+            'fill-extrusion-height': ['*', ['get', 'age'], 5000] // height in meters: the age is scaled up so the differences are visible
           }
-        }, 'Airport labels'
+        }, 'Airport labels' // insert the layer below the labels, so they stay readable
       );
 
-      //Hide country borders for better visualization
+      // Hide the style's country borders, which would clutter the extruded countries.
       map.setLayoutProperty('Other border', 'visibility', 'none');
       map.setLayoutProperty('Disputed border', 'visibility', 'none');
       map.setLayoutProperty('Country border', 'visibility', 'none');
@@ -222,3 +231,9 @@ Implement an interactive legend control for a choropleth map.
 Tutorials
 
 Add a GeoJSON MultiGeometry overlay to your map application.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Fill-extrusion](https://docs.maptiler.com/sdk-js/api/layers/#fill-extrusion)

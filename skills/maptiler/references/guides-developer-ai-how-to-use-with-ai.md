@@ -15,7 +15,7 @@ AI coding assistants like Claude Code, Cursor, and GitHub Copilot can build your
 
 ## Before you start
 
-Get a [MapTiler API key](https://cloud.maptiler.com/account/keys/) – every example below needs one.
+Get a [MapTiler API key](https://cloud.maptiler.com/account/keys/) – every example prompt on this page needs one.
 
 Warning
 

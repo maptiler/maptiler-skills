@@ -88,7 +88,7 @@ Czech Republic
 
 [![](https://api.maptiler.com/maps/dataviz-v4/static/16.626597,49.21256,16/200x200.png?key=mNLmXyaTH4gRlwJHSYWp&markers=icon:https://tinyurl.com/yakrjl3t|anchor:center|16.626597,49.21256)](https://api.maptiler.com/maps/dataviz-v4/?key=mNLmXyaTH4gRlwJHSYWp#17/49.21256/16.626597)
 
-This example uses our **Static maps API** and **Maps API**. Copy the code snippet here:
+This example uses our **Static maps API** and **Maps API**. Copy the following code snippet:
 
 ```html
 <a

@@ -28,6 +28,16 @@ Tutorials Sdk-js Geocoding
 
 Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
 
+ [![How to display a map in Svelte using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
+
+## Learn the basics - Svelte
+
+Tutorials Maplibre-gl-js
+
+Create a Svelte component for MapLibre GL maps.](https://docs.maptiler.com/svelte/maplibre-gl-js/how-to-use-maplibre-gl-js/)
+
  [![Get Started with Svelte and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
@@ -47,15 +57,5 @@ Display interactive maps in Svelte using MapLibre GL.](https://docs.maptiler.com
 Tutorials Maplibre-gl-js Geocoding
 
 Search places using Svelte and MapLibre geocoding control.](https://docs.maptiler.com/svelte/maplibre-gl-js/geocoding-control/)
-
- [![How to display a map in Svelte using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
-
-## Learn the basics - Svelte
-
-Tutorials Maplibre-gl-js
-
-Create a Svelte component for MapLibre GL maps.](https://docs.maptiler.com/svelte/maplibre-gl-js/how-to-use-maplibre-gl-js/)
 
 Reset filter Founds X results.

@@ -14,7 +14,7 @@ You can use your MapTiler maps in OpenLayers as vector tiles or the more traditi
 
 ## Get started
 
-This is the easiest and fastest way to use your MapTiler maps in OpenLayers. Simply use the code below the map.
+This is the easiest and fastest way to use your MapTiler maps in OpenLayers. The following code block demonstrates how to display a MapTiler map in OpenLayers.
 
 Check out the step-by-step tutorial [How to use OpenLayers](https://docs.maptiler.com/openlayers/examples/how-to-use-openlayers/)
 

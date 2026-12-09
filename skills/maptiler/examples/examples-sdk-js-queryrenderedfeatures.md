@@ -19,45 +19,45 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.STREETS, 
-    center: [-96, 37.8],
-    zoom: 3
+  container: 'map',
+  style: MapStyle.STREETS,
+  center: [-96, 37.8],
+  zoom: 3
 });
 
 map.on('mousemove', function (e) {
-    const features = map.queryRenderedFeatures(e.point);
+  const features = map.queryRenderedFeatures(e.point);
 
-    // Limit the number of properties we're displaying for
-    // legibility and performance
-    const displayProperties = [
-        'type',
-        'properties',
-        'id',
-        'layer',
-        'source',
-        'sourceLayer',
-        'state'
-    ];
+  // Limit the number of properties we're displaying for
+  // legibility and performance
+  const displayProperties = [
+    'type',
+    'properties',
+    'id',
+    'layer',
+    'source',
+    'sourceLayer',
+    'state'
+  ];
 
-    const displayFeatures = features.map(function (feat) {
-        const displayFeat = {};
-        displayProperties.forEach(function (prop) {
-            displayFeat[prop] = feat[prop];
-        });
-        return displayFeat;
+  const displayFeatures = features.map(function (feat) {
+    const displayFeat = {};
+    displayProperties.forEach(function (prop) {
+      displayFeat[prop] = feat[prop];
     });
+    return displayFeat;
+  });
 
-    document.getElementById('features').innerHTML = JSON.stringify(
-        displayFeatures,
-        null,
-        2
-    );
+  document.getElementById('features').innerHTML = JSON.stringify(
+    displayFeatures,
+    null,
+    2
+  );
 });
 ```
 
@@ -69,24 +69,10 @@ map.on('mousemove', function (e) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Get features under the mouse pointer</title>
+  <title>Get features under the mouse pointer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #features {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 50%;
-      overflow: auto;
-      background: rgba(255, 255, 255, 0.8);
-  }
-  #map canvas {
-      cursor: crosshair;
-  }
-  </style>
   <div id="map"></div>
   <pre id="features"></pre>
   <script type="module" src="./main.js"></script>
@@ -97,8 +83,31 @@ map.on('mousemove', function (e) {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#features {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: auto;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+#map canvas {
+  cursor: crosshair;
+}
 ```
 
 ### Basic JavaScript setup

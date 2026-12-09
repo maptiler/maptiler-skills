@@ -139,14 +139,17 @@ This comprehensive step-by-step tutorial provides a detailed explanation of how 
   <div id="map"></div>
   <script type="module">
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+    // Set the key once: the SDK reads it for every style, tile, and service request.
     maptilersdk.config.apiKey = "YOUR_MAPTILER_API_KEY";
     const map = new maptilersdk.Map({
-      container: "map", // container's id or the HTML element to render the map
+      container: "map", // the element needs a height in CSS, or the map has no space to render
       style: maptilersdk.MapStyle.STREETS,
-      center: [12.550343, 55.665957], // starting position [lng, lat]
-      zoom: 9, // starting zoom
+      center: [12.550343, 55.665957], // [longitude, latitude]: longitude goes first
+      zoom: 9,
     });
     const marker = new maptilersdk.Marker().setLngLat([12.550343, 55.665957]);
+    // Add markers through the map, not marker.addTo(map): only markers added with
+    // map.addMarker() take part in collision handling and follow the style's colors.
     map.addMarker(marker);
   </script>
 </body>
@@ -179,3 +182,9 @@ Attach and display a popup to a map marker.
 Examples
 
 Display a point layer using custom PNG icons.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Marker](https://docs.maptiler.com/sdk-js/api/markers/#marker)

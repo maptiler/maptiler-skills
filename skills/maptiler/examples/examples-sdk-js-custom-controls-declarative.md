@@ -24,8 +24,9 @@ npm install --save @maptiler/sdk bootstrap
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
+import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -50,9 +51,9 @@ document.querySelector(".home-button")?.addEventListener("click", () => map.ease
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a custom control declarative way | NPM example</title>
+  <title>MapTiler custom controls | NPM example</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1">
 </head>
 <body>
   <div id="map"></div>
@@ -237,3 +238,9 @@ Hide the map navigation and zoom controls.
 Tutorials
 
 Learn to add and display map scale control.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Custom controls](https://docs.maptiler.com/sdk-js/api/controls/#custom-controls)

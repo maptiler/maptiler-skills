@@ -21,89 +21,89 @@ npm install --save @maptiler/sdk @maptiler/marker-layout
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MarkerLayout } from '@maptiler/marker-layout';
 
 const appContainer = document.getElementById('map');
 
-  config.apiKey = 'YOUR_MAPTILER_API_KEY';
-  
-  // Creating a map
-  const map = new Map({
-    container: appContainer,
-    style: MapStyle.STREETS,
-    geolocate: true
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
+
+// Creating a map
+const map = new Map({
+  container: appContainer,
+  style: MapStyle.STREETS,
+  geolocate: true
+});
+
+// Creating the div that will contain all the markers
+const markerContainer = document.createElement("div");
+appContainer.appendChild(markerContainer);
+
+(async () => {
+  await map.onReadyAsync();
+
+  const markerManager = new MarkerLayout(map, {
+    layers: ["City labels", "Place labels", "Town labels"],
+    markerSize: [140, 80],
+    markerAnchor: "top",
+    offset: [0, -8], // so that the tip of the marker bottom pin lands on the city dot
+    sortingProperty: "rank",
+
+    // With `sortingProperty` option as a function, the following is equivalent to the above
+    // sortingProperty: (feature) => {
+    //   return feature.properties.rank;
+    // },
+
+    filter: ((feature) => {
+      if (["City labels", "Town labels"].includes(feature.layer.id)) {
+        return true;
+      } else {
+        return ["village"].includes(feature.properties.class)
+      }
+    })
   });
 
-  // Creating the div that will contain all the markers
-  const markerContainer = document.createElement("div");
-  appContainer.appendChild(markerContainer);
+  // This object contains the marker DIV so that they can be updated rather than fully recreated every time
+  const markerLogicContainer = {};
 
-  (async () => {
-    await map.onReadyAsync();
+  // This function will be used as the callback for some map events
+  const updateMarkers = () => {
+    const markerStatus = markerManager.update();
 
-    const markerManager = new MarkerLayout(map, {
-      layers: ["City labels", "Place labels", "Town labels"],
-      markerSize: [140, 80],
-      markerAnchor: "top",
-      offset: [0, -8], // so that the tip of the marker bottom pin lands on the city dot
-      sortingProperty: "rank",
+    if (!markerStatus) return;
 
-      // With `sortingProperty` option as a function, the following is equivalent to the above
-      // sortingProperty: (feature) => {
-      //   return feature.properties.rank;
-      // },
-
-      filter: ((feature) => {
-        if (["City labels", "Town labels"].includes(feature.layer.id)) {
-          return true;
-        } else {
-          return ["village"].includes(feature.properties.class)
-        }
-      })
+    // Remove the div that corresponds to removed markers
+    markerStatus.removed.forEach((abstractMarker) => {
+      const markerDiv = markerLogicContainer[abstractMarker.id];
+      delete markerLogicContainer[abstractMarker.id];
+      markerContainer.removeChild(markerDiv);
     });
 
-    // This object contains the marker DIV so that they can be updated rather than fully recreated every time
-    const markerLogicContainer = {};
+    // Update the div that corresponds to updated markers
+    markerStatus.updated.forEach((abstractMarker) => {
+      const markerDiv = markerLogicContainer[abstractMarker.id];
+      updateMarkerDiv(abstractMarker, markerDiv);
+    });
 
-    // This function will be used as the callback for some map events
-    const updateMarkers = () => {
-      const markerStatus = markerManager.update();
+    // Create the div that corresponds to the new markers
+    markerStatus.new.forEach((abstractMarker) => {
+      const markerDiv = makeMarker(abstractMarker);
+      markerLogicContainer[abstractMarker.id] = markerDiv;
+      markerContainer.appendChild(markerDiv);
+    });
+  }
 
-      if (!markerStatus) return;
+  // The "idle" event is triggered every second because of the particle layer being refreshed,
+  // even though their is no new data loaded, so this approach proved to be the best for this scenario
+  map.on("move", updateMarkers);
 
-      // Remove the div that corresponds to removed markers
-      markerStatus.removed.forEach((abstractMarker) => {
-        const markerDiv = markerLogicContainer[abstractMarker.id];
-        delete markerLogicContainer[abstractMarker.id];
-        markerContainer.removeChild(markerDiv);
-      });
+  map.on("moveend", () => {
+    map.once("idle", updateMarkers);
+  })
 
-      // Update the div that corresponds to updated markers
-      markerStatus.updated.forEach((abstractMarker) => {
-        const markerDiv = markerLogicContainer[abstractMarker.id];
-        updateMarkerDiv(abstractMarker, markerDiv);
-      });
-
-      // Create the div that corresponds to the new markers
-      markerStatus.new.forEach((abstractMarker) => {
-        const markerDiv = makeMarker(abstractMarker);
-        markerLogicContainer[abstractMarker.id] = markerDiv;
-        markerContainer.appendChild(markerDiv);
-      });
-    }
-
-    // The "idle" event is triggered every second because of the particle layer being refreshed,
-    // even though their is no new data loaded, so this approach proved to be the best for this scenario
-    map.on("move", updateMarkers);
-
-    map.on("moveend", () => {
-      map.once("idle", updateMarkers);
-    })
-
-    updateMarkers();
-  })()
+  updateMarkers();
+})()
 
 function makeMarker(abstractMarker) {
 
@@ -150,7 +150,7 @@ function updateMarkerDiv(abstractMarker, marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>How to create non-colliding marker overlays | NPM example</title>
+  <title>MapTiler Marker Layout | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -234,8 +234,13 @@ ul {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .fade-in-animation {

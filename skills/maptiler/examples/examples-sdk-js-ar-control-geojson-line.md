@@ -25,54 +25,55 @@ npm install --save @maptiler/sdk @maptiler/ar-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, data } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MaptilerARControl } from '@maptiler/ar-control';
 
+window.maptilersdk = maptilersdk;
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
-
-// Creating a map
-const map = new Map({
-  container: 'map',
-  style: MapStyle.OUTDOOR,
-  center: [-110.75954, 43.72874], // starting position [lng, lat]
-  zoom: 13.5, // starting zoom
-  bearing: -7.2,
-  pitch: 45
-});
-
-// Waiting for the map to be ready
-map.on("load", async (e) => {
-  const arControl = new MaptilerARControl({
-    activateAR: true //When the platform allows automatically activates the AR mode as soon as the data is ready
+  
+  // Creating a map
+  const map = new Map({
+    container: 'map',
+    style: MapStyle.OUTDOOR,
+    center: [-110.75954, 43.72874], // starting position [lng, lat]
+    zoom: 13.5, // starting zoom
+    bearing: -7.2,
+    pitch: 45
   });
 
-  arControl.on("computeStart", (e) => {
-    overlay.style.display = "inherit";
+  // Waiting for the map to be ready
+  map.on("load", async (e) => {
+    const arControl = new MaptilerARControl({
+      activateAR: true //When the platform allows automatically activates the AR mode as soon as the data is ready
+    });
+
+    arControl.on("computeStart", (e) => {
+      overlay.style.display = "inherit";
+    })
+
+    arControl.on("computeEnd", (e) => {
+      overlay.style.display = "none";
+    })
+
+    map.addControl(arControl, "top-left");
+
+    const geojson = await data.get('YOUR_MAPTILER_DATASET_ID_HERE');
+    map.addSource('gps_tracks', {
+      'type': 'geojson',
+      'data': geojson
+    });
+    map.addLayer({
+      'id': 'grand_teton',
+      'type': 'line',
+      'source': 'gps_tracks',
+      'layout': {},
+      'paint': {
+        'line-color': '#e11',
+        'line-width': 4
+      }
+    });
   })
-
-  arControl.on("computeEnd", (e) => {
-    overlay.style.display = "none";
-  })
-
-  map.addControl(arControl, "top-left");
-
-  const geojson = await maptilersdk.data.get('YOUR_MAPTILER_DATASET_ID_HERE');
-  map.addSource('gps_tracks', {
-    'type': 'geojson',
-    'data': geojson
-  });
-  map.addLayer({
-    'id': 'grand_teton',
-    'type': 'line',
-    'source': 'gps_tracks',
-    'layout': {},
-    'paint': {
-      'line-color': '#e11',
-      'line-width': 4
-    }
-  });
-})
 ```
 
 #### index.html
@@ -83,7 +84,7 @@ map.on("load", async (e) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add GeoJSON to AR maps | NPM example</title>
+  <title>MapTiler AR Control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

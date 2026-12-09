@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -61,7 +61,7 @@ function loop() {
   });
 }
 
-map.on('ready', async () => {
+map.on('load', async () => {
 
   map.setSky({
     "sky-color": "#87CEEB",
@@ -117,7 +117,7 @@ map.on('ready', async () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Custom night satellite image in a goble with space background | NPM example</title>
+  <title>Globe with halo | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

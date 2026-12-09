@@ -19,15 +19,15 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, helpers } from '@maptiler/sdk';
+import { config, Map, MapStyle, helpers } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    zoom: 18,
-    center: [2.3101528, 48.7299456],
-    style: MapStyle.BASE
+  container: 'map',
+  zoom: 18,
+  center: [2.3101528, 48.7299456],
+  style: MapStyle.BASE
 });
 
 map.on('load', async function () {
@@ -47,7 +47,7 @@ map.on('load', async function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a KML Line layer (polyline helper) | NPM example</title>
+  <title>Polyline helper | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -60,8 +60,17 @@ map.on('load', async function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup

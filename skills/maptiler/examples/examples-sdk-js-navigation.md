@@ -142,3 +142,9 @@ Display an overview minimap control to aid map navigation.
 Examples
 
 Show elevation profiles for GeoJSON traces using MapTiler.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [MaptilerNavigationControl](https://docs.maptiler.com/sdk-js/api/controls/#maptilernavigationcontrol)

@@ -21,8 +21,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, GeolocationType, geocoding, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, GeolocationType, geocoding, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 
@@ -83,17 +83,30 @@ async function reverseGeocoding(lng, lat) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Reverse geocoding uses the user’s location to search for places | NPM example</title>
+  <title>Reverse geocoding | NPM example</title>
   <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://docs.maptiler.com/styles/base.css">
 </head>
 <body>
   <div id="map"></div>
   <div class="coordinates">
     <div class="mb-1">
-      <input type="text" class="form-control" id="lat" placeholder="Latitude" aria-label="Latitude">
+      <input
+        type="text"
+        class="form-control"
+        id="lat"
+        placeholder="Latitude"
+        aria-label="Latitude"
+      />
     </div>
     <div class="mb-1">
-      <input type="text" class="form-control" id="lng" placeholder="Longitude" aria-label="Longitude">
+      <input
+        type="text"
+        class="form-control"
+        id="lng"
+        placeholder="Longitude"
+        aria-label="Longitude"
+      />
     </div>
     <div>
       <button type="button" id="btn-search-reverse" class="btn btn-primary">Search</button>
@@ -108,8 +121,16 @@ async function reverseGeocoding(lng, lat) {
 #### style.css
 
 ```css
-body { margin: 0; padding: 0; }
-#map { position: absolute; top: 0; bottom: 0; width: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+}
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 #results {
   position: absolute;
   top: 0;
@@ -121,7 +142,7 @@ body { margin: 0; padding: 0; }
   color: var(--bs-secondary);
   font-size: 0.7em;
 }
-.coordinates{
+.coordinates {
   position: relative;
   top: 5px;
   left: 5px;

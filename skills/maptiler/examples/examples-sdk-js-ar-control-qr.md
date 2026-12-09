@@ -23,55 +23,56 @@ npm install --save @maptiler/sdk @maptiler/ar-control
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { MaptilerARControl } from '@maptiler/ar-control';
 
+window.maptilersdk = maptilersdk;
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
-const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
-function generateQRCode() {
-  // https://github.com/kazuhikoarase/qrcode-generator/tree/master/js
-  const qr = qrcode(0, "M");
-  qr.addData(location.href);
-  qr.make();
-  return qr.createDataURL(10, 10);
-}
-
-// Creating a map
-const map = new Map({
-  container: 'map',
-  style: MapStyle.OUTDOOR,
-  zoom: 12,
-  center: [-116.22335, 51.4117],
-  hash: true,
-});
-
-// Waiting for the map to be ready
-map.on("load", (e) => {
-  const qrCodeOptions = isMobile ? {activateAR: true} : {
-    logo: generateQRCode(),
-    logoClass: "qr-code",
-    activateAR: true
+  function generateQRCode() {
+    // https://github.com/kazuhikoarase/qrcode-generator/tree/master/js
+    const qr = qrcode(0, "M");
+    qr.addData(location.href);
+    qr.make();
+    return qr.createDataURL(10, 10);
   }
+  
+  // Creating a map
+  const map = new Map({
+    container: 'map',
+    style: MapStyle.OUTDOOR,
+    zoom: 12,
+    center: [-116.22335, 51.4117],
+    hash: true,
+  });
 
-  const arControl = new MaptilerARControl(qrCodeOptions);
-
-  arControl.on("computeStart", (e) => {
-    overlay.style.display = "inherit";
-
-    if (!isMobile) {
-      arControl.updateLogo(generateQRCode())
+  // Waiting for the map to be ready
+  map.on("load", (e) => {
+    const qrCodeOptions = isMobile ? {activateAR: true} : {
+      logo: generateQRCode(),
+      logoClass: "qr-code",
+      activateAR: true
     }
-  })
 
-  arControl.on("computeEnd", (e) => {
-    overlay.style.display = "none";
-  })
+    const arControl = new MaptilerARControl(qrCodeOptions);
 
-  map.addControl(arControl, "top-left");
-})
+    arControl.on("computeStart", (e) => {
+      overlay.style.display = "inherit";
+
+      if (!isMobile) {
+        arControl.updateLogo(generateQRCode())
+      }
+    })
+
+    arControl.on("computeEnd", (e) => {
+      overlay.style.display = "none";
+    })
+
+    map.addControl(arControl, "top-left");
+  })
 ```
 
 #### index.html
@@ -82,7 +83,7 @@ map.on("load", (e) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Include a QR code to access your augmented reality (AR) maps on a mobile device | NPM example</title>
+  <title>MapTiler AR Control | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

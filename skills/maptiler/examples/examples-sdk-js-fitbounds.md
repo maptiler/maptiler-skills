@@ -19,22 +19,22 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.STREETS, 
-    center: [-74.5, 40],
-    zoom: 9
+  container: 'map',
+  style: MapStyle.STREETS,
+  center: [-74.5, 40],
+  zoom: 9
 });
 
 document.getElementById('fit').addEventListener('click', function () {
-    map.fitBounds([
-        [32.958984, -5.353521],
-        [43.50585, 5.615985]
-    ]);
+  map.fitBounds([
+    [32.958984, -5.353521],
+    [43.50585, 5.615985]
+  ]);
 });
 ```
 
@@ -50,22 +50,6 @@ document.getElementById('fit').addEventListener('click', function () {
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #fit {
-      display: block;
-      position: relative;
-      margin: 0px auto;
-      width: 50%;
-      height: 40px;
-      padding: 10px;
-      border: none;
-      border-radius: 3px;
-      font-size: 12px;
-      text-align: center;
-      color: #fff;
-      background: #ee8a65;
-  }
-  </style>
   <div id="map"></div>
   <br />
   <button id="fit">Fit to Kenya</button>
@@ -77,8 +61,32 @@ document.getElementById('fit').addEventListener('click', function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#fit {
+  display: block;
+  position: relative;
+  margin: 0px auto;
+  width: 50%;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  background: #ee8a65;
+}
 ```
 
 ### Basic JavaScript setup

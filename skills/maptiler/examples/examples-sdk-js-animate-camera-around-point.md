@@ -19,16 +19,16 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
-config.apiKey = "YOUR_MAPTILER_API_KEY";
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-  container: "map",
+  container: 'map',
   style: MapStyle.STREETS,
   center: [-87.62712, 41.89033],
   zoom: 15.5,
-  pitch: 45,
+  pitch: 45
 });
 
 function rotateCamera(timestamp) {
@@ -39,7 +39,7 @@ function rotateCamera(timestamp) {
   requestAnimationFrame(rotateCamera);
 }
 
-map.on("load", function () {
+map.on('load', function () {
   // Start the animation.
   rotateCamera(0);
 });
@@ -53,7 +53,7 @@ map.on("load", function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Animate map camera around a point</title>
+  <title>Animate map camera around a point | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -66,8 +66,17 @@ map.on("load", function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup

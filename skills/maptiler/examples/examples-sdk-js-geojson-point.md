@@ -212,14 +212,17 @@ This tutorial offers a comprehensive walkthrough on integrating a GeoJSON point 
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
     const map = new maptilersdk.Map({
-      container: 'map', // container's id or the HTML element to render the map
+      container: 'map',
       style: maptilersdk.MapStyle.BASE,
-      center: [-110.75954, 43.72874], // starting position [lng, lat]
-      zoom: 4, // starting zoom
+      center: [-110.75954, 43.72874], // [longitude, latitude]: longitude goes first
+      zoom: 4,
     });
+    // Add sources and layers in the load event: before it fires, the style isn't ready for them.
     map.on('load', async function () {
+      // An image must be added to the style before a layer can use it by name in icon-image.
       const image = await map.loadImage('https://docs.maptiler.com/sdk-js/examples/geojson-point/icon-plane-512.png');
       map.addImage('plane', image.data);
+      // Load a dataset from your MapTiler account: replace the placeholder with your dataset ID.
       const geojson = await maptilersdk.data.get('YOUR_MAPTILER_DATASET_ID_HERE');
       map.addSource('airports', {
         type: 'geojson',
@@ -231,7 +234,7 @@ This tutorial offers a comprehensive walkthrough on integrating a GeoJSON point 
         'source': 'airports',
         'layout': {
           'icon-image': 'plane',
-          'icon-size': ['*', ['get', 'scalerank'], 0.01]
+          'icon-size': ['*', ['get', 'scalerank'], 0.01] // scale each icon by the feature's scalerank property
         },
         'paint': {}
       });
@@ -267,3 +270,9 @@ Filter features in real time by property.
 Examples
 
 Visualize point data as clusters using built-in SDK functions.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Symbol](https://docs.maptiler.com/sdk-js/api/layers/#symbol)

@@ -19,27 +19,27 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map', // container id
-    style: MapStyle.STREETS,
-    center: [179, 0], // starting position [lng, lat]
-    zoom: 0.01 // starting zoom
+  container: 'map', // container id
+  style: MapStyle.STREETS,
+  center: [179, 0], // starting position [lng, lat]
+  zoom: 0.01 // starting zoom
 });
 
 const renderOptions = document.getElementById('menu');
 const inputs = renderOptions.getElementsByTagName('input');
 
 function switchRenderOption(option) {
-    const status = option.target.id;
-    map.setRenderWorldCopies(status === 'true');
+  const status = option.target.id;
+  map.setRenderWorldCopies(status === 'true');
 }
 
 for (let i = 0; i < inputs.length; i++) {
-    inputs[i].onclick = switchRenderOption;
+  inputs[i].onclick = switchRenderOption;
 }
 ```
 
@@ -55,26 +55,17 @@ for (let i = 0; i < inputs.length; i++) {
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #menu {
-      position: absolute;
-      background: #fff;
-      padding: 10px;
-      font-family: 'Open Sans', sans-serif;
-  }
-  </style>
-
   <div id="map"></div>
   <div id="menu">
-  <div>Set <code>renderWorldCopies</code> to:</div>
-  <div>
+    <div>Set <code>renderWorldCopies</code> to:</div>
+    <div>
       <input type="radio" id="true" name="rtoggle" value="true" checked />
       <label for="true">true</label>
-  </div>
-  <div>
+    </div>
+    <div>
       <input type="radio" id="false" name="rtoggle" value="false" />
       <label for="false">false</label>
-  </div>
+    </div>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -84,8 +75,24 @@ for (let i = 0; i < inputs.length; i++) {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#menu {
+  position: absolute;
+  background: #fff;
+  padding: 10px;
+  font-family: 'Open Sans', sans-serif;
+}
 ```
 
 ### Basic JavaScript setup

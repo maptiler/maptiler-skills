@@ -21,7 +21,7 @@ npm install --save @maptiler/geocoding-control
 #### main.js
 
 ```js
-import '@maptiler/geocoding-control/';
+import '@maptiler/geocoding-control';
 
 const geocodingControl = document.querySelector("maptiler-geocoder");
 //Change the apikey attribute of the web component to load your API key from an environment variable or similar.
@@ -47,7 +47,7 @@ geocodingControl.addEventListener("pick", (e) => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Geocoding how to search places</title>
+  <title>Geocoding how to search places | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

@@ -14,7 +14,7 @@ You can use your MapTiler maps in Cesium as a [Terrain 3D quantized mesh](https:
 
 ## Get started
 
-This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By using the code provided below the map, you can effortlessly generate a [3D map](https://www.maptiler.com/maps/3d/).
+This is the easiest and fastest way to use your MapTiler maps in Cesium JS. The following code block demonstrates how to create a [3D map](https://www.maptiler.com/maps/3d/).
 
 1.  Copy the following code, paste it into your favorite text editor, and save it as a `.html` file.
     
@@ -26,8 +26,8 @@ This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By u
          <title>Display a map in Cesium JS</title>
          <meta http-equiv="X-UA-Compatible" content="IE=edge">
          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-         <script src="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Cesium.js"></script>
-         <link href="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+         <script src="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Cesium.js"></script>
+         <link href="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
          <style>
            #cesiumContainer {position: absolute; top: 0; right: 0; bottom: 0; left: 0;}
          </style>
@@ -75,7 +75,7 @@ This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By u
 1.  Install the npm package.
     
     ```bash
-    npm install --save cesium
+    npm install --save cesium@1.148
     ```
     
 2.  Include the CSS file.
@@ -87,7 +87,7 @@ This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By u
     ```
     
     ```html
-    <link href='https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Widgets/widgets.css' rel='stylesheet' />
+    <link href='https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Widgets/widgets.css' rel='stylesheet' />
     ```
     
 3.  Include the following code in your JavaScript file (Example: main.js).
@@ -95,7 +95,10 @@ This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By u
     ```js
     import { Viewer, Terrain, Credit, ImageryLayer, UrlTemplateImageryProvider, Cartesian3, CesiumTerrainProvider, Math as CesiumMath } from 'cesium';
     import 'cesium/Build/Cesium/Widgets/widgets.css';
-        
+    
+    // Cesium loads its workers and assets from here: keep it on the installed version
+    window.CESIUM_BASE_URL = 'https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/';
+    
     const key = 'YOUR_MAPTILER_API_KEY';
     const viewer = new Viewer('cesiumContainer', {
       animation: false,
@@ -109,7 +112,7 @@ This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By u
       terrain: new Terrain(CesiumTerrainProvider.fromUrl(`https://api.maptiler.com/tiles/terrain-quantized-mesh-v2/?key=${key}`, {
         requestVertexNormals: true
       })),
-      baseLayer: new ImageryLayer( new UrlTemplateImageryProvider({
+      baseLayer: new ImageryLayer(new UrlTemplateImageryProvider({
         url: `https://api.maptiler.com/maps/satellite-v4/{z}/{x}/{y}.jpg?key=${key}`,
         minimumLevel: 0,
         maximumLevel: 20,
@@ -117,7 +120,7 @@ This is the easiest and fastest way to use your MapTiler maps in Cesium JS. By u
         tileHeight: 512,
       })),
     });
-    const credit = new Cesium.Credit(`<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>`, true)
+    const credit = new Credit(`<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>`, true)
     viewer.creditDisplay.addStaticCredit(credit);
     viewer.camera.setView({
       destination: Cartesian3.fromDegrees(8.67, 46.72, 4500),

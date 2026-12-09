@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -104,3 +104,9 @@ Hide the map navigation and zoom controls.
 Tutorials
 
 Enable GPS location tracking using the geolocate map control.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [FullscreenControl](https://docs.maptiler.com/sdk-js/api/controls/#fullscreencontrol)

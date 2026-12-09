@@ -60,7 +60,7 @@ Replace the JS and CSS import from CDN references.
 
 ## Replace mapboxgl with maptilersdk
 
-Look in your application and replace `mapboxgl` with `maptilersdk` in your TypeScript, JavaScript and HTML/CSS files. Some examples below:
+Look in your application and replace `mapboxgl` with `maptilersdk` in your TypeScript, JavaScript and HTML/CSS files. The following code blocks show some common replacements:
 
 ##### Mapbox GL JS
 

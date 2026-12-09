@@ -41,8 +41,8 @@ By the end of this tutorial, you will be able to develop a full-screen 3D globe 
     
     ```html
     <title>Display a map in Cesium JS</title>
-      <script src="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Cesium.js"></script>
-      <link href="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+      <script src="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Cesium.js"></script>
+      <link href="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
       <style>
         body {
           margin: 0;
@@ -194,8 +194,8 @@ const viewer = new Cesium.Viewer('cesiumContainer', {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Display a map in Cesium JS</title>
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Cesium.js"></script>
-  <link href="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Widgets/widgets.css"
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Widgets/widgets.css"
     rel="stylesheet">
   <style>
     body {
@@ -292,7 +292,7 @@ body {
     Including the CSS file using a `<link>` in the head of the document via the CDN is the easiest way.
     
     ```html
-    <link href="https://cesium.com/downloads/cesiumjs/releases/1.116/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
     ```
     
 3.  Add the MapTiler logo to the map. Check the [MapTiler map data licenses](https://www.maptiler.com/copyright/)
@@ -415,7 +415,7 @@ const viewer = new Viewer('cesiumContainer', {
 ### Complete source code
 
 ```bash
-npm install --save cesium
+npm install --save cesium@1.148
 ```
 
 #### main.js
@@ -423,6 +423,9 @@ npm install --save cesium
 ```js
 import { Viewer, Terrain, Credit, ImageryLayer, UrlTemplateImageryProvider, Cartesian3, CesiumTerrainProvider, Math as CesiumMath } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
+
+// Cesium loads its workers and assets from here: keep it on the installed version
+window.CESIUM_BASE_URL = 'https://cesium.com/downloads/cesiumjs/releases/1.148/Build/Cesium/';
 
 const key = 'YOUR_MAPTILER_API_KEY';
 const viewer = new Viewer('cesiumContainer', {
@@ -437,7 +440,7 @@ const viewer = new Viewer('cesiumContainer', {
   terrain: new Terrain(CesiumTerrainProvider.fromUrl(`https://api.maptiler.com/tiles/terrain-quantized-mesh-v2/?key=${key}`, {
     requestVertexNormals: true
   })),
-  baseLayer: new ImageryLayer( new UrlTemplateImageryProvider({
+  baseLayer: new ImageryLayer(new UrlTemplateImageryProvider({
     url: `https://api.maptiler.com/maps/satellite-v4/{z}/{x}/{y}.jpg?key=${key}`,
     minimumLevel: 0,
     maximumLevel: 20,
@@ -445,7 +448,7 @@ const viewer = new Viewer('cesiumContainer', {
     tileHeight: 512,
   })),
 });
-const credit = new Cesium.Credit(`<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>`, true)
+const credit = new Credit(`<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>`, true)
 viewer.creditDisplay.addStaticCredit(credit);
 viewer.camera.setView({
   destination: Cartesian3.fromDegrees(8.67, 46.72, 4500),
@@ -463,12 +466,13 @@ viewer.camera.setView({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Display a map in Cesium JS</title>
+  <title>Display a map in Cesium JS | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div id="cesiumContainer">
-    <a href="https://www.maptiler.com" style="position:absolute;right:10px;bottom:10px;z-index:999;"><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo"></a>
+    <a href="https://www.maptiler.com" style="position:absolute;right:5px;bottom:5px;z-index:999;"><img
+        src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo"></a>
   </div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -482,7 +486,14 @@ body {
   margin: 0;
   padding: 0;
 }
-#cesiumContainer {position: absolute; top: 0; right: 0; bottom: 0; left: 0;}
+
+#cesiumContainer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
 ```
 
 ## Learn more

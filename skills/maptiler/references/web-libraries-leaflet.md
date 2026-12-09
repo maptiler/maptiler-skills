@@ -14,7 +14,7 @@ You can use your MapTiler maps in Leaflet as vector tiles or the more traditiona
 
 ## Get started
 
-This is the way to use your MapTiler maps in Leaflet JS. Simply use the code below the map.
+This is the way to use your MapTiler maps in Leaflet JS. The following code block demonstrates how to display a MapTiler map in Leaflet.
 
 1.  Copy the following code, paste it into your favorite text editor, and save it as a `.html` file.
     

@@ -27,7 +27,7 @@ npm install --save @maptiler/sdk @maptiler/3d lil-gui
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 import { GUI } from 'lil-gui';
@@ -132,7 +132,7 @@ const map = new Map({
 
   gui.add( guiObj, 'altitudeReference', ["MEAN_SEA_LEVEL", "GROUND"])
   .onChange((altRef) => {
-    mesh.modify({altitudeReference: maptiler3d.AltitudeReference[altRef]});
+    mesh.modify({altitudeReference: AltitudeReference[altRef]});
   });
 
   gui.add( guiObj, "wireframe" )
@@ -153,7 +153,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a airplane 3D model | NPM example</title>
+  <title>Add a 3D model | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

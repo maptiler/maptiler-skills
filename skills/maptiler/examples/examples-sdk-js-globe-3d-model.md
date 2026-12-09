@@ -25,7 +25,7 @@ npm install --save @maptiler/sdk @maptiler/3d
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 
@@ -87,7 +87,7 @@ const map = new Map({
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add a 3D model to globe using MapTiler 3D JS | NPM example</title>
+  <title>MapTiler Globe projection | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

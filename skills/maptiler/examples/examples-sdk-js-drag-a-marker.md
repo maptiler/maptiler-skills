@@ -19,8 +19,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, Marker, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const coordinates = document.getElementById("coordinates");
@@ -35,6 +35,7 @@ const marker = new Marker({
   draggable: true,
 }).setLngLat([0, 0]);
 
+// Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
 map.addMarker(marker);
 
 function onDragEnd() {
@@ -43,6 +44,8 @@ function onDragEnd() {
   coordinates.innerHTML = "Longitude: " + lngLat.lng + "<br />Latitude: " + lngLat.lat;
 }
 
+// Listen to dragend, not drag: drag fires on every mouse move, and the position
+// is only needed once the marker is dropped.
 marker.on("dragend", onDragEnd);
 ```
 
@@ -54,26 +57,10 @@ marker.on("dragend", onDragEnd);
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Create a draggable marker | NPM example</title>
+  <title>Create a draggable Marker | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  .coordinates {
-      background: rgba(0, 0, 0, 0.5);
-      color: #fff;
-      position: absolute;
-      bottom: 40px;
-      left: 10px;
-      padding: 5px 10px;
-      margin: 0;
-      font-size: 11px;
-      line-height: 18px;
-      border-radius: 3px;
-      display: none;
-  }
-  </style>
-
   <div id="map"></div>
   <pre id="coordinates" class="coordinates"></pre>
   <script type="module" src="./main.js"></script>
@@ -84,8 +71,31 @@ marker.on("dragend", onDragEnd);
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.coordinates {
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  position: absolute;
+  bottom: 40px;
+  left: 10px;
+  padding: 5px 10px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 18px;
+  border-radius: 3px;
+  display: none;
+}
 ```
 
 ### Basic JavaScript setup
@@ -147,6 +157,7 @@ body {margin: 0; padding: 0;}
       draggable: true,
     }).setLngLat([0, 0]);
 
+    // Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
     map.addMarker(marker);
 
     function onDragEnd() {
@@ -155,6 +166,8 @@ body {margin: 0; padding: 0;}
       coordinates.innerHTML = "Longitude: " + lngLat.lng + "<br />Latitude: " + lngLat.lat;
     }
 
+    // Listen to dragend, not drag: drag fires on every mouse move, and the position
+    // is only needed once the marker is dropped.
     marker.on("dragend", onDragEnd);
   </script>
 </body>
@@ -187,3 +200,9 @@ Animate a point position using GeoJSON frame updates.
 Examples
 
 Display a popup when a user clicks a symbol.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Marker](https://docs.maptiler.com/sdk-js/api/markers/#marker)

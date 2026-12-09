@@ -13,14 +13,15 @@ Change an existing feature on your map in real-time by updating its data.
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk
+npm install --save @maptiler/sdk d3
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
+import * as d3 from 'd3';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
@@ -206,3 +207,9 @@ Animate a point position using GeoJSON frame updates.
 Tutorials
 
 Add a GeoJSON line overlay to the map application.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Line](https://docs.maptiler.com/sdk-js/api/layers/#line)

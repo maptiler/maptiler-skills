@@ -23,7 +23,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, config } from '@maptiler/sdk';
+import { config, Map } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -131,7 +131,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add Contour Lines. | NPM example</title>
+  <title>Add Contour Lines | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

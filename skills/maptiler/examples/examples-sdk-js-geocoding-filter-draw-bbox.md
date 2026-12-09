@@ -17,30 +17,31 @@ Click outside the rectangle when you draw the final vertex to complete the polyg
 ### NPM module setup
 
 ```bash
-npm install --save @maptiler/sdk @maptiler/geocoding-control @mapbox/mapbox-gl-draw
+npm install --save @maptiler/sdk @mapbox/mapbox-gl-draw @turf/turf @maptiler/geocoding-control
 ```
 
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
-import { GeocodingControl } from '@maptiler/geocoding-control/maptilersdk';
 import MapboxDraw from '@mapbox/mapbox-gl-draw';
 import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css';
+import * as turf from '@turf/turf';
 
+import { GeocodingControl } from "@maptiler/geocoding-control/maptilersdk";
 import DrawRectangle from "https://docs.maptiler.com/sdk-js/examples/geocoding-filter-draw-bbox/draw-rectangle-restrict-area.js";
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
-const bbox = [-0.499878,51.268789,0.304871,51.710863];
+const bbox = [-0.499878, 51.268789, 0.304871, 51.710863];
 
 const map = new Map({
   container: 'map', // container id
   style: MapStyle.STREETS.LIGHT,
   bounds: bbox,
   fitBoundsOptions: {
-    padding: {top: 25, bottom:25, left: 25, right: 25}
+    padding: { top: 25, bottom: 25, left: 25, right: 25 }
   }
 });
 
@@ -71,15 +72,15 @@ map.addControl(gc, 'top-left');
 function updateFilterArea(e) {
   const data = draw.getAll();
   const drawBbox = turf.bbox(data);
-  gc.setOptions({bbox: drawBbox});
+  gc.setOptions({ bbox: drawBbox });
 }
 
 function deleteFilterArea(e) {
-  gc.setOptions({bbox: null});
+  gc.setOptions({ bbox: null });
 }
 
 //initial load London area polygon.
-map.on('load', function() {
+map.on('load', function () {
   const feature = turf.bboxPolygon(bbox);
   draw.add(feature);
 });
@@ -100,7 +101,7 @@ map.on('draw.modechange', function (e) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler Geocoding limit results by a drawn area</title>
+  <title>MapTiler Geocoding limit results by a drawn area | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -117,6 +118,7 @@ body {
   margin: 0;
   padding: 0;
 }
+
 #map {
   position: absolute;
   top: 0;
@@ -130,9 +132,9 @@ body {
 }
 
 .mapboxgl-ctrl {
-    clear: both;
-    pointer-events: auto;
-    transform: translate(0);
+  clear: both;
+  pointer-events: auto;
+  transform: translate(0);
 }
 
 .mapboxgl-ctrl-group {

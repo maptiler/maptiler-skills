@@ -27,7 +27,7 @@ npm install --save @maptiler/sdk @maptiler/3d @turf/turf
 #### main.js
 
 ```js
-import { Map, MapStyle, config, AnimatedRouteLayer, MaptilerAnimation, LngLat, Marker } from '@maptiler/sdk';
+import { config, Map, MapStyle, Marker, MaptilerAnimation, AnimatedRouteLayer, LngLat } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 import * as turf from '@turf/turf';
@@ -449,7 +449,7 @@ function addSourceAndLayer(
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>MapTiler 3D | Globe Travel Example</title>
+  <title>MapTiler 3D | Globe Travel Example | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -524,7 +524,7 @@ body {
 }
 
 #madrid-marker {
-  background-image: url("../img/madrid.jpg");
+  background-image: url("https://docs.maptiler.com/sdk-js/examples/3d-js-cinematic-path/img/madrid.webp");
 }
 
 #madrid-marker::after {
@@ -532,7 +532,7 @@ body {
 }
 
 #rio-marker {
-  background-image: url("../img/rio.png");
+  background-image: url("https://docs.maptiler.com/sdk-js/examples/3d-js-cinematic-path/img/rio.png");
 }
 
 #rio-marker::after {
@@ -540,7 +540,7 @@ body {
 }
 
 #lisboa-marker {
-  background-image: url("../img/lisboa.jpg");
+  background-image: url("https://docs.maptiler.com/sdk-js/examples/3d-js-cinematic-path/img/lisboa.webp");
 }
 
 #lisboa-marker::after {

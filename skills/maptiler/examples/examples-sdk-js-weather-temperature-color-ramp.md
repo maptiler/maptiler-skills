@@ -21,7 +21,7 @@ npm install --save @maptiler/sdk @maptiler/weather
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { TemperatureLayer, ColorRamp } from '@maptiler/weather';
 
@@ -142,23 +142,23 @@ map.addControl(new colorRampLegendControl({colorRamp: customColoramp}), 'bottom-
 #### index.html
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
-    <title>Weather layer with a custom color blind ramp | NPM example</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <div id="time-info">
-      <span id="time-text"></span>
-    </div>
-    <div id="variable-name">Temperature</div>
-    <div id="pointer-data"></div>
-    <div id="map"></div>
-    <script type="module" src="./main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Display a temperature layer | NPM example</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="time-info">
+    <span id="time-text"></span>
+  </div>
+  <div id="variable-name">Temperature</div>
+  <div id="pointer-data"></div>
+  <div id="map"></div>
+  <script type="module" src="./main.js"></script>
+</body>
 </html>
 ```
 

@@ -19,46 +19,45 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
-config.apiKey = "YOUR_MAPTILER_API_KEY";
+config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-  container: "map",
+  container: 'map',
   style: MapStyle.STREETS,
   center: [0, 0],
-  zoom: 2,
+  zoom: 2
 });
 
-map.on("load", async function () {
+map.on('load', async function () {
   const image = await map.loadImage(
-    "https://upload.wikimedia.org/wikipedia/commons/7/7c/201408_cat.png",
-  );
+    'https://upload.wikimedia.org/wikipedia/commons/7/7c/201408_cat.png');
 
-  map.addImage("cat", image.data);
-  map.addSource("point", {
-    type: "geojson",
-    data: {
-      type: "FeatureCollection",
-      features: [
+  map.addImage('cat', image.data);
+  map.addSource('point', {
+    'type': 'geojson',
+    'data': {
+      'type': 'FeatureCollection',
+      'features': [
         {
-          type: "Feature",
-          geometry: {
-            type: "Point",
-            coordinates: [0, 0],
-          },
-        },
-      ],
-    },
+          'type': 'Feature',
+          'geometry': {
+            'type': 'Point',
+            'coordinates': [0, 0]
+          }
+        }
+      ]
+    }
   });
   map.addLayer({
-    id: "points",
-    type: "symbol",
-    source: "point",
-    layout: {
-      "icon-image": "cat",
-      "icon-size": 0.25,
-    },
+    'id': 'points',
+    'type': 'symbol',
+    'source': 'point',
+    'layout': {
+      'icon-image': 'cat',
+      'icon-size': 0.25
+    }
   });
 });
 ```
@@ -84,8 +83,17 @@ map.on("load", async function () {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
 ```
 
 ### Basic JavaScript setup

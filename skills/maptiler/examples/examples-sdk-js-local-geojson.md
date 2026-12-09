@@ -19,54 +19,54 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map',
-    style: MapStyle.STREETS, 
-    center: [-8.3226655, 53.7654751],
-    zoom: 8
+  container: 'map',
+  style: MapStyle.STREETS,
+  center: [-8.3226655, 53.7654751],
+  zoom: 8
 });
 
 function handleFileSelect(evt) {
-    const file = evt.target.files[0]; // Read first selected file
+  const file = evt.target.files[0]; // Read first selected file
 
-    const reader = new FileReader();
+  const reader = new FileReader();
 
-    reader.onload = function (theFile) {
-        // Parse as (geo)JSON
-        const geoJSONcontent = JSON.parse(theFile.target.result);
+  reader.onload = function (theFile) {
+    // Parse as (geo)JSON
+    const geoJSONcontent = JSON.parse(theFile.target.result);
 
-        // Add as source to the map
-        map.addSource('uploaded-source', {
-            'type': 'geojson',
-            'data': geoJSONcontent
-        });
+    // Add as source to the map
+    map.addSource('uploaded-source', {
+      'type': 'geojson',
+      'data': geoJSONcontent
+    });
 
-        map.addLayer({
-            'id': 'uploaded-polygons',
-            'type': 'fill',
-            'source': 'uploaded-source',
-            'paint': {
-                'fill-color': '#888888',
-                'fill-outline-color': 'red',
-                'fill-opacity': 0.4
-            },
-            // filter for (multi)polygons; for also displaying linestrings
-            // or points add more layers with different filters
-            'filter': ['==', '$type', 'Polygon']
-        });
-    };
+    map.addLayer({
+      'id': 'uploaded-polygons',
+      'type': 'fill',
+      'source': 'uploaded-source',
+      'paint': {
+        'fill-color': '#888888',
+        'fill-outline-color': 'red',
+        'fill-opacity': 0.4
+      },
+      // filter for (multi)polygons; for also displaying linestrings
+      // or points add more layers with different filters
+      'filter': ['==', '$type', 'Polygon']
+    });
+  };
 
-    // Read the GeoJSON as text
-    reader.readAsText(file, 'UTF-8');
+  // Read the GeoJSON as text
+  reader.readAsText(file, 'UTF-8');
 }
 
 document
-    .getElementById('file')
-    .addEventListener('change', handleFileSelect, false);
+  .getElementById('file')
+  .addEventListener('change', handleFileSelect, false);
 ```
 
 #### index.html
@@ -81,20 +81,8 @@ document
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  #file {
-      position: absolute;
-      top: 0;
-      left: 0;
-  }
-  </style>
   <div id="map"></div>
-  <input
-  type="file"
-  id="file"
-  name="file"
-  accept="application/geo+json,application/vnd.geo+json,.geojson"
-  />
+  <input type="file" id="file" name="file" accept="application/geo+json,application/vnd.geo+json,.geojson" />
   <script type="module" src="./main.js"></script>
 </body>
 </html>
@@ -103,8 +91,23 @@ document
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#file {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
 ```
 
 ### Basic JavaScript setup

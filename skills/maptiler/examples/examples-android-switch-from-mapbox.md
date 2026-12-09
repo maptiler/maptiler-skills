@@ -42,7 +42,7 @@ Find the latest version of MapTiler SDK Kotlin at [maptiler/maptiler-sdk-kotlin]
 
 ## Replace Mapbox Classes With MapTiler SDK Types
 
-Search your app and replace Mapbox classes and helpers with MapTiler Kotlin equivalents. Some examples below.
+Search your app and replace Mapbox classes and helpers with MapTiler Kotlin equivalents. The following code blocks show some common replacements.
 
 ### Mapbox Android SDK
 

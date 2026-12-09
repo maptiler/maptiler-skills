@@ -19,7 +19,7 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -31,6 +31,7 @@ const map = new Map({
 });
 
 map.on('load', function () {
+  // Hillshading is computed in the browser from elevation data, so the source is raster-dem.
   map.addSource("terrain", {
     "type": "raster-dem",
     "url": `https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json`
@@ -42,7 +43,7 @@ map.on('load', function () {
       'source': 'terrain',
       'type': 'hillshade'
     },
-    'Residential'
+    'Residential' // insert the shading below the Residential layer, so it doesn't darken roads and labels
   );
 });
 ```
@@ -55,7 +56,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add hillshading | NPM example | MapTiler SDK JS</title>
+  <title>Add hillshade | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -121,6 +122,7 @@ body {
     });
 
     map.on('load', function () {
+      // Hillshading is computed in the browser from elevation data, so the source is raster-dem.
       map.addSource("terrain", {
         "type": "raster-dem",
         "url": `https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json`
@@ -132,7 +134,7 @@ body {
           'source': 'terrain',
           'type': 'hillshade'
         },
-        'Residential'
+        'Residential' // insert the shading below the Residential layer, so it doesn't darken roads and labels
       );
     });
 
@@ -161,3 +163,10 @@ Create and display 3D terrain maps on web pages.
 Tutorials
 
 Add a raster image overlay to the map.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Hillshade](https://docs.maptiler.com/sdk-js/api/layers/#hillshade)
+-   [Raster DEM tile](https://docs.maptiler.com/sdk-js/api/sources/#raster-dem)

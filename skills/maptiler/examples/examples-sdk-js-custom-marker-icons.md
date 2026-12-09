@@ -19,8 +19,8 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config, Marker, Popup } from "@maptiler/sdk";
-import "@maptiler/sdk/dist/maptiler-sdk.css";
+import { config, Map, MapStyle, Popup, Marker } from '@maptiler/sdk';
+import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = "YOUR_MAPTILER_API_KEY";
 const geojson = {
@@ -71,21 +71,23 @@ const map = new Map({
 
 // add markers to map
 geojson.features.forEach(function (marker) {
-  // create a DOM element for the marker
+  // A custom element replaces the default marker. Its size comes from the feature's
+  // properties, so each marker can have a different size.
   const el = document.createElement("div");
   el.className = "marker";
   el.style.backgroundImage = `url(https://docs.maptiler.com/sdk-js/examples/custom-marker-icons/${marker.properties.iconSize[0]}.jpg)`;
   el.style.width = marker.properties.iconSize[0] + "px";
   el.style.height = marker.properties.iconSize[1] + "px";
 
-  // create the popup
+  // offset (in pixels) moves the popup away from the marker, so it doesn't cover the icon.
   const popup = new Popup({ offset: 25 }).setText(marker.properties.message);
 
-  // add marker to map with popup
+  // setPopup() opens the popup when the marker is clicked: no click listener is needed.
   const customMarker = new Marker({ element: el })
     .setLngLat(marker.geometry.coordinates)
     .setPopup(popup);
 
+  // Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
   map.addMarker(customMarker);
 });
 ```
@@ -98,20 +100,10 @@ geojson.features.forEach(function (marker) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Add custom icons with markers | NPM example</title>
+  <title>Add custom icons with Markers | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <style>
-  .marker {
-      display: block;
-      border: none;
-      border-radius: 50%;
-      cursor: pointer;
-      padding: 0;
-  }
-  </style>
-
   <div id="map"></div>
   <script type="module" src="./main.js"></script>
 </body>
@@ -121,8 +113,25 @@ geojson.features.forEach(function (marker) {
 #### style.css
 
 ```css
-body {margin: 0; padding: 0;}
-#map {position: absolute; top: 0; bottom: 0; width: 100%;}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.marker {
+  display: block;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
 ```
 
 ### Basic JavaScript setup
@@ -213,21 +222,23 @@ body {margin: 0; padding: 0;}
 
     // add markers to map
     geojson.features.forEach(function (marker) {
-      // create a DOM element for the marker
+      // A custom element replaces the default marker. Its size comes from the feature's
+      // properties, so each marker can have a different size.
       const el = document.createElement("div");
       el.className = "marker";
       el.style.backgroundImage = `url(https://docs.maptiler.com/sdk-js/examples/custom-marker-icons/${marker.properties.iconSize[0]}.jpg)`;
       el.style.width = marker.properties.iconSize[0] + "px";
       el.style.height = marker.properties.iconSize[1] + "px";
 
-      // create the popup
+      // offset (in pixels) moves the popup away from the marker, so it doesn't cover the icon.
       const popup = new maptilersdk.Popup({ offset: 25 }).setText(marker.properties.message);
 
-      // add marker to map with popup
+      // setPopup() opens the popup when the marker is clicked: no click listener is needed.
       const customMarker = new maptilersdk.Marker({ element: el })
         .setLngLat(marker.geometry.coordinates)
         .setPopup(popup);
 
+      // Add markers with map.addMarker(); marker.addTo(map) is deprecated in SDK v5.
       map.addMarker(customMarker);
     });
   </script>
@@ -261,3 +272,9 @@ Display a point layer using custom SVG icons.
 Tutorials
 
 Add a GeoJSON point overlay to your map application.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [Marker](https://docs.maptiler.com/sdk-js/api/markers/#marker)

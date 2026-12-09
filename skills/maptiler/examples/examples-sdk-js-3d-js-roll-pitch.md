@@ -25,7 +25,7 @@ npm install --save @maptiler/sdk @maptiler/3d
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle, LngLat } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 import { Layer3D, AltitudeReference } from '@maptiler/3d';
 
@@ -89,8 +89,8 @@ const map = new Map({
   let progress = 0;
   let speed = 0.001;
 
-  const startLngLat = maptilersdk.LngLat.convert(center.map(num => num - LNGLAT_OFFSET));
-  const endLngLat = maptilersdk.LngLat.convert(center.map(num => num + LNGLAT_OFFSET));
+  const startLngLat = LngLat.convert(center.map(num => num - LNGLAT_OFFSET));
+  const endLngLat = LngLat.convert(center.map(num => num + LNGLAT_OFFSET));
 
   function updateBiPlaneOne() {
     const position = lerpLngLat(startLngLat, endLngLat, progress);
@@ -143,14 +143,14 @@ const map = new Map({
 })()
 
 function orbitCenter(center, progress, radius) {
-  return new maptilersdk.LngLat(
+  return new LngLat(
     center[0] + radius * Math.cos(progress * 2 * Math.PI),
     center[1] + radius * Math.sin(progress * 2 * Math.PI),
   );
 }
 
 function lerpLngLat(startLngLat, endLngLat, progress) {
-  return new maptilersdk.LngLat(
+  return new LngLat(
     startLngLat.lng + (endLngLat.lng - startLngLat.lng) * progress,
     startLngLat.lat + (endLngLat.lat - startLngLat.lat) * progress,
   );
@@ -177,7 +177,7 @@ function radiansToDegrees(radians) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>3D model set the pitch and roll | NPM example</title>
+  <title>Add a 3D model | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>

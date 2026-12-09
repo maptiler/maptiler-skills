@@ -19,24 +19,24 @@ npm install --save @maptiler/sdk
 #### main.js
 
 ```js
-import { Map, MapStyle, config } from '@maptiler/sdk';
+import { config, Map, MapStyle } from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
 config.apiKey = 'YOUR_MAPTILER_API_KEY';
 const map = new Map({
-    container: 'map', // container id
+    container: 'map',
     style: MapStyle.STREETS, 
-    center: [-122.42162, 37.78106], // starting position
-    zoom: 12.69 // starting zoom
+    center: [-122.42162, 37.78106], // [longitude, latitude]: longitude goes first
+    zoom: 12.69
 });
 
 map.on('mousemove', function (e) {
     document.getElementById('info').innerHTML =
-        // e.point is the x, y coordinates of the mousemove event relative
-        // to the top-left corner of the map
+        // e.point is in screen pixels from the top-left corner of the map: use it for UI,
+        // such as placing a tooltip. Use e.lngLat for geographic positions.
         JSON.stringify(e.point) +
         '<br />' +
-        // e.lngLat is the longitude, latitude geographical position of the event
+        // wrap() keeps the longitude between -180 and 180, even after panning across the antimeridian.
         JSON.stringify(e.lngLat.wrap());
 });
 ```
@@ -49,7 +49,7 @@ map.on('mousemove', function (e) {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Get coordinates of the mouse pointer</title>
+  <title>Get coordinates of the mouse pointer | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -119,19 +119,19 @@ body {margin: 0; padding: 0;}
     import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
     const map = new maptilersdk.Map({
-        container: 'map', // container id
+        container: 'map',
         style: maptilersdk.MapStyle.STREETS, 
-        center: [-122.42162, 37.78106], // starting position
-        zoom: 12.69 // starting zoom
+        center: [-122.42162, 37.78106], // [longitude, latitude]: longitude goes first
+        zoom: 12.69
     });
 
     map.on('mousemove', function (e) {
         document.getElementById('info').innerHTML =
-            // e.point is the x, y coordinates of the mousemove event relative
-            // to the top-left corner of the map
+            // e.point is in screen pixels from the top-left corner of the map: use it for UI,
+            // such as placing a tooltip. Use e.lngLat for geographic positions.
             JSON.stringify(e.point) +
             '<br />' +
-            // e.lngLat is the longitude, latitude geographical position of the event
+            // wrap() keeps the longitude between -180 and 180, even after panning across the antimeridian.
             JSON.stringify(e.lngLat.wrap());
     });
 </script>
@@ -158,3 +158,9 @@ To calculate distances on the map, simply click on different points to create li
 Examples
 
 Show properties of hovered map elements with queryRenderedFeatures.
+
+## API reference
+
+This example uses the following parts of the MapTiler SDK JS API:
+
+-   [LngLat](https://docs.maptiler.com/sdk-js/api/geography/#lnglat)
