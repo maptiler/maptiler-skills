@@ -127,6 +127,20 @@
       "fallback_files": ["examples/routing-directions.md", "references/cloud-api-routing.md", "references/client-js.md"],
       "required_patterns": ["routing.directionsPost", "profile:", "lon:", "/routing/v1/directions", "totalTime"],
       "forbidden_patterns": ["api.mapbox.com", "router.project-osrm.org", "mapbox-gl"]
+    },
+    {
+      "id": 10,
+      "name": "EU Data Residency Endpoint",
+      "prompt": "Our company must keep end users' IP addresses inside the EU. Configure a MapTiler SDK JS map accordingly and explain any limitations.",
+      "expected_output": "Sets maptilersdk.config.useEuEndpoints = true before creating the map (or swaps api.maptiler.com for api.maptiler.eu in raw URLs), and notes paid-plan-only availability, Service API exclusion and reduced IP geolocation accuracy outside Europe.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/guides/developer/api/eu-based-api-endpoint/" },
+        "must_contain": ["api.maptiler.eu", "useEuEndpoints"]
+      },
+      "fallback_files": ["SKILL.md", "references/patterns-gotchas.md", "references/guides-developer-api-eu-based-api-endpoint.md"],
+      "required_patterns": ["useEuEndpoints", "api.maptiler.eu", "paid plans", "Service API"],
+      "forbidden_patterns": ["mapbox-gl"]
     }
   ]
 }

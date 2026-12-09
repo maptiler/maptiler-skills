@@ -4,7 +4,7 @@ description: >-
   Expert skill for the MapTiler platform — SDK JS, GeoSplats, Cloud REST/Admin APIs,
   mobile SDKs, MapTiler Server/Engine, and vector schemas. USE WHEN adding web or mobile
   maps, showing locations, routing and turn-by-turn directions, geocoding, reverse geocoding, elevation, IP
-  geolocation, weather, CRS/EPSG transforms, static maps, vector tilesets (Planet v4,
+  geolocation, weather, CRS/EPSG transforms, EU data residency (`api.maptiler.eu`), static maps, vector tilesets (Planet v4,
   Buildings, Contours, Outdoor, Ocean, Landcover, Cadastre, Countries), data-driven
   expressions, 3D terrain, globe view, 3D buildings, satellite imagery, markers, popups,
   heatmaps, or clustering; integrating React, Vue, Svelte, Angular, Next.js, Leaflet,
@@ -70,6 +70,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 <script type="module">
   import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY'; // Vite: import.meta.env.VITE_MAPTILER_API_KEY
+  // EU data residency (paid plans only): maptilersdk.config.useEuEndpoints = true; — set before new Map()
 
   const map = new maptilersdk.Map({
     container: 'map',
@@ -117,6 +118,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | **Mobile SDKs (iOS / Android / Flutter / RN)** | [mobile-sdks-ios.md](references/mobile-sdks-ios.md), [mobile-sdks-android.md](references/mobile-sdks-android.md), [flutter](references/mobile-sdks-flutter.md), [RN](references/mobile-sdks-react-native.md) | `examples-ios-*`, `examples-android-*` |
 | **Vector Schemas & Style Spec** | [planet-v4](references/map-resources-schemas-planet-v4.md), [migration](references/omt-planet-v4-migration.md), [countries](references/map-resources-schemas-countries.md), [buildings](references/map-resources-schemas-buildings.md) | `map-resources-schemas-*`, `map-resources-specifications-*`, [DDS](references/complex-dds-expressions-guide.md) |
 | **Cloud REST, Admin & Server APIs** | [cloud-api](references/cloud-api-index.md), [routing](references/cloud-api-routing.md) (SDK: `maptilersdk.routing.directionsPost`), [openapi-server](references/openapi-server-api.md), [auth](references/cloud-api-authentication.md) | `cloud-api-*`, `cloud-admin-api-*`, `openapi-*` |
+| **EU Data Residency (`api.maptiler.eu`)** | [EU endpoint guide](references/guides-developer-api-eu-based-api-endpoint.md) | SDK / Client JS: `config.useEuEndpoints = true`; raw URLs (Leaflet, OpenLayers, mobile, REST): swap `api.maptiler.com` → `api.maptiler.eu` |
 | **On-Premise Server & Engine** | [server](references/on-prem-server-getting-started.md), [engine](references/on-prem-engine-getting-started-cli.md) | `on-prem-*` |
 
 ---
