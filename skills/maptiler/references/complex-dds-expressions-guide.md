@@ -1,3 +1,5 @@
+<!-- Source: get_best_practices(topic='complex-dds-expressions-guide') -->
+
 # MapTiler Data-Driven Styling (DDS) Expressions
 
 This cookbook contains production-ready MapTiler GL Style Spec expressions for advanced styling, category matching, zoom-dependent interpolation, and logical operations.

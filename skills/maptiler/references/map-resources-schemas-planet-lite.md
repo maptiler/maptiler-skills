@@ -1,478 +1,190 @@
-# MapTiler Planet Lite
+# Source: https://docs.maptiler.com/schema/planet-lite/
+<!-- Synced from maptiler-docs MCP (get_schema) -->
 
-Source: https://docs.maptiler.com/schema/planet-lite/
+# MapTiler Planet Lite (`planet-lite` — vector)
 
 Tileset containing general layers with topographic information for an attribtution free map.
 
-MapTiler Planet Lite
-  is a tileset containing general layers containing topographic information for a copyright-free map
-  of the entire world up to zoom 10.
+## Tileset Metadata
+
+- **Layer Count:** 14
 
 ## Layers
 
-### aerodrome_label
+### `aerodrome_label`
 
-Aeroports.
+Lite schema for aerodrome labels including names and IATA codes.
 
-### Fields
+- Geometry: `Point`
 
-#### name
+**Fields:**
 
-Name of the aerodrome.
+- **`name`**: Name of the aerodrome.
+- **`class`**: Distinguish between more and less important aerodromes. Values: `spaceport`, `regional`, `military`, `national`, `international`
+- **`iata`**: 3-character code issued by the IATA.
 
-#### class
+### `boundary`
 
-Distinguish between more and less important aerodromes.
+Lite schema for administrative boundaries including country and state levels.
 
-Possible values:
+- Geometry: `Geometry`
 
-- `spaceport`
-- `regional`
-- `military`
-- `national`
-- `international`
+**Fields:**
 
+- **`admin_level`**: Admin_level indicating the level of importance of this boundary. Values: `2`, `4`, `6`
+- **`adm0_l`**: State name on the left of the border. For country boundaries only (`admin_level = 2`) from z4.
+- **`adm0_r`**: State name on the right of the border. For country boundaries only (`admin_level = 2`) from z4.
+- **`disputed`**: Mark with `1` if the border is disputed. Values: `0`, `1`
+- **`disputed_name`**: Field containing name of the disputed area. For country boundaries only (`admin_level = 2`).
+- **`maritime`**: Mark with 1 if it is a maritime border. Values: `0`, `1`
 
-#### iata
+### `globallandcover`
 
-3-character code issued by the IATA.
+Lite schema for generalized global landcover polygons and their classes.
 
-### boundary
+- Geometry: `Polygon`
 
-Contains administrative boundaries as linestrings.
+**Fields:**
 
-### Fields
+- **`class`**: An attribute o assign natural colors for globallandcover. Values: `crop`, `grass`, `scrub`, `tree`, `forest`, `snow`
 
-#### admin_level
+### `landcover`
 
-Admin_level indicating the level of importance of this boundary.
+Lite schema for basic landcover classes like ice and glaciers.
 
-Possible values:
+- Geometry: `Polygon`
 
-- `2`
-- `4`
-- `6`
+**Fields:**
 
+- **`class`**: Use the **class** to assign natural colors for **landcover**. Values: `ice`
+- **`subclass`**: Use **subclass** to do more precise styling. Values: `glacier`, `ice_shelf`
 
-#### adm0_l
+### `landuse`
 
-State name on the left of the border. For country boundaries only (`admin_level = 2`) from z4.
+Lite schema for human land use areas such as residential.
 
-#### adm0_r
+- Geometry: `Polygon`
 
-State name on the right of the border. For country boundaries only (`admin_level = 2`) from z4.
+**Fields:**
 
-#### disputed
+- **`class`**: Use the **class** to assign special colors to areas. Values: `residential`
 
-Mark with `1` if the border is disputed.
+### `mountain_peak`
 
-Possible values:
+Lite schema for natural mountain peaks and their elevation attributes.
 
-- `0`
-- `1`
+- Geometry: `Geometry`
 
+**Fields:**
 
-#### disputed_name
+- **`name`**: Name of the peak.
+- **`class`**:  Values: `mountain`
+- **`ele`**: Elevation (`ele`) in meters.
+- **`ele_ft`**: Elevation (`ele`) in feets.
+- **`customary_ft`**: Value 1 for peaks in location where feet is used as customary unit (USA). Values: `1`
+- **`rank`**: Rank of the peak within one tile (starting at 1 that is the most important peak).
 
-Field containing name of the disputed area. For country boundaries only (`admin_level = 2`).
+### `park`
 
-#### maritime
+Lite schema for national parks and protected areas in US.
 
-Mark with 1 if it is a maritime border.
+- Geometry: `Geometry`
 
-Possible values:
+**Fields:**
 
-- `0`
-- `1`
+- **`class`**:  Values: `national_park`, `nature_reserve`, `protected_area`
+- **`name`**: Name of the park (point features only).
+- **`rank`**: Rank of the park within one tile, starting at 1 that is the most important park (point features only).
 
-### globallandcover
+### `place`
 
-Landcover with generalized polygons up to zoom 10 with classes - crop, grass, scrub, tree, forest, snow.
+Lite schema for places including continents, countries, states, and cities.
 
-### Fields
+- Geometry: `Geometry`
 
-#### class
+**Fields:**
 
-An attribute o assign natural colors for globallandcover.
+- **`id`**: ID of the place name. When available, the ID is Wikidata ID, then GeoNames, or generic.
+- **`name`**: The name of the unit.
+- **`capital`**: The **capital** field marks the place is a capital of. Values: `2`, `4`
+- **`class`**: Distinguish between continents, countries, states and places like settlements or smaller entities. Use **class** to separately style the different places and build a text hierarchy according to their importance. Values: `continent`, `country`, `state`, `province`, `city`
+- **`iso_a2`**: Two-letter country code ISO alpha-2.
+- **`rank`**: Countries, states and the most important cities all have a **rank** to boost their importance on the map.
 
-Possible values:
+### `poi`
 
-- `crop`
-- `grass`
-- `scrub`
-- `tree`
-- `forest`
-- `snow`
+Lite schema for points of interest including ports and capes.
 
-### landcover
+- Geometry: `Point`
 
-Landcover is used to describe the physical material at the surface of the earth.
+**Fields:**
 
-### Fields
+- **`name`**: The name value of the POI.
+- **`class`**:  Values: `harbor`, `natural`
+- **`rank`**: Values of importance.
 
-#### class
+### `transportation`
 
-Use the **class** to assign natural colors for **landcover**.
+Lite schema for primary transportation networks like roads and railways.
 
-Possible values:
+- Geometry: `Geometry`
 
-- `ice`
+**Fields:**
 
+- **`class`**: Distinguish between more and less important roads or railways and roads under construction. Values: `ferry`, `motorway`, `primary`, `secondary`, `tertiary`, `minor`, `track`, `motorway_construction`, `rail`
+- **`network`**: See more info about [`us-*`](https://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States), [`ca-transcanada`](https://en.wikipedia.org/wiki/Trans-Canada_Highway), or ``gb-*``https://wiki.openstreetmap.org/wiki/United_Kingdom_Tagging_Guidelines Values: `ca-transcanada`, `gb-motorway`, `gb-trunk`, `us-highway`, `us-interstate`, `us-state`
 
-#### subclass
-
-Use **subclass** to do more precise styling.
-
-Possible values:
-
-- `glacier`
-- `ice_shelf`
-
-### landuse
-
-Landuse is used to describe use of land by humans.
-
-### Fields
-
-#### class
-
-Use the **class** to assign special colors to areas.
-
-Possible values:
-
-- `residential`
-
-### mountain_peak
-
-Natural peaks.
-
-### Fields
-
-#### name
-
-Name of the peak.
-
-#### class
-
-
-
-Possible values:
-
-- `mountain`
-
-
-#### ele
-
-Elevation (`ele`) in meters.
-
-#### ele_ft
-
-Elevation (`ele`) in feets.
-
-#### customary_ft
-
-Value 1 for peaks in location where feet is used as customary unit (USA).
-
-Possible values:
-
-- `1`
-
-
-#### rank
-
-Rank of the peak within one tile (starting at 1 that is the most important peak).
-
-### park
-
-National Park units in the United States only.
-
-### Fields
-
-#### class
-
-
-
-Possible values:
-
-- `national_park`
-- `nature_reserve`
-- `protected_area`
-
-
-#### name
-
-Name of the park (point features only).
-
-#### rank
-
-Rank of the park within one tile, starting at 1 that is the most important park (point features only).
-
-### place
-
-The place layer consists out of continents, countries, states and cities.
-
-### Fields
-
-#### id
-
-ID of the place name. When available, the ID is Wikidata ID, then GeoNames, or generic.
-
-#### name
-
-The name of the unit.
-
-#### capital
-
-The **capital** field marks the place is a capital of.
-
-Possible values:
-
-- `2`
-- `4`
-
-
-#### class
-
-Distinguish between continents, countries, states and
-places like settlements or smaller entities.
-Use **class** to separately style the different places and build
-a text hierarchy according to their importance.
-
-Possible values:
-
-- `continent`
-- `country`
-- `state`
-- `province`
-- `city`
-
-
-#### iso_a2
-
-Two-letter country code ISO alpha-2.
-
-#### rank
-
-Countries, states and the most important cities all have a
-**rank** to boost their importance on the map.
-
-### poi
-
-Points of interests containing `port` and `cape` tags.
-
-### Fields
-
-#### name
-
-The name value of the POI.
-
-#### class
-
-
-
-Possible values:
-
-- `harbor`
-- `natural`
-
-
-#### rank
-
-Values of importance.
-
-### transportation
-
-Transportation contains roads, railways and shipping lines.
-It contains all roads from motorways to primary, secondary and
-tertiary. Roads Styling the roads is the most essential part of the map.
-
-### Fields
-
-#### class
-
-Distinguish between more and less important roads or railways and roads under construction.
-
-Possible values:
-
-- `ferry`
-- `motorway`
-- `primary`
-- `secondary`
-- `tertiary`
-- `minor`
-- `track`
-- `motorway_construction`
-- `rail`
-
-
-#### network
-
-See more info about [`us-*`](https://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States),
-[`ca-transcanada`](https://en.wikipedia.org/wiki/Trans-Canada_Highway),
-or [`gb-*`](https://wiki.openstreetmap.org/wiki/United_Kingdom_Tagging_Guidelines#UK_roads).
-
-Possible values:
-
-- `ca-transcanada`
-- `gb-motorway`
-- `gb-trunk`
-- `us-highway`
-- `us-interstate`
-- `us-state`
-
-### transportation_name
+### `transportation_name`
 
 This is the layer for labelling the highways. Only highways that are named `name=*` and are long enough
 to place text upon appear. The roads are stitched together if they contain the same name
 to have better label placement than having many small linestrings.
 For motorways you should use the `ref` field to label them while for other roads you should use `name`.
 
-### Fields
+- Geometry: `LineString`
 
-#### name
+**Fields:**
 
-The name of the highway or road.
+- **`name`**: The name of the highway or road.
+- **`ref`**: Name value of the motorway or its network.
+- **`ref_length`**: Length of the `ref` field. Useful for having a shield icon as background for labeling motorways.
+- **`network`**: See more info about [`us-*`](https://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States), [`ca-transcanada`](https://en.wikipedia.org/wiki/Trans-Canada_Highway), or ``gb-*``https://wiki.openstreetmap.org/wiki/United_Kingdom_Tagging_Guidelines Values: `ca-transcanada`, `gb-motorway`, `gb-trunk`, `us-highway`, `us-interstate`, `us-state`, `road`
+- **`class`**: Distinguish between more and less important roads and roads under construction. Values: `motorway`, `primary`, `secondary`, `tertiary`, `minor`, `track`, `motorway_construction`, `rail`, `ferry`
+- **`route_1`**: 1st route concurrency.
+- **`route_2`**: 2nd route concurrency.
+- **`route_3`**: 3rd route concurrency.
+- **`route_4`**: 4th route concurrency. Values: `E442`, `E70`, `E761`, `E85`
 
-#### ref
-
-Name value of the motorway or its network.
-
-#### ref_length
-
-Length of the `ref` field. Useful for having a shield icon as background for labeling motorways.
-
-#### network
-
-See more info about [`us-*`](https://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States),
-[`ca-transcanada`](https://en.wikipedia.org/wiki/Trans-Canada_Highway),
-or [`gb-*`](https://wiki.openstreetmap.org/wiki/United_Kingdom_Tagging_Guidelines#UK_roads).
-
-Possible values:
-
-- `ca-transcanada`
-- `gb-motorway`
-- `gb-trunk`
-- `us-highway`
-- `us-interstate`
-- `us-state`
-- `road`
-
-
-#### class
-
-Distinguish between more and less important roads and roads under construction.
-
-Possible values:
-
-- `motorway`
-- `primary`
-- `secondary`
-- `tertiary`
-- `minor`
-- `track`
-- `motorway_construction`
-- `rail`
-- `ferry`
-
-
-#### route_1
-
-1st route concurrency.
-
-#### route_2
-
-2nd route concurrency.
-
-#### route_3
-
-3rd route concurrency.
-
-#### route_4
-
-4th route concurrency.
-
-Possible values:
-
-- `E442`
-- `E70`
-- `E761`
-- `E85`
-
-### water
+### `water`
 
 Water polygons representing oceans and lakes.
 
-### Fields
+- Geometry: `Polygon`
 
-#### id
+**Fields:**
 
-ID of the lake. When available, the ID is Wikidata ID (e.g. Lake Geneva - Q6403)
+- **`id`**: ID of the lake. When available, the ID is Wikidata ID (e.g. Lake Geneva - Q6403)
+- **`class`**: All water polygons. Values: `ocean`, `lake`
 
-#### class
-
-All water polygons.
-
-Possible values:
-
-- `ocean`
-- `lake`
-
-### waterway
-
-Waterways.
-
-### Fields
-
-#### name
-
-Name of the waterway.
-
-#### class
-
-
-
-Possible values:
-
-- `canal`
-- `river`
-
-
-#### intermittent
-
-Mark with `1` if it is an intermittent waterway.
-
-Possible values:
-
-- `0`
-- `1`
-
-### water_name
+### `water_name`
 
 Labelling of water bodies. See possible values in class.
 
-### Fields
+- Geometry: `Geometry`
 
-#### name
+**Fields:**
 
-Name of the water body.
+- **`name`**: Name of the water body.
+- **`class`**: Distinguish between `lake`, `ocean`, `sea` and others . Values: `lake`, `bay`, `channel`, `fjord`, `gulf`, `inlet`, `lagoon`, `ocean`, `reef`, `river`, `sea`, `sound`, `strait`
 
-#### class
+### `waterway`
 
-Distinguish between `lake`, `ocean`, `sea` and others .
+Waterways.
 
-Possible values:
+- Geometry: `LineString`
 
-- `lake`
-- `bay`
-- `channel`
-- `fjord`
-- `gulf`
-- `inlet`
-- `lagoon`
-- `ocean`
-- `reef`
-- `river`
-- `sea`
-- `sound`
-- `strait`
+**Fields:**
 
+- **`name`**: Name of the waterway.
+- **`class`**:  Values: `canal`, `river`
+- **`intermittent`**: Mark with `1` if it is an intermittent waterway. Values: `0`, `1`

@@ -1,87 +1,39 @@
-# MapTiler iOS SDK API Reference - Extensions
-
-This document is a part of the iOS SDK API reference documentation, covering the `Extensions` category.
-
----
-
-## File: Extensions/CLLocationCoordinate2D.html
+# Source: https://docs.maptiler.com/mobile-sdk/ios/api/Extensions/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-layout: mobile_sdk
-title: "CLLocationCoordinate2D"
-title_size: regular
-category: mobile-sdk-ios
-categories: mobile-sdk mobile-sdk-ios ios
-group: API Reference
-group_number: 999
-description: "Swift"
-id: cllocationcoordinate2d
-breadcrumb: "Mobile SDK/iOS/Reference/Extensions"
+title: "Extensions | Mobile sdk | Mobile sdk ios | Ios"
+description: "The following extensions are available globally."
 ---
 
-# CLLocationCoordinate2D
+# Extensions
 
-`extension CLLocationCoordinate2D: @retroactive Equatable`
-`extension CLLocationCoordinate2D: Codable`
+The following extensions are available globally.
 
-- 
-
-==(_:_:)
-
-#### Declaration
-
-Swift
-`public static func == (lhs: CLLocationCoordinate2D, rhs: CLLocationCoordinate2D) -> Bool`
-
-- 
-
-encode(to:)
-
-#### Declaration
-
-Swift
-`public func encode(to encoder: Encoder) throws`
-
-- 
-
-init(from:)
-
-#### Declaration
-
-Swift
-`public init(from decoder: Decoder) throws`
-
----
-
-## File: Extensions/UIColor.html
-
----
-layout: mobile_sdk
-title: "UIColor"
-title_size: regular
-category: mobile-sdk-ios
-categories: mobile-sdk mobile-sdk-ios ios
-group: API Reference
-group_number: 999
-description: "Undocumented"
-id: uicolor
-breadcrumb: "Mobile SDK/iOS/Reference/Extensions"
----
-
-# UIColor
-
-`extension UIColor`
-
-- 
-
-init(hex:)
-
-Undocumented
-
-#### Declaration
-
-Swift
-`public convenience init?(hex: String)`
-
----
-
+-   `[UIColor](#/c:objc\(cs\)UIColor)`
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Extensions/UIColor/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    extension UIColor
+    ```
+    
+-   `[CLLocationCoordinate2D](#/c:@S@CLLocationCoordinate2D)`
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Extensions/CLLocationCoordinate2D/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    extension CLLocationCoordinate2D: @retroactive Equatable
+    ```
+    
+    ```
+    extension CLLocationCoordinate2D: Codable
+    ```

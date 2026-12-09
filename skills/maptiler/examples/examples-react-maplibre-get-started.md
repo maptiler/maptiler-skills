@@ -40,7 +40,7 @@ npm install
           zoom: 14
         }}
         style={{width: "100%", height: "100vh"}}
-        mapStyle="https://api.maptiler.com/maps/{{site.map-styles.streets}}/style.json?key=YOUR_MAPTILER_API_KEY"
+        mapStyle="https://api.maptiler.com/maps//style.json?key=YOUR_MAPTILER_API_KEY"
       >
     ```
     

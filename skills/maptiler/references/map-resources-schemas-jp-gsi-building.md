@@ -1,28 +1,22 @@
-# JP GSI Building
+# Source: https://docs.maptiler.com/schema/jp-gsi-building/
+<!-- Synced from maptiler-docs MCP (get_schema) -->
 
-Source: https://docs.maptiler.com/schema/jp-gsi-building/
+# JP GSI Building (`jp-gsi-building` — vector)
 
 Tileset containing vector polygons of building footprints.
 
-GSI Building is a tileset that contains vector polygons of building footprints provided by the Geospatial Information Authority of Japan.
+## Tileset Metadata
+
+- **Layer Count:** 1
 
 ## Layers
 
-### gsi_building
+### `gsi_building`
 
-Polygons of building footprints.
+Japan GSI building footprint layer schema documentation.
 
-### Fields
+- Geometry: `Polygon`
 
-#### type
+**Fields:**
 
-Building type
-
-Possible values:
-
-- `不明` - unknown
-- `堅ろう建物` - robust building
-- `堅ろう無壁舎` - robust wall house
-- `普通建物` - ordinary building
-- `普通無壁舎` - ordinary wallless house
-
+- **`type`**: Building type Values: `不明`, `堅ろう建物`, `堅ろう無壁舎`, `普通建物`, `普通無壁舎`

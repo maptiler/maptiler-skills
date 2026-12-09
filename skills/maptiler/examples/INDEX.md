@@ -1,7 +1,7 @@
 # MapTiler Agent Skill — Task Examples Index (MCP-Synced Offline Fallback)
 
 > [!IMPORTANT]
-> **MCP-First Policy:** When the live `maptiler-docs` MCP server (`https://docs.maptiler.com/mcp`) is connected, prefer `get_code_example` and `read_page` first for live documentation examples. Use this local catalog of **18 standalone flagship recipes** and **358 platform docs examples** whenever MCP is unavailable, offline, or fails — or when applying curated negative-constraint templates directly.
+> **MCP-First Policy:** When the live `maptiler-docs` MCP server (`https://docs.maptiler.com/mcp`) is connected, prefer `get_code_example` and `read_page` first for live documentation examples. Use this local catalog of **18 standalone flagship recipes** and **357 platform docs examples** whenever MCP is unavailable, offline, or fails — or when applying curated negative-constraint templates directly.
 
 ---
 
@@ -37,7 +37,7 @@
 
 ---
 
-## Part 2: Extended Platform Examples Corpus (358 Docs Examples)
+## Part 2: Extended Platform Examples Corpus (357 Docs Examples)
 
 Use glob / search filters inside `skills/maptiler/examples/` with these platform prefixes (or jump to the platform get-started examples below):
 

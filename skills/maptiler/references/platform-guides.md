@@ -184,7 +184,7 @@ fun MapScreen(context: Context) {
 | **Elevation** | Point & polyline DEM altitude | `elevation.at()`, `batch()`, `fromLineString()` — [cloud-api-elevation.md](cloud-api-elevation.md) |
 | **Static Maps** | Raster PNG/JPEG map URLs | `staticMaps.centered()`, `bounded()`, `automatic()` — [cloud-api-static-maps.md](cloud-api-static-maps.md) |
 | **Coordinates** | CRS / EPSG transforms | `coordinates.search()`, `transform()` — [cloud-api-coordinates.md](cloud-api-coordinates.md) |
-| **Weather / Maps / Tiles** | Weather overlays, styles, tiles, OGC | [weather](cloud-api-weather.md) · [maps](cloud-api-maps.md) · [tiles](cloud-api-tiles.md) · [ogc](cloud-api-ogc.md) |
+| **Weather / Maps / Tiles** | Weather overlays, styles, tiles, OGC, routing | [weather](cloud-api-weather.md) · [maps](cloud-api-maps.md) · [tiles](cloud-api-tiles.md) · [other/ogc](cloud-api-other.md) · [routing](cloud-api-routing.md) |
 | **Admin & Auth** | Service tokens, tilesets, keys, analytics | [authentication](cloud-api-authentication.md) · [tilesets](cloud-admin-api-tilesets.md) · [api-keys](cloud-admin-api-api-keys.md) |
 
 ### On-Premise Infrastructure

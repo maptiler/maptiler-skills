@@ -109,15 +109,15 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | **Web Frameworks** | [references/platform-guides.md](references/platform-guides.md), [web-libraries-react.md](references/web-libraries-react.md) | `examples-react-*`, `examples-vuejs-*`, `examples-svelte-*`, `examples-angular-*` |
 | **Leaflet / OpenLayers / Cesium / deck.gl** | [web-libraries-leaflet.md](references/web-libraries-leaflet.md), [web-libraries-openlayers.md](references/web-libraries-openlayers.md) | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
 | **Mobile SDKs (iOS / Android / Flutter / RN)** | [mobile-sdks-ios.md](references/mobile-sdks-ios.md), [mobile-sdks-android.md](references/mobile-sdks-android.md), [flutter](references/mobile-sdks-flutter.md), [RN](references/mobile-sdks-react-native.md) | `examples-ios-*`, `examples-android-*` |
-| **Cloud REST & Admin APIs** | [cloud-api-index.md](references/cloud-api-index.md), [cloud-admin-api-index.md](references/cloud-admin-api-index.md), [auth](references/cloud-api-authentication.md) | `cloud-api-*`, `cloud-admin-api-*` |
-| **Vector Schemas & Style Spec** | [planet-v4](references/map-resources-schemas-planet-v4.md), [countries](references/map-resources-schemas-countries.md), [buildings](references/map-resources-schemas-buildings.md) | `map-resources-schemas-*`, `map-resources-specifications-*`, [DDS](references/complex-dds-expressions-guide.md) |
+| **Vector Schemas & Style Spec** | [planet-v4](references/map-resources-schemas-planet-v4.md), [migration](references/omt-planet-v4-migration.md), [countries](references/map-resources-schemas-countries.md), [buildings](references/map-resources-schemas-buildings.md) | `map-resources-schemas-*`, `map-resources-specifications-*`, [DDS](references/complex-dds-expressions-guide.md) |
+| **Cloud REST, Admin & Server APIs** | [cloud-api](references/cloud-api-index.md), [routing](references/cloud-api-routing.md), [openapi-server](references/openapi-server-api.md), [auth](references/cloud-api-authentication.md) | `cloud-api-*`, `cloud-admin-api-*`, `openapi-*` |
 | **On-Premise Server & Engine** | [server](references/on-prem-server-getting-started.md), [engine](references/on-prem-engine-getting-started-cli.md) | `on-prem-*` |
 
 ---
 
 ## 5. Highlighted Runnable Recipes (`examples/`)
 
-Browse **[examples/INDEX.md](examples/INDEX.md)** for all 18 flagship recipes and 358 platform docs examples:
+Browse **[examples/INDEX.md](examples/INDEX.md)** for all 18 flagship recipes and 357 platform docs examples:
 - [examples/display-vector-map.md](examples/display-vector-map.md) — Minimal `@maptiler/sdk` setup with Planet v4 Streets and constructor controls.
 - [examples/switch-map-styles.md](examples/switch-map-styles.md) — Runtime Planet v4 style switcher preserving overlays across `styledata`.
 - [examples/3d-terrain-elevation.md](examples/3d-terrain-elevation.md) — Single-flag 3D DEM terrain and pitch controls (`MapStyle.OUTDOOR`).

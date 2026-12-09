@@ -1,29 +1,22 @@
-# MapTiler Landcover
+# Source: https://docs.maptiler.com/schema/landcover/
+<!-- Synced from maptiler-docs MCP (get_schema) -->
 
-Source: https://docs.maptiler.com/schema/landcover/
+# MapTiler Landcover (`landcover` — vector)
 
 Tileset containing coverage of land reflected as polygons for whole world generalized for upper zooms.
 
-MapTiler Landcover is a tileset containing coverage of land reflected as polygons for whole world generalized for
-  upper zooms. This tileset is included also in MapTiler Planet.
+## Tileset Metadata
+
+- **Layer Count:** 1
 
 ## Layers
 
-### globallandcover
+### `globallandcover`
 
-Landcover with generalized polygons up to zoom 9 with classes - Crop, grass, scrub, tree, forest, snow.
+Global landcover schema with generalized polygons and natural classes.
 
-### Fields
+- Geometry: `Polygon`
 
-#### class
+**Fields:**
 
-Use the **class** to assign natural colors for **globallandcover**.
-
-Possible values:
-- `crop` 
-- `grass`
-- `scrub` 
-- `tree` 
-- `forest` 
-- `snow`
-
+- **`class`**: Use the **class** to assign natural colors for **globallandcover**. Values: `crop`, `grass`, `scrub`, `tree`, `forest`, `snow`

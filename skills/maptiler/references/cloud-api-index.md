@@ -1,52 +1,75 @@
-# MapTiler Cloud REST API Index
-
-The **MapTiler Cloud REST APIs** let you retrieve map styles, vector and raster tiles, static map images, weather data, geocoding results, elevation profiles, and coordinate conversions directly from MapTiler's high-speed global Content Delivery Network (CDN).
-
-These APIs are optimized for fast client-side loading, high concurrency, and low latency.
+# Source: https://docs.maptiler.com/cloud/api/
+<!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-
-## Getting Started & Authentication
-
-All requests to the client-side Cloud REST APIs must be authenticated. The standard authentication method is using an **API Key**.
-
-To authenticate, simply append your API key as a query parameter to your request URLs:
-`?key=YOUR_MAPTILER_API_KEY`
-
-Get your API keys in your MapTiler account on the [API Keys page](https://cloud.maptiler.com/keys/).
-
+title: "MapTiler API"
+description: "Reference documentation for the MapTiler API endpoints."
 ---
 
-## API Catalog
+# MapTiler API
 
-MapTiler Cloud offers 12 specialized REST APIs. Below is the complete catalog of endpoints and their corresponding reference documents:
+MapTiler API gives you programmatic access to maps, map data, and location services from your own website, app, or backend. It has two parts: the **public APIs** for using maps and related services, and the **[Service API](https://docs.maptiler.com/cloud/admin-api/)** for full access to your MapTiler account.
 
-| API Name | Endpoint Base Path | Reference File | Purpose / Description |
-| :--- | :--- | :--- | :--- |
-| **Maps API** | `/maps/` | [cloud-api-maps.md](cloud-api-maps.md) | Retrieve vector tile schemas, map style JSON, sprites, fonts, and raster basemaps. |
-| **Static Maps** | `/maps/{mapId}/static/` | [cloud-api-static-maps.md](cloud-api-static-maps.md) | Generate high-quality static images of maps, including custom paths and markers. |
-| **Geocoding API** | `/geocoding/` | [cloud-api-geocoding.md](cloud-api-geocoding.md) | Search for locations by place name (forward), coordinates (reverse), or batch queries. |
-| **Weather API** | `/weather/` | [cloud-api-weather.md](cloud-api-weather.md) | Query GFS/ECMWF weather variables, forecast keyframes, and raw decoding channels. |
-| **Elevation API** | `/elevation/` | [cloud-api-elevation.md](cloud-api-elevation.md) | Retrieve elevation profiles or specific terrain heights for coordinate locations. |
-| **Geolocation API**| `/geolocation/` | [cloud-api-geolocation.md](cloud-api-geolocation.md) | Locate visitors and return client country/city details using server-side IP matching. |
-| **Coordinates** | `/coordinates/` | [cloud-api-coordinates.md](cloud-api-coordinates.md) | Search coordinate systems (EPSG) and transform coordinates between projections. |
-| **Data API** | `/data/` | [cloud-api-data.md](cloud-api-data.md) | Manage, fetch, and query custom GeoJSON datasets and features hosted on your account. |
-| **Tiles API** | `/tiles/` | [cloud-api-tiles.md](cloud-api-tiles.md) | Direct low-level raster or vector tile retrieval for custom tilesets and overlays. |
-| **OGC API** | `/conformance`, `/tiles`| [cloud-api-ogc.md](cloud-api-ogc.md) | Access map layers conforming to OGC standards (WebMercatorQuad tile matrix sets). |
-| **Fonts API** | `/fonts/` | [cloud-api-fonts.md](cloud-api-fonts.md) | Retrieve font stack glyph subsets (.pbf) for text and label rendering on vector maps. |
-| **Images API** | `/images/` | [cloud-api-images.md](cloud-api-images.md) | Query and display hosted raster imagery and custom tileset sources. |
+## Public APIs
 
----
+The public APIs are read-only. Use them to display maps, request tiles, create map images, search for addresses, and more:
 
-## Standard Error Codes
+-   [Maps API](https://docs.maptiler.com/cloud/api/maps/) – map styles (designs) and map tiles
+-   [Static maps API](https://docs.maptiler.com/cloud/api/static-maps/) – non-interactive map images
+-   [Tiles API](https://docs.maptiler.com/cloud/api/tiles/) – vector and raster tiles from tilesets
+-   [Data API](https://docs.maptiler.com/cloud/api/data/) – your datasets as GeoJSON
+-   [Images API](https://docs.maptiler.com/cloud/api/images/) – your uploaded images served as tiles
+-   [Geocoding API](https://docs.maptiler.com/cloud/api/geocoding/) – place and address search, forward and reverse
+-   [Geolocation API](https://docs.maptiler.com/cloud/api/geolocation/) – approximate location from an IP address
+-   [Coordinates API](https://docs.maptiler.com/cloud/api/coordinates/) – coordinate system search and transformation
+-   [Elevation API](https://docs.maptiler.com/cloud/api/elevation/) – elevation at given locations
+-   [Weather API](https://docs.maptiler.com/cloud/api/weather/) – the latest weather data
+-   [Other](https://docs.maptiler.com/cloud/api/other/) – sprites, fonts, and OGC API conformance
 
-All client-side Cloud REST APIs return standard HTTP status codes to signal success or failure:
+Key
 
-- **`200 OK`**: The request was successful, and the response body contains the requested data.
-- **`400 Bad Request`**: The request had invalid parameters, malformed query syntax, or went over query limits (e.g. searching a query that is too long).
-- **`403 Forbidden`**:
-  - **`key_missing`**: The `key` query parameter was not provided.
-  - **`key_invalid`**: The provided API key is invalid or has been deleted.
-  - **`key_restricted`**: The request originated from an origin, user-agent, or IP address that is not allowed under your API key's security restrictions.
-- **`429 Too Many Requests`**: You have exceeded the rate limit or the monthly request quota associated with your billing plan.
-- **`500 Internal Server Error`**: An unexpected error occurred on MapTiler's servers.
+Public APIs work with an [API key](https://docs.maptiler.com/guides/credentials/api-key/), which is safe to use in websites and apps once you secure it. From a backend, you can also sign requests with a [service token](https://docs.maptiler.com/guides/credentials/service-token/) for stronger security.
+
+## Request format
+
+A request to the public APIs typically looks like this:
+
+```text
+https://api.maptiler.com/{METHOD}/{QUERY}?{PARAMS}&key=YOUR_MAPTILER_API_KEY
+```
+
+-   `{METHOD}` is the API you call, such as `maps`, `geocoding`, or `elevation`.
+-   `{QUERY}` is what you request, such as a map ID, a search text, or coordinates. It usually ends with the response format, such as `.json`, `.png`, or `.webp`.
+-   `{PARAMS}` are optional parameters in the query string, separated by `&`.
+-   `key` is your [API key](https://docs.maptiler.com/guides/credentials/api-key/), always passed as a query parameter. If you sign requests with a [service token](https://docs.maptiler.com/guides/credentials/service-token/), you’ll add a `signature` parameter after the key.
+
+**Example:** `https://api.maptiler.com/geocoding/Zurich.json?language=en&limit=3&key=YOUR_MAPTILER_API_KEY`
+
+Note
+
+The default `api.maptiler.com` server uses global infrastructure. To keep requests within the EU, use the [EU-based API endpoint](https://docs.maptiler.com/guides/api/eu-based-api-endpoint/).
+
+## Get started
+
+To use our API **directly, in any language**, build your request by hand from the endpoints and parameters listed on each API page. _Note that routing our API through your own proxy server requires a [custom agreement](https://www.maptiler.com/terms/cloud/#UsageRequiringCustomAgreement)._
+
+For **JavaScript and TypeScript**, we provide libraries that handle the API requests for you:
+
+-   [Client JS](https://docs.maptiler.com/client-js/) is a lightweight library that runs in the browser and Node.js. Doesn’t include maps.
+-   [MapTiler SDK JS](https://docs.maptiler.com/sdk-js/) is a complete dev kit for map apps, with built-in map styles and extra modules.
+
+Each 👉 [API page](#public) lists specific usage options that apply to it, including the matching SDK module where there is one.
+
+## Use with AI
+
+To have an AI coding assistant work with MapTiler APIs, give it MapTiler’s own docs as context so it doesn’t guess endpoints or parameters.
+
+-   Connect Cursor, Claude Desktop, Windsurf, or any other Model Context Protocol (MCP) client to the [MapTiler MCP server](https://docs.maptiler.com/guides/developer/ai/mcp/), so your assistant can query MapTiler documentation, API specs, and developer skills on demand.
+-   For direct API calls, point your assistant to [`llms-full.txt`](https://docs.maptiler.com/llms-full.txt) or the [OpenAPI specification](https://docs.maptiler.com/_data/cloud/api/openapi.yml). For a permanent setup, install the [MapTiler Agent Skill](https://github.com/maptiler/maptiler-skills).
+-   To use the API through MapTiler SDK JS, see 👉 [How to use MapTiler with AI](https://docs.maptiler.com/guides/ai/how-to-use-with-ai/) for setup and prompt examples.
+
+![](https://docs.maptiler.com/assets/img/open-api.png)
+
+Using the OpenAPI Specification?
+
+Get the [openapi.yaml](https://docs.maptiler.com/_data/cloud/api/openapi.yml)

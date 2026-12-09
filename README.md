@@ -179,7 +179,7 @@ maptiler/maptiler-skills/
 │       ├── evals/
 │       │   ├── evals.json               — Standardized mapping evaluation test cases
 │       │   └── run_eval.py              — 3-layer eval harness (Live MCP, Fallback, Playwright)
-│       ├── examples/                    — Tier 3: 18 flagship recipes + 358 docs examples
+│       ├── examples/                    — Tier 3: 18 flagship recipes + 357 docs examples
 │       │   ├── INDEX.md                 — Categorized index of runnable examples
 │       │   ├── display-vector-map.md    — Canonical @maptiler/sdk map setup
 │       │   ├── vector-countries-choropleth.md — Native Countries vector tileset recipe
