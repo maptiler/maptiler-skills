@@ -23,7 +23,7 @@ This file contains the current official versions of all MapTiler SDKs, libraries
 | `site.versions.openlayers` | **OpenLayers** | `v10.1.0` |
 | `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `12.6.1` |
 | `site.versions.maplibre-native-android` | **MapLibre Native Android** | `10.0.2` |
-| `site.versions.cesium` | **Cesium** | `1.116` |
+| `site.versions.cesium` | **Cesium** | `1.148` |
 | `site.versions.deck-gl` | **deck.gl** | `9.2.5` |
 | `site.versions.three-js` | **Three.js** | `0.172.0` |
 | `site.versions.babylonjs` | **Babylon.js** | `5.42.2` |
