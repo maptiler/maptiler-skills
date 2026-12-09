@@ -113,6 +113,20 @@
       "fallback_files": ["references/INDEX.md", "examples/INDEX.md", "examples/leaflet-maptiler-basemap.md", "references/patterns-gotchas.md"],
       "required_patterns": ["tileSize: 512", "zoomOffset: -1", "L.maptiler.maptilerLayer"],
       "forbidden_patterns": ["/maps/satellite-v4/512/", "streets-v2"]
+    },
+    {
+      "id": 9,
+      "name": "Routing & Turn-by-Turn Directions",
+      "prompt": "Show a walking route between two points in Prague on a MapTiler map with total time, distance and turn-by-turn instructions; clicking the map should move the destination.",
+      "expected_output": "Calls maptilersdk.routing.directionsPost with profile 'pedestrian' and { lon, lat } locations, draws the decoded leg geometry as a GeoJSON line layer, fits bounds, shows summary.totalTime / totalLength and step maneuver instructions; no Mapbox/OSRM endpoints.",
+      "mcp_check": {
+        "tool": "get_api_spec",
+        "arguments": { "service": "cloud-api", "endpoint": "routing" },
+        "must_contain": ["routing", "directions"]
+      },
+      "fallback_files": ["examples/routing-directions.md", "references/cloud-api-routing.md", "references/client-js.md"],
+      "required_patterns": ["routing.directionsPost", "profile:", "lon:", "/routing/v1/directions", "totalTime"],
+      "forbidden_patterns": ["api.mapbox.com", "router.project-osrm.org", "mapbox-gl"]
     }
   ]
 }

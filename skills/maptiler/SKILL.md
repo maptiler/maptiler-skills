@@ -3,7 +3,7 @@ name: maptiler
 description: >-
   Expert skill for the MapTiler platform — SDK JS, GeoSplats, Cloud REST/Admin APIs,
   mobile SDKs, MapTiler Server/Engine, and vector schemas. USE WHEN adding web or mobile
-  maps, showing locations or routes, geocoding, reverse geocoding, elevation, IP
+  maps, showing locations, routing and turn-by-turn directions, geocoding, reverse geocoding, elevation, IP
   geolocation, weather, CRS/EPSG transforms, static maps, vector tilesets (Planet v4,
   Buildings, Contours, Outdoor, Ocean, Landcover, Cadastre, Countries), data-driven
   expressions, 3D terrain, globe view, 3D buildings, satellite imagery, markers, popups,
@@ -116,14 +116,14 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | **Leaflet / OpenLayers / Cesium / deck.gl** | [web-libraries-leaflet.md](references/web-libraries-leaflet.md), [web-libraries-openlayers.md](references/web-libraries-openlayers.md) | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
 | **Mobile SDKs (iOS / Android / Flutter / RN)** | [mobile-sdks-ios.md](references/mobile-sdks-ios.md), [mobile-sdks-android.md](references/mobile-sdks-android.md), [flutter](references/mobile-sdks-flutter.md), [RN](references/mobile-sdks-react-native.md) | `examples-ios-*`, `examples-android-*` |
 | **Vector Schemas & Style Spec** | [planet-v4](references/map-resources-schemas-planet-v4.md), [migration](references/omt-planet-v4-migration.md), [countries](references/map-resources-schemas-countries.md), [buildings](references/map-resources-schemas-buildings.md) | `map-resources-schemas-*`, `map-resources-specifications-*`, [DDS](references/complex-dds-expressions-guide.md) |
-| **Cloud REST, Admin & Server APIs** | [cloud-api](references/cloud-api-index.md), [routing](references/cloud-api-routing.md), [openapi-server](references/openapi-server-api.md), [auth](references/cloud-api-authentication.md) | `cloud-api-*`, `cloud-admin-api-*`, `openapi-*` |
+| **Cloud REST, Admin & Server APIs** | [cloud-api](references/cloud-api-index.md), [routing](references/cloud-api-routing.md) (SDK: `maptilersdk.routing.directionsPost`), [openapi-server](references/openapi-server-api.md), [auth](references/cloud-api-authentication.md) | `cloud-api-*`, `cloud-admin-api-*`, `openapi-*` |
 | **On-Premise Server & Engine** | [server](references/on-prem-server-getting-started.md), [engine](references/on-prem-engine-getting-started-cli.md) | `on-prem-*` |
 
 ---
 
 ## 5. Highlighted Runnable Recipes (`examples/`)
 
-Browse **[examples/INDEX.md](examples/INDEX.md)** for all 18 flagship recipes and 357 platform docs examples:
+Browse **[examples/INDEX.md](examples/INDEX.md)** for all 19 flagship recipes and 357 platform docs examples:
 - [examples/display-vector-map.md](examples/display-vector-map.md) — Minimal `@maptiler/sdk` setup with Planet v4 Streets and constructor controls.
 - [examples/switch-map-styles.md](examples/switch-map-styles.md) — Runtime Planet v4 style switcher preserving overlays across `styledata`.
 - [examples/3d-terrain-elevation.md](examples/3d-terrain-elevation.md) — Single-flag 3D DEM terrain and pitch controls (`MapStyle.OUTDOOR`).
@@ -132,6 +132,7 @@ Browse **[examples/INDEX.md](examples/INDEX.md)** for all 18 flagship recipes an
 - [examples/custom-html-markers.md](examples/custom-html-markers.md) — Two-level animated pulsing HTML markers and interactive popups.
 - [examples/marker-clustering.md](examples/marker-clustering.md) — High-density point clustering with count badges and click-to-zoom.
 - [examples/vector-countries-choropleth.md](examples/vector-countries-choropleth.md) — Thematic choropleth via native MapTiler Countries vector tileset (`iso_a2`).
+- [examples/routing-directions.md](examples/routing-directions.md) — Turn-by-turn directions with `maptilersdk.routing.directionsPost()`, route line, and instructions.
 - [examples/geocoding-autocomplete.md](examples/geocoding-autocomplete.md) — Address autocomplete control (`@maptiler/geocoding-control`) + reverse click lookup.
 - [examples/react-map-component.md](examples/react-map-component.md) — Strict-Mode React / Next.js lifecycle, `useRef` guards, and WebGL teardown.
 - [examples/leaflet-maptiler-basemap.md](examples/leaflet-maptiler-basemap.md) — Leaflet vector plugin + 512px raster fallback (`tileSize: 512, zoomOffset: -1`).
