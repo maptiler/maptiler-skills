@@ -52,6 +52,8 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | Client-side GeoJSON clustering above `50,000` points or >100 MB GeoJSON files | Cap browser clustering at `<= 50,000` points; recommend MapTiler Cloud Data / Tilesets Admin API above that |
 | Planet v4 `render_height` or legacy OMT `transportation` / `place` names on specialized layers | Specialized `buildings` tileset uses `height`/`height_min`/`facade_color`; Planet v4 uses `road`, `road_label`, `country_label` |
 | Swapped `[lat, lng]` coordinates or Leaflet raster tiles without 512px sizing / `/512/` URL path | Keep `[lng, lat]` for MapTiler SDK/GeoJSON/REST; swap for `[lat, lng]` Leaflet/iOS CoreLocation; Leaflet raster needs `tileSize: 512, zoomOffset: -1` |
+| v4-era SDK code on v5: `marker.addTo(map)`, `Marker({ color })`, `scale: 1.5`, `rtlTextPlugin`, `addImage()` inside `styleimagemissing`, `JSON.parse()` on nested feature props | `map.addMarker(marker)` / `map.removeMarker(id)`; `innerColor`/`outerColor`/`contentColor`/`outlineColor`; `scale: [x, y]`; drop `rtlTextPlugin`; `map.setMissingStyleImageResolver()`; read nested props directly. Plain v4 marker = `MarkerMLGL` |
+| Pairing SDK `v5.0.0` with `@maptiler/leaflet-maptilersdk` or `@maptiler/3d` | Pin SDK `v4.2.1` for those two plugins (as the official docs examples do); weather, geocoding-control, elevation-profile, marker-layout run on `v5.0.0` |
 | Echoing user API keys, client `service.maptiler.com` tokens, raw `{{ }}`, or fake control classes | Prompt rotation & use `YOUR_MAPTILER_API_KEY`; prefer constructor flags (`navigationControl`, `minimap`, `terrainControl`) |
 
 ---
@@ -90,11 +92,14 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
   const dot = document.createElement('div');
   dot.className = 'pulse-dot';
   anchor.appendChild(dot);
-  new maptilersdk.Marker({ element: anchor }).setLngLat([14.4178, 50.1167]).addTo(map);
+  const marker = new maptilersdk.Marker({ element: anchor }).setLngLat([14.4178, 50.1167]);
+  map.addMarker(marker); // v5: map.addMarker() (marker.addTo(map) is deprecated); remove via map.removeMarker(marker.id)
 
   // SPA unmount teardown: map.remove(); (prevents WebGL context exhaustion)
 </script>
 ```
+> **v5 runtime:** WebGL2 required. The MapLibre worker loads separately — strict CSP needs `worker-src 'self' blob: https://cdn.maptiler.com`; to bundle it, import `@maptiler/sdk/vite-worker`, `@maptiler/sdk/webpack-worker`, or `@maptiler/sdk/next-worker` (+ `withMaptilerWorker` in `next.config.mjs`) before the SDK; self-hosted builds must serve `maplibre-gl-worker.mjs` + `maplibre-gl-shared.mjs` beside the bundle. See [references/sdk-js-v4-to-v5-migration-guide.md](references/sdk-js-v4-to-v5-migration-guide.md).
+>
 > Constructor flags (`navigationControl`, `geolocateControl`, `scaleControl`, `terrainControl`, `fullscreenControl`, `projectionControl`, `minimap`) accept `true`, a corner string, or options. Also supports single-flag `terrain: true` and `projection: 'globe'`. See [references/sdk-js-map.md](references/sdk-js-map.md) & [references/sdk-js-controls.md](references/sdk-js-controls.md).
 
 ---
@@ -106,6 +111,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | **Pinned Versions & v4 Styles** | [references/versions.md](references/versions.md) | Replace all unresolved `site.*` template variables |
 | **Anti-Patterns & Gotchas** | [references/patterns-gotchas.md](references/patterns-gotchas.md) | `ColorRamp`, `mapbox-gl-draw`, Engine `-o`, GeoSplats WebGPU |
 | **Core JS SDK & Helpers** | [references/sdk-js-map.md](references/sdk-js-map.md), [sdk-js-helpers.md](references/sdk-js-helpers.md) | `examples-sdk-js-*` |
+| **SDK v5 Markers & v4→v5 Migration** | [sdk-js-markers-popups.md](references/sdk-js-markers-popups.md), [v4-to-v5 guide](references/sdk-js-v4-to-v5-migration-guide.md) | `examples-sdk-js-marker-*` |
 | **Web Frameworks** | [references/platform-guides.md](references/platform-guides.md), [web-libraries-react.md](references/web-libraries-react.md) | `examples-react-*`, `examples-vuejs-*`, `examples-svelte-*`, `examples-angular-*` |
 | **Leaflet / OpenLayers / Cesium / deck.gl** | [web-libraries-leaflet.md](references/web-libraries-leaflet.md), [web-libraries-openlayers.md](references/web-libraries-openlayers.md) | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
 | **Mobile SDKs (iOS / Android / Flutter / RN)** | [mobile-sdks-ios.md](references/mobile-sdks-ios.md), [mobile-sdks-android.md](references/mobile-sdks-android.md), [flutter](references/mobile-sdks-flutter.md), [RN](references/mobile-sdks-react-native.md) | `examples-ios-*`, `examples-android-*` |

@@ -76,10 +76,10 @@
         `<strong>${hub.name}</strong><br/><span>${hub.status}</span>`
       );
 
-      new maptilersdk.Marker({ element: rootEl })
+      const marker = new maptilersdk.Marker({ element: rootEl })
         .setLngLat(hub.lngLat)
-        .setPopup(popup)
-        .addTo(map);
+        .setPopup(popup);
+      map.addMarker(marker); // SDK v5: add through the map (marker.addTo(map) is deprecated)
     }
   </script>
 </body>

@@ -10,6 +10,9 @@
 'use client'; // Keep for Next.js App Router; omit in Vite/CRA
 
 import { useEffect, useRef } from 'react';
+// SDK v5 loads the MapLibre worker from cdn.maptiler.com by default. For strict CSP / offline builds,
+// bundle it instead — Vite: import '@maptiler/sdk/vite-worker'; Next.js: import '@maptiler/sdk/next-worker'
+// here + wrap next.config.mjs with withMaptilerWorker from '@maptiler/sdk/next'.
 import * as maptilersdk from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 

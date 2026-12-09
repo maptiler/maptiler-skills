@@ -83,7 +83,7 @@
         "must_contain": ["cluster", "styledata"]
       },
       "fallback_files": ["examples/marker-clustering.md", "examples/custom-html-markers.md", "references/patterns-gotchas.md"],
-      "required_patterns": ["cluster: true", "getClusterExpansionZoom", "marker-anchor", "pulse-dot"],
+      "required_patterns": ["cluster: true", "getClusterExpansionZoom", "marker-anchor", "pulse-dot", "map.addMarker("],
       "forbidden_patterns": ["mapbox-gl"]
     },
     {

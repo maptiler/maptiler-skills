@@ -48,11 +48,12 @@
   dotEl.className = 'pulse-dot';
   rootEl.appendChild(dotEl);
 
-  new maptilersdk.Marker({ element: rootEl })
+  const marker = new maptilersdk.Marker({ element: rootEl })
     .setLngLat([14.4178, 50.1167])
-    .setPopup(new maptilersdk.Popup({ offset: 18 }).setHTML('<strong>Prague</strong>'))
-    .addTo(map);
+    .setPopup(new maptilersdk.Popup({ offset: 18 }).setHTML('<strong>Prague</strong>'));
+  map.addMarker(marker); // SDK v5: map.addMarker() (marker.addTo(map) is deprecated)
   ```
+- **SDK v5 note:** With a custom `element`, the built-in `shape`/`size`/`title` options don't apply; colors arrive as CSS custom properties (`--marker-inner-color`, …). For built-in shapes, skip `element` and use `new maptilersdk.Marker({ shape: 'circle', content: '42' })`.
 
 ---
 
@@ -149,6 +150,9 @@
 | **`mapbox-gl-draw`** | Drawing toolbar buttons unclickable (`pointer-events: none` from MapLibre control container) or missing crosshair/grabbing cursors | Add CSS rules: `.mapboxgl-ctrl, .mapboxgl-ctrl-group, .mapbox-gl-draw_ctrl-draw-btn { pointer-events: auto !important; }` and `.maplibregl-canvas.mouse-add { cursor: crosshair; } .maplibregl-canvas.mouse-drag { cursor: grabbing; }`, and add `maplibregl-ctrl` classes to `.mapboxgl-ctrl-group`. |
 | **`GeocodingControl` Events** | `gc.addEventListener(...)` throws `not a function` | `GeocodingControl` (`@maptiler/geocoding-control/maptilersdk`) implements MapLibre `Evented`. Use `gc.on('select', (e) => e.feature)` or `gc.on('pick', ...)`. |
 | **Leaflet Plugin Compatibility** | `Cannot set properties of undefined (setting 'freezeElevation')` | `@maptiler/leaflet-maptilersdk@v4.1.0` targets `@maptiler/sdk` `v4.2.1`; do not pair it with `v5.0.0` UMD builds. |
+| **`@maptiler/3d` Plugin** | 3D model / point-cloud layers fail on SDK `v5.0.0` | `@maptiler/3d@v4.0.1` supports `@maptiler/sdk` `3.7 – 4`; every official 3D example pins `maptiler-sdk-js/v4.2.1`. Keep that pin until a v5-compatible release ships. |
+| **SDK v5 Markers** | `marker.addTo(map)` (deprecated), `Marker({ color })` ignored, `scale: 1.5` | Use `map.addMarker(marker)` / `map.removeMarker(marker.id)`; `innerColor` / `outerColor` / `contentColor` / `outlineColor`; `scale: [x, y]`. Need the old marker unchanged? `MarkerMLGL`. |
+| **SDK v5 / MapLibre v6 Runtime** | Blank map under strict CSP or self-hosting; `styleimagemissing` + `addImage()` no longer fills icons; `JSON.parse(e.features[0].properties.x)` throws; `rtlTextPlugin` option rejected | CSP `worker-src 'self' blob: https://cdn.maptiler.com` or import `@maptiler/sdk/vite-worker` / `webpack-worker` / `next-worker`; serve `maplibre-gl-worker.mjs` + `maplibre-gl-shared.mjs` when self-hosting; use `map.setMissingStyleImageResolver(async (id) => …)`; read nested props directly; remove `rtlTextPlugin` (native RTL). WebGL2 is required. |
 | **React / Vue / Svelte / Angular** | Putting `map` in `useState` / `ref()` (Proxy crash), putting reactive deps in mount `useEffect` (WebGL context rebuild), stale closures, forgetting cleanup (16-context limit) | Store `map` in `useRef` / `shallowRef` / plain variable; empty mount deps; update via `map.setStyle` / `map.flyTo` in separate hooks; mirror callback state in `stateRef.current`; ALWAYS call `map.remove()` on unmount and null the ref. |
 | **GeoJSON Feature-State** | `map.setFeatureState()` silently fails on hover/click | Pass `generateId: true` (or `promoteId: 'iso_a2'`) on the `geojson` source definition. |
 | **Canvas Export (`toDataURL`)** | Screenshot export returns a transparent/black PNG | Enable `canvasContextAttributes: { preserveDrawingBuffer: true }` in the `Map` constructor. |

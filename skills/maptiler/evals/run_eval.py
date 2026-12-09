@@ -65,6 +65,7 @@ FORBIDDEN_CODE_REGEXES = [
     ("topo-v2", r"topo-v2"),
     ("bad-512-path", r"/512/\{z\}"),
     ("site-template-leak", r"\{\{site\."),
+    ("v4-marker-addTo", r"new\s+maptilersdk\.Marker\([^;]*?\)\s*(?:\.\w+\([^;]*?\)\s*)*\.addTo\(map\)"),
 ]
 
 
