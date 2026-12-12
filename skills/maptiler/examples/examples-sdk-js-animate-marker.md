@@ -8,7 +8,7 @@ description: "Animate map marker positions by updating locations each frame."
 
 # Animate a marker
 
-Update the location of a [`Marker`](https://docs.maptiler.com/sdk-js/api/markers/#marker) on each frame to animate its position.
+Update the location of a [`Marker`](https://docs.maptiler.com/sdk-js/api/markers/#marker) on each frame to animate its position. The marker moves along a circular path.
 
 ### NPM module setup
 

@@ -8,7 +8,7 @@ description: "Add animated icons generated at runtime using Canvas API."
 
 # Add an animated icon to the map
 
-Add an animated icon to the map that was generated at runtime with the [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API).
+Add an animated icon to the map that was generated at runtime with the [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). The icon is a pulsing dot that the code redraws on every frame.
 
 ### NPM module setup
 

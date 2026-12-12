@@ -8,7 +8,7 @@ description: "Create animations using a sequence of image map sources."
 
 # Animate a series of images
 
-Create an animation by utilizing a collection of [image sources](https://docs.maptiler.com/gl-style-specification/sources/#image) to form a sequence.
+Create an animation by utilizing a collection of [image sources](https://docs.maptiler.com/gl-style-specification/sources/#image) to form a sequence. The example loops through a series of weather radar images and swaps the image frame at a regular interval.
 
 ### NPM module setup
 

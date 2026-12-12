@@ -10,7 +10,7 @@ description: "Display MapTiler maps on websites using the Cesium library."
 
 [Cesium JS](https://cesium.com/platform/cesiumjs/) is an open-source JavaScript library for creating high-quality 3D globes and maps with the best possible performance, precision, visual quality, user-friendly interface, and ease of use.
 
-You can use your MapTiler maps in Cesium as a [Terrain 3D quantized mesh](https://cloud.maptiler.com/tiles/terrain-quantized-mesh) format.
+You can use your MapTiler maps in Cesium as a [Terrain 3D quantized mesh](https://cloud.maptiler.com/tiles/terrain-quantized-mesh-v2) format.
 
 ## Get started
 
@@ -147,3 +147,9 @@ To learn more about 3D terrain data modeling, read the [3D vector tiles with Ces
 Tutorials
 
 Step-by-step tutorial for creating 3D maps using Cesium JS.
+
+### [Terrain heights and the geoid](https://docs.maptiler.com/cesium/examples/terrain-height-reference/)
+
+Examples
+
+Place objects on MapTiler terrain using correct heights in Cesium.

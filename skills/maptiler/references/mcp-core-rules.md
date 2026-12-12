@@ -99,8 +99,8 @@ Every API in the MapTiler and MapLibre family uses **`[lng, lat]`** (Longitude f
 | `deck.gl` | `^9.2.5` | WebGL data visualization layers |
 | `maplibre-gl` | `^6.11.2` | Base WebGL map renderer |
 | `cesium` | `^1.141.0` | 3D globes and geospatial visualizer |
-| `com.maptiler:maptiler-sdk-kotlin` | `2.0.0` | Android Native SDK (Jetpack Compose / XML) |
-| `MapTilerSDK` (Swift Package) | `2.0.0` | iOS Native SDK (SwiftUI / UIKit) |
+| `com.maptiler:maptiler-sdk-kotlin` | `2.7.0` | Android Native SDK (Jetpack Compose / XML) |
+| `MapTilerSDK` (Swift Package) | `3.0.0` | iOS Native SDK (SwiftUI / UIKit) |
 
 ---
 

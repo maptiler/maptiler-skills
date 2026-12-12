@@ -8,7 +8,7 @@ description: "Animates a 3D model (UFO) around the Burj Khalifa using MaptilerAn
 
 # Animation with 3D Module
 
-This example demonstrates how to use the `MaptilerAnimation` class in combination with the `@maptiler/3d` module. It features a UFO model orbiting the Burj Khalifa, with controls to pause, play, adjust the playback rate, and advance frame by frame. The animation linearly interpolates the position (longitude, latitude, and altitude) of the UFO based on a set of defined keyframes.
+This example demonstrates how to use the `MaptilerAnimation` class in combination with the `@maptiler/3d` module. It features a UFO model orbiting (rotating around) the Burj Khalifa, with controls to pause, play, adjust the playback rate, and advance frame by frame. The animation linearly interpolates the position (longitude, latitude, and altitude) of the UFO based on a set of defined keyframes.
 
 MapTiler 3D Compatibility
 

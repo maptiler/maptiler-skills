@@ -32,7 +32,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-  implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0")
+  implementation("com.maptiler:maptiler-sdk-kotlin:2.7.0")
 }
 ```
 

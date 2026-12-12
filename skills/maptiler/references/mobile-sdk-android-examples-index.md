@@ -176,4 +176,52 @@ Examples Mobile-sdk Android
 
 Migrate from MapLibre Native Android to MapTiler Kotlin SDK.](https://docs.maptiler.com/mobile-sdk/android/examples/switch-from-maplibre/)
 
+ [![Get started with the weather module - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather get started
+
+Examples Mobile-sdk Android Mobile-meteo Android-meteo
+
+Add, query, and animate weather layers in an Android app.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-get-started/)
+
+ [![Display a weather wind layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather wind layer
+
+Examples Mobile-sdk Android Mobile-meteo Android-meteo
+
+Show animated wind speed and direction on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-wind/)
+
+ [![Display a weather temperature layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather temperature layer
+
+Examples Mobile-sdk Android Mobile-meteo Android-meteo
+
+Show color-coded air temperature on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-temperature/)
+
+ [![Display a weather precipitation layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather precipitation layer
+
+Examples Mobile-sdk Android Mobile-meteo Android-meteo
+
+Show rain and snow intensity on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-precipitation/)
+
+ [![Display a weather radar layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather radar layer
+
+Examples Mobile-sdk Android Mobile-meteo Android-meteo
+
+Show weather radar reflectivity on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-radar/)
+
+ [![Display a weather pressure layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather pressure layer
+
+Examples Mobile-sdk Android Mobile-meteo Android-meteo
+
+Show air pressure at sea level on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-pressure/)
+
 Reset filter Founds X results.

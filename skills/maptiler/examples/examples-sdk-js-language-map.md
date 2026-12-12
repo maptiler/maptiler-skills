@@ -85,9 +85,9 @@ It explains the steps to change the language setting for the labels displayed on
      });
     ```
     
-10.  Reload the page. Now you should see the map with the Frech labels.
+10.  Reload the page. Now you should see the map with the French labels.
      
-11.  Change the map language to Arabic. Languages that are written right-to-left such as arabic and hebrew are fully supported by default. No need to install any plugin!.
+11.  Change the map language to Arabic. Right-to-left languages, such as Arabic and Hebrew, are supported by default – there’s no need to install any plugin.
      
      ```js
      map.on('load', async function() {
@@ -166,9 +166,9 @@ It explains the steps to change the language setting for the labels displayed on
      });
     ```
     
-8.  Reload the page. Now you should see the map with the Frech labels.
+8.  Reload the page. Now you should see the map with the French labels.
     
-9.  Change the map language to Arabic. Languages that are written right-to-left such as arabic and hebrew are fully supported by default. No need to install any plugin!.
+9.  Change the map language to Arabic. Right-to-left languages, such as Arabic and Hebrew, are supported by default – there’s no need to install any plugin.
     
     ```js
     map.on('load', async function() {

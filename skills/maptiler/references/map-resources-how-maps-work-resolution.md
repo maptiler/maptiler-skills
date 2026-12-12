@@ -34,12 +34,9 @@ The table below lists the zoom levels with clickable examples for both types of 
 
 ## Resolution and tile size
 
-The resolution (meters per pixel) is determined by the zoom level and tile size. While the industry historically used 256 px tiles, MapTiler uses 512 px tiles as the standard for both vector and raster data.
+The resolution (meters per pixel) depends on the zoom level and the tile size. MapTiler uses 512 px tiles as the standard for both vector and raster maps, while the legacy industry standard is 256 px. A 512 px tile covers the same area as four 256 px tiles, so at the same zoom level, MapTiler maps show one level more detail.
 
--   **256×256 px: legacy standard**
--   **512×512 px: MapTiler standard**
-
-A 512 px tile covers the same geographic area as four 256 px tiles, which means that MapTiler’s zoom levels appear one level sharper than the legacy industry standard and work well also on hi-res displays like Retina.
+To choose between 512 px, 256 px, and HiDPI raster tiles, see [Raster tile sizes: 512 vs 256 px and HiDPI](https://docs.maptiler.com/guides/map-reference/raster-tile-sizes/).
 
 ## Resolution and scales
 

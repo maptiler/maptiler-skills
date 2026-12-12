@@ -8,7 +8,7 @@ description: "Customize map camera animations using the AnimationOptions propert
 
 # Customize camera animations
 
-Customize camera animations using [`AnimationOptions`](https://docs.maptiler.com/sdk-js/api/properties/#animationoptions).
+Customize camera animations using [`AnimationOptions`](https://docs.maptiler.com/sdk-js/api/properties/#animationoptions). Choose an easing function and a duration, or turn the animation off, to see how they change the camera transition when the map moves to a new position.
 
 ### NPM module setup
 
@@ -591,7 +591,7 @@ Examples
 
 Navigate map using keyboard arrow keys with game controls.
 
-### [Creates an animated map to fly between different locations](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
+### [Fly between locations over a heatmap](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
 
 Examples
 

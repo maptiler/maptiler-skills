@@ -532,7 +532,7 @@ Examples
 
 Smoothly interpolate between locations using the flyTo animation.
 
-### [Creates an animated map to fly between different locations](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
+### [Fly between locations over a heatmap](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
 
 Examples
 

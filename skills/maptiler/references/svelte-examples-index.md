@@ -8,6 +8,16 @@ description: "Explore interactive Svelte mapping examples using MapTiler SDK."
 
 # Svelte Examples
 
+ [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding control - Svelte
+
+Tutorials Sdk-js Geocoding
+
+Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
+
  [![Svelte with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
@@ -18,15 +28,15 @@ Tutorials Sdk-js
 
 Create Svelte components to render MapTiler SDK maps.](https://docs.maptiler.com/svelte/)
 
- [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![MapLibre GL JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
 
 ## Geocoding control - Svelte
 
-Tutorials Sdk-js Geocoding
+Tutorials Maplibre-gl-js Geocoding
 
-Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
+Search places using Svelte and MapLibre geocoding control.](https://docs.maptiler.com/svelte/maplibre-gl-js/geocoding-control/)
 
  [![How to display a map in Svelte using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -47,15 +57,5 @@ Create a Svelte component for MapLibre GL maps.](https://docs.maptiler.com/svelt
 Tutorials Maplibre-gl-js
 
 Display interactive maps in Svelte using MapLibre GL.](https://docs.maptiler.com/svelte/maplibre-gl-js/get-started/)
-
- [![MapLibre GL JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
-
-## Geocoding control - Svelte
-
-Tutorials Maplibre-gl-js Geocoding
-
-Search places using Svelte and MapLibre geocoding control.](https://docs.maptiler.com/svelte/maplibre-gl-js/geocoding-control/)
 
 Reset filter Founds X results.

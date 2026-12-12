@@ -202,8 +202,6 @@ Visit the [MapTiler Planet schema](https://docs.maptiler.com/schema/planet/#plac
 
 Learn more about [Change language in a map](https://docs.maptiler.com/guides/map-design/worldview/language/)
 
-Check out the [How to handle Right-to-Left Texts in Maps](https://docs.maptiler.com/guides/maps-apis/maps-platform/how-to-handle-right-to-left-texts-in-maps)
-
 Read [Disputed borders on your maps](https://docs.maptiler.com/guides/map-design/worldview/borders/)
 
 ## Related examples

@@ -16,7 +16,7 @@ With MapTiler Weather JS Module, you have access to comprehensive weather data a
 
 Tip
 
-If you’re new to weather visualization, go to [How to make weather maps](https://docs.maptiler.com/guides/maps-apis/weather/how-to-make-weather-maps/) for a short intro including where to get weather data.
+If you’re new to weather visualization, see [Add weather data](https://docs.maptiler.com/guides/adding-data/weather-data/) for a short intro, including how to use your own weather data.
 
 ## Get started
 

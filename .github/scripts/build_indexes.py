@@ -24,6 +24,7 @@ REF_FAMILIES = [
     ("mobile-sdks-ios", "Mobile: iOS (Swift)"), ("mobile-sdks-android", "Mobile: Android (Kotlin)"),
     ("mobile-sdks-flutter", "Mobile: Flutter"), ("mobile-sdks-react-native", "Mobile: React Native"),
     ("mobile-sdks", "Mobile: other"),
+    ("mobile-sdk-ios", "Mobile: iOS modules & examples index"), ("mobile-sdk-android", "Mobile: Android modules & examples index"),
     ("cloud-admin-api", "Cloud Admin API"), ("cloud-api", "Cloud REST API"), ("openapi", "OpenAPI 3.1 specs"),
     ("map-resources-schemas", "Tile schemas (vector, raster, DEM)"),
     ("map-resources-specifications", "Style specification"),

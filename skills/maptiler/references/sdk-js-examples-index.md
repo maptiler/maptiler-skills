@@ -1016,14 +1016,6 @@ Examples
 
 Create animations using a sequence of image map sources.](https://docs.maptiler.com/sdk-js/examples/animate-images/)
 
- [![Animate map camera around a point](https://docs.maptiler.com/assets/img/example-card.webp)
-
-## Animate map camera around a point
-
-Examples
-
-Animate the map camera rotating around a specific point.](https://docs.maptiler.com/sdk-js/examples/animate-camera-around-point/)
-
  [![Animate routes with a dynamic camera](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Animate routes dynamic camera
@@ -1207,14 +1199,6 @@ Visualize and filter earthquake data using a time slider.](https://docs.maptiler
 Examples
 
 Visualize point data as clusters using built-in SDK functions.](https://docs.maptiler.com/sdk-js/examples/cluster/)
-
- [![Creates an animated map to fly between different locations](https://docs.maptiler.com/assets/img/example-card.webp)
-
-## Creates an animated map to fly between different locations
-
-Examples
-
-Animate map flights between locations using a heatmap layer.](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
 
  [![Add a custom control declarative way](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -1447,6 +1431,14 @@ Fit map to a specific area using fitBounds method.](https://docs.maptiler.com/sd
 Examples
 
 Get the bounds of a lineString.](https://docs.maptiler.com/sdk-js/examples/zoomto-linestring/)
+
+ [![Fly between locations over a heatmap](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Fly between locations over a heatmap
+
+Examples
+
+Animate map flights between locations using a heatmap layer.](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
 
  [![Fly to a location](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -1840,6 +1832,14 @@ Examples Geocoding
 
 Search for places by transforming coordinates into place names.](https://docs.maptiler.com/sdk-js/examples/geocoding-reverse-json/)
 
+ [![Rotate the map camera around a point](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Rotate the map camera around a point
+
+Examples
+
+Rotate the map camera continuously around a point.](https://docs.maptiler.com/sdk-js/examples/animate-camera-around-point/)
+
  [![Set dark mode based on system settings](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Set dark mode based on system settings
@@ -2144,134 +2144,6 @@ Examples Elevation-profile-control
 
 Display a zoomed-in section on the elevation profile.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-zoomed-section/)
 
- [![Svelte with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
-
-## Learn the basics - Svelte
-
-Tutorials Svelte
-
-Create Svelte components to render MapTiler SDK maps.](https://docs.maptiler.com/svelte/)
-
- [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
-
-## Geocoding control - Svelte
-
-Tutorials Svelte Geocoding
-
-Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
-
- [![Geocoding control standalone vanilla JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-## Standalone vanilla JS component
-
-Examples Geocoding
-
-Search for places using standalone vanilla JS geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-vanilla-js/)
-
- [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
-
-## Learn the basics - Angular
-
-Tutorials Angular
-
-Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
-
- [![MapTiler SDK JS geocoding component how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Geocoding component - React
-
-Tutorials React Geocoding
-
-Search places using Geocoding control component in React JS.](https://docs.maptiler.com/react/sdk-js/geocoding-component/)
-
- [![Map in React JS point data from geojson data](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Points from geojson - React
-
-Tutorials React
-
-Add GeoJSON points to React JS maps with MapTiler.](https://docs.maptiler.com/react/sdk-js/geojson-points/)
-
- [![Map in React JS create a heatmap](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Heatmap in React JS
-
-Tutorials React
-
-Create heatmap visualizations in React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/heatmap/)
-
- [![Map in React js with popup and sidebar](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Popup and sidebar - React
-
-Tutorials React
-
-Create popups and sidebars in React JS maps.](https://docs.maptiler.com/react/sdk-js/popup-sidebar/)
-
- [![React JS with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Learn the basics - React
-
-Tutorials React
-
-Create React JS components for MapTiler SDK JS maps.](https://docs.maptiler.com/react/)
-
- [![3D Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## 3D Terrain Map
-
-Tutorials React
-
-Create 3D terrain maps with geocoding in React JS.](https://docs.maptiler.com/react/sdk-js/3d-map/)
-
- [![Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Geocoding control - React
-
-Tutorials React Geocoding
-
-Add geocoding control to React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/geocoding-control/)
-
- [![Map in React JS with Material UI](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Map with Material UI
-
-Tutorials React
-
-Create React JS maps with Material UI and MapTiler.](https://docs.maptiler.com/react/sdk-js/get-started-material-ui/)
-
- [![Get started with Vite and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Vite](https://docs.maptiler.com/assets/img/logos/vite.svg)
-
-## Get started
-
-Tutorials Vite
-
-Learn how to display maps in Vite using MapTiler SDK.](https://docs.maptiler.com/vite/)
-
  [![Vue.js with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
@@ -2281,16 +2153,6 @@ Learn how to display maps in Vite using MapTiler SDK.](https://docs.maptiler.com
 Tutorials Vuejs
 
 Create a Vue.js component for rendering MapTiler SDK maps.](https://docs.maptiler.com/vuejs/)
-
- [![Toggle deck.gl layer](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
-
-## Toggle deck.gl layer
-
-Examples Deck-gl
-
-Toggle visibility of Deck.gl layers using MapTiler SDK.](https://docs.maptiler.com/deck-gl/examples/toogle-deck-gl-layer/)
 
  [![Create deck.gl layer using REST API](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -2302,6 +2164,16 @@ Examples Deck-gl
 
 Create Deck.gl layers from REST API overlays using SDK.](https://docs.maptiler.com/deck-gl/examples/add-deck-gl-layer-rest-api/)
 
+ [![How to display a GeoJSON in Deck.gl and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+
+## GeoJSON in Deck.gl
+
+Examples Deck-gl
+
+Visualize GeoJSON layers and arc connections in Deck.gl.](https://docs.maptiler.com/deck-gl/examples/geojson/)
+
  [![How to display a Deck.gl layers in MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
@@ -2311,6 +2183,16 @@ Create Deck.gl layers from REST API overlays using SDK.](https://docs.maptiler.c
 Examples Deck-gl
 
 Interleave Deck.gl layers with MapTiler SDK JS maps.](https://docs.maptiler.com/deck-gl/examples/interleaved/)
+
+ [![Toggle deck.gl layer](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+
+## Toggle deck.gl layer
+
+Examples Deck-gl
+
+Toggle visibility of Deck.gl layers using MapTiler SDK.](https://docs.maptiler.com/deck-gl/examples/toogle-deck-gl-layer/)
 
  [![How to display an MVT layer of POIs and show a tooltip in Deck.gl](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -2332,14 +2214,132 @@ Examples Deck-gl
 
 Render extruded building layers in Deck.gl using Vector Tiles.](https://docs.maptiler.com/deck-gl/examples/mvt-extrude/)
 
- [![How to display a GeoJSON in Deck.gl and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Get started with Vite and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+![Vite](https://docs.maptiler.com/assets/img/logos/vite.svg)
 
-## GeoJSON in Deck.gl
+## Get started
 
-Examples Deck-gl
+Tutorials Vite
 
-Visualize GeoJSON layers and arc connections in Deck.gl.](https://docs.maptiler.com/deck-gl/examples/geojson/)
+Learn how to display maps in Vite using MapTiler SDK.](https://docs.maptiler.com/vite/)
+
+ [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
+
+## Geocoding control - Svelte
+
+Tutorials Svelte Geocoding
+
+Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
+
+ [![Svelte with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
+
+## Learn the basics - Svelte
+
+Tutorials Svelte
+
+Create Svelte components to render MapTiler SDK maps.](https://docs.maptiler.com/svelte/)
+
+ [![3D Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## 3D Terrain Map
+
+Tutorials React
+
+Create 3D terrain maps with geocoding in React JS.](https://docs.maptiler.com/react/sdk-js/3d-map/)
+
+ [![Map in React JS with Material UI](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Map with Material UI
+
+Tutorials React
+
+Create React JS maps with Material UI and MapTiler.](https://docs.maptiler.com/react/sdk-js/get-started-material-ui/)
+
+ [![Map in React JS create a heatmap](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Heatmap in React JS
+
+Tutorials React
+
+Create heatmap visualizations in React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/heatmap/)
+
+ [![Map in React JS point data from geojson data](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Points from geojson - React
+
+Tutorials React
+
+Add GeoJSON points to React JS maps with MapTiler.](https://docs.maptiler.com/react/sdk-js/geojson-points/)
+
+ [![Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Geocoding control - React
+
+Tutorials React Geocoding
+
+Add geocoding control to React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/geocoding-control/)
+
+ [![React JS with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Learn the basics - React
+
+Tutorials React
+
+Create React JS components for MapTiler SDK JS maps.](https://docs.maptiler.com/react/)
+
+ [![MapTiler SDK JS geocoding component how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Geocoding component - React
+
+Tutorials React Geocoding
+
+Search places using Geocoding control component in React JS.](https://docs.maptiler.com/react/sdk-js/geocoding-component/)
+
+ [![Map in React js with popup and sidebar](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Popup and sidebar - React
+
+Tutorials React
+
+Create popups and sidebars in React JS maps.](https://docs.maptiler.com/react/sdk-js/popup-sidebar/)
+
+ [![Geocoding control standalone vanilla JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Standalone vanilla JS component
+
+Examples Geocoding
+
+Search for places using standalone vanilla JS geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-vanilla-js/)
+
+ [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
+
+## Learn the basics - Angular
+
+Tutorials Angular
+
+Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
 
 Reset filter Founds X results.

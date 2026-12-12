@@ -8,7 +8,7 @@ description: "Slowly zoom to locations using flyTo with flyOptions."
 
 # Slowly fly to a location
 
-Use [`flyTo`](https://docs.maptiler.com/sdk-js/api/map/#map#flyto) with flyOptions to slowly zoom to a location.
+Use [`flyTo`](https://docs.maptiler.com/sdk-js/api/map/#map#flyto) with `flyOptions` to slowly zoom to a location. The `speed`, `curve`, and `easing` options control how fast the camera moves and how far it zooms out while it flies between two locations.
 
 ### NPM module setup
 

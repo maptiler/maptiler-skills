@@ -8,7 +8,7 @@ description: "Smoothly interpolate between locations using the flyTo animation."
 
 # Fly to a location
 
-Use [`flyTo`](https://docs.maptiler.com/sdk-js/api/map/#map#flyto) to smoothly interpolate between locations.
+Use [`flyTo`](https://docs.maptiler.com/sdk-js/api/map/#map#flyto) to smoothly interpolate between locations. Each button click pans and zooms the map to a random nearby location with a fly animation.
 
 ### NPM module setup
 

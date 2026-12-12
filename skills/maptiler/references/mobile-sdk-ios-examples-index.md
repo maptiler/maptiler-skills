@@ -200,4 +200,52 @@ Examples Mobile-sdk Ios
 
 Display interactive maps in macOS apps using Swift SDK.](https://docs.maptiler.com/mobile-sdk/ios/examples/build-mac-app/)
 
+ [![Get started with the weather module - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather get started
+
+Examples Mobile-sdk Ios Mobile-meteo Ios-meteo
+
+Add, query, and animate weather layers in an iOS app.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-get-started/)
+
+ [![Display a weather wind layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather wind layer
+
+Examples Mobile-sdk Ios Mobile-meteo Ios-meteo
+
+Show animated wind speed and direction on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-wind/)
+
+ [![Display a weather temperature layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather temperature layer
+
+Examples Mobile-sdk Ios Mobile-meteo Ios-meteo
+
+Show color-coded air temperature on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-temperature/)
+
+ [![Display a weather precipitation layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather precipitation layer
+
+Examples Mobile-sdk Ios Mobile-meteo Ios-meteo
+
+Show rain and snow intensity on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-precipitation/)
+
+ [![Display a weather radar layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather radar layer
+
+Examples Mobile-sdk Ios Mobile-meteo Ios-meteo
+
+Show weather radar reflectivity on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-radar/)
+
+ [![Display a weather pressure layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather pressure layer
+
+Examples Mobile-sdk Ios Mobile-meteo Ios-meteo
+
+Show air pressure at sea level on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-pressure/)
+
 Reset filter Founds X results.

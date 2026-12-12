@@ -8,7 +8,7 @@ description: "Animate a point position using GeoJSON frame updates."
 
 # Animate a point
 
-Animate the position of a point by updating a GeoJSON source on each frame.
+Animate the position of a point by updating a GeoJSON source on each frame. The point moves along a circular path.
 
 ### NPM module setup
 

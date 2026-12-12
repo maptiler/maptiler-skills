@@ -8,9 +8,9 @@ description: "Play animations in GLTF models simulating a plane flight."
 
 # Import and play GLTF animations from GLTF files
 
-Use the MapTiler 3D JS module to play animations in a GLTF model and move the models to simulate a flight over the map
+Use the MapTiler 3D JS module to play animations in a GLTF model and move the models to simulate a flight over the map.
 
-This demonstration showcases how to add a animated 3D model in a map and moved it acroos the map.
+This demonstration showcases how to add an animated 3D model to a map and move it across the map.
 
 MapTiler 3D Compatibility
 

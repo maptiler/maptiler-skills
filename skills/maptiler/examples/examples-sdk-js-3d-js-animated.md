@@ -10,7 +10,7 @@ description: "Animate 3D models and display them on a map."
 
 With animation, your 3D models take on a whole new dimension. You can bring them to life and display them on a map. If your 3D model has animations you can play these animations with the 3D JS module of the MapTiler SDK.
 
-This demonstration showcases how to add a animated 3D model in a map.
+This demonstration showcases how to add an animated 3D model to a map.
 
 MapTiler 3D Compatibility
 

@@ -43,6 +43,7 @@
 - [Add map to desktop GIS](https://docs.maptiler.com/guides/maps-apis/maps-platform/how-to-load-maps-to-desktop-gis.md): Guide to loading MapTiler maps into desktop GIS software.
 - [Add map to Tableau](https://docs.maptiler.com/guides/maps-apis/maps-platform/how-to-add-maps-to-tableau.md): Step-by-step guide to adding MapTiler maps into Tableau.
 - [Use map in ATAK](https://docs.maptiler.com/guides/using-map/atak-maps.md): Add MapTiler basemaps to ATAK on Android.
+- [Use map in GEOlayers](https://docs.maptiler.com/guides/using-map/geolayers.md): Use MapTiler maps in videos with the GEOlayers plugin.
 
 ## Design your map
 
@@ -95,6 +96,7 @@
 - [Data visualization](https://docs.maptiler.com/guides/data-visualization.md): Create circle, heatmap, and choropleth visualizations in MapTiler.
 - [Add 3D scenes: Geosplats](https://docs.maptiler.com/guides/geosplats.md): Technical introduction to Geosplats for capturing photorealistic 3D scenes.
 - [Add simple 3D models](https://docs.maptiler.com/guides/adding-data/add-3d-model.md): Learn how to add simple 3D models (GLB/glTF) to maps.
+- [Add weather data](https://docs.maptiler.com/guides/adding-data/weather-data.md): Show weather forecasts or your own weather data on a map.
 - [Georeferencer (Overview)](https://docs.maptiler.com/guides/georeferencer.md): Visually assign geographic locations to digital images and maps.
 - [Georeference your image](https://docs.maptiler.com/guides/georeferencer/get-started.md): Step-by-step guide to georeferencing your images in MapTiler's online editor.
 - [Data Editor (Overview)](https://docs.maptiler.com/guides/vector-data-editor.md): Introduction to MapTiler's no-code vector data editor tool.
@@ -215,7 +217,6 @@
 - [Reference](https://docs.maptiler.com/sdk-js/modules/marker-layout/api.md): Technical documentation for the Marker Layout module. Reference for the MarkerLayout class and types like AbstractMarker and Ma...
 - [Examples](https://docs.maptiler.com/sdk-js/modules/marker-layout/examples.md): Learn to manage non-colliding markers with advanced layout techniques.
 - [Weather JS (Overview)](https://docs.maptiler.com/sdk-js/modules/weather.md): Weather JS module API reference for MapTiler SDK.
-- [How to make weather maps](https://docs.maptiler.com/guides/maps-apis/weather/how-to-make-weather-maps.md): Learn how to create dynamic weather maps using MapTiler tools.
 - [Reference](https://docs.maptiler.com/sdk-js/modules/weather/api-reference.md): Technical documentation for the MapTiler Weather JS module. Reference for the weather-specific tiled layers. Visualize the inte...
 - [Examples](https://docs.maptiler.com/sdk-js/modules/weather/examples.md): Examples for learning how to add weather layers to your maps.
 - [Precipitation](https://docs.maptiler.com/sdk-js/modules/weather/api/precipitation.md): Weather module precipitation layer API reference.
@@ -246,9 +247,15 @@
 - [Android SDK (Overview)](https://docs.maptiler.com/mobile-sdk/android.md): MapTiler SDK Android Kotlin API Reference
 - [Reference](https://docs.maptiler.com/mobile-sdk/android/api.md): Complete API reference for MapTiler Kotlin SDK. Detailed technical documentation for building native Android map applications, ...
 - [Examples](https://docs.maptiler.com/mobile-sdk/android/examples.md): Browse code examples for MapTiler SDK Kotlin on Android.
+- [Weather module (Overview)](https://docs.maptiler.com/mobile-sdk/android/modules/weather.md): Add animated weather layers to Android maps.
+- [Reference](https://docs.maptiler.com/mobile-sdk/android/modules/weather/api.md): API reference for the MapTiler Weather Kotlin module. Classes for adding wind, temperature, precipitation, radar, and pressure ...
+- [Examples](https://docs.maptiler.com/mobile-sdk/android/modules/weather/examples.md): Browse Kotlin examples for adding weather layers to Android maps.
 - [iOS SDK (Overview)](https://docs.maptiler.com/mobile-sdk/ios.md): MapTiler SDK iOS Swift API Reference
 - [Reference](https://docs.maptiler.com/mobile-sdk/ios/api.md): Complete API reference for MapTiler Swift SDK. Detailed technical documentation for integrating high-performance, interactive v...
 - [Examples](https://docs.maptiler.com/mobile-sdk/ios/examples.md): Browse code examples for MapTiler SDK Swift on iOS.
+- [Weather module (Overview)](https://docs.maptiler.com/mobile-sdk/ios/modules/weather.md): Add animated weather layers to iOS maps.
+- [Reference](https://docs.maptiler.com/mobile-sdk/ios/modules/weather/api.md): API reference for the MapTiler Weather Swift module. Classes, methods, and properties for adding weather layers to iOS maps bui...
+- [Examples](https://docs.maptiler.com/mobile-sdk/ios/modules/weather/examples.md): Browse Swift examples for adding weather layers to iOS maps.
 - [React Native](https://docs.maptiler.com/react-native.md): Display mobile maps with React Native and MapLibre GL JS.
 - [Flutter](https://docs.maptiler.com/flutter.md): Build Flutter mobile apps with MapTiler SDK maps.
 
@@ -345,6 +352,7 @@
 - [Types](https://docs.maptiler.com/gl-style-specification/types.md): Overview of data types used in MapTiler GL style specifications.
 - [Expressions](https://docs.maptiler.com/gl-style-specification/expressions.md): Detailed reference for MapTiler GL style specification expressions.
 - [Map transformations](https://docs.maptiler.com/guides/georeferencer/map-transformations.md): Overview of map transformation methods available in MapTiler products.
+- [Raster tile sizes](https://docs.maptiler.com/guides/map-reference/raster-tile-sizes.md): Choose between 512 px, 256 px, and high-resolution raster tiles.
 - [Tilestats (Overview)](https://docs.maptiler.com/guides/map-reference/tilestats.md): Understand tile statistics and how to use them for filtering.
 - [How to generate tilestats](https://docs.maptiler.com/guides/map-reference/tilestats/tools.md): Generate and add tilestats to your vector MBTiles files.
 

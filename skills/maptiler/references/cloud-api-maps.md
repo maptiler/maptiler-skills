@@ -16,7 +16,7 @@ The MapTiler **Maps API** provides access to MapTiler map styles, delivering vec
 -   With other JavaScript libraries: [MapLibre GL JS](https://docs.maptiler.com/maplibre/examples/how-to-use-maplibre/) • [Leaflet](https://docs.maptiler.com/leaflet/examples/how-to-use-leaflet/) • [OpenLayers](https://docs.maptiler.com/openlayers/examples/how-to-use-openlayers/) • [Cesium JS](https://docs.maptiler.com/cesium/examples/how-to-use-cesium/) • [Deck.gl](https://docs.maptiler.com/deck-gl/)
 -   In mobile applications: [Android](https://docs.maptiler.com/mobile-sdk/android/) • [iOS](https://docs.maptiler.com/mobile-sdk/ios/) • [Flutter](https://docs.maptiler.com/flutter/) • [React Native](https://docs.maptiler.com/react-native/)
 -   In desktop GIS and BI software: [QGIS](https://docs.maptiler.com/guides/qgis/how-to-use-maptiler-with-qgis/) via WMTS or the MapTiler plugin • [ArcGIS](https://docs.maptiler.com/guides/maps-apis/maps-platform/how-to-load-maps-to-desktop-gis/) • [Tableau](https://docs.maptiler.com/guides/maps-apis/maps-platform/how-to-add-maps-to-tableau/)
--   Directly from your web or backend applications: Request the `style.json` to configure vector renderers, or request raster XYZ tiles (`/{z}/{x}/{y}.png`).
+-   Directly from your web or backend applications: Request the `style.json` to configure vector renderers, or request raster XYZ tiles (`/{z}/{x}/{y}.png`) – see [which raster tile size to use](https://docs.maptiler.com/guides/map-reference/raster-tile-sizes/).
 -   Without code: Embed an interactive map with an [iFrame](https://docs.maptiler.com/guides/using-map/iframe/) or share a [direct link](https://docs.maptiler.com/guides/using-map/link/).
 
 Key

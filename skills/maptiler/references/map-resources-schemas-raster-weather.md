@@ -26,7 +26,7 @@ For details, see the [Temperature layer](https://docs.maptiler.com/sdk-js/module
 
 ## Related tutorials
 
--   [How to make weather maps](https://docs.maptiler.com/guides/maps-apis/weather/how-to-make-weather-maps/)
+-   [Add weather data](https://docs.maptiler.com/guides/adding-data/weather-data/)
 -   [Weather temperature layer](https://docs.maptiler.com/sdk-js/examples/weather-temperature/)
 -   [Weather wind and temperature layer](https://docs.maptiler.com/sdk-js/examples/weather-wind-temperature/)
 -   [Weather layer with a custom color blind ramp](https://docs.maptiler.com/sdk-js/examples/weather-temperature-color-ramp/)

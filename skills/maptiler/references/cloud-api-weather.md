@@ -8,7 +8,7 @@ description: "API for accessing global weather and meteorological data."
 
 # Weather API
 
-The MapTiler **Weather API** provides access to global, forecast-driven meteorological data and weather layers. It includes a weather catalog of available variables and keyframes, as well as tiled weather data for visualizing temperature, wind particles, precipitation, radar, and atmospheric pressure. See [how to make weather maps](https://docs.maptiler.com/guides/maps-apis/weather/how-to-make-weather-maps/) to learn about data models and concepts.
+The MapTiler **Weather API** provides access to global, forecast-driven meteorological data and weather layers. It includes a weather catalog of available variables and keyframes, as well as tiled weather data for visualizing temperature, wind particles, precipitation, radar, and atmospheric pressure. See [Add weather data](https://docs.maptiler.com/guides/adding-data/weather-data/) for an overview, including how to use your own weather data.
 
 ## How to use the API
 
@@ -29,7 +29,7 @@ You need a **MapTiler API key** to use this service. [Get it here](https://cloud
 For practical guidance on how to use this API, check out:
 
 -   Explore the [Weather JS module documentation](https://docs.maptiler.com/sdk-js/modules/weather/) and its [API reference](https://docs.maptiler.com/sdk-js/modules/weather/api-reference/).
--   Read [How to make weather maps](https://docs.maptiler.com/guides/maps-apis/weather/how-to-make-weather-maps/) for guidance on weather models and forecasts.
+-   Read [Add weather data](https://docs.maptiler.com/guides/adding-data/weather-data/) for an overview of MapTiler weather data and how to bring your own.
 -   Browse interactive [weather code examples](https://docs.maptiler.com/sdk-js/modules/weather/examples/).
 
 ### Basic example

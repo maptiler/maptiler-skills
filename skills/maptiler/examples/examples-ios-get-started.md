@@ -175,10 +175,13 @@ In addition to [MTMarker](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/M
 
 ## Location Tracking
 
-Optionally, you can enable location tracking by calling:
+Location tracking is a separate `MapTilerSDKLocation` product of the package, so apps that only display maps don’t link `CLLocationManager` and don’t need location usage descriptions. To use it, add the `MapTilerSDKLocation` product to your app target, import it, and enable location tracking:
 
 ```swift
+import MapTilerSDKLocation
+
 map.initLocationTracking()
+map.locationManager?.startLocationUpdates()
 ```
 
 Once location is enabled, you can implement `mapView(_ mapView: MTMapView, didUpdateLocation location: CLLocation)` delegate method as you see fit.

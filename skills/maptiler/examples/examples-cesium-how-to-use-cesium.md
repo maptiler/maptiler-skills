@@ -499,3 +499,11 @@ body {
 ## Learn more
 
 To learn more about 3D terrain data modeling, read the [3D vector tiles with Cesium](https://docs.maptiler.com/guides/self-hosting/self-hosted-maps/3d-vector-tiles-with-cesium) article.
+
+## Related examples
+
+### [Terrain heights and the geoid](https://docs.maptiler.com/cesium/examples/terrain-height-reference/)
+
+Examples
+
+Place objects on MapTiler terrain using correct heights in Cesium.

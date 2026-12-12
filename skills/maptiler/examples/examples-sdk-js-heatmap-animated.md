@@ -2,13 +2,13 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Creates an animated map to fly between different locations | JavaScript maps SDK"
+title: "Fly between locations over a heatmap | JavaScript maps SDK"
 description: "Animate map flights between locations using a heatmap layer."
 ---
 
-# Creates an animated map to fly between different locations
+# Fly between locations over a heatmap
 
-Using SDK JS, this example showcases the ability to navigate between various locations and present the distribution of schools in the United States through a heatmap layer at lower zoom levels. Additionally, a circle layer with a data-driven style is employed to provide more detailed information on school frequencies as the zoom level increases.
+Using SDK JS, this example runs an automatic map tour that flies between various locations and present the distribution of schools in the United States through a heatmap layer at lower zoom levels. Additionally, a circle layer with a data-driven style is employed to provide more detailed information on school frequencies as the zoom level increases.
 
 ### NPM module setup
 
@@ -236,7 +236,7 @@ map.on('load', async () => {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Create and style clusters | NPM example</title>
+  <title>Fly between locations over a heatmap | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -261,7 +261,7 @@ body {margin: 0; padding: 0;}
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create and style clusters</title>
+<title>Fly between locations over a heatmap</title>
   <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
 <style>
   body {margin: 0; padding: 0;}

@@ -186,13 +186,13 @@ body {margin: 0; padding: 0;}
 
 ## Related examples
 
-### [Animate map camera around a point](https://docs.maptiler.com/sdk-js/examples/animate-camera-around-point/)
+### [Rotate the map camera around a point](https://docs.maptiler.com/sdk-js/examples/animate-camera-around-point/)
 
 Examples
 
-Animate the map camera rotating around a specific point.
+Rotate the map camera continuously around a point.
 
-### [Creates an animated map to fly between different locations](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
+### [Fly between locations over a heatmap](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
 
 Examples
 

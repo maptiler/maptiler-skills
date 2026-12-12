@@ -8,7 +8,7 @@ description: "Animate lines by updating GeoJSON sources on every frame."
 
 # Animate a line
 
-Animate a line by updating a GeoJSON source on each frame.
+Animate a line by updating a GeoJSON source on each frame. The line grows progressively, as if it were being drawn on the map, and you can pause and resume the animation.
 
 ### NPM module setup
 

@@ -2,13 +2,13 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Animate map camera around a point | JavaScript maps SDK"
-description: "Animate the map camera rotating around a specific point."
+title: "Rotate the map camera around a point | JavaScript maps SDK"
+description: "Rotate the map camera continuously around a point."
 ---
 
-# Animate map camera around a point
+# Rotate the map camera around a point
 
-Animate the map camera around a point.
+Rotate (orbit) the map camera around a fixed point. On each animation frame, `rotateTo` changes the map bearing, so the tilted camera spins 360° around the map center.
 
 ### NPM module setup
 
@@ -53,7 +53,7 @@ map.on('load', function () {
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
-  <title>Animate map camera around a point | NPM example</title>
+  <title>Rotate the map camera around a point | NPM example</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -88,7 +88,7 @@ body {
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animate map camera around a point</title>
+  <title>Rotate the map camera around a point</title>
   <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     body {
@@ -144,7 +144,7 @@ Examples
 
 Navigate map using keyboard arrow keys with game controls.
 
-### [Creates an animated map to fly between different locations](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
+### [Fly between locations over a heatmap](https://docs.maptiler.com/sdk-js/examples/heatmap-animated/)
 
 Examples
 

@@ -15,8 +15,8 @@ This file contains the current official versions of all MapTiler SDKs, libraries
 | `site.versions.weather-plus-js` | **MapTiler Weather Plus JS** | `v4.0.0` |
 | `site.versions.maptiler-3d` | **MapTiler 3D Plugin** | `v4.0.1` |
 | `site.versions.maptiler-sdk-webgpu-js` | **MapTiler GeoSplats / WebGPU SDK** | `v1.2.1` |
-| `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `2.0.0` |
-| `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.0.0` |
+| `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `3.0.0` |
+| `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.7.0` |
 | `site.versions.maptiler-upload-js` | **MapTiler Upload JS** | `1.0.1` |
 | `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.11.2` |
 | `site.versions.leaflet` | **Leaflet** | `1.9.4` |
@@ -110,7 +110,7 @@ If you encounter deprecated raw strings (such as `v2` keys) in the reference fil
 - **SDK JS CSS:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css`
 
 ## Usage for Gradle (Android)
-`implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0")`
+`implementation("com.maptiler:maptiler-sdk-kotlin:2.7.0")`
 
 ## Usage for Swift Package Manager (iOS)
-`.package(url: "https://github.com/maptiler/maptiler-sdk-ios.git", from: "2.0.0")`
+`.package(url: "https://github.com/maptiler/maptiler-sdk-ios.git", from: "3.0.0")`

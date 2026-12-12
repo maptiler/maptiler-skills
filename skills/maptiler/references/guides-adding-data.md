@@ -78,7 +78,7 @@ To create large-scale 3D models of entire cities, use **GeoSplats**. They look s
 
 Weather data is a special type of dynamic data describing atmospheric conditions such as temperature, humidity, precipitation, wind, and so on. You can buy quality weather data from us, or prep and use your own.
 
-](https://docs.maptiler.com/guides/maps-apis/weather/how-to-make-weather-maps/)
+](https://docs.maptiler.com/guides/adding-data/weather-data/)
 
 [
 

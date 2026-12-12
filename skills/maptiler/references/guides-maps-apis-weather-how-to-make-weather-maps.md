@@ -2,41 +2,40 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "How to make weather maps | Guides | Maps apis | Weather SDK"
-description: "Learn how to create dynamic weather maps using MapTiler tools."
+title: "Add weather data | Guides"
+description: "Show weather forecasts or your own weather data on a map."
 ---
 
-# How to make weather maps
+# Add weather data
 
-This page explains the data sources, tools, and licensing needed to make a dynamic weather map using MapTiler. The MapTiler Weather tools can be used to animate your own weather data or can leverage data from our weather industry partners. The licensing of MapTiler Weather tools is conditioned on the use of MapTiler base maps in your applications unless a custom agreement is reached.
+There are two ways to show weather on your map: use the weather data MapTiler provides, or bring your own. Either way, you display it with the [Weather JS module](https://docs.maptiler.com/sdk-js/modules/weather/) of MapTiler SDK JS, as animated layers on top of your map.
 
-## Where to get weather data
+Note
 
-There are many sources of weather data, ranging from national/regional weather models like those produced by the Deutscher Wetterdienst to global models like GFS from NOAA or ECMWF. There are also high-quality weather models created by commercial providers, including our data partner MeteoMatics.
+You can use MapTiler weather tools, including the weather data and the Weather JS module, only with MapTiler basemaps.
 
-Weather models range from completely open-source to commercial, so it is important to carefully read the terms of use before selecting the appropriate model for your application.
+## Use MapTiler weather data
 
-## How to process weather data
+MapTiler provides a ready-to-use weather forecast with global coverage, hourly forecast for the next 4 days, and fresh data every few hours. It’s available in all plans, including Free.
 
-The typical data format of weather models is NetCDF or GRIB2 format, which is quite a difficult format to work with, especially in raw form. MapTiler offers solutions for processing this data into the necessary format, with our data processing pipelines or with tools like MapTiler Engine. 👉 [How to process data in NetCDF and GRIB2 formats](https://docs.maptiler.com/guides/maps-apis/weather/how-to-process-data-in-netcdf-and-grib2-formats/)
+Adding weather layers to a map counts as a [map session](https://docs.maptiler.com/guides/account/sessions-vs-requests/). Pick a layer and start from its example:
 
-Some weather model providers, including MeteoMatics, also sell weather data preprocessed into tile format so that the data can be ingested by the MapTiler Weather library.
+-   [Wind](https://docs.maptiler.com/sdk-js/examples/weather-wind/) – animated wind particles
+-   [Temperature](https://docs.maptiler.com/sdk-js/examples/weather-temperature/)
+-   [Precipitation](https://docs.maptiler.com/sdk-js/examples/weather-precipitation/)
+-   [Radar](https://docs.maptiler.com/sdk-js/examples/weather-radar/)
+-   [Pressure](https://docs.maptiler.com/sdk-js/examples/weather-pressure/) – atmospheric pressure
 
-The weather tilesets are required to be encoded into RGB format, meaning that up to three variables can be encoded into each tileset (for example the wave height, wave direction, and wave period).
+👉 [All weather examples](https://docs.maptiler.com/sdk-js/modules/weather/examples/)
 
-The MapTiler Weather rendering library ingests data in tile format. The library is designed to be compiled directly into your own application, according to the documentation included in the GitHub repository. The library then ingests a single time series of tilesets, or multiple time series of tilesets, which are interpolated to display smooth animations of weather data over time and space.
+For advanced layers, such as wind arrows and pressure isolines, [contact Sales](https://www.maptiler.com/#contact).
 
-## How to build a weather app
+To get the data without the SDK, for example in your backend, use the [Weather API](https://docs.maptiler.com/cloud/api/weather/).
 
-One key benefit of the MapTiler Weather library is that it can be easily combined with [MapTiler basemaps](https://www.maptiler.com/maps/) to give users the dynamic modern map experience they are accustomed to, including panning, zooming, and tilting. We have a series of map styles that are optimized for the weather industry, including a Light, Dark, and Gray Satellite style. These can be used as a backdrop on which to show your weather data and provide geographic contexts such as country borders, hillshades, and labels.
+## Use your own weather data
 
-To get started, go to 👉 [MapTiler Weather SDK JS module](https://docs.maptiler.com/sdk-js/modules/weather/). For inspiration, see [examples of weather visualization and animation](https://docs.maptiler.com/sdk-js/examples/?q=weather) built with the SDK module.
+If you have your own weather data, such as output from a weather model, you can animate it the same way:
 
-## Useful links
-
--   [MapTiler Weather demo](https://www.maptiler.com/tools/weather/)
--   [MapTiler Weather solution & success stories](https://www.maptiler.com/industry/weather/)
--   [How to process NetCDF and GRIB2 weather data](https://docs.maptiler.com/guides/maps-apis/weather/how-to-process-data-in-netcdf-and-grib2-formats/)
--   [MapTiler Weather SDK JS module](https://docs.maptiler.com/sdk-js/modules/weather/)
--   [MapTiler Weather API](https://docs.maptiler.com/cloud/api/weather/)
--   [Examples of weather visualization and animation](https://docs.maptiler.com/sdk-js/examples/?q=weather)
+1.  **Process the data into raster tiles.** Weather data usually comes in NetCDF or GRIB2 format. Convert it into tiles that store the values as RGB colors; one tileset can hold up to three variables, one per color channel. See [How to process NetCDF and GRIB2 data](https://docs.maptiler.com/guides/map-tiling-hosting/data-processing/how-to-process-data-in-netcdf-and-grib2-formats/).
+2.  **Upload the tiles to MapTiler.** Upload one tileset for each point in time. See [Uploading your data](https://docs.maptiler.com/guides/adding-data/upload-files/).
+3.  **Display them with the Weather JS module.** Use a `TileLayer`, add each tileset as one time frame, and set how to decode and color the values. The module animates smoothly between frames. See the [population density example](https://docs.maptiler.com/sdk-js/examples/weather-custom-dataset-population-density/), which uses the same approach for non-weather data.

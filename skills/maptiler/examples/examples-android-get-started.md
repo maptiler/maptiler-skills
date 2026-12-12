@@ -22,7 +22,7 @@ In this guide you will learn how to add a custom map to your application, style 
     
     ```kotlin
     dependencies { 
-       implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0") 
+       implementation("com.maptiler:maptiler-sdk-kotlin:2.7.0") 
      }
     ```
     

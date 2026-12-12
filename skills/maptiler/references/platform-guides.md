@@ -127,8 +127,8 @@ Full SDK references: [sdk-js-map.md](sdk-js-map.md) · [sdk-js-map-styles.md](sd
 
 | Platform | Overview | API Reference |
 | :--- | :--- | :--- |
-| **iOS (Swift `2.0.0`)** | [mobile-sdks-ios.md](mobile-sdks-ios.md) | [mobile-sdks-ios-api-classes.md](mobile-sdks-ios-api-classes.md) |
-| **Android (Kotlin `2.0.0`)** | [mobile-sdks-android.md](mobile-sdks-android.md) | [mobile-sdks-android-api-com-maptiler-maptilersdk-map.md](mobile-sdks-android-api-com-maptiler-maptilersdk-map.md) |
+| **iOS (Swift `3.0.0`)** | [mobile-sdks-ios.md](mobile-sdks-ios.md), [weather module](mobile-sdk-ios-modules-weather.md) | [mobile-sdks-ios-api-classes.md](mobile-sdks-ios-api-classes.md) |
+| **Android (Kotlin `2.7.0`)** | [mobile-sdks-android.md](mobile-sdks-android.md), [weather module](mobile-sdk-android-modules-weather.md) | [mobile-sdks-android-api-com-maptiler-maptilersdk-map.md](mobile-sdks-android-api-com-maptiler-maptilersdk-map.md) |
 | **Flutter** | [mobile-sdks-flutter.md](mobile-sdks-flutter.md) | Search `mobile-sdks-flutter-*.md` |
 | **React Native** | [mobile-sdks-react-native.md](mobile-sdks-react-native.md) | Search `mobile-sdks-react-native-*.md` |
 
@@ -148,11 +148,12 @@ struct ContentView: View {
     }
 }
 ```
-> `MTConfig.shared.setAPIKey(_:)` is `async` and MUST be awaited before map tile requests run. For UIKit use `MTMapView(frame:options:referenceStyle:)` inside `viewDidLoad` and `pinToSuperviewEdges()`.
+> `MTConfig.shared.setAPIKey(_:)` is `async` and MUST be awaited before map tile requests run. For UIKit use `MTMapView(frame:options:referenceStyle:)` inside `viewDidLoad` and `pinToSuperviewEdges()`
+> **iOS 3.0:** location tracking moved to the separate `MapTilerSDKLocation` package product. Add it to the app target, `import MapTilerSDKLocation`, then `map.locationManager?.startLocationUpdates()`; map-only apps no longer link `CLLocationManager`..
 
 ### Android Minimal Map (Jetpack Compose)
 ```kotlin
-// build.gradle.kts (app): implementation("com.maptiler:maptiler-sdk-kotlin:2.0.0")
+// build.gradle.kts (app): implementation("com.maptiler:maptiler-sdk-kotlin:2.7.0")
 // AndroidManifest.xml: INTERNET permission + android:hardwareAccelerated="true"
 
 import com.maptiler.maptilersdk.config.MTConfig
