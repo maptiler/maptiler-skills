@@ -54,6 +54,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | Planet v4 `render_height` or legacy OMT `transportation` / `place` names on specialized layers | Specialized `buildings` tileset uses `height`/`height_min`/`facade_color`; Planet v4 uses `road`, `road_label`, `country_label` |
 | Swapped `[lat, lng]` coordinates or Leaflet raster tiles without 512px sizing / `/512/` URL path | Keep `[lng, lat]` for MapTiler SDK/GeoJSON/REST; swap for `[lat, lng]` Leaflet/iOS CoreLocation; Leaflet raster needs `tileSize: 512, zoomOffset: -1` |
 | v4-era SDK code on v5: `marker.addTo(map)`, `Marker({ color })`, `scale: 1.5`, `rtlTextPlugin`, `addImage()` inside `styleimagemissing`, `JSON.parse()` on nested feature props | `map.addMarker(marker)` / `map.removeMarker(id)`; `innerColor`/`outerColor`/`contentColor`/`outlineColor`; `scale: [x, y]`; drop `rtlTextPlugin`; `map.setMissingStyleImageResolver()`; read nested props directly. Plain v4 marker = `MarkerMLGL` |
+| Invented routing APIs (`routingControl`, `routing.create`, `/tiles/routing/`), OSRM, Mapbox Directions | `maptilersdk.routing.directionsPost({ profile, locations: [{ lon, lat }, …] })` → `route.legs[].geometry`, `route.summary`, `alternates`; see `examples/routing-*.md` |
 | Pairing SDK `v5.0.0` with `@maptiler/leaflet-maptilersdk` or `@maptiler/3d` | Pin SDK `v4.2.1` for those two plugins (as the official docs examples do); weather, geocoding-control, elevation-profile, marker-layout run on `v5.0.0` |
 | Echoing user API keys, client `service.maptiler.com` tokens, raw `{{ }}`, or fake control classes | Prompt rotation & use `YOUR_MAPTILER_API_KEY`; prefer constructor flags (`navigationControl`, `minimap`, `terrainControl`) |
 
@@ -79,6 +80,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
     center: [14.4178, 50.1167], // [lng, lat] — NEVER [lat, lng]
     zoom: 12,
     navigationControl: 'top-right',
+    // Optional: geolocate: maptilersdk.GeolocationType.POINT (IP-based, no prompt), language: maptilersdk.Language.AUTO
     scaleControl: 'bottom-left',
   });
 
@@ -96,6 +98,10 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
   anchor.appendChild(dot);
   const marker = new maptilersdk.Marker({ element: anchor }).setLngLat([14.4178, 50.1167]);
   map.addMarker(marker); // v5: map.addMarker() (marker.addTo(map) is deprecated); remove via map.removeMarker(marker.id)
+
+  // Routing: locations are { lon, lat }; leg geometry comes back decoded as [lng, lat]
+  const { route } = await maptilersdk.routing.directionsPost({ profile: 'pedestrian', locations: [{ lon: 14.4213, lat: 50.0875 }, { lon: 14.4005, lat: 50.0909 }] });
+  const routeLine = { type: 'LineString', coordinates: route.legs.flatMap((leg) => leg.geometry) }; // route.summary.totalTime (s), totalLength
 
   // SPA unmount teardown: map.remove(); (prevents WebGL context exhaustion)
 </script>
