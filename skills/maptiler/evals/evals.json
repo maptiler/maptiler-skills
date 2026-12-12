@@ -197,6 +197,34 @@
       "fallback_files": ["examples/image-viewer.md", "references/cloud-api-images.md", "references/sdk-js-image-viewer.md"],
       "required_patterns": ["ImageViewer", "imageUUID", "imageviewerready"],
       "forbidden_patterns": ["mapbox-gl"]
+    },
+    {
+      "id": 15,
+      "name": "Multi-Stop Routing with Avoidances",
+      "prompt": "Plan a delivery route through four stops near Prague, with one pass-through point, avoiding tolls and ferries and a blocked area; let the user drag stops to re-route.",
+      "expected_output": "Uses maptilersdk.routing.directionsPost with { lon, lat, waypoint } locations, car profileOptions.avoidances { tolls, ferry, highway } (singular keys), avoidLocations MultiPolygon, draggable markers added with map.addMarker and re-routing on dragend.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/cloud/api/routing/" },
+        "must_contain": ["avoidLocations", "waypoint"]
+      },
+      "fallback_files": ["examples/routing-multi-stop-waypoints.md", "references/cloud-api-routing.md", "references/patterns-gotchas.md"],
+      "required_patterns": ["routing.directionsPost", "waypoint: false", "avoidLocations", "avoidances", "ferry:", "dragend", "map.addMarker("],
+      "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com", "ferries:"]
+    },
+    {
+      "id": 16,
+      "name": "Server-Side Geocoding + Routing (Node.js)",
+      "prompt": "Write a Node.js script that geocodes two addresses and returns the driving distance, duration and turn-by-turn steps as JSON, keeping the API key on the server.",
+      "expected_output": "Uses @maptiler/client config.apiKey from process.env, geocoding.forward then routing.directionsPost with { lon, lat } locations, reads route.summary and leg steps; no browser SDK, no hard-coded key.",
+      "mcp_check": {
+        "tool": "read_page",
+        "arguments": { "url_or_path": "/client-js/" },
+        "must_contain": ["routing"]
+      },
+      "fallback_files": ["examples/routing-node-backend.md", "references/client-js.md", "references/cloud-api-routing.md"],
+      "required_patterns": ["@maptiler/client", "process.env.MAPTILER_API_KEY", "geocoding.forward", "routing.directionsPost", "totalTime"],
+      "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com"]
     }
   ]
 }

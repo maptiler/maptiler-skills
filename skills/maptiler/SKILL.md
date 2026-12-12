@@ -139,14 +139,15 @@ Every docs.maptiler.com page has a 1:1 offline copy; the full catalog is in [ref
 
 ## 5. Task → Runnable Recipe (`examples/`)
 
-All 23 curated recipes are standalone, render-tested on SDK `v5.0.0`, and listed in [examples/INDEX.md](examples/INDEX.md) with 357 docs examples.
+All 27 curated recipes are standalone and tested on SDK `v5.0.0` (browser recipes render-tested), and listed in [examples/INDEX.md](examples/INDEX.md) with 357 docs examples.
 
 | Task | Recipe |
 | :--- | :--- |
 | Basic map, style switching, camera | [display-vector-map](examples/display-vector-map.md) · [switch-map-styles](examples/switch-map-styles.md) · [fly-to-camera](examples/fly-to-camera.md) |
 | 3D terrain, globe, buildings, GeoSplats | [3d-terrain-elevation](examples/3d-terrain-elevation.md) · [globe-projection](examples/globe-projection.md) · [3d-buildings-extrusion](examples/3d-buildings-extrusion.md) · [geosplats-3d-scene](examples/geosplats-3d-scene.md) |
 | Markers, clustering, choropleth, hover, drawing | [custom-html-markers](examples/custom-html-markers.md) · [marker-clustering](examples/marker-clustering.md) · [vector-countries-choropleth](examples/vector-countries-choropleth.md) · [hover-feature-state](examples/hover-feature-state.md) · [draw-polygon-geojson](examples/draw-polygon-geojson.md) · [vector-layer-helpers](examples/vector-layer-helpers.md) |
-| Routing, geocoding, IP geolocation & language | [routing-directions](examples/routing-directions.md) · [geocoding-autocomplete](examples/geocoding-autocomplete.md) · [ip-geolocation-language](examples/ip-geolocation-language.md) |
+| Routing & directions | [routing-directions](examples/routing-directions.md) · [routing-profiles-alternatives](examples/routing-profiles-alternatives.md) · [routing-multi-stop-waypoints](examples/routing-multi-stop-waypoints.md) · [routing-elevation-profile](examples/routing-elevation-profile.md) · [routing-node-backend](examples/routing-node-backend.md) |
+| Geocoding, IP geolocation & language | [geocoding-autocomplete](examples/geocoding-autocomplete.md) · [ip-geolocation-language](examples/ip-geolocation-language.md) |
 | Elevation, weather, CRS transforms | [elevation-profile-lookup](examples/elevation-profile-lookup.md) · [weather-wind-radar](examples/weather-wind-radar.md) · [coordinates-transform](examples/coordinates-transform.md) |
 | Static images & non-georeferenced images | [static-map-image](examples/static-map-image.md) · [image-viewer](examples/image-viewer.md) |
 | Frameworks & other engines | [react-map-component](examples/react-map-component.md) · [leaflet-maptiler-basemap](examples/leaflet-maptiler-basemap.md) |

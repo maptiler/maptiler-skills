@@ -226,7 +226,9 @@ def eval_fallback_layer(skill_dir: Path, evals_data: dict) -> dict:
         txt = p.read_text(encoding="utf-8")
         code_blocks = "\n".join(re.findall(r"```[a-zA-Z0-9_-]*\n(.*?)```", txt, re.DOTALL))
         hits = [label for label, rx in FORBIDDEN_CODE_REGEXES if re.search(rx, code_blocks)]
-        has_container_height = ("height: 100vh" in txt or "height: '100vh'" in txt)
+        is_html_recipe = "```html" in txt
+        # Container height applies to browser map recipes only (not Node/backend recipes)
+        has_container_height = (not is_html_recipe) or ("height: 100vh" in txt or "height: '100vh'" in txt)
         ok = not hits and has_container_height and "{{site." not in txt
         record(f"fallback.recipe_{p.name}", ok, f"forbidden={hits}, container_height={has_container_height}")
 

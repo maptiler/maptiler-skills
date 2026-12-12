@@ -179,7 +179,7 @@ maptiler/maptiler-skills/
 │       ├── evals/
 │       │   ├── evals.json               — Standardized mapping evaluation test cases
 │       │   └── run_eval.py              — 3-layer eval harness (Live MCP, Fallback, Playwright)
-│       ├── examples/                    — Tier 3: 23 flagship recipes + 357 docs examples
+│       ├── examples/                    — Tier 3: 27 flagship recipes + 357 docs examples
 │       │   ├── INDEX.md                 — Categorized index of runnable examples
 │       │   ├── display-vector-map.md    — Canonical @maptiler/sdk map setup
 │       │   ├── vector-countries-choropleth.md — Native Countries vector tileset recipe
@@ -245,7 +245,7 @@ const map = new maptilersdk.Map({
 This repository includes an automated 3-layer evaluation and validation suite in [`skills/maptiler/evals/`](./skills/maptiler/evals/):
 
 - **8 Core Benchmark Scenarios (`evals/evals.json`):** Simple Map Initialization, Planet v4 Style Switcher, 3D Terrain & Atmospheric Globe, Geocoding Autocomplete Control, Vector Countries Choropleth Map, Point Clustering & Pulsing HTML Markers, MCP-First Live Lookup, and MCP-Offline Fallback Routing (including Leaflet 512px guardrail).
-- **3-Layer Test Harness (`evals/run_eval.py`):** Validates live `docs.maptiler.com/mcp` handshake & `versions.md` parity, offline fallback & 23 flagship recipes, Headless Chromium Playwright execution, and optional OpenAI-compatible local LLM benchmarking (`--llm-url`, `--enable-mcp-tools`, `--maptiler-api-key`).
+- **3-Layer Test Harness (`evals/run_eval.py`):** Validates live `docs.maptiler.com/mcp` handshake & `versions.md` parity, offline fallback & 27 flagship recipes, Headless Chromium Playwright execution, and optional OpenAI-compatible local LLM benchmarking (`--llm-url`, `--enable-mcp-tools`, `--maptiler-api-key`).
 
 ```bash
 # Validate against the official Agent Skills specification
