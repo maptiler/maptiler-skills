@@ -65,6 +65,7 @@ FORBIDDEN_CODE_REGEXES = [
     ("topo-v2", r"topo-v2"),
     ("bad-512-path", r"/512/\{z\}"),
     ("site-template-leak", r"\{\{site\."),
+    ("non-maptiler-routing-profile", r"profile\s*:\s*['\"](?:walking|driving|cycling|foot|bike|walk|drive)['\"]"),
     ("v4-marker-addTo", r"new\s+maptilersdk\.Marker\([^;]*?\)\s*(?:\.\w+\([^;]*?\)\s*)*\.addTo\(map\)"),
 ]
 
