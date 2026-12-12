@@ -260,6 +260,23 @@ python .github/scripts/sync_from_mcp.py
 
 ---
 
+## 🏷️ Versioning
+
+There are two kinds of version in this repo:
+
+- **Library versions** (SDK, CDN, geocoding control, iOS, Android and so on) live in [`references/versions.md`](./skills/maptiler/references/versions.md). That file is generated from docs.maptiler.com: the weekly sync rewrites it, so do not edit it by hand.
+- **Skill version** is the `version` field in the plugin manifests: [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json), [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) and [`.grok-plugin/plugin.json`](./.grok-plugin/plugin.json). All four always carry the same number.
+
+The skill version follows [semantic versioning](https://semver.org/):
+
+| Change | Bump | Example |
+| --- | --- | --- |
+| A new SDK major version changes the code the skill writes, or the skill layout changes | **Major** | SDK v4 → v5 |
+| New docs areas, recipes or guardrails; a new library minor version | **Minor** | Routing recipes added |
+| Weekly docs sync, library patch versions, fixes | **Patch** | Android SDK 2.6.1 → 2.6.2 |
+
+Raise the version in all four manifests in the same pull request as the change.
+
 ## 🔗 Links
 
 - [MapTiler Cloud Console](https://cloud.maptiler.com) · [Documentation](https://docs.maptiler.com/)
