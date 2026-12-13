@@ -30,7 +30,6 @@ if hasattr(sys.stderr, "reconfigure"):
 
 MCP_URL = "https://docs.maptiler.com/mcp"
 CURATED_REFS = {"INDEX.md", "versions.md", "patterns-gotchas.md", "platform-guides.md"}
-LOCAL_ADDITIONS_MARKER = "<!-- skill-local-additions"
 SYNC_MARKER_READ = "<!-- Synced from maptiler-docs MCP (read_page) -->"
 SYNC_MARKER_SCHEMA = "<!-- Synced from maptiler-docs MCP (get_schema) -->"
 SYNC_MARKER_API = "<!-- Synced from maptiler-docs MCP (get_api_spec) -->"
@@ -207,6 +206,124 @@ def write_if_changed(path: Path, new_content: str, dry_run: bool) -> str:
     return "updated"
 
 
+# ---------------------------------------------------------------------------
+# versions.md: the docs table from MCP plus one extra "Latest Release" column
+# (npm / GitHub), extra rows for libraries the docs do not list yet, and short
+# "Skill note" lines. run_eval.py strips these again for the versions parity check.
+# ---------------------------------------------------------------------------
+VERSIONS_HEADER = "| Variable Name in Templates | Library Name | Official Version |"
+SKILL_NOTE = "> **Skill note:**"
+LATEST_SOURCES = {  # Library Name in the docs table -> npm package or gh:owner/repo (tags)
+    "MapTiler SDK JS": "@maptiler/sdk", "MapTiler Client JS": "@maptiler/client",
+    "Geocoding Control": "@maptiler/geocoding-control", "Marker Layout": "@maptiler/marker-layout",
+    "Elevation Profile": "@maptiler/elevation-profile-control", "Leaflet MapTiler SDK": "@maptiler/leaflet-maptilersdk",
+    "AR Control": "@maptiler/ar-control", "MapTiler Weather JS": "@maptiler/weather",
+    "MapTiler 3D Plugin": "@maptiler/3d", "MapTiler GeoSplats / WebGPU SDK": "@maptiler/geosplats",
+    "MapTiler iOS (Swift)": "gh:maptiler/maptiler-sdk-swift", "MapTiler Android (Kotlin)": "gh:maptiler/maptiler-sdk-kotlin",
+    "MapTiler Upload JS": "@maptiler/upload-js", "MapLibre GL JS": "maplibre-gl", "Leaflet": "leaflet",
+    "OpenLayers": "ol", "ol-mapbox-style": "ol-mapbox-style",
+    "Cesium": "cesium", "deck.gl": "deck.gl", "Three.js": "three", "Babylon.js": "babylonjs", "D3": "d3",
+    "Turf": "@turf/turf", "lil-gui": "lil-gui", "Mapbox GL Draw": "@mapbox/mapbox-gl-draw",
+    "SunCalc": "suncalc", "blueimp-md5": "blueimp-md5",
+}
+# Libraries the docs do not list yet: (variable, name, insert after variable, source, note)
+MISSING_FROM_DOCS = [
+    ("site.versions.routing-control", "MapTiler Routing Control", "site.versions.geocoding-control",
+     "@maptiler/routing-control",
+     "**MapTiler Routing Control** is not in the docs yet: use the Latest Release "
+     "([recipe](../examples/routing-control-directions.md)); peers SDK v5 + Geocoding Control v4."),
+]
+IOS_BROKEN_SPM = "github.com/maptiler/maptiler-sdk-ios.git"
+IOS_NOTE = ("iOS: the Swift Package Manager URL below (`maptiler-sdk-ios`) returns 404; use "
+            "`.package(url: \"https://github.com/maptiler/maptiler-sdk-swift.git\", from: \"<version>\")`.")
+
+
+def _http_json(url: str):
+    req = urllib.request.Request(url, headers={"User-Agent": "maptiler-skills-sync", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_latest(source: str) -> str:
+    """Latest release for an npm package or gh:owner/repo (highest semver-looking tag). '' on failure."""
+    try:
+        if source.startswith("gh:"):
+            tags = _http_json(f"https://api.github.com/repos/{source[3:]}/tags?per_page=100")
+            vers = []
+            for t in tags:
+                m = re.fullmatch(r"(?:[a-z-]+-)?v?(\d+)\.(\d+)\.(\d+)", t.get("name", ""))
+                if m and not re.search(r"(alpha|beta|rc|pre)", t["name"]):
+                    vers.append(tuple(int(x) for x in m.groups()))
+            return ".".join(map(str, max(vers))) if vers else ""
+        return str(_http_json(f"https://registry.npmjs.org/{source}/latest").get("version", ""))
+    except Exception:
+        return ""
+
+
+def _major(v: str) -> str:
+    m = re.search(r"\d+", v or "")
+    return m.group(0) if m else ""
+
+
+def _latest_cell(docs_pin: str, latest: str) -> str:
+    if not latest:
+        return "—"
+    pin = docs_pin.strip().strip("`").lstrip("v")
+    note = " (major)" if _major(pin) and _major(latest) and _major(pin) != _major(latest) else ""
+    return f"`{latest}`{note}"
+
+
+def _previous_latest(previous_text: str) -> dict:
+    """Latest Release cells from the current versions.md, keyed by variable (reused when a lookup fails)."""
+    out = {}
+    for line in (previous_text or "").splitlines():
+        if line.startswith("| `site.versions."):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 4:
+                out[cells[0].split("`")[1]] = cells[3]
+    return out
+
+
+def build_versions_md(mcp_text: str, previous_text: str = "", latest_fn=fetch_latest) -> str:
+    lines = mcp_text.replace("\r\n", "\n").rstrip().split("\n")
+    prev = _previous_latest(previous_text)
+    out, in_table, last_row_idx = [], False, None
+    for line in lines:
+        if line.strip() == VERSIONS_HEADER:
+            in_table = True
+            out.append(line.rstrip() + " Latest Release |")
+            continue
+        if in_table and re.fullmatch(r"\|(\s*:?-+:?\s*\|){3}", line.strip()):
+            out.append(line.rstrip() + " :--- |")
+            continue
+        if in_table and line.startswith("| `site.versions."):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            var = cells[0].strip("`")
+            name = cells[1].strip("*").strip()
+            src = LATEST_SOURCES.get(name)
+            latest = latest_fn(src) if src else ""
+            cell = _latest_cell(cells[2], latest) if latest else prev.get(var, "—")
+            out.append(line.rstrip() + f" {cell} |")
+            last_row_idx = len(out) - 1
+            for mvar, mname, after, msrc, _note in MISSING_FROM_DOCS:
+                if after == var and mvar not in mcp_text:
+                    mlatest = latest_fn(msrc)
+                    mcell = f"`{mlatest}`" if mlatest else prev.get(mvar, "—")
+                    out.append(f"| `{mvar}` (proposed) | **{mname}** | — (not in docs) | {mcell} |")
+                    last_row_idx = len(out) - 1
+            continue
+        if in_table and not line.startswith("|"):
+            in_table = False
+        out.append(line)
+    if last_row_idx is not None:
+        notes = [f"{SKILL_NOTE} \"Latest Release\" is added by the skill sync from npm / GitHub; generate code with \"Official Version\"."]
+        notes += [f"{SKILL_NOTE} {n}" for v, _n, _a, _s, n in MISSING_FROM_DOCS if v not in mcp_text]
+        if IOS_BROKEN_SPM in mcp_text:
+            notes.append(f"{SKILL_NOTE} {IOS_NOTE}")
+        out[last_row_idx] = out[last_row_idx] + "".join("\n\n" + n for n in notes)
+    return "\n".join(out).rstrip() + "\n"
+
+
 def sync_versions(skill_dir: Path, dry_run: bool) -> dict:
     versions_path = skill_dir / "references" / "versions.md"
     result = {"status": "unchanged", "path": str(versions_path)}
@@ -216,15 +333,11 @@ def sync_versions(skill_dir: Path, dry_run: bool) -> dict:
         if len(normalized) < 300 or "MapTiler SDK JS" not in normalized or "map style" not in normalized.lower():
             result["status"] = "skipped_invalid"
             return result
-        # Keep the skill-local additions block (proposals for the docs team) below the marker
-        if versions_path.exists():
-            existing = versions_path.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
-            idx = existing.find(LOCAL_ADDITIONS_MARKER)
-            if idx != -1:
-                normalized = normalized + "\n" + existing[idx:].rstrip() + "\n"
-        status = write_if_changed(versions_path, normalized, dry_run)
+        previous = versions_path.read_text(encoding="utf-8", errors="ignore") if versions_path.exists() else ""
+        content = build_versions_md(normalized, previous)
+        status = write_if_changed(versions_path, content, dry_run)
         result["status"] = status
-        result["bytes"] = len(normalized.encode("utf-8"))
+        result["bytes"] = len(content.encode("utf-8"))
         return result
     except Exception as exc:
         result["status"] = "error"

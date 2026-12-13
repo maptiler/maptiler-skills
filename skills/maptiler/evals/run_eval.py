@@ -70,6 +70,23 @@ FORBIDDEN_CODE_REGEXES = [
 ]
 
 
+
+def docs_view_of_versions(text: str) -> str:
+    """Undo what sync_from_mcp.py adds to versions.md (Latest Release column, proposed rows,
+    Skill note lines) so the rest can be compared verbatim with the live MCP text."""
+    text = text.replace("\r\n", "\n")
+    text = re.sub(r"(?:\n\n> \*\*Skill note:\*\*[^\n]*)+", "", text)
+    out = []
+    for line in text.split("\n"):
+        if line.startswith("| `site.versions.") and "(proposed)" in line:
+            continue
+        if line.startswith("| `site.versions.") or line.startswith("| Variable Name in Templates") or (
+            out and out[-1].startswith("| Variable Name in Templates") and line.startswith("| :")
+        ):
+            line = line.rstrip().rsplit("|", 2)[0] + "|"
+        out.append(line)
+    return "\n".join(out).strip()
+
 def rpc_call(method: str, params: dict | None = None, req_id: int = 1, timeout: int = 15) -> dict:
     payload = json.dumps({"jsonrpc": "2.0", "id": req_id, "method": method, "params": params or {}}).encode("utf-8")
     req = urllib.request.Request(
@@ -139,8 +156,7 @@ def eval_mcp_layer(skill_dir: Path, evals_data: dict) -> dict:
     try:
         mcp_ver = rpc_call("tools/call", {"name": "get_best_practices", "arguments": {"topic": "versions"}}, req_id=4)
         mcp_ver_txt = mcp_ver["result"]["content"][0]["text"].replace("\r\n", "\n").strip()
-        local_ver_txt = (skill_dir / "references" / "versions.md").read_text(encoding="utf-8").replace("\r\n", "\n")
-        local_ver_txt = local_ver_txt.split("<!-- skill-local-additions", 1)[0].strip()  # compare the docs-generated part only
+        local_ver_txt = docs_view_of_versions((skill_dir / "references" / "versions.md").read_text(encoding="utf-8"))
         in_sync = mcp_ver_txt == local_ver_txt
         record("mcp.versions_parity", in_sync, "local versions.md matches live MCP verbatim" if in_sync else "versions.md differs from live MCP", (time.time() - t0) * 1000)
     except Exception as exc:

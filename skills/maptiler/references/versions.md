@@ -2,37 +2,44 @@
 
 This file contains the current official versions of all MapTiler SDKs, libraries, and external dependencies, extracted directly from the master configuration (`_config.yaml`). Use these versions when generating CDN links, `package.json` dependencies, or Gradle implementation strings.
 
-| Variable Name in Templates | Library Name | Official Version |
-| :--- | :--- | :--- |
-| `site.versions.sdk` | **MapTiler SDK JS** | `v5.0.0` |
-| `site.versions.client-js` | **MapTiler Client JS** | `v3.4.0` |
-| `site.versions.geocoding-control` | **Geocoding Control** | `v4.1.0` |
-| `site.versions.marker-layout` | **Marker Layout** | `v2.0.1` |
-| `site.versions.elevation-profile` | **Elevation Profile** | `v3.0.1` |
-| `site.versions.leaflet-maptilersdk` | **Leaflet MapTiler SDK** | `v4.1.0` |
-| `site.versions.ar-control` | **AR Control** | `v3.0.3` |
-| `site.versions.weather-js` | **MapTiler Weather JS** | `v4.0.1` |
-| `site.versions.weather-plus-js` | **MapTiler Weather Plus JS** | `v4.0.0` |
-| `site.versions.maptiler-3d` | **MapTiler 3D Plugin** | `v4.0.1` |
-| `site.versions.maptiler-sdk-webgpu-js` | **MapTiler GeoSplats / WebGPU SDK** | `v1.2.1` |
-| `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `3.0.0` |
-| `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.7.0` |
-| `site.versions.maptiler-upload-js` | **MapTiler Upload JS** | `1.0.1` |
-| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.11.2` |
-| `site.versions.leaflet` | **Leaflet** | `1.9.4` |
-| `site.versions.openlayers` | **OpenLayers** | `v10.1.0` |
-| `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `12.6.1` |
-| `site.versions.maplibre-native-android` | **MapLibre Native Android** | `10.0.2` |
-| `site.versions.cesium` | **Cesium** | `1.148` |
-| `site.versions.deck-gl` | **deck.gl** | `9.2.5` |
-| `site.versions.three-js` | **Three.js** | `0.172.0` |
-| `site.versions.babylonjs` | **Babylon.js** | `5.42.2` |
-| `site.versions.d3` | **D3** | `7` |
-| `site.versions.turf` | **Turf** | `7` |
-| `site.versions.lil-gui` | **lil-gui** | `0.19` |
-| `site.versions.mapbox-gl-draw` | **Mapbox GL Draw** | `v1.4.2` |
-| `site.versions.suncalc` | **SunCalc** | `1.9.0` |
-| `site.versions.blueimp-md5` | **blueimp-md5** | `2.19.0` |
+| Variable Name in Templates | Library Name | Official Version | Latest Release |
+| :--- | :--- | :--- | :--- |
+| `site.versions.sdk` | **MapTiler SDK JS** | `v5.0.0` | `5.0.0` |
+| `site.versions.client-js` | **MapTiler Client JS** | `v3.4.0` | `3.4.0` |
+| `site.versions.geocoding-control` | **Geocoding Control** | `v4.1.0` | `4.1.0` |
+| `site.versions.routing-control` (proposed) | **MapTiler Routing Control** | — (not in docs) | `1.0.0` |
+| `site.versions.marker-layout` | **Marker Layout** | `v2.0.1` | `2.0.1` |
+| `site.versions.elevation-profile` | **Elevation Profile** | `v3.0.1` | `3.0.2` |
+| `site.versions.leaflet-maptilersdk` | **Leaflet MapTiler SDK** | `v4.1.0` | `4.1.1` |
+| `site.versions.ar-control` | **AR Control** | `v3.0.3` | `3.0.4` |
+| `site.versions.weather-js` | **MapTiler Weather JS** | `v4.0.1` | `4.0.1` |
+| `site.versions.weather-plus-js` | **MapTiler Weather Plus JS** | `v4.0.0` | — |
+| `site.versions.maptiler-3d` | **MapTiler 3D Plugin** | `v4.0.1` | `4.0.1` |
+| `site.versions.maptiler-sdk-webgpu-js` | **MapTiler GeoSplats / WebGPU SDK** | `v1.2.1` | `1.2.1` |
+| `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `3.0.0` | `3.0.0` |
+| `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.7.0` | `2.7.0` |
+| `site.versions.maptiler-upload-js` | **MapTiler Upload JS** | `1.0.1` | `1.1.2` |
+| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.11.2` | `6.22.0` |
+| `site.versions.leaflet` | **Leaflet** | `1.9.4` | `1.9.4` |
+| `site.versions.openlayers` | **OpenLayers** | `v10.1.0` | `10.11.0` |
+| `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `12.6.1` | `13.11.0` (major) |
+| `site.versions.maplibre-native-android` | **MapLibre Native Android** | `10.0.2` | — |
+| `site.versions.cesium` | **Cesium** | `1.148` | `1.148.1` |
+| `site.versions.deck-gl` | **deck.gl** | `9.2.5` | `9.4.2` |
+| `site.versions.three-js` | **Three.js** | `0.172.0` | `0.187.0` |
+| `site.versions.babylonjs` | **Babylon.js** | `5.42.2` | `9.39.0` (major) |
+| `site.versions.d3` | **D3** | `7` | `7.9.2` |
+| `site.versions.turf` | **Turf** | `7` | `7.5.1` |
+| `site.versions.lil-gui` | **lil-gui** | `0.19` | `0.21.0` |
+| `site.versions.mapbox-gl-draw` | **Mapbox GL Draw** | `v1.4.2` | `1.5.2` |
+| `site.versions.suncalc` | **SunCalc** | `1.9.0` | `2.1.4` (major) |
+| `site.versions.blueimp-md5` | **blueimp-md5** | `2.19.0` | `2.19.0` |
+
+> **Skill note:** "Latest Release" is added by the skill sync from npm / GitHub; generate code with "Official Version".
+
+> **Skill note:** **MapTiler Routing Control** is not in the docs yet: use the Latest Release ([recipe](../examples/routing-control-directions.md)); peers SDK v5 + Geocoding Control v4.
+
+> **Skill note:** iOS: the Swift Package Manager URL below (`maptiler-sdk-ios`) returns 404; use `.package(url: "https://github.com/maptiler/maptiler-sdk-swift.git", from: "<version>")`.
 
 ## Map Style Mappings
 Use these modern style IDs when replacing map style variables or implementing style configurations. Using the modern SDK shorthand (e.g., `MapStyle.STREETS` in SDK JS) is always preferred over hardcoded URLs, as it automatically uses the latest version.
@@ -114,42 +121,3 @@ If you encounter deprecated raw strings (such as `v2` keys) in the reference fil
 
 ## Usage for Swift Package Manager (iOS)
 `.package(url: "https://github.com/maptiler/maptiler-sdk-ios.git", from: "3.0.0")`
-
-<!-- skill-local-additions: kept by sync_from_mcp.py; not from docs.maptiler.com. Delete a line once the docs fix it. -->
-## Docs Pins vs. Latest Releases (checked 2026-12-13)
-
-Generate code with the docs pins above. Exception: **MapTiler Routing Control** is missing from the docs, so use `v1.0.0` ([recipe](../examples/routing-control-directions.md)).
-
-| Library | Docs Pin | Latest Release |
-| :--- | :--- | :--- |
-| MapTiler SDK JS | `v5.0.0` | `5.0.0` |
-| MapTiler Client JS | `v3.4.0` | `3.4.0` |
-| Geocoding Control | `v4.1.0` | `4.1.0` |
-| **MapTiler Routing Control** | — (missing) | **1.0.0** |
-| Marker Layout | `v2.0.1` | `2.0.1` |
-| Elevation Profile | `v3.0.1` | `3.0.2` |
-| Leaflet MapTiler SDK | `v4.1.0` | `4.1.1` |
-| AR Control | `v3.0.3` | `3.0.4` |
-| MapTiler Weather JS | `v4.0.1` | `4.0.1` |
-| MapTiler Weather Plus JS | `v4.0.0` | — (not public) |
-| MapTiler 3D Plugin | `v4.0.1` | `4.0.1` |
-| MapTiler GeoSplats / WebGPU SDK | `v1.2.1` | `1.2.1` |
-| MapTiler iOS (Swift) | `3.0.0` | `3.0.0` |
-| MapTiler Android (Kotlin) | `2.7.0` | `2.7.0` |
-| MapTiler Upload JS | `1.0.1` | `1.1.2` |
-| MapLibre GL JS | `v6.11.2` | `6.22.0` |
-| Leaflet | `1.9.4` | `1.9.4` |
-| OpenLayers | `v10.1.0` | `10.11.0` |
-| ol-mapbox-style | `12.6.1` | `13.11.0` (major) |
-| Cesium | `1.148` | `1.148.1` |
-| deck.gl | `9.2.5` | `9.4.2` |
-| Three.js | `0.172.0` | `0.187.0` |
-| Babylon.js | `5.42.2` | `9.39.0` (major) |
-| D3 | `7` | `7.9.2` |
-| Turf | `7` | `7.5.1` |
-| lil-gui | `0.19` | `0.21.0` |
-| Mapbox GL Draw | `v1.4.2` | `1.5.2` |
-| SunCalc | `1.9.0` | `2.1.4` (major) |
-| blueimp-md5 | `2.19.0` | `2.19.0` |
-
-**iOS fix:** the Swift Package Manager URL above (`maptiler-sdk-ios`) returns 404. Use `.package(url: "https://github.com/maptiler/maptiler-sdk-swift.git", from: "3.0.0")`.
