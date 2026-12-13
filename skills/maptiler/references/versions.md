@@ -114,3 +114,40 @@ If you encounter deprecated raw strings (such as `v2` keys) in the reference fil
 
 ## Usage for Swift Package Manager (iOS)
 `.package(url: "https://github.com/maptiler/maptiler-sdk-ios.git", from: "3.0.0")`
+
+<!-- skill-local-additions: everything below this line is kept by sync_from_mcp.py. It is NOT from docs.maptiler.com. Remove a row once the docs list it. -->
+## Not Yet in the Docs Version List (checked 2026-12-13)
+
+Proposed changes for the docs team (`_config.yaml` → `site.versions.*`). The docs-pinned table above stays the source of truth for generated code; use the rows below only where noted.
+
+### Missing libraries (use these)
+
+| Proposed Variable | Library Name | Version | CDN / Package |
+| :--- | :--- | :--- | :--- |
+| `site.versions.routing-control` | **MapTiler Routing Control** | `v1.0.0` | `https://cdn.maptiler.com/maptiler-routing-control/v1.0.0/directions.cdn.mjs` + `style.css`; npm `@maptiler/routing-control` (needs SDK v5 + Geocoding Control v4). See [routing-control-directions](../examples/routing-control-directions.md). |
+
+### Wrong value in the docs (use the fix)
+
+- **Swift Package Manager URL:** `https://github.com/maptiler/maptiler-sdk-ios.git` above returns 404. The iOS SDK repository is `https://github.com/maptiler/maptiler-sdk-swift.git` (tag `3.0.0`), which the iOS docs pages already use:
+  `.package(url: "https://github.com/maptiler/maptiler-sdk-swift.git", from: "3.0.0")`
+
+### Newer releases than the docs pin (informational; keep the docs pins until tested)
+
+| Library | Docs Pin | Latest Release |
+| :--- | :--- | :--- |
+| Elevation Profile | `v3.0.1` | `3.0.2` |
+| Leaflet MapTiler SDK | `v4.1.0` | `4.1.1` |
+| AR Control | `v3.0.3` | `3.0.4` |
+| MapTiler Upload JS | `1.0.1` | `1.1.2` |
+| MapLibre GL JS | `v6.11.2` | `6.22.0` |
+| OpenLayers | `v10.1.0` | `10.11.0` |
+| ol-mapbox-style | `12.6.1` | `13.11.0` (major) |
+| Cesium | `1.148` | `1.148.1` |
+| deck.gl | `9.2.5` | `9.4.2` |
+| Three.js | `0.172.0` | `0.187.0` |
+| Babylon.js | `5.42.2` | `9.39.0` (major) |
+| lil-gui | `0.19` | `0.21.0` |
+| Mapbox GL Draw | `v1.4.2` | `1.5.2` |
+| SunCalc | `1.9.0` | `2.1.4` (major) |
+
+Current (docs pin = latest release): MapTiler SDK JS `5.0.0`, Client JS `3.4.0`, Geocoding Control `4.1.0`, Marker Layout `2.0.1`, Weather JS `4.0.1`, 3D Plugin `4.0.1`, GeoSplats `1.2.1`, iOS `3.0.0`, Android `2.7.0`, Leaflet `1.9.4`, D3 `7`, Turf `7`, blueimp-md5 `2.19.0`. Weather Plus JS has no public package to check.

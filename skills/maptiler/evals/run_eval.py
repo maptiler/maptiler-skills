@@ -139,7 +139,8 @@ def eval_mcp_layer(skill_dir: Path, evals_data: dict) -> dict:
     try:
         mcp_ver = rpc_call("tools/call", {"name": "get_best_practices", "arguments": {"topic": "versions"}}, req_id=4)
         mcp_ver_txt = mcp_ver["result"]["content"][0]["text"].replace("\r\n", "\n").strip()
-        local_ver_txt = (skill_dir / "references" / "versions.md").read_text(encoding="utf-8").replace("\r\n", "\n").strip()
+        local_ver_txt = (skill_dir / "references" / "versions.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+        local_ver_txt = local_ver_txt.split("<!-- skill-local-additions", 1)[0].strip()  # compare the docs-generated part only
         in_sync = mcp_ver_txt == local_ver_txt
         record("mcp.versions_parity", in_sync, "local versions.md matches live MCP verbatim" if in_sync else "versions.md differs from live MCP", (time.time() - t0) * 1000)
     except Exception as exc:

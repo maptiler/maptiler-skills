@@ -30,6 +30,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 MCP_URL = "https://docs.maptiler.com/mcp"
 CURATED_REFS = {"INDEX.md", "versions.md", "patterns-gotchas.md", "platform-guides.md"}
+LOCAL_ADDITIONS_MARKER = "<!-- skill-local-additions"
 SYNC_MARKER_READ = "<!-- Synced from maptiler-docs MCP (read_page) -->"
 SYNC_MARKER_SCHEMA = "<!-- Synced from maptiler-docs MCP (get_schema) -->"
 SYNC_MARKER_API = "<!-- Synced from maptiler-docs MCP (get_api_spec) -->"
@@ -215,6 +216,12 @@ def sync_versions(skill_dir: Path, dry_run: bool) -> dict:
         if len(normalized) < 300 or "MapTiler SDK JS" not in normalized or "map style" not in normalized.lower():
             result["status"] = "skipped_invalid"
             return result
+        # Keep the skill-local additions block (proposals for the docs team) below the marker
+        if versions_path.exists():
+            existing = versions_path.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
+            idx = existing.find(LOCAL_ADDITIONS_MARKER)
+            if idx != -1:
+                normalized = normalized + "\n" + existing[idx:].rstrip() + "\n"
         status = write_if_changed(versions_path, normalized, dry_run)
         result["status"] = status
         result["bytes"] = len(normalized.encode("utf-8"))

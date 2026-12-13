@@ -264,7 +264,7 @@ python .github/scripts/sync_from_mcp.py
 
 There are two kinds of version in this repo:
 
-- **Library versions** (SDK, CDN, geocoding control, iOS, Android and so on) live in [`references/versions.md`](./skills/maptiler/references/versions.md). That file is generated from docs.maptiler.com: the weekly sync rewrites it, so do not edit it by hand.
+- **Library versions** (SDK, CDN, geocoding control, iOS, Android and so on) live in [`references/versions.md`](./skills/maptiler/references/versions.md). That file is generated from docs.maptiler.com: the weekly sync rewrites it, so do not edit the docs part by hand. Only the section at the end, below the `skill-local-additions` marker, is kept by the sync: it lists libraries and fixes the docs do not have yet (for example `@maptiler/routing-control`), as proposals for the docs team.
 - **Skill version** is the `version` field in the plugin manifests: [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json), [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) and [`.grok-plugin/plugin.json`](./.grok-plugin/plugin.json). All four always carry the same number.
 
 The skill version follows [semantic versioning](https://semver.org/):
