@@ -200,7 +200,9 @@ fun MapScreen(context: Context) {
 | `@maptiler/geocoding-control` | Address autocomplete UI control | `v4.1.0` |
 | `@maptiler/weather` | Wind, temperature, pressure, radar layers | `v4.0.1` |
 | `@maptiler/3d` | glTF / GLB 3D model placement | `v4.0.1` |
-| `@maptiler/elevation-profile` | Route elevation chart | `v3.0.1` |
+| `@maptiler/elevation-profile-control` | Route elevation chart | `v3.0.1` |
 | `@maptiler/marker-layout` | Non-colliding DOM marker layout | `v2.0.1` |
-| `@maptiler/ar` | Web AR 3D terrain | `v3.0.3` |
+| `@maptiler/ar-control` | Web AR 3D terrain | `v3.0.3` |
 | `@maptiler/client` | Headless Node.js / browser API client | `v3.4.0` |
+| `@maptiler/routing-control` | Route planner UI (`DirectionsControl`), not in the docs version list yet | `v1.0.0` |
+| `@maptiler/upload-js` | Browser uploads to MapTiler Cloud (server-side service token) | `1.0.1` |

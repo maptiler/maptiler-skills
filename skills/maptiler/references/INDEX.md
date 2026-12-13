@@ -9,7 +9,7 @@
 
 | Topic Area | Location / Prefix | Contents |
 | :--- | :--- | :--- |
-| **Runnable Examples (Tier 3)** | **[../examples/INDEX.md](../examples/INDEX.md)** | 27 curated flagship recipes + 357 platform examples (`examples-sdk-js-*`, `examples-react-*`, `examples-ios-*`, `examples-android-*`) |
+| **Runnable Examples (Tier 3)** | **[../examples/INDEX.md](../examples/INDEX.md)** | 28 curated flagship recipes + 357 platform examples (`examples-sdk-js-*`, `examples-react-*`, `examples-ios-*`, `examples-android-*`) |
 | **Pinned Versions & Styles** | **[versions.md](versions.md)** · **[styles-catalog.md](styles-catalog.md)** | Authoritative SDK/CDN versions (`@maptiler/sdk v5.0.0`), official styles catalog, and legacy `v2` -> Planet `v4` mapping |
 | **Anti-Patterns & MCP Guides** | **[patterns-gotchas.md](patterns-gotchas.md)** · **[mcp-core-rules.md](mcp-core-rules.md)** · **[mcp-gotchas.md](mcp-gotchas.md)** | Empirical negative constraints, marker DOM wrapper, 0px CSS fix, `isStyleLoaded`, OMT -> Planet v4 migration |
 | **Platform Quickstarts** | **[platform-guides.md](platform-guides.md)** · **[mcp-framework-lifecycle.md](mcp-framework-lifecycle.md)** | React/Vue/Svelte/Angular lifecycle, CDN ESM vs UMD, Swift/Kotlin quickstarts, Cloud API & Ecosystem matrix |
@@ -17,7 +17,7 @@
 | **Web Frameworks & Engines** | `web-libraries-*` | React, Vue, Svelte, Angular, Leaflet, OpenLayers, CesiumJS, deck.gl integration specs |
 | **Mobile & 3D Game Engines** | `mobile-sdks-*`, `unity.md`, `unreal.md`, `vite.md` | iOS (Swift), Android (Kotlin/Java), Flutter, React Native, Unity, Unreal, Vite guides and API reference |
 | **Cloud REST, Admin & OpenAPI** | `cloud-api-*`, `cloud-admin-api-*`, `openapi-*` | Geocoding, routing, elevation, weather, static maps, coordinates, tiles, data, other/OGC, ingest, analytics, keys |
-| **Vector & Raster Schemas** | `map-resources-*`, `omt-planet-v4-migration.md` | 19 vector schemas (`planet-v4`, `countries`, `buildings`, regional), 8 raster/DEM schemas, 12 GL Style Spec chapters |
+| **Vector & Raster Schemas** | `map-resources-*`, `omt-planet-v4-migration.md` | 20 vector schemas (`planet-v4`, `countries`, `buildings`, regional), 8 raster/DEM schemas, 12 GL Style Spec chapters |
 | **On-Premise Infrastructure** | `on-prem-*`, `openapi-server-*` | MapTiler Server setup, REST & Admin APIs (`openapi-server-*`), hosting, virtual tilesets, styling, MapTiler Engine CLI |
 | **Developer & Index Guides** | `guides-*`, `updates-*`, `llms-index.md` | EU endpoint, GraphQL API, credentials, coordinate/geocoding/elevation API guides, release updates & full `llms-index` |
 

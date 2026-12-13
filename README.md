@@ -39,8 +39,8 @@ When activated, this skill guides the agent to:
 
 This skill adheres strictly to the **[Agent Skills Open Specification](https://agentskills.io/)** (`dir_name == name`) with a three-tier progressive disclosure and MCP-first model:
 
-1. **Discovery (Startup):** The agent reads only the YAML frontmatter `name` and `description` (~229 tokens). Global context stays minimal.
-2. **Activation (Task Match):** When your prompt matches MapTiler or geospatial development, the agent loads `skills/maptiler/SKILL.md` (< 250 lines / < 3,000 tokens), which contains core negative constraints, lifecycle contracts, and a fast topic router.
+1. **Discovery (Startup):** The agent reads only the YAML frontmatter `name` and `description` (~260 tokens). Global context stays minimal.
+2. **Activation (Task Match):** When your prompt matches MapTiler or geospatial development, the agent loads `skills/maptiler/SKILL.md` (< 250 lines / < 5,000 tokens), which contains core negative constraints, lifecycle contracts, and a fast topic router.
 3. **Execution (MCP-First, Offline Fallback Only):** When `maptiler-docs` MCP is connected, the agent queries live MCP tools (`docs.maptiler.com/mcp`) first; only if MCP is unavailable or errors does it read targeted recipes from `skills/maptiler/examples/` or specs from `skills/maptiler/references/`.
 
 ```text
@@ -168,6 +168,7 @@ maptiler/maptiler-skills/
 ├── .mcp.json                            — Remote MapTiler Docs MCP server config (https://docs.maptiler.com/mcp)
 ├── .github/
 │   ├── scripts/
+│   │   ├── build_indexes.py             — Rebuilds the full catalogs in references/ and examples/ INDEX.md
 │   │   ├── sync_from_mcp.py             — Syncs offline fallback dumps & versions.md from MCP
 │   │   └── update_version.py            — Automated versions.md dependency updater
 │   └── workflows/
@@ -244,7 +245,7 @@ const map = new maptilersdk.Map({
 
 This repository includes an automated 3-layer evaluation and validation suite in [`skills/maptiler/evals/`](./skills/maptiler/evals/):
 
-- **8 Core Benchmark Scenarios (`evals/evals.json`):** Simple Map Initialization, Planet v4 Style Switcher, 3D Terrain & Atmospheric Globe, Geocoding Autocomplete Control, Vector Countries Choropleth Map, Point Clustering & Pulsing HTML Markers, MCP-First Live Lookup, and MCP-Offline Fallback Routing (including Leaflet 512px guardrail).
+- **17 Evaluation Cases (`evals/evals.json`):** map initialization, Planet v4 style switcher, 3D terrain & globe, geocoding control, countries choropleth, clustering & HTML markers, MCP-first live lookup, MCP-offline fallback (Leaflet 512px), routing & directions, EU endpoint, static maps, IP geolocation & language, coordinate transforms, image viewer, multi-stop routing, Node.js geocoding + routing, and the routing control UI.
 - **3-Layer Test Harness (`evals/run_eval.py`):** Validates live `docs.maptiler.com/mcp` handshake & `versions.md` parity, offline fallback & 28 flagship recipes, Headless Chromium Playwright execution, and optional OpenAI-compatible local LLM benchmarking (`--llm-url`, `--enable-mcp-tools`, `--maptiler-api-key`).
 
 ```bash
