@@ -62,14 +62,14 @@ def _catalog(folder: Path, families: list[tuple[str, str]], title: str) -> tuple
     for p in files:
         prefix, heading = _family(p.stem, families)
         label = p.stem[len(prefix) + 1:] if prefix and p.stem != prefix else p.stem
-        groups.setdefault(heading, (prefix, []))[1].append(f"[{label or p.stem}]({p.name})")
+        groups.setdefault(heading, (prefix, []))[1].append(f"- [{label or p.stem}]({p.name})")
     lines = [BEGIN, "", f"## {title} ({len(files)} files)", "",
-             "Every file in this folder, grouped by family. Link text drops the family prefix shown in brackets.", ""]
+             "Every file in this folder, one per line, grouped by family. Link text drops the family prefix shown in the heading.", ""]
     for heading in sorted(groups, key=lambda h: (order.get(h, -1), h)):
         prefix, links = groups[heading]
         tag = f" (`{prefix}-*`)" if prefix else ""
-        lines.append(f"- **{heading}**{tag}, {len(links)}: " + " · ".join(links))
-    lines += ["", END]
+        lines += [f"### {heading}{tag}, {len(links)}", ""] + links + [""]
+    lines += [END]
     return "\n".join(lines), len(files)
 
 
