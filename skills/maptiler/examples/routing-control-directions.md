@@ -32,7 +32,7 @@
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: relative; width: 100%; height: 100vh; }
     :root { --mt-routing-panel-width: 24rem; } /* optional theming: --mt-routing-color-*, --mt-routing-font-family */
-    #status { position: absolute; bottom: 12px; left: 12px; z-index: 10; background: rgba(15, 23, 42, 0.9); color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+    #status { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 10; background: rgba(15, 23, 42, 0.9); color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -109,7 +109,7 @@ map.addControl(new maptilerRouting.DirectionsControl({ placement: 'control' }));
 | Option | Default | Notes |
 | --- | --- | --- |
 | `placement` | `'sidebar'` | `'sidebar'`, `'control'` or `'element'`; cannot be changed after construction |
-| `side` / `collapsible` / `target` | `'right'` / `true` / — | `target` is the container element for `placement: 'element'` |
+| `side` / `collapsible` / `target` | `'right'` / `true` / — | The sidebar starts collapsed behind a toggle button in the map's top-right control corner; `collapsible: false` keeps it always open. `target` is the container element for `placement: 'element'` |
 | `apiKey` | the map's key | |
 | `profiles` | all four | only `car`, `truck`, `bicycle`, `pedestrian` exist |
 | `profileDisplayMode` | `'both'` | `'icon'`, `'text'` |
@@ -129,6 +129,7 @@ map.addControl(new maptilerRouting.DirectionsControl({ placement: 'control' }));
 - Do not install it with SDK v4 or Geocoding control v3: peers are `@maptiler/sdk@5` and `@maptiler/geocoding-control@4`.
 - Import `DirectionsControl` from `@maptiler/routing-control/directions`; the package root only holds shared building blocks.
 - With an import map, map **all three** specifiers (`@maptiler/sdk`, `@maptiler/geocoding-control/maptilersdk`, `@maptiler/routing-control/directions`); the routing module imports the other two by name.
+- The default sidebar opens on `side` but starts **collapsed**: users click the top-right toggle. Keep page overlays away from the sidebar edge, or set `collapsible: false`.
 - Include `@maptiler/routing-control/style.css` (or the CDN `style.css`), or the panel renders unstyled.
 - Every route request uses the MapTiler Routing API on your key.
 
