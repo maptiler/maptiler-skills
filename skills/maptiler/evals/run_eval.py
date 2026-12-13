@@ -218,7 +218,7 @@ def eval_fallback_layer(skill_dir: Path, evals_data: dict) -> dict:
             f"files={len(case.get('fallback_files', []))}, missing_files={missing_files}, bad_code={bad_hits}, missing_req={missing_req}",
         )
 
-    # 3. Audit all 18 flagship recipes for zero leaks / zero forbidden code patterns
+    # 3. Audit all flagship recipes for zero leaks / zero forbidden code patterns
     flagship = sorted(
         p for p in (skill_dir / "examples").glob("*.md")
         if not p.name.startswith("examples-") and p.name != "INDEX.md"

@@ -225,6 +225,20 @@
       "fallback_files": ["examples/routing-node-backend.md", "references/client-js.md", "references/cloud-api-routing.md"],
       "required_patterns": ["@maptiler/client", "process.env.MAPTILER_API_KEY", "geocoding.forward", "routing.directionsPost", "totalTime"],
       "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com"]
+    },
+    {
+      "id": 17,
+      "name": "Routing Control UI (DirectionsControl)",
+      "prompt": "Add a ready-made route planner panel to a MapTiler map so users can search a start and destination, compare routes and read turn-by-turn directions.",
+      "expected_output": "Uses the official @maptiler/routing-control v1.0.0 DirectionsControl imported from @maptiler/routing-control/directions with SDK v5 and Geocoding control v4 (import map or npm), includes the routing-control style.css, adds it with map.addControl and listens with .on('routeschange' / 'routeserror'); does not hand-build a planner on Mapbox/OSRM or invent a routing control API.",
+      "mcp_check": {
+        "tool": "get_api_spec",
+        "arguments": { "service": "cloud-api", "endpoint": "routing" },
+        "must_contain": ["directions"]
+      },
+      "fallback_files": ["examples/routing-control-directions.md", "references/patterns-gotchas.md", "examples/routing-directions.md"],
+      "required_patterns": ["@maptiler/routing-control/directions", "DirectionsControl", "maptiler-routing-control/v1.0.0/directions.cdn.mjs", "maptiler-routing-control/v1.0.0/style.css", "@maptiler/geocoding-control/maptilersdk", "maptiler-sdk-js/v5.0.0", "map.addControl("],
+      "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com", "L.Routing.control", "maptiler-sdk-js/v4."]
     }
   ]
 }
