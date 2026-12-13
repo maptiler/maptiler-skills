@@ -23,6 +23,37 @@
 
 ---
 
+## Topic Router by Docs Area
+
+Entry pages for every docs.maptiler.com area (moved here from SKILL.md, which keeps a short version). Columns: docs area · entry pages in `references/` · search prefixes and examples.
+
+| Docs Area | Tier-2 Reference Entry | Tier-3 Examples / Search Prefix |
+| :--- | :--- | :--- |
+| **Pinned Versions, v4 Styles & Gotchas** | [versions](versions.md), [styles](styles-catalog.md), [gotchas](patterns-gotchas.md), [deprecated](updates-deprecated.md) | Replace every `site.*` template variable |
+| **SDK JS Core (v5)** | [map](sdk-js-map.md), [controls](sdk-js-controls.md), [helpers](sdk-js-helpers.md), [config](sdk-js-config.md), [API client](sdk-js-api-client.md); layers, sources, color ramp, animation: `sdk-js-*` | `examples-sdk-js-*` |
+| **Markers, Popups & v4→v5 Migration** | [markers](sdk-js-markers-popups.md), [v4→v5](sdk-js-v4-to-v5-migration-guide.md) | `examples-sdk-js-marker-*` |
+| **Map Language & Worldview** | [languages](sdk-js-languages.md), [worldview](guides-map-design-worldview.md) (language, units, borders) | `examples-sdk-js-language-*`, `examples-sdk-js-ip-*` |
+| **SDK Modules** | [3D objects](sdk-js-module-3d.md), [AR](sdk-js-module-ar.md), [elevation profile](sdk-js-module-elevation-profile.md), [geocoding control](sdk-js-module-geocoding.md), [marker layout](sdk-js-module-marker-layout.md), [weather](sdk-js-module-weather.md) | `sdk-js-module-*`, `sdk-js-modules-*-examples-index.md` |
+| **GeoSplats (WebGPU 3D scenes)** | [SDK](geosplats-sdk.md), [guides](guides-geosplats.md) | [examples](geosplats-sdk-examples-index.md), `guides-geosplats-*` |
+| **Web Frameworks & Bundlers** | [platform-guides](platform-guides.md), [React](web-libraries-react.md), [Vite](vite.md), [PWA](../examples/examples-sdk-js-mobile-pwa.md); Vue/Svelte/Angular: `web-libraries-*` | `examples-react-*`, `examples-vuejs-*`, `examples-svelte-*`, `examples-angular-*` |
+| **3rd-Party Engines** | [Leaflet](web-libraries-leaflet.md), [OpenLayers](web-libraries-openlayers.md), [MapLibre](maplibre.md), [Unity](unity.md), [Unreal](unreal.md); deck.gl/Cesium: `web-libraries-*` | `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
+| **Mobile SDKs** | [iOS](mobile-sdks-ios.md), [Android](mobile-sdks-android.md), [Flutter](mobile-sdks-flutter.md), [React Native](mobile-sdks-react-native.md), weather modules ([iOS](mobile-sdk-ios-modules-weather.md), [Android](mobile-sdk-android-modules-weather.md)) | `examples-ios-*`, `examples-android-*`, `mobile-sdks-*` |
+| **Cloud REST APIs** | [index](cloud-api-index.md); maps, static-maps, tiles, data, images, geocoding, routing, geolocation, coordinates, elevation, weather, other: `cloud-api-<name>.md` | `cloud-api-*`, `openapi-cloud-api.md` |
+| **Location Services Guides** | [overview](guides-developer-location-services.md) (geocoding search & batch, IP geolocation, elevation, coordinates) | `guides-developer-location-services-*` |
+| **API Clients (Client JS, Upload JS)** | [client-js](client-js.md), [upload-js](upload-js.md) | SDK re-exports Client JS: `maptilersdk.geocoding / routing / geolocation / coordinates / data / staticMaps / elevation` |
+| **Service APIs, Credentials & Billing** | [service API](cloud-admin-api-index.md) (ingest, tilesets, georeference, keys, analytics), [credentials](guides-developer-credentials.md), [sessions vs requests](guides-account-sessions-vs-requests.md), [GraphQL](guides-developer-api-graphql-api.md) | `cloud-admin-api-*`, `guides-developer-credentials-*`, `guides-account-*` |
+| **EU Data Residency (`api.maptiler.eu`)** | [EU endpoint guide](guides-developer-api-eu-based-api-endpoint.md) | SDK / Client JS: `config.useEuEndpoints = true`; raw URLs: swap `api.maptiler.com` → `api.maptiler.eu` |
+| **Use a Map without Code** | [using a map](guides-using-map.md) (link, iframe, ATAK), [desktop GIS](guides-maps-apis-maps-platform-how-to-load-maps-to-desktop-gis.md), [Tableau](guides-maps-apis-maps-platform-how-to-add-maps-to-tableau.md), [GEOlayers video](guides-using-map-geolayers.md) | `guides-using-map-*`, `guides-maps-apis-*` |
+| **Map Design (Map Designer)** | [overview](guides-map-design.md), [editor](guides-map-design-editor.md), [icons](guides-map-design-icons.md), [attribution](guides-map-design-attribution-add-attribution.md); terrain, highlighting, tutorials: `guides-map-design-*` | `guides-map-design-*` |
+| **Add Your Data** | [overview](guides-adding-data.md), [formats & limits](guides-adding-data-upload-formats-and-limits.md), [weather data](guides-adding-data-weather-data.md), [georeferencer](guides-georeferencer.md), [data editor](guides-vector-data-editor.md) | `guides-adding-data-*`, `guides-vector-data-editor-*`, `guides-georeferencer-*` |
+| **Schemas, Data & Style Spec** | [datasets](guides-how-maps-work-maptiler-datasets.md), [planet-v4](map-resources-schemas-planet-v4.md), [OMT migration](omt-planet-v4-migration.md), [style spec](map-resources-specifications-overview.md), [DDS](complex-dds-expressions-guide.md), [tilestats](guides-map-reference-tilestats.md), [raster tile sizes](guides-map-reference-raster-tile-sizes.md) | `map-resources-schemas-*`, `map-resources-specifications-*` |
+| **How Maps Work** | [overview](guides-how-maps-work.md), [map transformations](guides-georeferencer-map-transformations.md) | `map-resources-how-maps-work-*` |
+| **MapTiler Server (on-prem)** | [overview](guides-on-prem-server.md) (install: Docker, K8s, RPi), [getting started](on-prem-server-getting-started.md), [API](openapi-server-api.md) | `on-prem-server-*`, `guides-on-prem-*`, `openapi-server-*` |
+| **MapTiler Engine** | [overview](guides-on-prem-engine.md), [CLI](on-prem-engine-getting-started-cli.md) | `on-prem-engine-*`, `guides-map-tiling-*` |
+| **AI-Assisted Development** | [MCP server](guides-developer-ai-mcp.md), [core rules](mcp-core-rules.md), [gotchas](mcp-gotchas.md) | `maptiler-docs` MCP tools first (§ 1) |
+
+---
+
 ## 1. Core Architecture, Guardrails, MCP Guides & Pinned Versions
 * **[patterns-gotchas.md](patterns-gotchas.md)** — Critical runtime anti-patterns, negative constraints table, framework/mobile/CLI traps, and API key hygiene.
 * **[versions.md](versions.md)** · **[styles-catalog.md](styles-catalog.md)** — Authoritative pinned releases for all MapTiler SDKs, plugins, third-party engines, and Planet v4 style catalog.
