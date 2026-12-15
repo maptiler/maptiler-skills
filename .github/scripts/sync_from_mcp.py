@@ -837,6 +837,9 @@ def main():
             from build_indexes import build_all
         idx = build_all(skill_dir)
         print(f"Indexes rebuilt: {idx}")
+        from recipe_versions import process as update_recipe_versions
+        changed = update_recipe_versions(skill_dir, write=True)
+        print(f"Recipe CDN versions updated to versions.md: {len(changed)}")
 
     total_ops = max(1, stage_d["targets"] + 42)
     if total_errors / total_ops > 0.05:

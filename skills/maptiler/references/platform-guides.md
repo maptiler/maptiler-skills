@@ -52,8 +52,8 @@ export default function MapComponent() {
 
 | Engine | Reference Guide | Notes |
 | :--- | :--- | :--- |
-| **Leaflet** (`1.9.4`) | [web-libraries-leaflet.md](web-libraries-leaflet.md) | Coordinates are `[lat, lng]`. Prefer `@maptiler/leaflet-maptilersdk` (`v4.1.0`) for vector styles; raster layers MUST set `tileSize: 512, zoomOffset: -1`. |
-| **OpenLayers** (`v10.1.0`) | [web-libraries-openlayers.md](web-libraries-openlayers.md) | Views default to `EPSG:3857` (`ol/proj.fromLonLat([lng, lat])`). Supports 512px `@2x` raster tiles + `ol-mapbox-style` (`12.6.1`). |
+| **Leaflet** | [web-libraries-leaflet.md](web-libraries-leaflet.md) | Coordinates are `[lat, lng]`. Prefer `@maptiler/leaflet-maptilersdk` for vector styles; raster layers MUST set `tileSize: 512, zoomOffset: -1`. |
+| **OpenLayers** | [web-libraries-openlayers.md](web-libraries-openlayers.md) | Views default to `EPSG:3857` (`ol/proj.fromLonLat([lng, lat])`). Supports 512px `@2x` raster tiles + `ol-mapbox-style`. |
 | **CesiumJS** (`1.116`) | [web-libraries-cesium.md](web-libraries-cesium.md) | 3D globe terrain and imagery tiles. |
 | **deck.gl** | [web-libraries-deck-gl.md](web-libraries-deck-gl.md) | Large-scale WebGL data overlays synced with MapTiler basemaps. |
 
@@ -81,9 +81,9 @@ When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundl
 ```
 
 ### Companion CDN Pins
-- **Leaflet Plugin (`v4.1.0`):** `https://cdn.maptiler.com/leaflet-maptilersdk/v4.1.0/leaflet-maptilersdk.umd.min.js`
-- **Geocoding Control (`v4.1.0` ESM):** `https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.cdn.mjs` (or UMD: `maptilersdk.umd.js`)
-- **Weather JS (`v5.0.0`):** `https://cdn.maptiler.com/maptiler-weather/v5.0.0/maptiler-weather.umd.min.js`
+- **Leaflet Plugin:** `https://cdn.maptiler.com/leaflet-maptilersdk/v4.1.1/leaflet-maptilersdk.umd.min.js`
+- **Geocoding Control (ESM):** `https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.cdn.mjs` (or UMD: `maptilersdk.umd.js`)
+- **Weather JS:** `https://cdn.maptiler.com/maptiler-weather/v5.0.0/maptiler-weather.umd.min.js`
 
 ---
 

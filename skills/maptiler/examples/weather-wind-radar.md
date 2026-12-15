@@ -1,6 +1,6 @@
 # Recipe: Weather Wind & Forecast Time Scrubber (`@maptiler/weather`)
 
-> Render an animated 60 FPS global wind velocity layer using `@maptiler/weather` (`v4.0.1`) on top of `MapStyle.BACKDROP` with an interactive forecast play/pause toggle and time scrubber.
+> Render an animated 60 FPS global wind velocity layer using `@maptiler/weather` on top of `MapStyle.BACKDROP` with an interactive forecast play/pause toggle and time scrubber.
 
 ---
 
@@ -38,7 +38,7 @@
   </div>
 
   <script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js"></script>
-  <script src="https://cdn.maptiler.com/maptiler-weather/v4.0.1/maptiler-weather.umd.min.js"></script>
+  <script src="https://cdn.maptiler.com/maptiler-weather/v5.0.0/maptiler-weather.umd.min.js"></script>
   <script>
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 

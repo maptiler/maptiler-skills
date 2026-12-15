@@ -169,6 +169,7 @@ maptiler/maptiler-skills/
 ├── .github/
 │   ├── scripts/
 │   │   ├── build_indexes.py             — Rebuilds the full catalogs in references/ and examples/ INDEX.md
+│   │   ├── recipe_versions.py           — Keeps recipe CDN versions equal to versions.md
 │   │   ├── sync_from_mcp.py             — Syncs offline fallback dumps & versions.md from MCP
 │   │   └── update_version.py            — Automated versions.md dependency updater
 │   └── workflows/

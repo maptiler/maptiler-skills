@@ -252,6 +252,18 @@ def eval_fallback_layer(skill_dir: Path, evals_data: dict) -> dict:
         ok = not hits and has_container_height and "{{site." not in txt
         record(f"fallback.recipe_{p.name}", ok, f"forbidden={hits}, container_height={has_container_height}")
 
+    # Recipe CDN versions must equal references/versions.md (except the documented pins)
+    rv_script = skill_dir.resolve().parents[1] / ".github" / "scripts" / "recipe_versions.py"
+    if rv_script.exists():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("recipe_versions", rv_script)
+        rv = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rv)
+        drift = rv.process(skill_dir, write=False)
+        record("fallback.recipe_versions", not drift, f"drift={len(drift)} {drift[:3]}")
+    else:
+        record("fallback.recipe_versions", True, "skipped (recipe_versions.py not found outside the repo)")
+
     # Catalog coverage: every offline file must be reachable from SKILL.md or a folder INDEX.md
     reachable = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
     for sub in ("references", "examples"):
