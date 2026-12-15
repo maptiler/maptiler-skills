@@ -3,7 +3,7 @@
 
 # MapTiler Core Rules & Standards
 
-Authoritative core guidelines, style modernization requirements, coordinate conventions, and security rules for all MapTiler integrations across web, mobile, and server platforms. Sourced directly from the official MapTiler agent skill repository.
+Authoritative core guidelines, style modernization requirements, coordinate conventions, and security rules for all MapTiler integrations across web, mobile, and server platforms.
 
 ---
 
@@ -13,17 +13,14 @@ When generating or referencing documentation, examples, or code:
 - **Never emit raw template placeholders** such as Jekyll Liquid tags (e.g. SDK version tags, site URL, or API key placeholders).
 - Substitute all placeholders with literal strings:
   - API Key: `YOUR_MAPTILER_API_KEY`
-  - `@maptiler/sdk` version: `5.0.0`
-  - `leaflet` version: `1.9.4`
-  - `openlayers` version: `10.1.0`
-  - `deck.gl` version: `9.2.5`
+  - Library versions: use the versions in [Pinned Dependency Versions](#5-pinned-dependency-versions)
 - Ensure output is strictly clean, valid code ready to run without Jekyll compilation.
 
 ---
 
 ## 2. Style Modernization (v2/v3 → v4 Enforcement)
 
-Always upgrade legacy map styles to modern v4 styles. Never emit URLs, constants, or tile paths from the deprecated `*-v2` families (`streets-v2`, `basic-v2`, `outdoor-v2`, `satellite-v2`, `hybrid-v2`, `dataviz-dark`, `topo-v2`).
+Always upgrade legacy map styles to modern v4 styles. Never emit URLs, constants, or tile paths from the deprecated `*-v2` families (`streets-v2`, `basic-v2`, `outdoor-v2`, `satellite-v2`, `hybrid-v2`, `topo-v2`) or from legacy unversioned styles (`satellite`, `hybrid`, `dataviz-dark`).
 
 ### Modern Style Mappings
 
@@ -87,18 +84,20 @@ Every API in the MapTiler and MapLibre family uses **`[lng, lat]`** (Longitude f
 | `@maptiler/client` | `^3.4.0` | Headless API client (Node.js / browser, no map) |
 | `@maptiler/geocoding-control` | `^4.1.0` | Address search and geocoding UI bar |
 | `@maptiler/weather` | `^4.0.1` | Radar, wind, temperature animated layers |
+| `@maptiler/weather-plus` | `^4.0.0` | Extended weather layers (Weather Plus) |
 | `@maptiler/3d` | `^4.0.1` | glTF / GLB 3D model placement plugin |
 | `@maptiler/geosplats` | `^1.2.1` | 3D Gaussian Splatting Web SDK (WebGPU-powered) |
-| `@maptiler/elevation-profile` | `^3.0.1` | Elevation chart and track profile control |
+| `@maptiler/elevation-profile-control` | `^3.0.2` | Elevation chart and track profile control |
 | `@maptiler/marker-layout` | `^2.0.1` | Non-colliding DOM marker collision manager |
-| `@maptiler/ar` | `^3.0.4` | Augmented-reality 3D terrain control |
+| `@maptiler/routing-control` | `^1.0.0` | Route planning and directions UI control |
+| `@maptiler/ar-control` | `^3.0.4` | Augmented-reality 3D terrain control |
 | `@maptiler/leaflet-maptilersdk` | `^4.1.0` | MapTiler vector layer integration for Leaflet |
 | `leaflet` | `^1.9.4` | Leaflet mapping engine |
 | `ol` (OpenLayers) | `^10.1.0` | OpenLayers web mapping library |
 | `ol-mapbox-style` | `^12.6.1` | MapLibre/Mapbox style renderer for OpenLayers |
 | `deck.gl` | `^9.2.5` | WebGL data visualization layers |
 | `maplibre-gl` | `^6.11.2` | Base WebGL map renderer |
-| `cesium` | `^1.141.0` | 3D globes and geospatial visualizer |
+| `cesium` | `^1.148` | 3D globes and geospatial visualizer |
 | `com.maptiler:maptiler-sdk-kotlin` | `2.7.0` | Android Native SDK (Jetpack Compose / XML) |
 | `MapTilerSDK` (Swift Package) | `3.0.0` | iOS Native SDK (SwiftUI / UIKit) |
 

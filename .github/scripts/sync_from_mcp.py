@@ -212,6 +212,7 @@ def write_if_changed(path: Path, new_content: str, dry_run: bool) -> str:
 # "Skill note" lines. run_eval.py strips these again for the versions parity check.
 # ---------------------------------------------------------------------------
 VERSIONS_HEADER = "| Variable Name in Templates | Library Name | Official Version |"
+VERSIONS_HEADER_OUT = "| Variable Name in Templates | Library Name | Version |"
 SKILL_NOTE = "> **Skill note:**"
 LATEST_SOURCES = {  # Library Name in the docs table -> npm package or gh:owner/repo (tags)
     "MapTiler SDK JS": "@maptiler/sdk", "MapTiler Client JS": "@maptiler/client",
@@ -230,7 +231,7 @@ LATEST_SOURCES = {  # Library Name in the docs table -> npm package or gh:owner/
 MISSING_FROM_DOCS = [
     ("site.versions.routing-control", "MapTiler Routing Control", "site.versions.geocoding-control",
      "@maptiler/routing-control",
-     "**MapTiler Routing Control** is not in the docs yet: use the Latest Release "
+     "**MapTiler Routing Control** is not in the docs version list yet "
      "([recipe](../examples/routing-control-directions.md)); peers SDK v5 + Geocoding Control v4."),
 ]
 IOS_BROKEN_SPM = "github.com/maptiler/maptiler-sdk-ios.git"
@@ -260,41 +261,27 @@ def fetch_latest(source: str) -> str:
         return ""
 
 
-def _major(v: str) -> str:
-    m = re.search(r"\d+", v or "")
-    return m.group(0) if m else ""
-
-
-def _latest_cell(docs_pin: str, latest: str) -> str:
-    if not latest:
-        return "—"
-    pin = docs_pin.strip().strip("`").lstrip("v")
-    note = " (major)" if _major(pin) and _major(latest) and _major(pin) != _major(latest) else ""
-    return f"`{latest}`{note}"
-
-
 def _previous_latest(previous_text: str) -> dict:
-    """Latest Release cells from the current versions.md, keyed by variable (reused when a lookup fails)."""
+    """Version cells from the current versions.md, keyed by variable (reused when a lookup fails)."""
     out = {}
     for line in (previous_text or "").splitlines():
         if line.startswith("| `site.versions."):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) >= 4:
-                out[cells[0].split("`")[1]] = cells[3]
+            if len(cells) >= 3:
+                out[cells[0].split("`")[1]] = cells[-1]
     return out
 
 
 def build_versions_md(mcp_text: str, previous_text: str = "", latest_fn=fetch_latest) -> str:
+    """Docs version table with ONE "Version" column holding the latest release (npm / GitHub).
+    Falls back to last week's value, then to the docs version, when a lookup fails."""
     lines = mcp_text.replace("\r\n", "\n").rstrip().split("\n")
     prev = _previous_latest(previous_text)
     out, in_table, last_row_idx = [], False, None
     for line in lines:
         if line.strip() == VERSIONS_HEADER:
             in_table = True
-            out.append(line.rstrip() + " Latest Release |")
-            continue
-        if in_table and re.fullmatch(r"\|(\s*:?-+:?\s*\|){3}", line.strip()):
-            out.append(line.rstrip() + " :--- |")
+            out.append(VERSIONS_HEADER_OUT)
             continue
         if in_table and line.startswith("| `site.versions."):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -302,21 +289,25 @@ def build_versions_md(mcp_text: str, previous_text: str = "", latest_fn=fetch_la
             name = cells[1].strip("*").strip()
             src = LATEST_SOURCES.get(name)
             latest = latest_fn(src) if src else ""
-            cell = _latest_cell(cells[2], latest) if latest else prev.get(var, "—")
-            out.append(line.rstrip() + f" {cell} |")
+            if latest:
+                prefix = "v" if cells[2].strip("`").startswith("v") else ""  # keep the docs' style per row
+                cell = f"`{prefix}{latest}`"
+            else:
+                cell = prev.get(var) if prev.get(var, "—") != "—" else cells[2]  # last week, else the docs version
+            out.append(f"| {cells[0]} | {cells[1]} | {cell} |")
             last_row_idx = len(out) - 1
             for mvar, mname, after, msrc, _note in MISSING_FROM_DOCS:
                 if after == var and mvar not in mcp_text:
                     mlatest = latest_fn(msrc)
-                    mcell = f"`{mlatest}`" if mlatest else prev.get(mvar, "—")
-                    out.append(f"| `{mvar}` (proposed) | **{mname}** | — (not in docs) | {mcell} |")
+                    mcell = f"`v{mlatest}`" if mlatest else prev.get(mvar, "—")  # MapTiler CDN paths use v-prefixed versions
+                    out.append(f"| `{mvar}` (proposed) | **{mname}** | {mcell} |")
                     last_row_idx = len(out) - 1
             continue
         if in_table and not line.startswith("|"):
             in_table = False
         out.append(line)
     if last_row_idx is not None:
-        notes = [f"{SKILL_NOTE} \"Latest Release\" is added by the skill sync from npm / GitHub; generate code with \"Official Version\"."]
+        notes = [f"{SKILL_NOTE} \"Version\" is the latest release on npm / GitHub, refreshed by the weekly skill sync; docs.maptiler.com may still use an older version."]
         notes += [f"{SKILL_NOTE} {n}" for v, _n, _a, _s, n in MISSING_FROM_DOCS if v not in mcp_text]
         if IOS_BROKEN_SPM in mcp_text:
             notes.append(f"{SKILL_NOTE} {IOS_NOTE}")

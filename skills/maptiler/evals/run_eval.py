@@ -72,18 +72,20 @@ FORBIDDEN_CODE_REGEXES = [
 
 
 def docs_view_of_versions(text: str) -> str:
-    """Undo what sync_from_mcp.py adds to versions.md (Latest Release column, proposed rows,
-    Skill note lines) so the rest can be compared verbatim with the live MCP text."""
+    """Normalize versions.md (or the live MCP text) for the parity check: drop the skill's extras
+    (proposed rows, Skill note lines) and the version cells, which the skill sync replaces with
+    the latest releases. Everything else must match the live docs word for word."""
     text = text.replace("\r\n", "\n")
     text = re.sub(r"(?:\n\n> \*\*Skill note:\*\*[^\n]*)+", "", text)
     out = []
     for line in text.split("\n"):
         if line.startswith("| `site.versions.") and "(proposed)" in line:
             continue
-        if line.startswith("| `site.versions.") or line.startswith("| Variable Name in Templates") or (
-            out and out[-1].startswith("| Variable Name in Templates") and line.startswith("| :")
-        ):
-            line = line.rstrip().rsplit("|", 2)[0] + "|"
+        if line.startswith("| `site.versions."):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            line = f"| {cells[0]} | {cells[1]} |"
+        elif line.startswith("| Variable Name in Templates"):
+            line = "| Variable Name in Templates | Library Name |"
         out.append(line)
     return "\n".join(out).strip()
 
@@ -155,7 +157,7 @@ def eval_mcp_layer(skill_dir: Path, evals_data: dict) -> dict:
     t0 = time.time()
     try:
         mcp_ver = rpc_call("tools/call", {"name": "get_best_practices", "arguments": {"topic": "versions"}}, req_id=4)
-        mcp_ver_txt = mcp_ver["result"]["content"][0]["text"].replace("\r\n", "\n").strip()
+        mcp_ver_txt = docs_view_of_versions(mcp_ver["result"]["content"][0]["text"])
         local_ver_txt = docs_view_of_versions((skill_dir / "references" / "versions.md").read_text(encoding="utf-8"))
         in_sync = mcp_ver_txt == local_ver_txt
         record("mcp.versions_parity", in_sync, "local versions.md matches live MCP verbatim" if in_sync else "versions.md differs from live MCP", (time.time() - t0) * 1000)

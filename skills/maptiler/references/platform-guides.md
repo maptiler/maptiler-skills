@@ -83,7 +83,7 @@ When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundl
 ### Companion CDN Pins
 - **Leaflet Plugin (`v4.1.0`):** `https://cdn.maptiler.com/leaflet-maptilersdk/v4.1.0/leaflet-maptilersdk.umd.min.js`
 - **Geocoding Control (`v4.1.0` ESM):** `https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.cdn.mjs` (or UMD: `maptilersdk.umd.js`)
-- **Weather JS (`v4.0.1`):** `https://cdn.maptiler.com/maptiler-weather/v4.0.1/maptiler-weather.umd.min.js`
+- **Weather JS (`v5.0.0`):** `https://cdn.maptiler.com/maptiler-weather/v5.0.0/maptiler-weather.umd.min.js`
 
 ---
 
@@ -198,11 +198,11 @@ fun MapScreen(context: Context) {
 | `@maptiler/sdk` | Core MapTiler Web JS SDK | `v5.0.0` |
 | `@maptiler/geosplats` | 3D Gaussian Splatting (WebGPU) | `v1.2.1` |
 | `@maptiler/geocoding-control` | Address autocomplete UI control | `v4.1.0` |
-| `@maptiler/weather` | Wind, temperature, pressure, radar layers | `v4.0.1` |
-| `@maptiler/3d` | glTF / GLB 3D model placement | `v4.0.1` |
-| `@maptiler/elevation-profile-control` | Route elevation chart | `v3.0.1` |
+| `@maptiler/weather` | Wind, temperature, pressure, radar layers | `v5.0.0` |
+| `@maptiler/3d` | glTF / GLB 3D model placement (SDK v5) | `v5.0.0` |
+| `@maptiler/elevation-profile-control` | Route elevation chart | `v3.0.2` |
 | `@maptiler/marker-layout` | Non-colliding DOM marker layout | `v2.0.1` |
-| `@maptiler/ar-control` | Web AR 3D terrain | `v3.0.3` |
+| `@maptiler/ar-control` | Web AR 3D terrain | `v3.0.4` |
 | `@maptiler/client` | Headless Node.js / browser API client | `v3.4.0` |
-| `@maptiler/routing-control` | Route planner UI (`DirectionsControl`), not in the docs version list yet | `v1.0.0` |
-| `@maptiler/upload-js` | Browser uploads to MapTiler Cloud (server-side service token) | `1.0.1` |
+| `@maptiler/routing-control` | Route planner UI (`DirectionsControl`) | `v1.0.0` |
+| `@maptiler/upload-js` | Browser uploads to MapTiler Cloud (server-side service token) | `1.1.2` |
