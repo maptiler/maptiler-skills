@@ -375,7 +375,7 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
                         page.wait_for_timeout(1500)
                         elapsed = (time.time() - t0) * 1000
 
-                        dom = page.evaluate("""() => {
+                        dom = page.evaluate(r"""() => {
                             const mapEl = document.getElementById('map');
                             const rect = mapEl ? mapEl.getBoundingClientRect() : { width: 0, height: 0 };
                             const canvasCount = document.querySelectorAll('canvas').length;

@@ -1,0 +1,81 @@
+name: Skill Eval
+
+# Runs the MapTiler skill evaluation suite (skills/maptiler/evals/run_eval.py):
+#   1. mcp        - live checks against https://docs.maptiler.com/mcp
+#   2. fallback   - offline corpus: links, token budget, versions parity, recipe versions
+#   3. playwright - renders every flagship HTML recipe in headless Chromium
+# The local-LLM layer (--llm-url) needs a model server, so it stays a local-only run.
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".github/scripts/**"
+      - ".github/workflows/eval.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - ".github/scripts/**"
+      - ".github/workflows/eval.yml"
+  schedule:
+    - cron: "0 7 * * 1" # Mondays, one hour after the MCP sync
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Which layers to run"
+        type: choice
+        options: [all, mcp, fallback, playwright]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright + Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Validate Agent Skills spec
+        run: npx -y skills-ref validate skills/maptiler
+
+      - name: Run evaluation
+        env:
+          # Optional repo secret. Without it the recipes run with the placeholder key and
+          # map tile requests answer 401/403, which run_eval.py treats as expected.
+          MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
+        run: >
+          python skills/maptiler/evals/run_eval.py
+          --mode "${{ github.event.inputs.mode || 'all' }}"
+          --report eval-report/report.json
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval-report/
+          if-no-files-found: ignore
