@@ -54,7 +54,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | Legacy OMT `render_height` / `transportation` / `place` names | Planet v4 and `buildings` use `height`/`height_min` (`buildings` adds `facade_color`); Planet v4 uses `road`, `road_label`, `country_label` |
 | Swapped `[lat, lng]` coordinates or Leaflet raster tiles without 512px sizing / `/512/` URL path | Keep `[lng, lat]` for MapTiler SDK/GeoJSON/REST; swap for `[lat, lng]` Leaflet/iOS CoreLocation; Leaflet raster needs `tileSize: 512, zoomOffset: -1` |
 | v4-era SDK code on v5: `marker.addTo(map)`, `Marker({ color })`, `scale: 1.5`, `rtlTextPlugin`, `addImage()` inside `styleimagemissing`, `JSON.parse()` on nested feature props | `map.addMarker(marker)` / `map.removeMarker(id)`; `innerColor`/`outerColor`/`contentColor`/`outlineColor`; `scale: [x, y]`; drop `rtlTextPlugin`; `map.setMissingStyleImageResolver()`; read nested props directly. Plain v4 marker = `MarkerMLGL` |
-| Invented routing APIs (`routing.create`, `/tiles/routing/`), OSRM, Mapbox Directions, `profile: 'walking' / 'driving' / 'cycling'` | Data: `maptilersdk.routing.directionsPost({ profile, locations: [{ lon, lat }, …] })` → `route.legs[].geometry`, `route.summary`, `alternates`. UI panel: `DirectionsControl` from `@maptiler/routing-control/directions` (SDK v5, geocoding v4). Profiles only `car`, `truck`, `bicycle`, `pedestrian`; see `examples/routing-*.md` |
+| Invented routing APIs (`routing.create`, `/tiles/routing/`), OSRM, Mapbox Directions, `profile: 'walking' / 'driving' / 'cycling'` | Data: `maptilersdk.routing.directionsPost({ profile, locations: [{ lon, lat }, …] })` → `route.legs[].geometry`, `route.summary`, `alternates`. UI panel: `DirectionsControl` from `@maptiler/routing-control/directions` (SDK v5, geocoding v4). Profiles only `car`, `truck`, `bicycle`, `pedestrian`; see `examples/routing-*.md` and `examples/examples-sdk-js-routing-control-*.md` |
 | `gc.addEventListener('pick', …)` on a `GeocodingControl` (that API belongs to the `<maptiler-geocoder>` web component); geocoding-control v1–v3 builds (exception: Leaflet 1.9 uses `v3.1.1/leaflet.umd.js`) | Map control: `new GeocodingControl({...})` from `maptilersdk.cdn.mjs` v4.1.0, `map.addControl(gc)`, `gc.on('pick' \| 'select', (e) => …)`. Web component `<maptiler-geocoder>`: `el.addEventListener('pick', (e) => e.detail)` |
 | SDK `v5.0.0` with `@maptiler/leaflet-maptilersdk`, or with `@maptiler/3d` / `@maptiler/weather` v4 | Leaflet plugin: pin SDK `v4.2.1` (as docs examples do). 3D and Weather: use `v5.0.0` (built for SDK v5). Elevation-profile, marker-layout, AR run on `v5.0.0` via CDN (npm caveats: gotchas) |
 | Echoing user API keys, client `service.maptiler.com` tokens, raw `{{ }}`, or fake control classes | Prompt rotation & use `YOUR_MAPTILER_API_KEY`; prefer constructor flags (`navigationControl`, `minimap`, `terrainControl`) |
@@ -135,7 +135,7 @@ Every docs.maptiler.com page has a 1:1 offline copy, named by prefix. Entry page
 
 ## 5. Task → Runnable Recipe (`examples/`)
 
-All 28 curated recipes are standalone and tested on SDK `v5.0.0` (browser recipes render-tested), and listed in [examples/INDEX.md](examples/INDEX.md) with 357 docs examples.
+All 28 curated recipes are standalone and tested on SDK `v5.0.0` (browser recipes render-tested), and listed in [examples/INDEX.md](examples/INDEX.md) with 388 docs examples.
 
 | Task | Recipe |
 | :--- | :--- |

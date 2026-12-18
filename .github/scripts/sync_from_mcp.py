@@ -196,6 +196,14 @@ def extract_docs_path(text: str) -> str | None:
     return m.group(1).strip().rstrip("`").replace("\\", "/")
 
 
+EXAMPLE_LINK_RE = re.compile(r"\]\((?:https?://docs\.maptiler\.com)?(/(?:[a-z0-9_-]+/)*examples/[a-z0-9_-]+)(?:/|\.md)?\)")
+
+
+def discover_example_links(index_markdown: str) -> list[str]:
+    """Return docs paths of individual example pages linked from an examples index page."""
+    return sorted({m.group(1) + "/" for m in EXAMPLE_LINK_RE.finditer(index_markdown or "")})
+
+
 def write_if_changed(path: Path, new_content: str, dry_run: bool) -> str:
     existing = path.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n") if path.exists() else None
     if existing == new_content:
@@ -721,6 +729,34 @@ def sync_stage_d_pages(skill_dir: Path, llms_index_raw: str, dry_run: bool, work
                 job_map[target_path] = (np, False)
                 discovered_added += 1
 
+    # llms-index lists only the example *index* pages, so new individual examples (e.g. the
+    # 18 routing-control examples) would never be fetched. Follow every example link on each
+    # examples index page and add the pages the skill does not have yet.
+    examples_added = 0
+    index_paths = sorted({normalize_doc_path(d) for d, _ in job_map.values() if normalize_doc_path(d).endswith("/examples/")})
+
+    def read_index(docs_path: str) -> str:
+        try:
+            return call_mcp_tool("read_page", {"url_or_path": docs_path})
+        except Exception as exc:
+            print(f"  WARN  examples index {docs_path}: {exc}")
+            return ""
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        index_pages = list(pool.map(read_index, index_paths))
+    for page in index_pages:
+        for path in discover_example_links(page):
+            np = normalize_doc_path(path)
+            if np in covered_norm_paths:
+                continue
+            covered_norm_paths.add(np)
+            folder, fname = route_llms_url_to_target(np)
+            target_path = skill_dir / folder / fname
+            if target_path in job_map or target_path.exists():
+                continue
+            job_map[target_path] = (np, False)
+            examples_added += 1
+
     targets = sorted(job_map.items(), key=lambda kv: str(kv[0]))
     if limit > 0:
         targets = targets[:limit]
@@ -732,6 +768,7 @@ def sync_stage_d_pages(skill_dir: Path, llms_index_raw: str, dry_run: bool, work
         "skipped_not_found": 0,
         "error": 0,
         "discovered_from_llms_index": discovered_added,
+        "discovered_from_examples_indexes": examples_added,
     }
     sample_skipped = []
     errors = []
