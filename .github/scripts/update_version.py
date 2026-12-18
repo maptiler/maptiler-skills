@@ -12,7 +12,7 @@ URL_IDENTIFIERS = {
     "elevation profile": "elevation-profile",
     "leaflet maptiler sdk": "leaflet-maptilersdk",
     "ar control": "ar-control",
-    "map%tiler weather js": "maptiler-weather-js",
+    "maptiler weather js": "maptiler-weather-js",
     "maptiler 3d plugin": "maptiler-3d",
     "maptiler geosplats sdk": "geosplats",
     "maptiler android (kotlin)": "maptiler-sdk-kotlin",
@@ -21,7 +21,7 @@ URL_IDENTIFIERS = {
 
 def main():
     parser = argparse.ArgumentParser(description="Update library version in versions.md")
-    parser.add_argument("--file", default="skills/references/versions.md", help="Path to the markdown file")
+    parser.add_argument("--file", default="skills/maptiler/references/versions.md", help="Path to the markdown file")
     parser.add_argument("--identifier", required=True, help="Library name or template variable identifier")
     parser.add_argument("--version", required=True, help="New version to set")
     parser.add_argument("--clean-v", action="store_true", help="Remove leading 'v' from the version string")

@@ -1,0 +1,47 @@
+name: Sync Offline Fallback Docs from MapTiler MCP
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  repository_dispatch:
+    types: [sync-mcp-docs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-mcp-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync fallback docs & versions from maptiler-docs MCP
+        run: python3 .github/scripts/sync_from_mcp.py --workers 8
+
+      - name: Validate Agent Skills spec
+        run: npx -y skills-ref validate skills/maptiler
+
+      - name: Create Pull Request if changes exist
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore(mcp-sync): refresh offline fallback docs and versions from maptiler-docs MCP"
+          title: "chore(mcp-sync): refresh offline fallback docs from maptiler-docs MCP"
+          body: |
+            Automated weekly sync against live `https://docs.maptiler.com/mcp` (`get_best_practices("versions")` and `read_page`).
+            Static files in `skills/maptiler/references/` and `skills/maptiler/examples/` serve exclusively as the MCP-offline fallback corpus.
+          branch: "automation/sync-mcp-docs"
+          delete-branch: true

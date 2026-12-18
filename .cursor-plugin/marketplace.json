@@ -1,0 +1,13 @@
+{
+  "name": "maptiler-skills",
+  "owner": {
+    "name": "MapTiler"
+  },
+  "plugins": [
+    {
+      "name": "maptiler",
+      "source": ".",
+      "description": "MapTiler Agent Skill and live Docs MCP server integration."
+    }
+  ]
+}
