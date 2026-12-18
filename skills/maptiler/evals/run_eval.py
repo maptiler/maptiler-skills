@@ -14,6 +14,7 @@ Evaluates:
    fallback guard, and zero forbidden vendor/legacy URLs.
 
 Optional: `--llm-url http://127.0.0.1:11434/v1/chat/completions --model qwen2.5-coder:7b`
+Hosted Claude: `--llm-url https://api.anthropic.com/v1/chat/completions --model claude-sonnet-5-5 --temperature none` with $LLM_API_KEY set
 runs the prompt benchmark against an OpenAI-compatible local LLM endpoint (Ollama / LM Studio).
 """
 
@@ -582,10 +583,15 @@ def eval_local_llm(
     enable_mcp_tools: bool = False,
     maptiler_api_key: str = "",
     timeout: int = 240,
+    llm_api_key: str = "",
+    temperature: float | None = 0.1,
 ) -> dict:
     print(f"\n=== Optional Local LLM Evaluation ({model} @ {llm_url}, mcp_tools={enable_mcp_tools}) ===")
     report = {"passed": 0, "failed": 0, "checks": []}
     skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    llm_headers = {"Content-Type": "application/json"}
+    if llm_api_key:
+        llm_headers["Authorization"] = f"Bearer {llm_api_key}"
 
     oa_tools = None
     mcp_names: set[str] = set()
@@ -613,7 +619,9 @@ def eval_local_llm(
         try:
             max_turns = 4 if oa_tools else 1
             for turn in range(1, max_turns + 1):
-                body: dict = {"model": model, "messages": messages, "temperature": 0.1}
+                body: dict = {"model": model, "messages": messages}
+                if temperature is not None:
+                    body["temperature"] = temperature
                 if reasoning_effort:
                     body["reasoning_effort"] = reasoning_effort
                 if oa_tools:
@@ -621,7 +629,7 @@ def eval_local_llm(
                 req = urllib.request.Request(
                     llm_url,
                     data=json.dumps(body).encode("utf-8"),
-                    headers={"Content-Type": "application/json"},
+                    headers=llm_headers,
                 )
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
@@ -645,10 +653,12 @@ def eval_local_llm(
 
             if not out and oa_tools:
                 messages.append({"role": "user", "content": "Output the complete final answer / single-file HTML now with no tool calls."})
-                body = {"model": model, "messages": messages, "temperature": 0.1}
+                body = {"model": model, "messages": messages}
+                if temperature is not None:
+                    body["temperature"] = temperature
                 if reasoning_effort:
                     body["reasoning_effort"] = reasoning_effort
-                req = urllib.request.Request(llm_url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+                req = urllib.request.Request(llm_url, data=json.dumps(body).encode("utf-8"), headers=llm_headers)
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     out = (json.loads(resp.read().decode("utf-8")).get("choices") or [{}])[0].get("message", {}).get("content", "")
 
@@ -684,6 +694,8 @@ def main():
     parser.add_argument("--reasoning-effort", default="", help="Optional reasoning_effort (e.g., none, low) for local reasoning models")
     parser.add_argument("--enable-mcp-tools", action="store_true", help="Expose live 7 maptiler-docs MCP tools during --llm-url evaluation")
     parser.add_argument("--maptiler-api-key", default=os.environ.get("MAPTILER_API_KEY", ""), help="Optional MapTiler API key injected in memory for HTTP 401/403/404 checks")
+    parser.add_argument("--llm-api-key", default=os.environ.get("LLM_API_KEY", ""), help="Optional bearer key for a hosted OpenAI-compatible endpoint (e.g. Anthropic https://api.anthropic.com/v1/chat/completions); defaults to $LLM_API_KEY")
+    parser.add_argument("--temperature", default="0.1", help="Sampling temperature; pass 'none' to omit it (required for Claude 4.7+ on Anthropic's OpenAI-compatible endpoint)")
     parser.add_argument("--timeout", type=int, default=240, help="HTTP timeout in seconds per local LLM call")
     parser.add_argument("--report", default="", help="Optional path to save JSON evaluation report")
     args = parser.parse_args()
@@ -709,6 +721,8 @@ def main():
             enable_mcp_tools=args.enable_mcp_tools,
             maptiler_api_key=args.maptiler_api_key,
             timeout=args.timeout,
+            llm_api_key=args.llm_api_key,
+            temperature=None if str(args.temperature).lower() in ("", "none") else float(args.temperature),
         )
 
     total_passed = sum(v["passed"] for v in summary["layers"].values())
