@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "MapTiler Weather Swift API Reference | Mobile sdk | Mobile sdk ios | Ios | Mobile meteo"
+title: "MapTiler Weather Swift API Reference - v1.0.1 | Mobile sdk | Mobile sdk ios | Ios | Mobile meteo"
 description: "API reference for the MapTiler Weather Swift module. Classes, methods, and properties for adding weather layers to iOS maps built with MapTiler SDK Swift."
 ---
 
-# MapTiler Weather Swift API Reference
+# MapTiler Weather Swift API Reference - v1.0.1
 
 ## Classes
 

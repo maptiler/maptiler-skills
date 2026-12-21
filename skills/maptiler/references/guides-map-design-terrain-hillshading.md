@@ -2,90 +2,70 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Style terrain with hillshading | Guides | Map design"
-description: "How to add hillshade in various colors"
+title: "Style hillshading | Guides | Map design"
+description: "Add hillshading to your map and adjust its light."
 ---
 
-# Style terrain with hillshading
+# Style hillshading
 
-**Terrain shading (hillshading)** enhances natural features such as mountains and ocean floors, making terrain easier to read. By simulating how sunlight interacts with terrain, you can create professional 3D effects for any map application purpose, from mountain sports to landscape planning.
+**Hillshading** adds shadows to mountains, valleys, and the ocean floor, as if the sun was shining on them. It makes the shape of the terrain easy to read, for example in hiking or ski maps.
 
 ![Map with and without hillshade](https://docs.maptiler.com/guides/map-design/terrain/hillshading/hillshade-compare.webp)
 
 _Our [Topo](https://cloud.maptiler.com/maps/topo-v4/) map with hillshade (left) and without (right)_
 
-## Quick start
+## Choose a terrain style
 
-Many of our maps already contain the hillshading effect, so you can simply pick one of them and [use as-is](https://docs.maptiler.com/guides/using-map/):
+You can style terrain in three ways, and also combine them:
 
--   [Backdrop](https://cloud.maptiler.com/maps/backdrop-v4/)
--   [Topo](https://cloud.maptiler.com/maps/topo-v4/)
--   [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/)
--   [Winter](https://cloud.maptiler.com/maps/winter-v4/)
--   [Landscape](https://cloud.maptiler.com/maps/landscape-v4/) – this map additionally contains the artistic [hand-drawn hillshade](https://docs.maptiler.com/guides/map-design/terrain/hand-drawn-hillshading/)
--   [Ocean](https://cloud.maptiler.com/maps/ocean-v4/) – this map contains customizable shading of both land terrain and sea floor
+| Style | What it looks like | Good to know |
+| --- | --- | --- |
+| **Hillshade** (this page) | Shadows with your own light and colors | Works at all zoom levels |
+| [**Hand-drawn hillshade**](https://docs.maptiler.com/guides/map-design/terrain/hand-drawn-hillshading/) | Soft, artistic shadows | Best up to zoom level 12 |
+| [**Color relief**](https://docs.maptiler.com/guides/map-design/terrain/color-relief/) | Colors that change with elevation | No shadows |
 
-If the default hillshading in the map isn’t exactly what you need, you can customize it.
+If you don’t need custom colors, start with a map that already has hillshading: [Backdrop](https://cloud.maptiler.com/maps/backdrop-v4/), [Topo](https://cloud.maptiler.com/maps/topo-v4/), [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/), [Winter](https://cloud.maptiler.com/maps/winter-v4/), [Landscape](https://cloud.maptiler.com/maps/landscape-v4/) (also contains the hand-drawn hillshade), or [Ocean](https://cloud.maptiler.com/maps/ocean-v4/) (land and sea floor).
 
 ## Customize the hillshade
 
-The hillshading has adjustable light direction, color, and other properties. Here’s how to customize it in our maps and how to add it to your custom maps:
-
-1.  In your MapTiler account, [page **Maps**](https://cloud.maptiler.com/maps/), click on the map you want to use. It can be any map including custom.
+1.  In your MapTiler account, go to [**Maps**](https://cloud.maptiler.com/maps/) and click the map you want to use. It can be any map, including a custom one.
     
-2.  Under the map preview, click **Customize**. This opens the map in [Map Designer](https://docs.maptiler.com/guides/getting-started/map-design/).
+2.  Under the map preview, click **Customize**. This opens the map in [Map Designer](https://docs.maptiler.com/guides/map-design/editor/).
     
-3.  Go to menu **Layers** → block **Terrain** → layer **Hillshade**.
+3.  Go to **Layers** → **Terrain** and click the **Hillshade** layer.
     
-    ☝️ If the **Terrain** block is missing, click the plus button to add a new **layer**. Search for `Terrain RGB` and add it to your map.
+    If your map doesn’t have this layer, [add a new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/) from the `Terrain RGB` dataset.
     
-4.  In the **Hillshade** panel, adjust the light direction, color, opacity, and shading method. Hover over any setting control to display a mini help and learn what it does.
+4.  Adjust the light, colors, opacity, and method. Hover over a setting to see what it does.
     
 
 ![Hillshade customization](https://docs.maptiler.com/guides/map-design/terrain/hillshading/hillshade-settings.webp)
 
-### Tips and best practices
+A few tips for a good result:
 
-**Shadow color:** Match it to your map’s palette. For example, use deep blues for shadows on dark map variants or soft ochres for a vintage feel.
+-   **Shadow color:** Match it to the colors of your map. For example, use deep blue in dark maps or soft ochre for a vintage look.
+-   **Light altitude:** This is how high the “sun” is in the sky. A low sun creates longer, more dramatic shadows. This setting has no effect with the `Standard` and `Igor` methods.
 
-**Light altitude:** Controls how high the “sun” is in the sky. A lower altitude creates longer, more dramatic shadows. It also enables you to simulate sunlight at certain times during the day or season. _Note that this setting doesn’t work with all hillshading methods._
+Warning
 
-For advanced users, **raw JSON editing** provides full control over the settings beyond UI toggles. Use the `{}` curly brackets button to open the JSON editor.
+Methods other than `Standard` need MapTiler SDK JS 3.3 or later, or MapLibre GL JS 5.5 or later. If your website or app uses an older version, update it first, or your map might stop working.
 
-Note
+If you use the map as [raster tiles](https://docs.maptiler.com/guides/how-maps-work/raster-vector-tiles/) or static images, check the result at several zoom levels before you publish it. Not all methods and settings are available in raster output.
 
-Please note that not all methods and styling options are available for **raster output**. If you need [rasters](https://docs.maptiler.com/guides/how-maps-work/raster-vector-tiles/) rather than styling-friendly vectors, always check the preview and test your map on multiple zoom levels before deploying it.
+## Use multiple lights and colors
 
-## Use multicolored shading
+The **Multidirectional** method lights the terrain from several directions, each with its own color. It reveals details that are hidden in the shadow of a single light, which is useful in geological maps or for an artistic look.
 
 ![Example of multidirectional hillshade](https://docs.maptiler.com/guides/map-design/terrain/hillshading/hillshading-color-example.webp)
 
-_Example of multidirectional, multicolored hillshading_
+_Multidirectional hillshading with several colors_
 
-While standard hillshading uses a single light source, the **multidirectional** method adds light from multiple directions and in multiple colors simultaneously.
+To use it, set **Method** to `Multidirectional`. Then turn on the light directions you need and adjust each light:
 
 ![Multidirectional hillshading method](https://docs.maptiler.com/guides/map-design/terrain/hillshading/hillshade-settings-multidirectional.webp)
 
-This special shading method can expose hidden textures that the traditional single-source light might obscure. It’s useful for high-precision geological mapping or high-end artistic cartography.
+The panel has four directions. If you need more, [edit the layer’s JSON](https://docs.maptiler.com/guides/map-design/editor/json/) and add values to the arrays. For all properties, see the [hillshade layer reference](https://docs.maptiler.com/gl-style-specification/layers/#hillshade).
 
-Tip
+## Elevation data
 
-In the UI, you can only edit four light sources/directions. When you edit the raw JSON `{}` source file, you can specify as many as you need.
-
-## Technical details
-
-### Data source
-
-Hillshading is powered by our raster-DEM tileset [**Terrain RGB**](https://docs.maptiler.com/guides/map-tiling-hosting/data-hosting/rgb-terrain-by-maptiler/). Raster-DEM format encodes elevation data into standard RGB (red-green-blue) values. If you [preview the raw Terrain RGB tileset](https://cloud.maptiler.com/tiles/terrain-rgb-v2/), you’ll see elevated landforms such as mountains, hills, and volcanoes in different color shades. The hillshading settings described on this page allow you to change and customize those shades.
-
-### Reference
-
-For full style specification, see the [Hillshade layer](https://docs.maptiler.com/gl-style-specification/layers/#hillshade) reference.
-
-## Other styling options
-
-You have styled the hillshade but it’s still not “just it”? We have more options in store to help you enhance map terrain, so you can check them out and even combine them for best results. Here’s the overview of all options:
-
--   **Hillshade** (this page): Custom color and precise light control, accurate on all zoom levels.
--   [**Hand-drawn hillshade**](https://docs.maptiler.com/guides/map-design/terrain/hand-drawn-hillshading/): Artistic polished look, best for zoom up to 12.
--   [**Color relief**](https://docs.maptiler.com/guides/map-design/terrain/color-relief/): Elevation visualized using a color range, no shadows.
+Hillshading is calculated from [Terrain RGB](https://docs.maptiler.com/guides/map-tiling-hosting/data-hosting/rgb-terrain-by-maptiler/), our dataset that stores elevation as colors. To use your own elevation data instead, [change the data source](https://docs.maptiler.com/guides/map-design/editor/data-sources/) of the layer.

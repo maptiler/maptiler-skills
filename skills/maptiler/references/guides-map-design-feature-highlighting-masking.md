@@ -2,86 +2,84 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Highlight a country with masking | Guides | Map design"
-description: "Highlight specific countries by masking other vector features."
+title: "Highlight a country | Guides | Map design"
+description: "Fill, outline, or mask a country on your map."
 ---
 
-# Highlight a country with masking
+# Highlight a country
 
-Masking vector features on the map is a common cartography task. This page explains step by step how to highlight a particular country by masking others using the MapTiler Map Designer and the Countries tileset.
+You can highlight a country in three ways:
 
-## Add the Satellite and Countries data sources
+-   [Fill it with a color](#fill)
+-   [Outline its border](#outline)
+-   [Cover all other countries](#mask), so that only the selected one stands out
 
-Create a new empty map from your MapTiler account, and select the Satellite tileset in the data sources window. Add the Countries tileset data source the same way as Satellite.
+All three use the [Countries dataset](https://docs.maptiler.com/guides/map-tiling-hosting/data-hosting/maptiler-countries-dataset/) from Catalog, so they work with any map, including your custom ones.
 
-![countries\_mask\_1.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307505937_1e251ef5ca.webp)
+## Fill a country with a color
 
-## Add the layers
+1.  Open your map in Map Designer and go to **Layers** (Alt + L).
+2.  Click the plus button and select **Layer**. Search for “countries”, open **Countries**, and select `administrative`.
+3.  Filter the data to a single country:
+    -   In **Filter iso\_a2**, type the two-letter country code, such as `CA` for Canada, and press Enter. Then hover over the code and click the circle to select only this value. You can look up the code in the [ISO 3166 list](https://www.iso.org/obp/ui/#search).
+    -   In **Filter level**, select only `0`. This is the country as a whole. Other levels are its regions.
+4.  Name the layer, for example “Canada”, and add it to the map.
+5.  Change the fill color of the layer. To keep roads and other details visible, lower the opacity.
+6.  Open the **Verticality** tab and [move the layer down](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/#layer-order), at least below the labels. The new layer is on top and covers everything else.
 
-Add the **satellite** (Satellite data source with layer _Satellite_) and **countries** (Countries data source with layer _administrative_) layers.
+![Canada filled with a color in the Dataviz map](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17594976863377_8e5d39233f.webp)
 
-![countries\_mask\_3.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307506833_20644e6830.webp)
+To highlight more countries in the same color, add their codes to the same filter.
 
-![countries\_mask\_4.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307507729_462d327340.webp)
+Before you [publish the map](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map/), set its [default view](https://docs.maptiler.com/guides/map-design/editor/default-view/) to the highlighted country. Otherwise, it opens with the whole world.
 
-In the Style tab, it appears black by default, as shown below. You’ll style it in the next step.
+## Outline a country
 
-![countries\_mask\_5.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307508369_9fe0a22d4a.webp)
+1.  Add a layer with the selected country as described in [Fill a country with a color](#fill). If you already have one, right-click it and select **Duplicate**.
+2.  In the **Style** tab, change **Visualization** to **Line**.
+3.  Set the color and width. A line that looks good in a close view is often too thick when the map is zoomed out, so consider [styling the width by zoom level](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range/).
 
-## Style countries with an expression
+The line follows the whole country, including its coast and islands.
 
-In the **countries** layer, in the Data tab, set the filters _iso\_a2 != FR_ and _level = 0_
+## Cover other countries
 
-![countries\_mask\_6.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307508881_9040a0a615.webp)
+This way you keep the map details of one country and fade out the rest of the world.
 
-Set the color of the **countries** layer (in the Style tab) to white (#FFFFFF) and opacity to 65%. All countries except France will appear as semi-transparent white. You can, of course, select another country of interest using a different country code (use the Data tab to find out) and adjust colors as desired.
+1.  Add a new layer with **Countries** > `administrative`, the same way as in [Fill a country with a color](#fill).
+2.  Set the filters to everything except your country:
+    -   In **Filter iso\_a2**, add the country code and click it, so that it turns red. Leave **All other values** green.
+    -   In **Filter level**, select only `0`.
+3.  Set the fill color to white and the opacity to about 65%. For satellite imagery or dark maps, try black.
+4.  Move the layer below the labels.
 
-![countries\_mask\_7.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735261253009_7117e3bea2.webp)
+To make the border more visible, also [outline the country](#outline).
 
-## Highlight the selected country
+![France highlighted on satellite imagery, with other countries covered](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735292837137_00ffcf963d.webp)
 
-It is possible to highlight France a bit further using the Countries tileset again. Right-click on the **countries** layer and select Duplicate. Rename (right-click on, for now, **countries copy**) the new layer to the **France border**. Adjust filter to _iso\_a2 = FR_.
+### Hide labels in other countries
 
-![countries\_mask\_8.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735261254033_5e997fc5c1.webp)
+Labels stay visible in the covered countries. To keep only the labels in your country, go through the label layers, such as **City labels** and **Country labels**. In the **Data** tab of each one, add a filter by `iso_a2` and select only your country code.
 
-In the Style tab, switch the Visualization value to Line. Set the Width to 2px and Blur to 3px.
-
-![countries\_mask\_9.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307511441_a3153e9660.webp)
-
-The country name label may also be overlayed using MapTiler Planet data source and _place_ layer with filter _iso\_a2 = FR_.
-
-![countries\_mask\_11.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735307511953_d760624619.webp)
-
-Set up Visualization on Symbol, Fill Color on #FFFFFF and Outline Color on #000000.
-
-![](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking/17735292837137_00ffcf963d.webp)
-
-## Text label masking (experimental)
-
-It is possible to add more labels to the map, let’s say for every French city, and to mask them according to the shape of the country. From a new symbol layer, use a filter with an `within` expression including the GeoJSON description of the country polygon. The latter will render labels only for points being inside that polygon, so that would mask all labels outside France in our example.
+In [v3 maps](https://docs.maptiler.com/updates/deprecated/#map-version), only country labels have the `iso_a2` attribute. For cities and other places, you need the `within` expression in the [JSON editor](https://docs.maptiler.com/guides/map-design/editor/json/). It keeps only the labels inside a polygon that you provide as GeoJSON. Add it to the conditions in the layer’s `filter`:
 
 ```json
-"filter": [
-      "all",
-      ["==", ["geometry-type"], "Point"],
-      ["==", ["get", "class"], "city"],
+[
+  "within",
+  {
+    "type": "Polygon",
+    "coordinates": [
       [
-        "within",
-        {
-          "type": "Feature",
-          "geometry": {
-            "type": "Polygon",
-            "coordinates": [[
-            [x,y],
-            [x,y],
-            [x,y],
-            .....
-            ]]
-          },
-          "properties": {}
-        }
+        [-5.2, 48.5],
+        [2.5, 51.2],
+        [8.3, 49.0],
+        [7.6, 43.7],
+        [3.0, 42.4],
+        [-1.8, 43.4],
+        [-5.2, 48.5]
+      ]
     ]
+  }
 ]
 ```
 
-The more the GeoJSON describes a complex shape, the more the map performance decreases.
+Use a simplified shape of the country. A polygon with too much detail makes the map slower.

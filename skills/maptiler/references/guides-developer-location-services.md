@@ -3,7 +3,7 @@
 
 ---
 title: "Search and location services | Guides"
-description: "Geographic search, IP geolocation, elevation, and coordinate location services."
+description: "Geographic search, routing, IP geolocation, elevation, and coordinate services."
 ---
 
 # Search and location services
@@ -16,6 +16,13 @@ Use our search and geocoding service to convert addresses or place names into ge
 
 -   **Guide:** [Get started with geocoding and search](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/)
 -   **Reference:** [Geocoding API](https://docs.maptiler.com/cloud/api/geocoding/)
+
+## Routing
+
+Calculate routes by car, truck, bicycle, or on foot, with turn-by-turn directions, to guide your users to their destination.
+
+-   **Guide:** [Plan routes](https://docs.maptiler.com/guides/developer/location-services/routing/)
+-   **Reference:** [Directions API](https://docs.maptiler.com/cloud/api/routing/)
 
 ## IP geolocation
 

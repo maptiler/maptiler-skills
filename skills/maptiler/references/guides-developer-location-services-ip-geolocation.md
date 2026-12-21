@@ -37,9 +37,3 @@ IP geolocation can help display cookie information dynamically, for example, sho
 ### Set disputed borders
 
 Some areas of the world face territorial disputes that often make it unclear what the correct country borders are. The topic can be quite sensitive, so it’s a good idea to configure your map to show the borders based on how each involved country sees them. 👉 [How to automatically change disputed borders based on visitor’s country](https://docs.maptiler.com/sdk-js/examples/ip-disputed-borders/)
-
-## Links
-
--   [SDK JS – code examples](https://docs.maptiler.com/sdk-js/examples/?q=geolocation)
--   [Geolocation API – reference](https://docs.maptiler.com/cloud/api/geolocation/)
--   [Geolocation API – Client JS](https://docs.maptiler.com/client-js/#%EF%B8%8F%EF%B8%8F-geolocation)

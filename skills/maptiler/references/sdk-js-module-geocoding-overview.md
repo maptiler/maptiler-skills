@@ -157,6 +157,14 @@ Tutorial
 
 Search for places using the map geocoding control component.](https://docs.maptiler.com/sdk-js/examples/geocoder-component/)
 
+ [![Add place search next to the routing control](https://docs.maptiler.com/assets/img/example-card.png)
+
+### Routing with place search
+
+Example
+
+Combine place search and route planning on one map.](https://docs.maptiler.com/sdk-js/examples/routing-control-with-geocoding/)
+
  [![Customize API request from geocoding control](https://docs.maptiler.com/assets/img/example-card.png)
 
 ### Customize API request (geocoding control)

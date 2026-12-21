@@ -2,67 +2,64 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Style terrain with color relief | Guides | Map design"
-description: "How to style terrain with color relief"
+title: "Style color relief | Guides | Map design"
+description: "Color the terrain in your map by elevation."
 ---
 
-# Style terrain with color relief
+# Style color relief
 
-**Color relief** is a visualization method that styles the map in different colors based on altitude. Unlike [hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading/), color relief focuses purely on elevation data without any simulated light or shadows. This allows you to show elevation using smooth color gradients, which works well for creating the “old-school geographical atlas” look or high-contrast environmental maps.
+**Color relief** colors the map by elevation, like in a school atlas: for example green lowlands, brown mountains, and white peaks. Unlike [hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading/), it doesn’t add any light or shadows.
 
 ![Map with and without color relief](https://docs.maptiler.com/guides/map-design/terrain/color-relief/color-relief-compare.webp)
 
-_Our [Topo](https://cloud.maptiler.com/maps/topo-v4/) map with color relief (left) vs hillshading (right)_
+_Our [Topo](https://cloud.maptiler.com/maps/topo-v4/) map with color relief (left) and with hillshading (right)_
 
-## Predefined color ramps
+Warning
 
-Our cartographers have prepared a selection of predefined color ramps for any map look and type of terrain. Here’s how to add the relief with a specific color ramp:
+Color relief needs MapTiler SDK JS 3.4 or later, or MapLibre GL JS 5.6 or later. If your website or app uses an older version, update it first, or your map might stop working.
 
-1.  In your MapTiler account, [page **Maps**](https://cloud.maptiler.com/maps/), click on the map you want to use. It can be any map including custom.
+## Add color relief
+
+1.  In your MapTiler account, go to [**Maps**](https://cloud.maptiler.com/maps/) and click the map you want to use. It can be any map, including a custom one.
     
-2.  Under the map preview, click **Customize**. This opens the map in [Map Designer](https://docs.maptiler.com/guides/getting-started/map-design/).
+2.  Under the map preview, click **Customize**. This opens the map in [Map Designer](https://docs.maptiler.com/guides/map-design/editor/).
     
-3.  Go to menu **Layers** → block **Terrain** → layer **Hillshade**.
+3.  Go to **Layers** → **Terrain** and click the **Hillshade** layer. To keep the shadows as well, right-click the layer, select **Duplicate**, and work with the copy.
     
-    ☝️ If the **Terrain** block is missing, click the plus button to add a new **layer**. Search for `Terrain RGB` and add it to your map.
+    If your map doesn’t have this layer, [add a new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/) from the `Terrain RGB` dataset.
     
-4.  In the **Hillshade** panel, set **Visualization** to `Color relief`.
+4.  Set **Visualization** to `Color relief`.
     
-5.  Choose a **Color ramp** from the presets.
+5.  Click the **Color ramp** field and choose one of the presets.
     
 
 ![Color ramp settings](https://docs.maptiler.com/guides/map-design/terrain/color-relief/hillshade-settings-color-relief.webp)
 
-Warning
+If you can’t see the colors, check the **Visibility** and **Opacity** of the layer. In some maps, such as [Landscape](https://cloud.maptiler.com/maps/landscape-v4/), the layer only appears when you zoom in.
 
-If you can’t see your color ramp applied, check the `Visibility` and `Opacity` settings. The [**Landscape** map](https://cloud.maptiler.com/maps/landscape-v4/), for example, only makes the layer visible from zoom level 8 up. Adjust the settings manually if needed.
+## Customize the colors
 
-## Advanced techniques
-
-### Custom color ramps
-
-You can create your own color ramp from scratch, or modify a preset to match a specific branding or map style. For power users, clicking the `{}` icon allows you to edit elevation values directly in the style JSON, giving you total control over the gradient interpolation.
+To change the colors, create a custom ramp or edit a preset. Each color in the ramp belongs to an elevation, and the colors between them blend together. You can also edit the values in the [layer’s JSON](https://docs.maptiler.com/guides/map-design/editor/json/).
 
 ![Custom color ramps](https://docs.maptiler.com/guides/map-design/terrain/color-relief/hillshade-settings-color-relief-custom.webp)
 
-### Adjusting breakpoints
-
-Default color ramps are calibrated globally, from sea level to Mount Everest. If your map is focused on a flatter region (like the Netherlands or Kansas), the color differences might be nearly invisible. To fix it, remove elevation breakpoints for values that aren’t used in your map, and adjust the color of remaining breakpoints to increase the contrast.
+The presets cover the whole world, from sea level to Mount Everest. In a flat region, such as the Netherlands, all places would have almost the same color. To make the differences visible, remove the elevations that aren’t in your region and choose more contrasting colors for the rest:
 
 ![Color ramp breakpoints](https://docs.maptiler.com/guides/map-design/terrain/color-relief/hillshade-settings-color-relief-ramps.webp)
 
-### Styling combinations
+## Combine it with shading
 
-To combine a color relief with shading, use the [**Landscape** map](https://cloud.maptiler.com/maps/landscape-v4/) which additionally contains the [hand-drawn hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading/) layer, or add this layer to any map manually.
+Color relief looks flat on its own. To make it look three-dimensional, combine it with one of these layers:
 
-For realistic 3D appearance with the selected tint, you can add a new [hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading/) layer. Place it on top of the color relief and adjust its opacity. This helps you achieve special effects like “plastic” or embossed.
+-   [**Hillshade**](https://docs.maptiler.com/guides/map-design/terrain/hillshading/) for sharp, realistic shadows. Place it above the color relief and lower its opacity.
+-   [**Hand-drawn hillshade**](https://docs.maptiler.com/guides/map-design/terrain/hand-drawn-hillshading/) for soft, artistic shadows.
 
 ![Terrain styling techniques combined](https://docs.maptiler.com/guides/map-design/terrain/color-relief/styling-combined.webp)
 
-_Various terrain styling techniques combined (from left to right): color relief, color relief with hand-drawn hillshade, color relief with an extra hillshade layer_
+_From left to right: color relief, color relief with hand-drawn hillshade, color relief with hillshade_
 
-## Technical details
+## Elevation data
 
-The color relief feature is powered by our [**Terrain RGB**](https://cloud.maptiler.com/tiles/terrain-rgb-v2/) tileset. When you select a color ramp, the elevation data from the tileset is translated into the colors defined in the ramp.
+Color relief is calculated from [Terrain RGB](https://docs.maptiler.com/guides/map-tiling-hosting/data-hosting/rgb-terrain-by-maptiler/), our dataset that stores elevation as colors.
 
-The [**Ocean** map](https://cloud.maptiler.com/maps/ocean-v4/) uses an additional tileset [**Ocean RGB**](https://cloud.maptiler.com/tiles/ocean-rgb/). In this map, you can adjust separate color ramps for **Terrain** (land) and for **Ocean**.
+The [Ocean](https://cloud.maptiler.com/maps/ocean-v4/) map also uses [Ocean RGB](https://cloud.maptiler.com/tiles/ocean-rgb/), which contains the depth of the sea. In this map, you can set separate colors for the land and for the sea floor.

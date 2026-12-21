@@ -144,7 +144,7 @@ You can use these the methods with completion handler or in async/await style. F
 
 ## POIs
 
-To add a point of interest on the map, use [`MTMarker`](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMarker/) class.
+To add a point of interest on the map, use [`MTMarker`](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTMarker/) class.
 
 ### UIKit
 
@@ -171,7 +171,7 @@ var body: some View {
 
 Note
 
-In addition to [MTMarker](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMarker/), you can use [MTCustomAnnotationView](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTCustomAnnotationView/) and [MTSource](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTSource/) and [MTLayer](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTLayer/) classes.
+In addition to [MTMarker](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTMarker/), you can use [MTCustomAnnotationView](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTCustomAnnotationView/) and [MTSource](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTSource/) and [MTLayer](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTLayer/) classes.
 
 ## Location Tracking
 

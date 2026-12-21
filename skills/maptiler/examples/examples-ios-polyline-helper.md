@@ -54,9 +54,9 @@ Task { @MainActor in
 
 ## Learn more
 
-Check the [MTPolylineLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTPolylineLayerHelper/) reference to understand how to create and manage point layers.
+Check the [MTPolylineLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTPolylineLayerHelper/) reference to understand how to create and manage point layers.
 
-Review [MTPolylineLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPolylineLayerOptions/) to explore all available configuration options.
+Review [MTPolylineLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPolylineLayerOptions/) to explore all available configuration options.
 
 ## Related examples
 

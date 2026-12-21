@@ -174,7 +174,6 @@ body { margin: 0; padding: 0; }
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <title>Elevation profile control</title>
-          
        <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
        <style>
          body { margin: 0; padding: 0; }
@@ -184,7 +183,10 @@ body { margin: 0; padding: 0; }
      <body>
        <div id="map"></div>
        <script type="module">
-              
+           import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+           maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+           const map = new maptilersdk.Map({
+             container: 'map', // container's id or the HTML element to render the map
              style: maptilersdk.MapStyle.OUTDOOR,
                 
              center: [0.57705, 42.68311], // starting position [lng, lat]
@@ -203,7 +205,7 @@ body { margin: 0; padding: 0; }
 4.  Include the MapTiler Elevation profile control JS file in the `head` of your HTML file.
     
     ```html
-    <script src="https://cdn.maptiler.com/maptiler-elevation-profile-control/v3.0.1/maptiler-elevation-profile-control.umd.min.js"></script>
+    <script src="https://cdn.maptiler.com/maptiler-elevation-profile-control/v3.0.2/maptiler-elevation-profile-control.umd.min.js"></script>
     ```
     
 5.  Add a GeoJSON trace to the map. Check out the [How to Upload GeoJSON to MapTiler](https://docs.maptiler.com/guides/adding-data/upload-files/) tutorial. Download the [Maupas Peak hiking sample data](https://docs.maptiler.com/sdk-js/assets/my_trace.geojson)
@@ -261,7 +263,7 @@ body { margin: 0; padding: 0; }
     window.maptilersdk = maptilersdk;
   </script>
   <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
-  <script defer src="https://cdn.maptiler.com/maptiler-elevation-profile-control/v3.0.1/maptiler-elevation-profile-control.umd.min.js"></script>
+  <script defer src="https://cdn.maptiler.com/maptiler-elevation-profile-control/v3.0.2/maptiler-elevation-profile-control.umd.min.js"></script>
   <style>
     body { margin: 0; padding: 0; }
     #map { position: absolute; top: 0; bottom: 0; width: 100%; }
@@ -330,8 +332,8 @@ Examples
 
 Customize the MapTiler SDK elevation profile control interface.
 
-### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+### [3D Terrain Map](https://docs.maptiler.com/react/sdk-js/3d-map/)
 
 Tutorials
 
-Create and display 3D terrain maps on web pages.
+Create 3D terrain maps with geocoding in React JS.

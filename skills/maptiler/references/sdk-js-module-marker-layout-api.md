@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Marker layout | JavaScript maps SDK"
+title: "Marker layout - v2.0.1 | Marker layout | JavaScript maps SDK"
 description: "Technical documentation for the Marker Layout module. Reference for the MarkerLayout class and types like AbstractMarker and MarkerAnchor. Learn to manage high-density marker datasets with collision detection, dynamic positioning, and custom anchor configurations."
 ---
 
-# Marker layout
+# Marker layout - v2.0.1
 
 ## Classes
 

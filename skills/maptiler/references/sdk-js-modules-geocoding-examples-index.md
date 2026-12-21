@@ -18,6 +18,36 @@ Examples Sdk-js
 
 Search for places using standalone vanilla JS geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-vanilla-js/)
 
+  [![MapTiler SDK JS geocoding component how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg) ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding component - React
+
+Tutorials React Sdk-js
+
+Search places using Geocoding control component in React JS.](https://docs.maptiler.com/react/sdk-js/geocoding-component/)
+
+  [![Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg) ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding control - React
+
+Tutorials React Sdk-js
+
+Add geocoding control to React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/geocoding-control/)
+
+  [![MapLibre GL JS geocoding control how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg) ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
+
+## Geocoding control - React
+
+Tutorials React Maplibre-gl-js
+
+Search places using Geocoding control in React JS maps.](https://docs.maptiler.com/react/maplibre-gl-js/geocoding-control/)
+
  [![How to search places using OpenLayers geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![OpenLayers](https://docs.maptiler.com/assets/img/logos/openlayers.svg)
@@ -37,6 +67,16 @@ Search for places using OpenLayers geocoding control.](https://docs.maptiler.com
 Tutorials Leaflet
 
 Search places with MapTiler geocoding control in Leaflet JS.](https://docs.maptiler.com/leaflet/examples/geocoding-control/)
+
+ [![Geocoding with MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
+
+## Geocoding with MapLibre
+
+Examples Maplibre-gl-js
+
+Add a geocoding control to search places in MapLibre maps.](https://docs.maptiler.com/maplibre/examples/geocoding-control/)
 
   [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -58,115 +98,15 @@ Tutorials Svelte Maplibre-gl-js
 
 Search places using Svelte and MapLibre geocoding control.](https://docs.maptiler.com/svelte/maplibre-gl-js/geocoding-control/)
 
-  [![Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg) ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding control - React
-
-Tutorials React Sdk-js
-
-Add geocoding control to React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/geocoding-control/)
-
-  [![MapTiler SDK JS geocoding component how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg) ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding component - React
-
-Tutorials React Sdk-js
-
-Search places using Geocoding control component in React JS.](https://docs.maptiler.com/react/sdk-js/geocoding-component/)
-
-  [![MapLibre GL JS geocoding control how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg) ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
-
-## Geocoding control - React
-
-Tutorials React Maplibre-gl-js
-
-Search places using Geocoding control in React JS maps.](https://docs.maptiler.com/react/maplibre-gl-js/geocoding-control/)
-
- [![How to search places by coordinates (reverse geocoding)](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Add place search next to the routing control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Reverse geocoding
+## Routing with place search
 
-Tutorials Sdk-js
+Examples Sdk-js Routing-control
 
-Search places by coordinates using reverse geocoding.](https://docs.maptiler.com/sdk-js/examples/reverse-geocoding/)
-
- [![Geocoding search results closer to specific point](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding search results by proximity to a specific point
-
-Examples Sdk-js
-
-Rank geocoding search results higher based on proximity.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-proximity/)
-
- [![Reverse geocoding uses the user’s location to search for places](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Reverse geocoding uses the user’s location
-
-Examples Sdk-js
-
-Search for places by transforming coordinates into place names.](https://docs.maptiler.com/sdk-js/examples/geocoding-reverse-json/)
-
- [![Search features by coordinates using the geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding control (reverse geocoding)
-
-Examples Sdk-js
-
-Perform coordinate-based searches using the reverse geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-reverse/)
-
- [![Geocoding limit results by a drawn area](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding limit results by a drawn area
-
-Examples Sdk-js
-
-Limit geocoding search results to a drawn polygon bounding box.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-draw-bbox/)
-
- [![Geocoding: Show place search results](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding API
-
-Tutorials Sdk-js
-
-Search for places using the MapTiler Geocoding API.](https://docs.maptiler.com/sdk-js/examples/geocoding/)
-
- [![Geocoding search for POIs near the user's location](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding search for POIs near the user's location
-
-Examples Sdk-js
-
-Filter geocoding search results by specific place types.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-types/)
-
- [![Geocoding limit results by area (bounding box)](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding limit results by area
-
-Examples Sdk-js
-
-Limit geocoding search results to a specific bounding box area.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-bbox/)
+Combine place search and route planning on one map.](https://docs.maptiler.com/sdk-js/examples/routing-control-with-geocoding/)
 
  [![Geocoding search results to specified country(ies)](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -178,16 +118,6 @@ Examples Sdk-js
 
 Limit geocoding control search results to specific countries.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-country/)
 
- [![Geocoding: Add place search to map](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Geocoding control
-
-Tutorials Sdk-js
-
-Search for places using the map geocoding control component.](https://docs.maptiler.com/sdk-js/examples/geocoder-component/)
-
  [![Customize API request from geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
@@ -197,6 +127,26 @@ Search for places using the map geocoding control component.](https://docs.mapti
 Examples Sdk-js
 
 Modify geocoding URLs before fetching using the adjustUrl option.](https://docs.maptiler.com/sdk-js/examples/geocoding-adjusturl/)
+
+ [![Geocoding search results closer to specific point](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding search results by proximity to a specific point
+
+Examples Sdk-js
+
+Rank geocoding search results higher based on proximity.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-proximity/)
+
+ [![How to search places by coordinates (reverse geocoding)](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Reverse geocoding
+
+Tutorials Sdk-js
+
+Search places by coordinates using reverse geocoding.](https://docs.maptiler.com/sdk-js/examples/reverse-geocoding/)
 
  [![How to specify the geocoding control language(s) response text and prioritization](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -208,14 +158,74 @@ Examples Sdk-js
 
 Specify languages for geocoding response text and query weighting.](https://docs.maptiler.com/sdk-js/examples/geocoding-language/)
 
- [![Geocoding with MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Geocoding limit results by area (bounding box)](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Geocoding with MapLibre
+## Geocoding limit results by area
 
-Examples Maplibre-gl-js
+Examples Sdk-js
 
-Add a geocoding control to search places in MapLibre maps.](https://docs.maptiler.com/maplibre/examples/geocoding-control/)
+Limit geocoding search results to a specific bounding box area.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-bbox/)
+
+ [![Geocoding limit results by a drawn area](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding limit results by a drawn area
+
+Examples Sdk-js
+
+Limit geocoding search results to a drawn polygon bounding box.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-draw-bbox/)
+
+ [![Geocoding: Add place search to map](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding control
+
+Tutorials Sdk-js
+
+Search for places using the map geocoding control component.](https://docs.maptiler.com/sdk-js/examples/geocoder-component/)
+
+ [![Reverse geocoding uses the user’s location to search for places](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Reverse geocoding uses the user’s location
+
+Examples Sdk-js
+
+Search for places by transforming coordinates into place names.](https://docs.maptiler.com/sdk-js/examples/geocoding-reverse-json/)
+
+ [![Geocoding: Show place search results](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding API
+
+Tutorials Sdk-js
+
+Search for places using the MapTiler Geocoding API.](https://docs.maptiler.com/sdk-js/examples/geocoding/)
+
+ [![Search features by coordinates using the geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding control (reverse geocoding)
+
+Examples Sdk-js
+
+Perform coordinate-based searches using the reverse geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-reverse/)
+
+ [![Geocoding search for POIs near the user's location](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Geocoding search for POIs near the user's location
+
+Examples Sdk-js
+
+Filter geocoding search results by specific place types.](https://docs.maptiler.com/sdk-js/examples/geocoding-filter-types/)
 
 Reset filter Founds X results.

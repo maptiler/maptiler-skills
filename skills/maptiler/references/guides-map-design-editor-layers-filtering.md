@@ -2,60 +2,52 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Layer filters | Guides | Map design"
-description: "Filter map data using various attributes in Map Designer."
+title: "Filter layers | Guides | Map design"
+description: "Choose which map features a layer shows in Map Designer."
 ---
 
-# Layer filters
+# Filter layers
 
-This page explains how layer filters in MapTiler Map Designer work. With layer filters, the user can select**data** in the map based on various **data attributes**. Thanks to MapTiler Map Designer, you do not need to have deep knowledge about the datasets as the tool shows all the data information on UI.
+Filters decide which features a layer shows. Use them to keep only what you need, for example lakes without rivers, or one country instead of all.
 
-## Source selection, layer, geometry
+## Filter a layer
 
-To work with layer filters, click on a specific layer and go to the **Data tab**. By clicking on a “plus” button, you will see what **attributes** you can filter out in your map.
+1.  In Map Designer, go to **Layers** (Alt + L), select a layer, and open its **Data** tab. The map switches to an inspect view: features in green are in the layer, features in red aren’t.
+2.  Click the plus button next to **Filter** and choose an attribute.
+3.  Click the values to include or exclude them. To keep just one value, hover over it and click the circle on the right.
 
-![filter-attributes.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327051966225_9f2dbc0af6.webp)
+![Water layer filtered to a single class, with the Select only this value button](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17328873889937_47731b1da6.webp)
 
-Apart from filters, you can choose your preferred [Data source](https://docs.maptiler.com/guides/map-design/editor/data-sources/), Data layer, or Geometry. 
+The most common attribute in MapTiler data is `class`, which sorts features by type. For example, the `water` layer has classes such as `lake`, `ocean`, and `river`. Other attributes depend on the layer. You can look them up in the [MapTiler Planet schema](https://docs.maptiler.com/schema/planet-v4/).
 
-![data-panel.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327075908113_490abd791c.webp)
+Note
 
-## Inspect mode
+Older [v3 maps](https://docs.maptiler.com/updates/deprecated/#map-version) have different layer names, attributes, and values. Look them up in the [Planet v3 schema](https://docs.maptiler.com/schema/planet/).
 
-When switched to the Data tab, you can inspect the map on the right side, **click** on it and discover what **attributes** are stored in the data. 
+## Find out what to filter by
 
-![filter-inspect.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327075915281_9adf1e5d88.webp)
+If you don’t know which attribute to use, click a feature on the map while the **Data** tab is open. You’ll see all its attributes and whether the layer includes it. Click a value to copy it, then paste it into a filter.
 
-This is similar to Inspect mode in the Maputnik editor. The attribute values can be **copied with a click** and then used in the filters. 
+![Attributes of a water feature shown on the map](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327075915281_9adf1e5d88.webp)
 
-You can also inspect your data in the **Data sources panel** (Alt+D) and check what Layers you use a specific data source in.
+## Filter by values that aren’t listed
 
-## Filter by class
+Attributes with many different values, such as names or country codes, show only **All values** and **No value**. To filter by a specific value:
 
-Every layer has a specific set of attributes. The most common for MapTiler data is a **class**(used for classification or hierarchy of map features). A list of classes is available after adding a new Filter > **Filter by attribute: class**.
+1.  Type the value into **Add values** and press Enter. The value has to match the data exactly, including uppercase and lowercase letters.
+2.  Hover over the value you added and click the circle to select only this value.
 
-![filter-class-add.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327051978257_f4e3ff5b77.webp)
+**No value** stands for features that don’t have the attribute at all. Exclude it when you filter labels by name, so that features without a name don’t stay in the layer.
 
-For example, water can have various classes, such as lakes, oceans, or rivers.
+## Combine filters
 
-![filter-class-water.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327075923217_f8b000e5fe.webp)
+When a layer has two or more filters, **Filter logic** sets how they work together:
 
-The filter format can also be switched from Visual to Native, which is similar to the JSON code.
+-   **All:** A feature has to match every filter. For example, `iso_a2` is `CA` and `level` is `0` gives you the outline of Canada without its provinces.
+-   **Any:** One matching filter is enough. For example, use it to select borders that have a country on either their left or right side.
 
-![filter-native.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17327051983633_ec8f9e2176.webp)
+If you need more complex conditions, write the filter in the [JSON editor](https://docs.maptiler.com/guides/map-design/editor/json/).
 
-With filters UI, you can either select all values, multiple values, or one specific value.
+## Filter data without attribute details
 
-![filter-select-one.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17328873889937_47731b1da6.webp)
-
-Many other attributes apart from class can be filtered. It depends on what data and layer you are adjusting. The list of attributes is always visible once you click on the “plus” button to add a new filter. Some examples include subclass, name (mostly for labels), oneway, tunnel, toll or ramp for transport etc.
-
-## Other values of attributes
-
-Attributes always have a **“No value” option**. This is to ensure that you can select data without any attribute value filled in. If you would like to omit this (recommended mostly for labels), unselect the No value option.
-
-![filter-no-value.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17328841042065_fcebb07f76.webp)
-
-Some filters can also have an **“All values” option**. This option appears for unique values which would not fit into a list (such as capital city names).
-
-![filter-all-values.png](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/17329182833169_c695bdcdff.webp)
+For some of your own datasets, Map Designer doesn’t know which attributes they contain, so there’s no list to choose from. In that case, type the attribute, the condition, and the value yourself.

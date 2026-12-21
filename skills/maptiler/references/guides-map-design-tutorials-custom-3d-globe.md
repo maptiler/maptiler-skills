@@ -2,78 +2,64 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "How to create a custom 3D globe | Guides | Tutorials"
-description: "Create an interactive 3D globe with custom texture images."
+title: "Create a custom 3D globe | Guides | Tutorials"
+description: "Turn your own image into an interactive 3D globe."
 ---
 
-# How to create a custom 3D globe
+# Create a custom 3D globe
 
-An interactive 3D globe is a modern way of presenting your online map. MapTiler has all the tools you need to create a map and apply the [globe projection](https://docs.maptiler.com/sdk-js/#globe-or-mercator-projection) to it, turning a flat surface into a more accurate spherical shape. You can choose any of our [ready-made maps](https://www.maptiler.com/maps/) and use MapTiler SDK JS to [turn on the globe projection](https://docs.maptiler.com/sdk-js/examples/globe-projection/) with a single line of code, and voilà! Get a 3D globe in the selected map design.
-
-In this tutorial, we’ll teach you something a bit more advanced: creating a 3D globe with custom texture, using an image of your choice. As an example, we’ll use Cassini’s terrestrial globe from [David Rumsey’s website](https://www.davidrumsey.com/blog/2009/9/7/cassini-terrestrial-and-celestial-globes-1790). If you follow along, you’ll get this beautiful 18th century globe up and running:
+You can show any MapTiler map as a 3D globe by [switching its projection](https://docs.maptiler.com/sdk-js/examples/globe-projection/). In this tutorial, you’ll go one step further and create a globe from your own image. As an example, we’ll use [Cassini’s terrestrial globe](https://www.davidrumsey.com/blog/2009/9/7/cassini-terrestrial-and-celestial-globes-1790) from 1790:
 
 ![Custom 3D globe – result](https://docs.maptiler.com/guides/map-design/tutorials/custom-3d-globe/custom_3d_globe.webp)
 
-## Before you start
+You’ll need a [MapTiler account](https://cloud.maptiler.com/). You don’t need to write any code.
 
-Before you dive into globemaking, make sure that:
+## 1\. Get the image
 
--   You’re logged in to your [MapTiler account](https://cloud.maptiler.com/). If you don’t have one, create it—it’s fast and free.
--   You have [MapTiler Engine installed](https://docs.maptiler.com/guides/map-tiling-hosting/data-processing/getting-started/#install-maptiler-engine) on your computer. It’s free for non-commercial use.
+[Download the image of Cassini’s globe](https://rumseygeo.s3.amazonaws.com/CassiniWorldGlobe1790_TIF.zip) (ZIP, 149 MB) and unpack it. It contains one GeoTIFF file, `CassiniWorldGlobe1790.tif`.
 
-## Get source data
+To use a different image, make sure that:
 
-The source data for your historical globe is the image of its surface. Here’s how to get it:
+-   It shows the **whole world** and its width is exactly **twice its height**, because it covers 360° of longitude and 180° of latitude.
+-   It has a high resolution. The larger the image, the closer people can zoom in before it gets blurry.
+-   It’s **georeferenced**, which means that the file contains its position on the map, like our example does. If it isn’t, [prepare it in MapTiler Engine](#engine).
 
-1.  [Download the texture of Cassini’s terrestrial globe here.](https://rumseygeo.s3.amazonaws.com/CassiniWorldGlobe1790_TIF.zip) Note that some web browsers may consider the file suspicious, because it’s a ZIP archive. If the download gets blocked, allow it manually. For your ease of mind, scan the file with an antivirus program before opening it.
-2.  Unpack the ZIP archive. It contains a single GeoTIFF file named _CassiniWorldGlobe1790.tif_.
+## 2\. Upload the image
 
-Alternatively, you can use any picture with **side ratio 2 : 1** (fits the total 360 degrees of longitude and 180 degrees of latitude). The bigger the size and resolution of the image, the more you’ll be able to zoom in without the globe surface going blurry.
+[Upload the GeoTIFF file](https://cloud.maptiler.com/tiles/new) to your account. We’ll automatically process it into map tiles and you’ll get a new dataset. Large images can take a while.
 
-## Prepare source data
+If your file is too big for the [upload limits](https://docs.maptiler.com/guides/adding-data/upload-formats-and-limits/), [prepare it in MapTiler Engine](#engine).
 
-Before you can use the texture image, you’ll need to transform it into **map tiles**. That’s the raw map-ready material for a zoomable map. The map tiles come in a container file called a **tileset**.
+## 3\. Create the globe
 
-To prepare your tileset, run **MapTiler Engine** and open your texture image in it. MapTiler Engine will guide you through the whole tiling setup, step by step. Here’s the information you’ll need along the way:
+1.  [Create a blank map](https://cloud.maptiler.com/maps/create/empty), give it a name, and click **Customize** to open it in Map Designer. The map is empty for now.
+    
+2.  In **Layers**, click the plus button and select **Layer**. Find your dataset in **My data sources**, select its layer, and [add it to the map](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/). You’ll see your image as a flat map.
+    
+3.  Open **Settings** and go to the **Projection** section. Switch **Type** to the globe.
+    
+4.  Adjust the look of the space around the globe: its color, the background with stars, and the halo.
+    
+5.  **Save** and **Publish** the map.
+    
 
-1.  On the first screen, open your texture image.
-2.  The next step depends on whether the image contains geodata or not. If it does, you get a preview of the image with the geodata displayed next to it. If not, MapTiler Engine asks you to specify it. Use these settings:
-    -   For **Geolocation**, select **Bounding box** and enter the values `-180 -90 180 90` to cover the whole world.
-    -   For **Coordinates**, enter the EPSG code `4326` to look up and use _WGS84_. That’s the standard system.
-3.  On the **Output format** screen, select _GeoPackage_.
-4.  On the **Output settings** screen, check the box _Non-commercial use_. Otherwise keep the recommended values.
-5.  Select where to save the resultant file on your local drive.
-6.  On the **Upload options** screen, select _MapTiler Cloud_.
-7.  On the **Upload** screen, you can edit the name which your new tileset will have in MapTiler.
-8.  If you’re using MapTiler Engine for the first time, you’ll be asked to log in to your MapTiler account as the last step.
+## Use the globe in your website or app
 
-When all the tiling parameters are set, MapTiler Engine automatically starts processing your image. Once it’s done, you’ll find your new tileset in MapTiler [in the Tiles section](https://cloud.maptiler.com/tiles/), ready for use.
+The globe works like any other map. The easiest way is to [embed it as an iFrame](https://docs.maptiler.com/guides/using-map/iframe/), or you can explore [other ways to use your map](https://docs.maptiler.com/guides/using-map/).
 
-Tip
+If you prefer to build the globe in code with MapTiler SDK JS, skip step 3. [Add your dataset as a raster source](https://docs.maptiler.com/sdk-js/examples/map-tiles/) and [turn on the globe projection](https://docs.maptiler.com/sdk-js/examples/globe-projection/). You can also use the dataset in [CesiumJS](https://docs.maptiler.com/cesium/).
 
-Tiling is also possible directly in your MapTiler account, **online**. Check the [compatible formats](https://docs.maptiler.com/guides/adding-data/upload-formats-and-limits/), and if your custom image is compliant, you can [upload it](https://cloud.maptiler.com/tiles/new) to have it processed and prepared fully automatically.
+## Prepare the image in MapTiler Engine
 
-## Create map in Map Designer
+You need this step only if your image isn’t georeferenced or is too big to upload. [MapTiler Engine](https://docs.maptiler.com/guides/on-prem/engine/) is a desktop app that creates map tiles on your computer:
 
-You’ve got the material ready, let’s use it to create the globe. If you’re a seasoned developer, you can do it programmatically with the help of **MapTiler SDK JS**: first [add the tiled image as a raster source](https://docs.maptiler.com/sdk-js/examples/map-tiles/), then [turn on the globe projection](https://docs.maptiler.com/sdk-js/examples/globe-projection/). If you prefer a no-code approach, use our Map Designer tool:
+1.  Open your image in MapTiler Engine.
+    
+2.  If the image isn’t georeferenced, the app asks you for its position:
+    -   For **Geolocation**, select **Bounding box** and enter `-180 -90 180 90` to cover the whole world.
+    -   For **Coordinates**, enter `4326`, the code of the WGS84 coordinate system.
+3.  Select **GeoPackage** as the output format and keep the recommended settings.
+    
+4.  In the upload options, select **MapTiler Cloud** and log in to your account.
 
-1.  In MapTiler, go to **Maps** > **New map** > [Create blank map](https://cloud.maptiler.com/maps/create/empty). Give a name to your map. Then you’ll land on a page with the map preview (which is now, as expected, blank).
-2.  Use the **Customize** button to open the map design editor.
-3.  In the menu panel, go to **Data sources** and add a new map data source using the plus button. From a list of all data sources available in your MapTiler account, select your globe texture tileset. If you kept the default name, it will be listed as _CassiniWorldGlobe1790_.
-4.  The data source is now associated with the map, but not actually used yet. Go to **Layers** and add a new map layer. You’ll get a list of data sources to choose from, including the one you added in the previous step. Select the layer in the source (there will be only one) and add it to the map. This should fill the editor with your texture image.
-5.  Now go to **Settings**, section **Projection**, and switch the type to **Globe**. The flat texture image transforms into a sphere. Rotate it around and enjoy!
-6.  Before you leave Map Designer, don’t forget to **Save** and **Publish** your work. _Publishing_ means that the globe is ready to be shared with the world, but it’s not actually visible to anyone unless you take further steps.
-
-![Customize menu](https://docs.maptiler.com/guides/map-design/tutorials/custom-3d-globe/Customize_menu.png)
-
-## Get map source code
-
-To use the prepared 3D globe in your web application, you’ll need the source code. See [how to use your map](https://docs.maptiler.com/guides/using-map/) for different options how to get it.
-
-If you want to use specifically the **Cesium JS** library to build your globe, see [how to use Cesium JS](https://docs.maptiler.com/cesium/) instead.
-
-## Useful links
-
--   [Globe vs Mercator (flat) projection](https://docs.maptiler.com/sdk-js/#globe-or-mercator-projection)
--   [How to turn on the globe projection](https://docs.maptiler.com/sdk-js/examples/globe-projection/)
--   [More globe examples and tutorials](https://docs.maptiler.com/sdk-js/examples/?q=globe)
+When the processing is finished, you’ll find the dataset in your account. Continue with [creating the globe](#globe).

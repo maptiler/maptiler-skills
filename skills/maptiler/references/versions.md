@@ -19,14 +19,14 @@ This file contains the current official versions of all MapTiler SDKs, libraries
 | `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `3.0.0` |
 | `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.7.0` |
 | `site.versions.maptiler-upload-js` | **MapTiler Upload JS** | `1.1.2` |
-| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.22.0` |
+| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.23.0` |
 | `site.versions.leaflet` | **Leaflet** | `1.9.4` |
 | `site.versions.openlayers` | **OpenLayers** | `v10.11.0` |
 | `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `13.11.0` |
 | `site.versions.maplibre-native-android` | **MapLibre Native Android** | `10.0.2` |
 | `site.versions.cesium` | **Cesium** | `1.148.1` |
 | `site.versions.deck-gl` | **deck.gl** | `9.4.2` |
-| `site.versions.three-js` | **Three.js** | `0.187.0` |
+| `site.versions.three-js` | **Three.js** | `0.188.0` |
 | `site.versions.babylonjs` | **Babylon.js** | `9.40.0` |
 | `site.versions.d3` | **D3** | `7.9.2` |
 | `site.versions.turf` | **Turf** | `7.5.1` |

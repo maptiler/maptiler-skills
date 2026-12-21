@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "MapTilerSDK | Mobile sdk | Mobile sdk android | Android"
+title: "MapTilerSDK - v2.7.0 | Mobile sdk | Mobile sdk android | Android"
 description: "Complete API reference for MapTiler Kotlin SDK. Detailed technical documentation for building native Android map applications, including classes for map initialization, event handling, and performance throttling."
 ---
 
-# MapTilerSDK
+# MapTilerSDK - v2.7.0
 
 ## Packages
 

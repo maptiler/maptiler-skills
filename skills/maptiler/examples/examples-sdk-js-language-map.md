@@ -109,7 +109,6 @@ It explains the steps to change the language setting for the labels displayed on
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <title>Change the map labels language</title>
-          
        <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
        <style>
          body { margin: 0; padding: 0; }
@@ -119,7 +118,10 @@ It explains the steps to change the language setting for the labels displayed on
      <body>
        <div id="map"></div>
        <script type="module">
-              
+           import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+           maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+           const map = new maptilersdk.Map({
+             container: 'map', // container's id or the HTML element to render the map
              style: maptilersdk.MapStyle.STREETS,
                 
              center: [11.78, 43.35], // starting position [lng, lat]

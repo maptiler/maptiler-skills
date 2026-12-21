@@ -11,13 +11,14 @@
 - [Design your map (Overview)](https://docs.maptiler.com/guides/map-design.md): Design custom map styles with our no-code editor tool.
 - [APIs (Overview)](https://docs.maptiler.com/cloud/api.md): Reference documentation for the MapTiler API endpoints.
 - [SDK JS (Overview)](https://docs.maptiler.com/sdk-js.md): Get started with the MapTiler SDK JS.
-- [Code examples](https://docs.maptiler.com/sdk-js/examples.md): Browse practical code examples for MapTiler SDK JS, including map initialization, data visualization, 3D terrains, and weather ...
+- [Code examples](https://docs.maptiler.com/sdk-js/examples.md): Browse practical code examples for MapTiler SDK JS, including map initialization, data visualization, 3D terrains, search place...
 
 ## Updates
 
 - [Updates (Overview)](https://docs.maptiler.com/updates.md): Main updates of MapTiler products, changelogs, and migration guides.
 - [MapTiler Planet](https://docs.maptiler.com/updates/data/planet-v4-latest.md): Bi-weekly statistical report for MapTiler Planet
 - [Geocoding](https://docs.maptiler.com/updates/geocoding/geocoding-latest.md): Statistical report for MapTiler Geocoding
+- [Routing](https://docs.maptiler.com/updates/routing/routing-latest.md): Release report for MapTiler Routing
 - [SDK JS](https://github.com/maptiler/maptiler-sdk-js/releases/)
 - [MapTiler Engine](https://www.maptiler.com/engine/changelog/)
 - [MapTiler Server](https://www.maptiler.com/server/changelog/)
@@ -49,42 +50,38 @@
 
 - [Design your map (Overview)](https://docs.maptiler.com/guides/map-design.md): Design custom map styles with our no-code editor tool.
 - [Get started with Map Designer (Overview)](https://docs.maptiler.com/guides/map-design/editor.md): Introduction to our no-code map design editor tool
-- [Default map view](https://docs.maptiler.com/guides/map-design/editor/default-view.md): Set the initial position, zoom, tilt, and rotation of maps.
-- [Styling map layers](https://docs.maptiler.com/guides/map-design/editor/layers/styling.md): Style map layers and adjust colors in Map Designer.
-- [Styling by zoom range](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range.md): Style map features based on the current zoom level.
-- [Adding new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer.md): Learn how to add new style layers to maps.
-- [Layer filters](https://docs.maptiler.com/guides/map-design/editor/layers/filtering.md): Filter map data using various attributes in Map Designer.
+- [Default map view](https://docs.maptiler.com/guides/map-design/editor/default-view.md): Set where your map opens: position, zoom, tilt, and rotation.
+- [Style layers](https://docs.maptiler.com/guides/map-design/editor/layers/styling.md): Change colors, lines, labels, and other layer styles in maps.
+- [Style by zoom range](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range.md): Change colors, widths, and text sizes with the zoom level.
+- [Add a new style layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer.md): Add a new layer to your map in Map Designer.
+- [Filter layers](https://docs.maptiler.com/guides/map-design/editor/layers/filtering.md): Choose which map features a layer shows in Map Designer.
 - [Data sources](https://docs.maptiler.com/guides/map-design/editor/data-sources.md): Add or replace data sources in MapTiler Cloud maps.
-- [Advanced editing](https://docs.maptiler.com/guides/map-design/editor/json.md): For expert cartographers: edit style JSON and complex expressions.
+- [Edit style JSON](https://docs.maptiler.com/guides/map-design/editor/json.md): Edit the JSON of a map layer and fix expressions.
 - [Publishing](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map.md): Learn how to save and publish your custom maps.
-- [Icons (Overview)](https://docs.maptiler.com/guides/map-design/icons.md): Types of map icons and how to work with them.
-- [Prepare custom icons](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons.md): How to prepare, upload, and use custom map icons.
-- [Manage icon sets](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets.md): How to use and manage entire map icon sets.
-- [Using sprites (legacy)](https://docs.maptiler.com/guides/map-design/icons/sprites.md): How to upload custom icons using the legacy sprite format.
-- [Migrated sets (legacy)](https://docs.maptiler.com/guides/map-design/icons/migrated-sets.md): What are migrated icon sets and how to work with them.
-- [Patterns](https://docs.maptiler.com/guides/map-design/icons/patterns.md): Learn how to use and upload custom map patterns.
-- [Watermarks](https://docs.maptiler.com/guides/map-design/icons/watermark.md): Add a custom watermark to protect or brand your maps.
-- [Style individual buildings](https://docs.maptiler.com/guides/map-design/feature-highlighting/buildings.md): How to highlight specific buildings on map
-- [Highlight boundaries](https://docs.maptiler.com/guides/map-design/feature-highlighting/boundaries.md): Learn how to highlight specific country national boundaries.
-- [Highlight countries](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries.md): Highlight specific countries using Dataviz and Countries tileset.
-- [Enhance coastlines](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines.md): Enhance coastlines using the Land Gradient tileset technique.
-- [Add drop shadow](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow.md): Style land features with a creative drop-shadow effect.
-- [Use masking](https://docs.maptiler.com/guides/map-design/feature-highlighting/masking.md): Highlight specific countries by masking other vector features.
-- [Hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading.md): How to add hillshade in various colors
-- [Hand-drawn hillshading](https://docs.maptiler.com/guides/map-design/terrain/hand-drawn-hillshading.md): Enhance terrain with artistic hand-drawn hillshading tileset.
-- [Color relief](https://docs.maptiler.com/guides/map-design/terrain/color-relief.md): How to style terrain with color relief
-- [Worldview (Overview)](https://docs.maptiler.com/guides/map-design/worldview.md): Map localization: language, translation, units, and disputed borders.
-- [Map language](https://docs.maptiler.com/guides/map-design/worldview/language.md): How to change the map language in MapTiler Cloud.
-- [Meters vs feet](https://docs.maptiler.com/guides/map-design/worldview/units.md): Switch map contour lines and mountain peaks to feet.
-- [Disputed borders](https://docs.maptiler.com/guides/map-design/worldview/borders.md): Display disputed borders according to selected country policies.
+- [Icons (Overview)](https://docs.maptiler.com/guides/map-design/icons.md): Style, replace, and upload the icons in your map.
+- [Prepare custom icons](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons.md): Prepare and upload custom icons for your map.
+- [Manage icon sets](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets.md): Create, edit, and swap entire map icon sets.
+- [Using sprites (legacy)](https://docs.maptiler.com/guides/map-design/icons/sprites.md): Upload custom icons in the legacy sprite format.
+- [Migrated sets (legacy)](https://docs.maptiler.com/guides/map-design/icons/migrated-sets.md): Work with icons uploaded before icon sets were introduced.
+- [Patterns](https://docs.maptiler.com/guides/map-design/icons/patterns.md): Use ready-made map patterns or upload your own.
+- [Custom watermark](https://docs.maptiler.com/guides/map-design/icons/watermark.md): Add a custom watermark to protect or brand your maps.
+- [Style individual buildings](https://docs.maptiler.com/guides/map-design/feature-highlighting/buildings.md): Highlight specific buildings with custom colors or 3D shapes.
+- [Highlight a country](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries.md): Fill, outline, or mask a country on your map.
+- [Coastline effects](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines.md): Add a glow or a drop shadow to coastlines.
+- [Hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading.md): Add hillshading to your map and adjust its light.
+- [Hand-drawn hillshading](https://docs.maptiler.com/guides/map-design/terrain/hand-drawn-hillshading.md): Add soft, artistic hillshading to the mountains in your map.
+- [Color relief](https://docs.maptiler.com/guides/map-design/terrain/color-relief.md): Color the terrain in your map by elevation.
+- [Worldview (Overview)](https://docs.maptiler.com/guides/map-design/worldview.md): Adapt your map: language, units, and disputed borders.
+- [Map language](https://docs.maptiler.com/guides/map-design/worldview/language.md): Change the language of map labels or show two languages.
+- [Disputed borders](https://docs.maptiler.com/guides/map-design/worldview/borders.md): Show disputed borders from the view of a selected country.
 - [Add attribution](https://docs.maptiler.com/guides/map-design/attribution/add-attribution.md): Add mandatory license attribution to your MapTiler maps manually.
-- [Remove attribution](https://docs.maptiler.com/guides/map-design/attribution/remove-attribution.md): Learn when and how to remove map attribution legally.
+- [Remove attribution](https://docs.maptiler.com/guides/map-design/attribution/remove-attribution.md): Remove map attribution legally, without breaking any license.
 - [Retro map](https://docs.maptiler.com/guides/map-design/tutorials/how-to-style-a-retro-map.md): Create maps with vintage and retro aesthetics.
 - [Pop art map](https://docs.maptiler.com/guides/map-design/tutorials/how-to-style-a-pop-art-map.md): Create custom maps with classic comic book aesthetics.
 - [Image-styled map](https://docs.maptiler.com/guides/map-design/tutorials/map-styled-like-a-picture.md): Color-tone your maps to match any selected picture.
 - [Oktoberfest map](https://docs.maptiler.com/guides/map-design/tutorials/how-to-make-an-oktoberfest-map.md): Create a themed map with custom data and icons.
-- [Ocean map](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean.md): Build customized maritime maps with global bathymetry data.
-- [Custom 3D globe](https://docs.maptiler.com/guides/map-design/tutorials/custom-3d-globe.md): Create an interactive 3D globe with custom texture images.
+- [Ocean map](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean.md): Build your own maritime map with detailed ocean depth data.
+- [Custom 3D globe](https://docs.maptiler.com/guides/map-design/tutorials/custom-3d-globe.md): Turn your own image into an interactive 3D globe.
 
 ## Add your data
 
@@ -113,15 +110,16 @@
 
 ## Location services
 
-- [Location services (Overview)](https://docs.maptiler.com/guides/developer/location-services.md): Geographic search, IP geolocation, elevation, and coordinate location services.
-- [Use place search (Overview)](https://docs.maptiler.com/guides/developer/location-services/geocoding-search.md): Integrate place and address search into your map applications.
+- [Location services (Overview)](https://docs.maptiler.com/guides/developer/location-services.md): Geographic search, routing, IP geolocation, elevation, and coordinate services.
+- [Place search (geocoding) (Overview)](https://docs.maptiler.com/guides/developer/location-services/geocoding-search.md): Integrate place and address search into your map applications.
 - [Basic parameters](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/parameters.md): Configure geocoding parameters for better results and understand search logic.
 - [Batch geocoding](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/batch.md): Introduction to batch geocoding for processing multiple addresses efficiently.
 - [PlaceType Values](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/place-types-values.md): Description of the place type values ​​used in the geocoder.
 - [POI Category](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/poi-category.md): List of POIs categories definitions.
-- [Locate IP addresses](https://docs.maptiler.com/guides/developer/location-services/ip-geolocation.md): Identify visitor location using IP geolocation for personalized experiences.
-- [Use elevation](https://docs.maptiler.com/guides/developer/location-services/elevation.md): Access global elevation data and generate terrain profiles easily.
-- [Transform coordinates (Overview)](https://docs.maptiler.com/guides/developer/location-services/coordinates.md): Search coordinate systems and convert coordinates between various standards.
+- [Routing and directions](https://docs.maptiler.com/guides/developer/location-services/routing.md): Calculate routes and turn-by-turn directions for your app.
+- [IP geolocation](https://docs.maptiler.com/guides/developer/location-services/ip-geolocation.md): Identify visitor location using IP geolocation for personalized experiences.
+- [Elevation](https://docs.maptiler.com/guides/developer/location-services/elevation.md): Access global elevation data and generate terrain profiles easily.
+- [Coordinates transformation (Overview)](https://docs.maptiler.com/guides/developer/location-services/coordinates.md): Search coordinate systems and convert coordinates between various standards.
 - [Search](https://docs.maptiler.com/guides/developer/location-services/coordinates/search-coordinate-systems.md): Search for coordinate reference systems using the Coordinates API.
 - [Transform](https://docs.maptiler.com/guides/developer/location-services/coordinates/convert-coordinates.md): How to transform coordinates using the MapTiler Coordinates API.
 - [Transform in batch](https://docs.maptiler.com/guides/developer/location-services/coordinates/convert-coordinates-in-batch.md): Transform multiple coordinate pairs in bulk using batch processing.
@@ -159,7 +157,7 @@
 - [Data API](https://docs.maptiler.com/cloud/api/data.md): API for accessing and retrieving user data as GeoJSON.
 - [Images API](https://docs.maptiler.com/cloud/api/images.md): API for serving and managing MapTiler images.
 - [Geocoding API](https://docs.maptiler.com/cloud/api/geocoding.md): Forward and reverse geocoding API for global location search.
-- [Routing API](https://docs.maptiler.com/cloud/api/routing.md): Turn by turn directions routing service, calculates optimal routes and produces precise navigation instructions between coordin...
+- [Directions API](https://docs.maptiler.com/cloud/api/routing.md): Calculate routes and turn-by-turn directions between locations.
 - [Geolocation API](https://docs.maptiler.com/cloud/api/geolocation.md): API for approximate location detection using IP addresses.
 - [Coordinates API](https://docs.maptiler.com/cloud/api/coordinates.md): Search coordinate systems and transform coordinates between different projections.
 - [Elevation API](https://docs.maptiler.com/cloud/api/elevation.md): API for retrieving accurate global elevation and altitude data.
@@ -183,7 +181,7 @@
 ## SDK JS
 
 - [SDK JS (Overview)](https://docs.maptiler.com/sdk-js.md): Get started with the MapTiler SDK JS.
-- [Code examples](https://docs.maptiler.com/sdk-js/examples.md): Browse practical code examples for MapTiler SDK JS, including map initialization, data visualization, 3D terrains, and weather ...
+- [Code examples](https://docs.maptiler.com/sdk-js/examples.md): Browse practical code examples for MapTiler SDK JS, including map initialization, data visualization, 3D terrains, search place...
 - [API reference](https://docs.maptiler.com/sdk-js/api-reference.md): Technical documentation for the MapTiler SDK JS. The MapTiler SDK JS extends MapLibre GL JS, exposes all its features, and adds...
 - [Main classes (Overview)](https://docs.maptiler.com/sdk-js/api.md): Reference documentation for the main classes and objects in MapTiler SDK JS.
 - [Map](https://docs.maptiler.com/sdk-js/api/map.md): Interactive Map class for MapTiler SDK JS.
@@ -213,6 +211,9 @@
 - [Geocoding control (Overview)](https://docs.maptiler.com/sdk-js/modules/geocoding.md): Implement a complete place search box in your app.
 - [Reference](https://docs.maptiler.com/sdk-js/modules/geocoding/api/api-reference.md): API Reference for the Geocoding Control compatible with Leaflet, OpenLayers, and MapLibre GL JS. Documentation for the Geocodin...
 - [Examples](https://docs.maptiler.com/sdk-js/modules/geocoding/examples.md): Practical examples of place search and reverse geocoding.
+- [Routing control (Overview)](https://docs.maptiler.com/sdk-js/modules/routing.md): Add a complete route planner to your map.
+- [Reference](https://docs.maptiler.com/sdk-js/modules/routing/api.md): API Reference for the Routing control for MapTiler SDK.
+- [Examples](https://docs.maptiler.com/sdk-js/modules/routing/examples.md): Practical examples of route search and navigation in your maps.
 - [Marker layout (Overview)](https://docs.maptiler.com/sdk-js/modules/marker-layout.md): Create non-colliding marker overlays in the MapTiler SDK.
 - [Reference](https://docs.maptiler.com/sdk-js/modules/marker-layout/api.md): Technical documentation for the Marker Layout module. Reference for the MarkerLayout class and types like AbstractMarker and Ma...
 - [Examples](https://docs.maptiler.com/sdk-js/modules/marker-layout/examples.md): Learn to manage non-colliding markers with advanced layout techniques.

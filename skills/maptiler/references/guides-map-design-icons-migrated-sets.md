@@ -3,21 +3,15 @@
 
 ---
 title: "Migrated icon sets (legacy) | Guides | Map design"
-description: "What are migrated icon sets and how to work with them."
+description: "Work with icons uploaded before icon sets were introduced."
 ---
 
 # Migrated icon sets (legacy)
 
-Have you uploaded any icons before we introduced [icon sets management](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/)? If so, your icons are now included in **migrated (legacy) sets**.
+If you uploaded custom icons to a map before we introduced [icon sets](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/), you’ll find them in **migrated sets**. There is one for each map with custom icons. It contains your icons and all icons from the default catalog set, in alphabetical order.
 
 ![Migrated icon sets](https://docs.maptiler.com/guides/map-design/icons/img/migrated-sets.webp)
 
--   For each map where you’d uploaded one or more custom icons, there’s now a migrated set.
--   The migrated set contains your custom icons plus all icons from the default catalog set.
--   Names of migrated sets consist of a mix of alphanumeric characters. To recognize your migrated sets more easily, check the section **Maps using this set**.
+Migrated sets have generated names made of letters and numbers. To find out which map a set belongs to, check the **Maps using this set** section.
 
-Tip
-
-Icons in a set are displayed in alphabetical order, so your custom icons might not be instantly visible – depending on their filename, you may need to scroll through the migrated set to find them.
-
-For technical reasons, migrated sets as such are **not editable**. You can, however, [replace an individual icon](https://docs.maptiler.com/guides/map-design/icons/#replace-icon) in a specific map with a new one.
+You can’t edit migrated sets, but you can still [replace individual icons](https://docs.maptiler.com/guides/map-design/icons/#replace-icon) in the map with icons from another set.

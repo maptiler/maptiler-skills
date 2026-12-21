@@ -83,9 +83,9 @@ Task { @MainActor in
 
 ## Learn more
 
-Check the [MTPointLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTPointLayerHelper/) reference to understand how to create and manage point layers.
+Check the [MTPointLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTPointLayerHelper/) reference to understand how to create and manage point layers.
 
-Review [MTPointLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPointLayerOptions/) to explore all available configuration options.
+Review [MTPointLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPointLayerOptions/) to explore all available configuration options.
 
 ## Related examples
 

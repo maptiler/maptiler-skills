@@ -20,6 +20,7 @@ The public APIs are read-only. Use them to display maps, request tiles, create m
 -   [Data API](https://docs.maptiler.com/cloud/api/data/) – your datasets as GeoJSON
 -   [Images API](https://docs.maptiler.com/cloud/api/images/) – your uploaded images served as tiles
 -   [Geocoding API](https://docs.maptiler.com/cloud/api/geocoding/) – place and address search, forward and reverse
+-   [Directions API](https://docs.maptiler.com/cloud/api/routing/) – routes and turn-by-turn directions
 -   [Geolocation API](https://docs.maptiler.com/cloud/api/geolocation/) – approximate location from an IP address
 -   [Coordinates API](https://docs.maptiler.com/cloud/api/coordinates/) – coordinate system search and transformation
 -   [Elevation API](https://docs.maptiler.com/cloud/api/elevation/) – elevation at given locations

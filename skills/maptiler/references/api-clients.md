@@ -22,7 +22,7 @@ The **Command-line utility** serves for uploading your data, too. It has fewer f
 
 ## Client Libraries
 
-![TypescriptLogo](https://docs.maptiler.com/assets/img/ts.svg) ![JavaScriptLogo](https://docs.maptiler.com/assets/img/js.svg)
+![TypeScript](https://docs.maptiler.com/assets/img/ts.svg) ![JavaScript](https://docs.maptiler.com/assets/img/js.svg)
 
 JavaScript package to add geocoding, geolocation, and more functions to your software and scripts.
 
@@ -36,7 +36,7 @@ Get started
 
 ## Upload JS
 
-![TypescriptLogo](https://docs.maptiler.com/assets/img/ts.svg) ![JavaScriptLogo](https://docs.maptiler.com/assets/img/js.svg)
+![TypeScript](https://docs.maptiler.com/assets/img/ts.svg) ![JavaScript](https://docs.maptiler.com/assets/img/js.svg)
 
 A TypeScript library for uploading files to MapTiler. Features multipart support and progress tracking.
 
@@ -50,7 +50,7 @@ Get started
 
 ## CLI
 
-![Terminal logo](https://docs.maptiler.com/assets/img/terminal.svg)
+![Terminal](https://docs.maptiler.com/assets/img/terminal.svg)
 
 Command-line utility for uploading your files to MapTiler. Works with any language.
 

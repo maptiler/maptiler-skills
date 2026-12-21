@@ -2,73 +2,53 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Add a drop shadow to land | Guides | Map design"
-description: "Style land features with a creative drop-shadow effect."
+title: "Coastline effects | Guides | Map design"
+description: "Add a glow or a drop shadow to coastlines."
 ---
 
-# Add a drop shadow to land
+# Coastline effects
 
-A **land polygon** tileset is available in the Standard Tiles section of your MapTiler account. This page shows how to style land features with a drop-shadow effect. The land polygon tileset can be accessed from [MapTiler Tiles](https://cloud.maptiler.com/tiles/land/).
+Coastline effects make land stand out from the sea. You can add two of them to your map, separately or together:
 
-1.  Open any map style in the [MapTiler maps section](https://cloud.maptiler.com/maps/).
-    
-2.  Hide all blocks except **Water** and **Background** (click the little eye icon).
-    
-3.  Add a new layer (“plus” sign top-left).
-    
-    ![drop shadow 1](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/1_shadow.png)
-    
-4.  Add the data source called **Land** (geometry **polygon**, layer name **Land**).
-    
-    ![drop shadow 2](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/2_shadow.webp)
-    
-5.  Change the color of the **Land** layer to HSL (49, 47, 91).
-    
-    ![drop shadow 3](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/3_shadow.webp)
-    
-6.  Open the **Water** block and the **Water** layer.
-    
-7.  Change the color of the **Water** layer to HSL (49, 47, 91).
-    
-    ![drop shadow 4](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/4_shadow.webp)
-    
-8.  Duplicate the layer **Land**.
-    
-    ![drop shadow 5](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/5_shadow.png)
-    
-9.  Rename the new layer to **Land\_polygon\_shadow**.
-    
-10.  Change the color of the **Land\_polygon\_shadow** layer to HSL (203, 65, 40).
-     
-     ![drop shadow 6](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/6_shadow.webp)
-     
-11.  For **Land\_polygon\_shadow** adjust the layer opacity to 50% at ZL14.
-     
-     ![drop shadow 7](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/7_shadow.webp)
-     
-12.  For **Land\_polygon\_shadow** adjust the **Fill** settings.
-     
-     Open **Advanced fill properties**, click **Layout**, click **Translate** and enable **Zoom range styling**. Use the following values:
-     
-     -   ZL2 (1px, 1px)
-     -   ZL6 (1.5px, 1.5px)
-     -   ZL11 (2px, 2px)
-     -   ZL14 (2.2px, 2.2px)
-     -   ZL17 (1.6px, 1.6px)
-     -   ZL18 (1px, 1px).
-     
-     ![drop shadow 8](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/8_shadow.webp)
-     
-13.  To achieve the final result, you have to re-arrange the order of layers.
-     
-14.  Click **Verticality** (bottom-left).
-     
-15.  Move the layer **Land\_polygon\_shadow** under the layer **Land**.
-     
-     ![drop shadow 9](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/9_shadow.webp)
-     
-     **Bonus tip:** You can view the **JSON code** by clicking the **{}** icon at the bottom left.
-     
-     ![drop shadow 10](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/10_shadow.png)
-     
-16.  [Save and publish your map](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map/).
+-   [A glow](#gradient) that slowly fades from the coast into the sea, also called a coastal vignette
+-   [A drop shadow](#drop-shadow) that lifts the land above the water
+
+![Glow along the coast of Europe](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/coastline-enhancement.webp)
+
+## Use a map that has both effects
+
+The easiest way is to start with the [Landscape](https://cloud.maptiler.com/maps/landscape-v4/) map. It already has the glow and the shadow, and so do its variants [Landscape Dark](https://cloud.maptiler.com/maps/landscape-v4-dark/) and [Landscape Vivid](https://cloud.maptiler.com/maps/landscape-v4-vivid/).
+
+Open it in Map Designer, go to **Layers** (Alt + L), and find the **Land** block. Change the **Land Gradient** layer to adjust the glow and the **Land shadow** layer to adjust the shadow.
+
+## Add a glow
+
+To add the glow to another map, you need two layers: the glow itself, and the land that covers the part of the glow you don’t want to see.
+
+1.  Open your map in Map Designer, go to **Layers** (Alt + L), and [add a new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/) from **Land Gradient**. For dark maps, use **Land Gradient Dark**.
+2.  Add another layer from **Land** > `land`. Set its fill to the color of the land in your map. You’ll find this color in the **Background** layer.
+3.  Open the **Verticality** tab and [move both layers](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/#layer-order) to the bottom, just above **Background**. **Land** has to be above **Land Gradient**.
+4.  Select the **Water** layer, open its **Data** tab, and add a filter by `class`. Click `ocean` to exclude it. The glow now replaces the plain color of the sea, while lakes and rivers stay as they are.
+
+If the land turns blue, check the order of the layers. If you can’t see the glow at all, the sea is still in one of the water layers.
+
+To adjust the glow, select **Land Gradient** and change these properties:
+
+-   **Opacity:** Makes the glow weaker. You can also [change it with the zoom level](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range/).
+-   **Hue shift:** Changes the color.
+-   **Saturation shift:** Makes the color more vivid or closer to gray.
+
+![Land Gradient properties with a changed hue](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/customize.webp)
+
+## Add a drop shadow
+
+The shadow is an outline of the land, moved slightly to the side and partly hidden under the land itself.
+
+1.  If your map already has the glow, skip this step. Otherwise, add the **Land** layer and exclude `ocean` from the **Water** layer as described in [Add a glow](#gradient), just without **Land Gradient**. Then change the color of **Background** to the color of your water, so that the sea stays blue.
+2.  Right-click the **Land** layer and select **Duplicate**. Rename the lower one of the two layers to “Land shadow”.
+3.  In the **Style** tab of **Land shadow**, change **Visualization** to **Line** and choose a darker shade of your water color.
+4.  In **Layout**, set both values of **Translate** to 1.5. This moves the shadow to the right and down. With a higher number, the land looks higher above the water.
+
+To keep the shadow in balance when people zoom in, style **Translate** by zoom level, for example 1 px at zoom 3 and 1.5 px at zoom 5.
+
+![Land with a drop shadow](https://docs.maptiler.com/guides/map-design/feature-highlighting/drop-shadow/10_shadow.png)

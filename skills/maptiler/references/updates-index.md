@@ -12,6 +12,10 @@ This page lists major updates to our products with focus on technical specs and 
 
 ## 2026-12
 
+### Routing release notes
+
+We’ve started publishing release reports for the [Routing API](https://docs.maptiler.com/cloud/api/routing/), the same way we do for Geocoding. Each report lists what changed in the routing data, when it goes to production, and whether any action is needed on your side. 👉 [See the MapTiler Routing updates](https://docs.maptiler.com/updates/routing/)
+
 ### Automatic georeferencing
 
 You can now let AI georeference your data automatically, both drone and aerial images in the Georeferencer and splat models in the 3D Editor. To georeference images and splat models from your own code, use the [Auto georeferencing API](https://docs.maptiler.com/cloud/admin-api/auto_georeference/). 👉 Learn how to georeference [images](https://docs.maptiler.com/guides/georeferencer/get-started/#automatic-georeferencing) or [splat models](https://docs.maptiler.com/guides/geosplats/3d-editor/get-started/#automatic-georeferencing) automatically

@@ -2,72 +2,63 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "How to make a custom ocean map | Guides | Map design"
-description: "Build customized maritime maps with global bathymetry data."
+title: "Customize an ocean map | Guides | Map design"
+description: "Build your own maritime map with detailed ocean depth data."
 ---
 
-# How to make a custom ocean map
+# Customize an ocean map
 
-Most web maps focus on the land features, and the ocean is often left as a flat blue polygon. Our [Ocean map](https://cloud.maptiler.com/maps/ocean-v4/) provides global bathymetry, including sea floors, depth contours and labels, and shaded relief.
+Most web maps show the ocean as a flat blue area. Our [Ocean map](https://cloud.maptiler.com/maps/ocean-v4/) shows the whole sea floor, with depth contours, labels, and shaded relief. In this tutorial, you’ll learn how to turn it into your own maritime map.
 
-This guide explains how to customize the ocean depth styling in **Map Designer** to get your own maritime map.
-
-## Get started
-
-To start customizing the Ocean map, open it in our map design editor.
+To follow along, open the map in Map Designer:
 
 [Open Ocean map in editor](https://cloud.maptiler.com/maps/editor?map=ocean-v4)
 
-The editor loads with the **Quick edit** panel open, allowing you to make simple modifications of the map color range and fonts.
+Note
 
-## Fine-tune colors and shading
+This tutorial uses the current Ocean map. If you have a map based on the older version, you’ll find the depth layers in the **Water** block, and there are no grid lines. [Which version is my map?](https://docs.maptiler.com/updates/deprecated/#map-version)
 
-The Ocean map uses several dataset to render sea floor elevation and give it beautiful shading. You can use various styling methods that apply to both land terrain and sea floors.
+## Change the look of the sea floor
 
-1.  Go to **Layers** → block **Ocean** → layer **Ocean RGB**.
-2.  In the layer settings panel, set the **Visualization** method:
-    
-    -   To use sea floor **shading (3D)**, select `Hillshade` and adjust the shading method, color, opacity, and other properties. See the [hillshading guide](https://docs.maptiler.com/guides/map-design/terrain/hillshading/) to learn more.
-        
-    -   To use **color relief (flat)**, select `Color relief` and choose a **Color ramp** from the presets. See the [color relief guide](https://docs.maptiler.com/guides/map-design/terrain/color-relief/) to learn more.
-        
+Go to **Layers** → **Ocean** and click the **Ocean RGB** layer. Its **Visualization** offers two options:
+
+-   **Hillshade** draws light and shadows, so the sea floor looks three-dimensional. You can adjust the light, colors, and opacity. See the [hillshading guide](https://docs.maptiler.com/guides/map-design/terrain/hillshading/).
+-   **Color relief** colors the sea floor by depth. Choose one of the presets in **Color ramp**, or create your own. See the [color relief guide](https://docs.maptiler.com/guides/map-design/terrain/color-relief/).
 
 ![Adjusting the Ocean map's color ramp](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean/ocean-color-ramp.webp)
 
-## Customize grid lines
+## Change the depth colors and labels
 
-The latest version of our Ocean (v4) uses the [Grid](https://docs.maptiler.com/schema/grid/) dataset to show lines for time zones, meridians, circles of latitude, tropical circles, and their labels.
+The blue shades come from separate layers in the **Ocean** block, one for each range of depth: from the lightest for `-25m to -50m` to the darkest for `-9500m to -12000m`. Click a layer to change its color. To change the shade of all of them at once, click the **Ocean** block and use the color sliders.
 
--   Go to **Layers** → block **Grid**. Now you can adjust the line styling and label fonts.
--   To hide the grid lines, click the little eye icon to hide all the lines and labels.
--   If you need more granularity, expand the **Grid** block and work with individual layers.
+The numbers on the contour lines are in the **Depth labels** layer. They’re lighter in deep water to stay readable on the dark background. If you change the depth colors, check the labels too.
+
+![Ocean depth labels styling](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean/ocean-depth-labels.webp)
+
+## Change or hide the grid
+
+The **Grid** block contains meridians, parallels, the tropics, and their labels. Click the block to change the colors and fonts of the whole grid, or expand it to work with individual lines. To remove the grid, click the eye icon next to the block.
 
 ![Adjusting the grid lines](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean/ocean-grid.webp)
 
 ## Add country borders
 
-By default, the Ocean map is “clean” and contains no land-based administrative boundaries. You can add these from the [MapTiler Planet](https://docs.maptiler.com/schema/planet-v4/) dataset.
+The Ocean map has no country borders, but you can add them from [MapTiler Planet](https://docs.maptiler.com/schema/planet-v4/):
 
-1.  Go to **Layers** and click the **(+) Plus** button to add a new layer.
-2.  Select the **MapTiler Planet** data source.
-3.  Add the `country_border` layer.
-4.  Switch to the **Style** tab and adjust the color and width of the country borders.
+1.  In **Layers**, click the plus button and select **Layer**.
+    
+2.  Search for `country_border`, select it, and click **Continue**.
+    
+3.  Scroll to **Filter maritime** and click `True` to exclude it. This removes the borders that countries have at sea, so you’ll only see the borders on land.
+    
+4.  Click **Continue**, and then **Add layer**.
+    
+5.  Adjust the color and width of the line.
+    
 
-Tip
-
-To display only countries with a coastline, switch to the **Data** tab and add a **Filter** for the `maritime` attribute.
-
-If you also want to show the names of the countries, follow the same steps to add the `country_label` layer.
+To show the names of the countries, add the `country_label` layer in the same way.
 
 ![Adding country borders to Ocean map](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean/ocean-country-borders.webp)
-
-## Customize depth layers
-
-For the ocean floor changing based on the **depth values**, there are fully customizable layers of different colors, going from the lightest blue for a depth of 0 m to -50 m to the darkest for a depth of -11,000 m to -12,000 m. We are keeping consistent intervals between the depths, but you can modify the breakpoints if needed.
-
-The **depth labels** on contours are also changing based on the ocean floor. With the depth getting lower than -4,000 m, the labels are paled out to stand out in the dark waters. Keep this in mind when modifying the depth layer and/or labels color.
-
-![Ocean depth labels styling](https://docs.maptiler.com/guides/map-design/tutorials/how-to-use-maptiler-ocean/ocean-depth-labels.webp)
 
 ## Use your map
 

@@ -2,56 +2,57 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Routing and directions API"
-description: "Turn by turn directions routing service, calculates optimal routes and produces precise navigation instructions between coordinates"
+title: "Directions API"
+description: "Calculate routes and turn-by-turn directions between locations."
 ---
 
-# Routing and directions API
+# Directions API
 
-The MapTiler **Routing API** calculates optimal routes and produces precise turn-by-turn navigation instructions between coordinates. Built on top of high-performance routing engines, it supports various modes of transport, advanced routing parameters, and localization.
+The MapTiler **Directions API** calculates routes and turn-by-turn directions between two or more locations. See [Plan routes](https://docs.maptiler.com/guides/developer/location-services/routing/) to learn how routing works and which option fits your app.
 
-## Features
+## How to use the API
 
--   **Costing Profiles:** Highly tailored routing algorithms for different modes of travel:
-    -   🚗 **Car:** Optimized for passenger vehicles with configurable costing modes (`fastest`, `shortest`, `balanced`) and top-speed limits.
-    -   🚛 **Truck:** Enterprise routing supporting physical restrictions (weight, height, length, axle load) and hazardous materials (`hazmat`).
-    -   🚲 **Bicycle:** Specialized cycling routes with selectable bicycle types (`road`, `gravel`, `mountain`, `city`) and custom average speeds.
-    -   🚶 **Pedestrian:** Safe walking paths with configurable walking speeds.
--   **Alternative Routes:** Calculate up to 3 alternate routes (`alternates`) alongside the primary route for comparison.
--   **Time-aware Routing:** Specify planned departure (`departureTime`) or arrival (`arrivalTime`) times for time-dependent routing.
--   **Dynamic Avoidances:** Avoid specific road categories (like `tolls`, `highways`, or `ferries`) or define geographic `avoidLocations` using GeoJSON polygons to steer clear of custom areas.
--   **Multi-point Routing:** Add intermediate waypoints to define complex routes with precise heading preferences for starting or passing through coordinates.
--   **Internationalization:** Turn-by-turn maneuver instructions localized in over 25 languages (including English, Spanish, German, French, Czech, Polish, etc.).
--   **Efficient Geometries:** Retrieve the route path as clean coordinate arrays or highly compressed Encoded Polylines for fast network transmission.
+-   With the [Routing control](https://docs.maptiler.com/sdk-js/modules/routing/) for [MapTiler SDK JS](https://docs.maptiler.com/sdk-js/), which adds a ready-made route planner to your map.
+-   **Directly** from your web app or backend, in any programming language.
+-   With [MapTiler Client JS](https://docs.maptiler.com/client-js/#-routing), which wraps the API calls in ready-made JavaScript functions. See its [routing reference](https://docs.maptiler.com/client-js/api/variables/services_routing.routing/) for all options.
 
 Key
 
 You need a **MapTiler API key** to use this service. [Get it here](https://cloud.maptiler.com/account/keys/) and [learn how to secure it](https://docs.maptiler.com/guides/developer/credentials/api-key/#secure-key).
 
+## Request options
+
+A request needs a `profile` and at least two `locations`. Everything else is optional:
+
+-   **`profileOptions`** depend on the `profile`:
+    -   `car`: route `mode` (`fastest`, `shortest`, `balanced`), `topSpeed`, and `avoidances` (`tolls`, `highway`, `ferry`)
+    -   `truck`: `weight`, `height`, `length`, `axleLoad`, `hazmat`, `topSpeed`, and `avoidances`
+    -   `bicycle`: bicycle `type` (`road`, `gravel`, `mountain`, `city`) and `cyclingSpeed`
+    -   `pedestrian`: `walkingSpeed`
+-   **`locations`** can each set a preferred direction of travel (`heading`) and a `waypoint` flag.
+-   **`departureTime`** or **`arrivalTime`**, not both.
+-   **`avoidLocations`**: places or areas the route must avoid, as a GeoJSON `MultiPoint` or `MultiPolygon`.
+-   **`response`**: distance `units`, `language` of the instructions, up to 3 `alternates`, the level of detail (`additionalData.detailLevel`), and `encodePoints` to get the geometry as an encoded polyline (default, smaller to transfer) or a list of coordinates.
+
 ## Units of measurement
 
 Important
 
-The `units` request parameter (`km` by default, or `mi`) directly alters the numeric values returned for distances, while all other dimensions and speeds remain metric.
+The `units` request parameter (`km` by default, or `mi`) only changes the values returned for distances. All other dimensions and speeds are always metric.
 
--   **Route distances (`totalLength`, `length`):** Expressed in the requested unit (`km` by default, or `mi`). Total distance is returned in `totalLength` for route and leg summaries, and in `length` for individual maneuver steps.
--   **Vehicle dimensions & restrictions:** Always metric, regardless of the `units` parameter:
+-   **Route distances (`totalLength`, `length`):** in the requested unit (`km` by default, or `mi`). Total distance is returned in `totalLength` for route and leg summaries, and in `length` for individual maneuver steps.
+-   **Vehicle dimensions and speeds:** always metric, regardless of the `units` parameter:
     -   Vehicle length and height: **meters (m)**
     -   Weight and axle load: **metric tonnes (t)**
     -   Speed limits and travel speeds (`topSpeed`, `walkingSpeed`, `cyclingSpeed`): **km/h**
--   **Durations (`totalTime`, `time`):** Always returned in **seconds**.
+-   **Durations (`totalTime`, `time`):** always in **seconds**.
 
-## How to use the API
+## Directions API reference
 
--   Directly from your web or backend applications.
--   Via the [Routing API client](https://docs.maptiler.com/client-js/api/variables/services_routing.routing/) library, which wraps the API calls in ready-made functions for easier use in JavaScript. The client library is a good choice for JavaScript if you only need to use routing but not a map.
+The Directions API supports both HTTP `POST` and `GET` methods:
 
-## Routing API reference
-
-The MapTiler Routing API supports both HTTP `POST` and `GET` methods:
-
--   **POST (primary):** The recommended method for invoking the API. It uses a JSON request body and supports the full range of advanced routing parameters, costing profiles, dynamic avoidances, and waypoints.
--   **GET:** A simpler alternative where parameters are passed as URL query parameters. It does not support some advanced options, such as starting headings or complex avoid zones.
+-   **POST (recommended):** sends the request as a JSON body and supports all options.
+-   **GET:** sends the request as URL query parameters. It’s simpler but doesn’t support the per-location `heading` and `waypoint` options, or `avoidLocations`.
 
 Configure your environment settings below to update code samples and live API tests:
 

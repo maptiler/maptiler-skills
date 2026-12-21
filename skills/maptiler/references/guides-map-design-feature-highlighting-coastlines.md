@@ -2,59 +2,53 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Enhance coastlines with Land Gradient | Guides | Map design"
-description: "Enhance coastlines using the Land Gradient tileset technique."
+title: "Coastline effects | Guides | Map design"
+description: "Add a glow or a drop shadow to coastlines."
 ---
 
-# Enhance coastlines with Land Gradient
+# Coastline effects
 
-Coastline enhancement is a classic cartographic technique used to visually define landmasses and make features stand out in the ocean. You can replicate it with MapTiler and the [Land Gradient](https://cloud.maptiler.com/tiles/land-gradient/) tileset.
+Coastline effects make land stand out from the sea. You can add two of them to your map, separately or together:
 
-![Coastline enhancement](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/coastline-enhancement.webp)
+-   [A glow](#gradient) that slowly fades from the coast into the sea, also called a coastal vignette
+-   [A drop shadow](#drop-shadow) that lifts the land above the water
 
-## What is a gradient
+![Glow along the coast of Europe](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/coastline-enhancement.webp)
 
-Let’s start by answering the question of how the effect is actually called. In cartography, we use the term **coastal vignette**, which means a gradual fade or glow around the coast and blending seamlessly into the background. Graphic designers would call this technique **feathering**. You can also find the terms **Gradient**, **Blur**, or **Shading** to be used.
+## Use a map that has both effects
 
-In MapTiler, we prepared the tilesets [Land Gradient](https://cloud.maptiler.com/tiles/land-gradient/) and [Land Gradient Dark](https://cloud.maptiler.com/tiles/land-gradient-dark/) to be used for this purpose. They use data from the [Land tileset](https://cloud.maptiler.com/tiles/land/), hence the naming. We also use the term gradient to emphasise not only the coastal vignette but also the fading as you approach the poles.
+The easiest way is to start with the [Landscape](https://cloud.maptiler.com/maps/landscape-v4/) map. It already has the glow and the shadow, and so do its variants [Landscape Dark](https://cloud.maptiler.com/maps/landscape-v4-dark/) and [Landscape Vivid](https://cloud.maptiler.com/maps/landscape-v4-vivid/).
 
-![Gradient at poles](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/gradient-poles.webp)
+Open it in Map Designer, go to **Layers** (Alt + L), and find the **Land** block. Change the **Land Gradient** layer to adjust the glow and the **Land shadow** layer to adjust the shadow.
 
-## Enhance your map
+## Add a glow
 
-Coastal vignettes serve multiple purposes in cartography:
+To add the glow to another map, you need two layers: the glow itself, and the land that covers the part of the glow you don’t want to see.
 
--   **Visual separation**: Enhances the distinction between land and water.
--   **Depth perception**: Adds a sense of elevation and layering to the map.
--   **Historical aesthetics**: Mimics classic map styles from the Age of Exploration.
+1.  Open your map in Map Designer, go to **Layers** (Alt + L), and [add a new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/) from **Land Gradient**. For dark maps, use **Land Gradient Dark**.
+2.  Add another layer from **Land** > `land`. Set its fill to the color of the land in your map. You’ll find this color in the **Background** layer.
+3.  Open the **Verticality** tab and [move both layers](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/#layer-order) to the bottom, just above **Background**. **Land** has to be above **Land Gradient**.
+4.  Select the **Water** layer, open its **Data** tab, and add a filter by `class`. Click `ocean` to exclude it. The glow now replaces the plain color of the sea, while lakes and rivers stay as they are.
 
-The [Land Gradient](https://cloud.maptiler.com/tiles/land-gradient/) tileset replicates this effect by applying a soft outer glow around continents. It serves as a modern approach to traditional coastal vignettes, improving visual appeal while maintaining the speed of the MBTiles format.
+If the land turns blue, check the order of the layers. If you can’t see the glow at all, the sea is still in one of the water layers.
 
-![Outer glow](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/map-enhancement.webp)
+To adjust the glow, select **Land Gradient** and change these properties:
 
-## Using the Land Gradient dataset
+-   **Opacity:** Makes the glow weaker. You can also [change it with the zoom level](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range/).
+-   **Hue shift:** Changes the color.
+-   **Saturation shift:** Makes the color more vivid or closer to gray.
 
-The Land Gradient tilesets are available in your Cloud [Tiles](https://cloud.maptiler.com/tiles/) section where you can preview them.
+![Land Gradient properties with a changed hue](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/customize.webp)
 
--   [Land Gradient](https://cloud.maptiler.com/tiles/land-gradient/)
--   [Land Gradient Dark](https://cloud.maptiler.com/tiles/land-gradient-dark/)
+## Add a drop shadow
 
-We use the gradient effect in our [Landscape](https://cloud.maptiler.com/maps/landscape-v4/) map style where it creates a plastic perception of the continents compared to the ocean. To achieve this effect, the gradient is overlaid with [Land](https://cloud.maptiler.com/tiles/land/), a vector polygon representation of global land areas.
+The shadow is an outline of the land, moved slightly to the side and partly hidden under the land itself.
 
-You can reuse this map style or customize it to your preference. We recommend using the following properties:
+1.  If your map already has the glow, skip this step. Otherwise, add the **Land** layer and exclude `ocean` from the **Water** layer as described in [Add a glow](#gradient), just without **Land Gradient**. Then change the color of **Background** to the color of your water, so that the sea stays blue.
+2.  Right-click the **Land** layer and select **Duplicate**. Rename the lower one of the two layers to “Land shadow”.
+3.  In the **Style** tab of **Land shadow**, change **Visualization** to **Line** and choose a darker shade of your water color.
+4.  In **Layout**, set both values of **Translate** to 1.5. This moves the shadow to the right and down. With a higher number, the land looks higher above the water.
 
--   **Opacity**: helps to tune out or enhance the layer across the zoom levels
--   **Hue shift**: makes the gradient a different color
--   **Saturation shift**: turns the gradient monochromatic or more vivid
+To keep the shadow in balance when people zoom in, style **Translate** by zoom level, for example 1 px at zoom 3 and 1.5 px at zoom 5.
 
-![Customize properties](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/customize.webp)
-
-There is also [Landscape Dark](https://cloud.maptiler.com/maps/landscape-v4-dark/) available for applications with dark modes, and [Landscape Vivid](https://cloud.maptiler.com/maps/landscape-v4-vivid/) with a vibrant color scheme.
-
-To add the Land Gradient into one of your custom maps, click on the **plus button** in the left corner of your **Layers** panel in MapTiler Map Designer (and select Layer).
-
-![Add new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17472335038609_8e9a1b2039.webp)
-
-Search for “Land Gradient” and then click **Continue**. In the last selection window, you can adjust the Parent Block or Layer name. Once in the map, we recommend moving the gradient down in your **Verticality** tab. The best position would be just above any water areas.
-
-For more info about how to add and style layers, see [Adding a new style layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/).
+![Land with a drop shadow](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/10_shadow.png)

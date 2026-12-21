@@ -16,11 +16,7 @@ You can add either MapTiler data sources or your own. Data sources can be of two
 
 Vector MapTiler data sources that you can find in the Standard tiles section have their [detailed schemas](https://docs.maptiler.com/schema/). From the schema, you can discover everything from layer names or fields to maps in which the data source is included.
 
-![tiles.png](https://docs.maptiler.com/guides/map-design/editor/data-sources/17160102173201_e549633e8e.webp)
-
 [Vector data files](https://cloud.maptiler.com/data/) include your own data either **created from scratch** in our [Vector data editor](https://docs.maptiler.com/guides/vector-data-editor/) or **uploaded** in geo formats (supported are GeoJSON, GPX, KML, and zipped SHP). The maximum allowed file size is 10 MB with 10 000 features; hence this approach is suitable for small datasets. With bigger files, we recommend tiling your data to get the best performance.
-
-![data.png](https://docs.maptiler.com/guides/map-design/editor/data-sources/17161963753105_11b928d0e1.webp)
 
 ## Work with data sources programmatically
 

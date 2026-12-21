@@ -132,7 +132,6 @@ Click on the map to enable/disable the map terrain
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <title>Enable/disable map terrain</title>
-          
        <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
        <style>
          body { margin: 0; padding: 0; }
@@ -142,7 +141,10 @@ Click on the map to enable/disable the map terrain
      <body>
        <div id="map"></div>
        <script type="module">
-              
+           import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+           maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+           const map = new maptilersdk.Map({
+             container: 'map', // container's id or the HTML element to render the map
              style: maptilersdk.MapStyle.WINTER,
                 
              center: [-106.44336, 39.12108], // starting position [lng, lat]
@@ -297,11 +299,11 @@ Consult the [SDK JS Reference](https://docs.maptiler.com/sdk-js/api/map/#map#ena
 
 ## Related examples
 
-### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+### [3D Terrain Map](https://docs.maptiler.com/react/sdk-js/3d-map/)
 
 Tutorials
 
-Create and display 3D terrain maps on web pages.
+Create 3D terrain maps with geocoding in React JS.
 
 ### [Start with AR maps](https://docs.maptiler.com/sdk-js/examples/ar-control/)
 

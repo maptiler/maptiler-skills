@@ -3,7 +3,7 @@
 
 ---
 title: "Sources | JavaScript maps SDK"
-description: "JavaScript maps SDK | Home Updates Changelogs MapTiler Planet Geocoding SDK JS (opens in a new tab) MapTiler Engine (opens in a new tab)..."
+description: "JavaScript maps SDK | Home Updates Changelogs MapTiler Planet Geocoding Routing SDK JS (opens in a new tab) MapTiler Engine (opens in a new..."
 ---
 
 # Sources

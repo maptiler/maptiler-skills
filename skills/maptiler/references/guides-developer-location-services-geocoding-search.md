@@ -33,9 +33,9 @@ There’s various real-life applications of geocoding. Here are the ones you’l
 
 ### Add a search box to map
 
-A popular need is to add a place search box to your map or online form. To make this easy, we’ve prepared a [**geocoding control** module](https://github.com/maptiler/maptiler-geocoding-control) which can be used with our maps or standalone. Add it using your favorite mapping library or JavaScript framework:
+A popular need is to add a place search box to your map or online form. To make this easy, we’ve prepared a [**geocoding control** module](https://docs.maptiler.com/sdk-js/modules/geocoding/) which can be used with our maps or standalone. Add it using your favorite mapping library or JavaScript framework:
 
--   [MapTiler SDK JS](https://docs.maptiler.com/sdk-js/modules/geocoding/) – **recommended** for seamless integration with our maps. We provide a rich selection of [configuration examples](https://docs.maptiler.com/sdk-js/examples/?q=geocoding) for the SDK, as well as [React](https://docs.maptiler.com/react/sdk-js/geocoding-control/) and [Svelte](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/) tutorials.
+-   [MapTiler SDK JS](https://docs.maptiler.com/sdk-js/modules/geocoding/) – **recommended** if you use our maps. See the [configuration examples](https://docs.maptiler.com/sdk-js/examples/?q=geocoding) for the SDK, and the [React](https://docs.maptiler.com/react/sdk-js/geocoding-control/) and [Svelte](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/) tutorials.
 -   [MapLibre GL JS](https://docs.maptiler.com/maplibre/examples/geocoding-control/) – open-source vector map renderer. [React](https://docs.maptiler.com/react/maplibre-gl-js/geocoding-control/) and [Svelte](https://docs.maptiler.com/svelte/maplibre-gl-js/geocoding-control/) components are also available.
 -   [Leaflet](https://docs.maptiler.com/leaflet/examples/geocoding-control/) – popular, lightweight mapping library
 -   [OpenLayers](https://docs.maptiler.com/openlayers/examples/geocoding-control/) – powerful library for complex mapping needs
@@ -60,10 +60,3 @@ Sometimes, you need to convert hundreds or even thousands of addresses to coordi
 ### Offline search
 
 You can also use place search in your self-hosted maps and offline environments. There’s just some extra steps needed to add the functionality to the on-prem setup. 👉 [How to implement on-prem geocoding](https://docs.maptiler.com/guides/on-prem/server/geocoding/)
-
-## Links
-
--   [SDK JS – code examples](https://docs.maptiler.com/sdk-js/examples/?q=geocoding)
--   [SDK JS – geocoding control](https://docs.maptiler.com/sdk-js/modules/geocoding/)
--   [Search & geocoding API – reference](https://docs.maptiler.com/cloud/api/geocoding/)
--   [Search & geocoding API – Client JS](https://docs.maptiler.com/client-js/#-geocoding)

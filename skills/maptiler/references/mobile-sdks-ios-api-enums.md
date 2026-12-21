@@ -14,7 +14,7 @@ The following enumerations are available globally.
     
     Anchor positions for marker placement.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTAnchor/)
     
     #### Declaration
     
@@ -28,7 +28,7 @@ The following enumerations are available globally.
     
     Alignment for marker rotation relative to map or viewport.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTMarkerRotationAlignment/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTMarkerRotationAlignment/)
     
     #### Declaration
     
@@ -42,7 +42,7 @@ The following enumerations are available globally.
     
     Alignment for marker pitch relative to map or viewport.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTMarkerPitchAlignment/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTMarkerPitchAlignment/)
     
     #### Declaration
     
@@ -52,13 +52,27 @@ The following enumerations are available globally.
     public enum MTMarkerPitchAlignment : String, Sendable, Codable
     ```
     
+-   `[MTBridgeReturnType](#/s:11MapTilerSDK18MTBridgeReturnTypeO)`
+    
+    Undocumented
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTBridgeReturnType/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public enum MTBridgeReturnType : Sendable
+    ```
+    
 -   `[MTError](#/s:11MapTilerSDK7MTErrorO)`
     
     Represents all the errors that can occur in the MapTiler SDK.
     
     All methods within the SDK throw MTError.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTError/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTError/)
     
     #### Declaration
     
@@ -72,7 +86,7 @@ The following enumerations are available globally.
     
     SDK log level.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLogLevel/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLogLevel/)
     
     #### Declaration
     
@@ -86,7 +100,7 @@ The following enumerations are available globally.
     
     Type of log messages in the SDK.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLogType/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLogType/)
     
     #### Declaration
     
@@ -100,7 +114,7 @@ The following enumerations are available globally.
     
     Events triggered by the SDK
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTEvent/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTEvent/)
     
     #### Declaration
     
@@ -114,7 +128,7 @@ The following enumerations are available globally.
     
     Language of the map labels.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLanguage/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLanguage/)
     
     #### Declaration
     
@@ -128,7 +142,7 @@ The following enumerations are available globally.
     
     Custom language options.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSpecialLanguage/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSpecialLanguage/)
     
     #### Declaration
     
@@ -142,7 +156,7 @@ The following enumerations are available globally.
     
     Languages available for MTMapView object.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTCountryLanguage/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTCountryLanguage/)
     
     #### Declaration
     
@@ -152,25 +166,11 @@ The following enumerations are available globally.
     public enum MTCountryLanguage : String, Sendable, Codable, CaseIterable
     ```
     
--   `[MTLocationError](#/s:11MapTilerSDK15MTLocationErrorO)`
-    
-    Enum representing MTLocationManager errors.
-    
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLocationError/)
-    
-    #### Declaration
-    
-    Swift
-    
-    ```
-    public enum MTLocationError : Error
-    ```
-    
 -   `[MTUnit](#/s:11MapTilerSDK6MTUnitO)`
     
     Units of measurement used in MTMapView object.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTUnit/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTUnit/)
     
     #### Declaration
     
@@ -184,7 +184,7 @@ The following enumerations are available globally.
     
     Gesture types available in the SDK.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTGestureType/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTGestureType/)
     
     #### Declaration
     
@@ -204,7 +204,7 @@ The following enumerations are available globally.
     -   all: Default. Forwards all events including high-frequency move/zoom/touch/render (use with caution on low-end devices).
     -   off: Minimal wiring to keep internal lifecycle (ready/load) functioning; all other events are suppressed.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTEventLevel/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTEventLevel/)
     
     #### Declaration
     
@@ -218,7 +218,7 @@ The following enumerations are available globally.
     
     Performance-oriented presets for MapTiler Swift SDK.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTPerformancePresets/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTPerformancePresets/)
     
     #### Declaration
     
@@ -230,9 +230,9 @@ The following enumerations are available globally.
     
 -   `[MTFitBoundsPadding](#/s:11MapTilerSDK18MTFitBoundsPaddingO)`
     
-    Padding values accepted by `[MTFitBoundsOptions](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTFitBoundsOptions/)`.
+    Padding values accepted by `[MTFitBoundsOptions](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTFitBoundsOptions/)`.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTFitBoundsPadding/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTFitBoundsPadding/)
     
     #### Declaration
     
@@ -246,7 +246,7 @@ The following enumerations are available globally.
     
     Helper to construct common style expressions without raw strings.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTExpression/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTExpression/)
     
     #### Declaration
     
@@ -260,7 +260,7 @@ The following enumerations are available globally.
     
     Commonly-used feature keys
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTFeatureKey/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTFeatureKey/)
     
     #### Declaration
     
@@ -274,7 +274,7 @@ The following enumerations are available globally.
     
     Helper to construct common filter expressions without raw strings.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTFilter/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTFilter/)
     
     #### Declaration
     
@@ -288,7 +288,7 @@ The following enumerations are available globally.
     
     Typed keys for circle paint properties.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTCirclePaintProperty/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTCirclePaintProperty/)
     
     #### Declaration
     
@@ -302,7 +302,7 @@ The following enumerations are available globally.
     
     Typed keys for symbol layout properties.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSymbolLayoutProperty/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSymbolLayoutProperty/)
     
     #### Declaration
     
@@ -316,7 +316,7 @@ The following enumerations are available globally.
     
     Typed keys for symbol paint properties.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSymbolPaintProperty/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSymbolPaintProperty/)
     
     #### Declaration
     
@@ -330,7 +330,7 @@ The following enumerations are available globally.
     
     Orientation of the circle when map is pitched.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTCirclePitchAlignment/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTCirclePitchAlignment/)
     
     #### Declaration
     
@@ -344,7 +344,7 @@ The following enumerations are available globally.
     
     Controls the scaling behavior of the circle when the map is pitched.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTCirclePitchScale/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTCirclePitchScale/)
     
     #### Declaration
     
@@ -358,7 +358,7 @@ The following enumerations are available globally.
     
     Controls the frame of reference for circle translate.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTCircleTranslateAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTCircleTranslateAnchor/)
     
     #### Declaration
     
@@ -372,7 +372,7 @@ The following enumerations are available globally.
     
     Enum controlling the frame of reference for fill translate.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTFillTranslateAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTFillTranslateAnchor/)
     
     #### Declaration
     
@@ -386,7 +386,7 @@ The following enumerations are available globally.
     
     Controls the frame of reference for fill-extrusion translate.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTFillExtrusionTranslateAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTFillExtrusionTranslateAnchor/)
     
     #### Declaration
     
@@ -400,7 +400,7 @@ The following enumerations are available globally.
     
     Direction of light source when map is rotated.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTHillshadeIlluminationAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTHillshadeIlluminationAnchor/)
     
     #### Declaration
     
@@ -414,7 +414,7 @@ The following enumerations are available globally.
     
     The display of line endings.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLineCap/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLineCap/)
     
     #### Declaration
     
@@ -428,7 +428,7 @@ The following enumerations are available globally.
     
     The display of lines when joining.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLineJoin/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLineJoin/)
     
     #### Declaration
     
@@ -442,7 +442,7 @@ The following enumerations are available globally.
     
     Controls the frame of reference for line translate.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLineTranslateAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLineTranslateAnchor/)
     
     #### Declaration
     
@@ -452,25 +452,45 @@ The following enumerations are available globally.
     public enum MTLineTranslateAnchor : String
     ```
     
--   `[MTLayerType](#/s:11MapTilerSDK11MTLayerTypeO)`
+-   `[MTLayerCategory](#/s:11MapTilerSDK15MTLayerCategoryO)`
     
-    Types of layers.
+    Semantic groups of map layers, independent of the style in use.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLayerType/)
+    Layers are matched by their vector tile `source-layer` rather than by layer id, so the same category works across MapTiler reference styles and their variants. Both tile schemas used by MapTiler styles are covered: MapTiler Planet v4 (Streets, Outdoor, Winter, Base, Topo) and the OpenMapTiles based schema (OpenStreetMap, Dataviz, Backdrop, Aquarelle, Landscape, Ocean, Satellite hybrid). A category only contains the layers that exist in the current style.
+    
+    Note
+    
+    In OpenMapTiles based styles roads, railways and ferries share the `transportation` source layer, so they all belong to `roads` there; `transit` is only populated by v4 styles.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLayerCategory/)
     
     #### Declaration
     
     Swift
     
     ```
-    public enum MTLayerType : String, Codable
+    public enum MTLayerCategory : String, CaseIterable, Sendable
+    ```
+    
+-   `[MTLayerType](#/s:11MapTilerSDK11MTLayerTypeO)`
+    
+    Types of layers.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLayerType/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public enum MTLayerType : String, Codable, Sendable
     ```
     
 -   `[MTLayerVisibility](#/s:11MapTilerSDK17MTLayerVisibilityO)`
     
     Enum representing the visibility of the layer.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLayerVisibility/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLayerVisibility/)
     
     #### Declaration
     
@@ -484,7 +504,7 @@ The following enumerations are available globally.
     
     Resampling/interpolation method to use for overscaling.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTRasterResampling/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTRasterResampling/)
     
     #### Declaration
     
@@ -498,7 +518,7 @@ The following enumerations are available globally.
     
     Defines purpose and guidelines on what information is displayed.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTMapReferenceStyle/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTMapReferenceStyle/)
     
     #### Declaration
     
@@ -512,7 +532,7 @@ The following enumerations are available globally.
     
     Variants of the reference styles.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTMapStyleVariant/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTMapStyleVariant/)
     
     #### Declaration
     
@@ -526,7 +546,7 @@ The following enumerations are available globally.
     
     A typed value container
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTPropertyValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTPropertyValue/)
     
     #### Declaration
     
@@ -540,7 +560,7 @@ The following enumerations are available globally.
     
     Represents the exceptions raised by the MTStyle object.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTStyleError/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTStyleError/)
     
     #### Declaration
     
@@ -554,7 +574,7 @@ The following enumerations are available globally.
     
     A unified style value that may be a constant or an expression.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTStyleValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTStyleValue/)
     
     #### Declaration
     
@@ -568,7 +588,7 @@ The following enumerations are available globally.
     
     A scheme used for tiles.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTTileScheme/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTTileScheme/)
     
     #### Declaration
     
@@ -582,7 +602,7 @@ The following enumerations are available globally.
     
     Encoding used by the Raster DEM source.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTRasterDEMEncoding/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTRasterDEMEncoding/)
     
     #### Declaration
     
@@ -598,21 +618,21 @@ The following enumerations are available globally.
     
     Sources state which data the map should display.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSourceType/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSourceType/)
     
     #### Declaration
     
     Swift
     
     ```
-    public enum MTSourceType : String, Codable
+    public enum MTSourceType : String, Codable, Sendable
     ```
     
 -   `[MTTextAnchor](#/s:11MapTilerSDK12MTTextAnchorO)`
     
     Symbol text anchor positions.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTTextAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTTextAnchor/)
     
     #### Declaration
     
@@ -626,7 +646,7 @@ The following enumerations are available globally.
     
     Common text field tokens
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTTextToken/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTTextToken/)
     
     #### Declaration
     
@@ -640,7 +660,7 @@ The following enumerations are available globally.
     
     Representing the control of the change rate of the animation.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTEasing/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTEasing/)
     
     #### Declaration
     
@@ -654,7 +674,7 @@ The following enumerations are available globally.
     
     Option that can enable default halo or configure it.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTHaloOption/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTHaloOption/)
     
     #### Declaration
     
@@ -668,7 +688,7 @@ The following enumerations are available globally.
     
     Sets whether extruded geometries are lit relative to the map or viewport.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTLightAnchor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLightAnchor/)
     
     #### Declaration
     
@@ -682,7 +702,7 @@ The following enumerations are available globally.
     
     Represents corners of the map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTMapCorner/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTMapCorner/)
     
     #### Declaration
     
@@ -696,7 +716,7 @@ The following enumerations are available globally.
     
     Type of projection the map uses.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTProjectionType/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTProjectionType/)
     
     #### Declaration
     
@@ -710,7 +730,7 @@ The following enumerations are available globally.
     
     Predefined cubemap presets for space backgrounds.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSpacePreset/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSpacePreset/)
     
     #### Declaration
     
@@ -724,7 +744,7 @@ The following enumerations are available globally.
     
     Option that can enable default space or configure it.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSpaceOption/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSpaceOption/)
     
     #### Declaration
     
@@ -738,7 +758,7 @@ The following enumerations are available globally.
     
     Resampling methods supported by MapTiler SDK.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTColorRampResampleMethod/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTColorRampResampleMethod/)
     
     #### Declaration
     
@@ -752,7 +772,7 @@ The following enumerations are available globally.
     
     Built-in presets shipped with the SDK.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTColorRampPreset/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTColorRampPreset/)
     
     #### Declaration
     
@@ -760,6 +780,22 @@ The following enumerations are available globally.
     
     ```
     public enum MTColorRampPreset : String, Sendable, Codable, CaseIterable
+    ```
+    
+-   `[MTFeatureStateValue](#/s:11MapTilerSDK19MTFeatureStateValueO)`
+    
+    Represents a value that can be stored in a feature’s state.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTFeatureStateValue/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public enum MTFeatureStateValue: Codable, Sendable, Equatable,
+        ExpressibleByStringLiteral, ExpressibleByIntegerLiteral,
+        ExpressibleByFloatLiteral, ExpressibleByBooleanLiteral
     ```
     
 
@@ -771,7 +807,7 @@ The following enumerations are available globally.
     
     Either a numeric value or zoom-ramped numeric values.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTNumberOrZoomNumberValues/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTNumberOrZoomNumberValues/)
     
     #### Declaration
     
@@ -785,7 +821,7 @@ The following enumerations are available globally.
     
     Either a string value or zoom-ramped string values.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTStringOrZoomStringValues/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTStringOrZoomStringValues/)
     
     #### Declaration
     
@@ -799,7 +835,7 @@ The following enumerations are available globally.
     
     Either a numeric value or property-mapped numeric values.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTNumberOrPropertyValues/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTNumberOrPropertyValues/)
     
     #### Declaration
     
@@ -813,7 +849,7 @@ The following enumerations are available globally.
     
     Heatmap radius can be a number, zoom-ramped numbers, or property-mapped numbers.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTRadiusOption/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTRadiusOption/)
     
     #### Declaration
     
@@ -832,7 +868,7 @@ The following enumerations are available globally.
     
     Represents a dash pattern that can be provided as an array of numbers or as a string pattern composed of underscores and spaces (e.g. “\_\_\_ \_ ”).
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTDashArrayValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTDashArrayValue/)
     
     #### Declaration
     
@@ -846,7 +882,7 @@ The following enumerations are available globally.
     
     Expression element used to build MapTiler style expressions for sky values.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSkyExpression/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSkyExpression/)
     
     #### Declaration
     
@@ -860,7 +896,7 @@ The following enumerations are available globally.
     
     Represents a color or expression for the sky configuration.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSkyColorValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSkyColorValue/)
     
     #### Declaration
     
@@ -874,7 +910,7 @@ The following enumerations are available globally.
     
     Represents a numeric value or expression for the sky configuration.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSkyNumberValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSkyNumberValue/)
     
     #### Declaration
     
@@ -888,7 +924,7 @@ The following enumerations are available globally.
     
     Represents errors that can occur during the offline planning and downloading process.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflineError/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineError/)
     
     #### Declaration
     
@@ -898,11 +934,27 @@ The following enumerations are available globally.
     public enum MTOfflineError : Error, LocalizedError, Sendable, Equatable
     ```
     
+-   `[MTOfflineGlyphRanges](#/s:11MapTilerSDK20MTOfflineGlyphRangesO)`
+    
+    The Unicode ranges of label glyphs an offline pack downloads for each font of its style.
+    
+    Glyphs come in ranges of 256 code points. Downloading every range of every font is large (about 38 MB per font, mostly Chinese, Japanese and Korean characters), so packs download only the ranges they need. Characters outside the downloaded ranges are not rendered offline.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineGlyphRanges/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public enum MTOfflineGlyphRanges : Codable, Equatable, Sendable
+    ```
+    
 -   `[MTOfflinePackError](#/s:11MapTilerSDK18MTOfflinePackErrorO)`
     
     Errors that can occur during the offline pack download process.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflinePackError/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflinePackError/)
     
     #### Declaration
     
@@ -916,7 +968,7 @@ The following enumerations are available globally.
     
     Represents the current state of an offline pack download.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflinePackState/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflinePackState/)
     
     #### Declaration
     
@@ -930,7 +982,7 @@ The following enumerations are available globally.
     
     Represents the geometry of an offline region.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflineRegionGeometry/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineRegionGeometry/)
     
     #### Declaration
     
@@ -944,7 +996,7 @@ The following enumerations are available globally.
     
     Errors that can occur during offline storage operations.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflineStorageError/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineStorageError/)
     
     #### Declaration
     
@@ -958,7 +1010,7 @@ The following enumerations are available globally.
     
     A custom decoder for the `sprite` field in the style JSON, which can be either a single string (URL) or an array of objects containing `id` and `url`.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTSpriteDecodable/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTSpriteDecodable/)
     
     #### Declaration
     
@@ -972,7 +1024,7 @@ The following enumerations are available globally.
     
     Defines the tile coordinate scheme used by the tile source.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflineTileScheme/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineTileScheme/)
     
     #### Declaration
     
@@ -986,7 +1038,7 @@ The following enumerations are available globally.
     
     Defines a standardized size for tiles.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflineTileSize/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineTileSize/)
     
     #### Declaration
     
@@ -1000,7 +1052,7 @@ The following enumerations are available globally.
     
     Errors that can occur during coverage input normalization.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTOfflineCoverageInputError/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTOfflineCoverageInputError/)
     
     #### Declaration
     
@@ -1008,4 +1060,18 @@ The following enumerations are available globally.
     
     ```
     public enum MTOfflineCoverageInputError : Error, Equatable
+    ```
+    
+-   `[MTLocationError](#/s:19MapTilerSDKLocation15MTLocationErrorO)`
+    
+    Enum representing MTLocationManager errors.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDKLocation/Enums/MTLocationError/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public enum MTLocationError : Error
     ```

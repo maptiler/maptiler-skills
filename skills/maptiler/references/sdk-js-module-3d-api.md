@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "3D objects | 3D JS | JavaScript maps SDK"
+title: "3D objects - v4.0.1 | 3D JS | JavaScript maps SDK"
 description: "Complete API reference for the MapTiler 3D JS module. Documentation for the Layer3D class, Item3D interfaces, and methods for managing 3D meshes, animations, and lighting. Learn how to integrate Three.js objects, handle 3D events, and configure altitude references for immersive web mapping."
 ---
 
-# 3D objects
+# 3D objects - v4.0.1
 
 ## Enumerations
 

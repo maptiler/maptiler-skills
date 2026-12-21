@@ -16,7 +16,7 @@ The following actors are available globally.
     
     Exposes properties and options such as API Key and caching preferences.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Actors/MTConfig/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Actors/MTConfig/)
     
     #### Declaration
     
@@ -30,7 +30,7 @@ The following actors are available globally.
     
     Represents a downloadable offline region.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Actors/MTOfflinePack/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Actors/MTOfflinePack/)
     
     #### Declaration
     

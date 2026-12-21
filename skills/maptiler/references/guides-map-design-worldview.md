@@ -3,29 +3,29 @@
 
 ---
 title: "Worldview | Guides | Map design"
-description: "Map localization: language, translation, units, and disputed borders."
+description: "Adapt your map: language, units, and disputed borders."
 ---
 
 # Worldview
 
-The **Worldview** section of the **Settings** panel in MapTiler Map Designer allows changing map **language**, **translation**, **units,** and **borders**. You can find the Settings panel as a **third icon** on the left side menu or use the **Alt+S** shortcut.
+The **Worldview** settings adapt your map to the people who will use it. You can change the language of the labels, the units of elevation, and the way disputed borders are drawn.
 
-![global-settings.png](https://docs.maptiler.com/guides/map-design/worldview/21513603860113_b40fd72b12.webp)
+In [Map Designer](https://docs.maptiler.com/guides/map-design/editor/), open **Settings** (Alt + S). **Worldview** is the first section.
 
-## Language
+![Worldview settings in the Settings panel](https://docs.maptiler.com/guides/map-design/worldview/21513603860113_b40fd72b12.webp)
 
-The language menu contains many **different world languages** or a **local** option. Local is the native language of the country where the map feature is located. All MapTiler styles have the **“Defined by style”** option selected by default. This means there is a combination of languages selected by our cartographers.
+## Language and translation
 
-If the data have different languages tagged in the `name` attributes, it will change with this setting. You can check this after clicking on a specific layer and switching to the Data tab.
-
-## Translation
-
-To enable translation, you need to **select a language** for your map. You can then add labels in any other language **under** your initial language choice.
+**Language** changes the labels in the whole map, and **Translation** adds a second language under the first one. See [how to change the map language](https://docs.maptiler.com/guides/map-design/worldview/language/).
 
 ## Units
 
-Units allow switching between **meters and feet** globally. You will see this setting only if there are layers with units in your map. By default, [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/), [Winter](https://cloud.maptiler.com/maps/winter-v4/), [Topo](https://cloud.maptiler.com/maps/topo-v4/) and [Ocean](https://cloud.maptiler.com/maps/ocean-v4/) map styles include it. This setting is visible in mountain peaks’ elevation or contours. MapTiler styles have the **“Mixed”** option selected by default. This means there are Feet used for the US, whereas the rest of the world uses Meters.
+**Units** switches elevation labels between meters and feet, both for mountain peaks and contour lines. You’ll only see this setting if your map contains elevation, such as [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/), [Winter](https://cloud.maptiler.com/maps/winter-v4/), [Topo](https://cloud.maptiler.com/maps/topo-v4/), or [Ocean](https://cloud.maptiler.com/maps/ocean-v4/).
+
+If the setting shows `Mixed`, some layers in the map use meters and others use feet. Select one of the units to use it everywhere.
+
+To show elevation in a map that doesn’t have it, [add a new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/) from the [Contours](https://docs.maptiler.com/schema/contours/) dataset.
 
 ## Borders
 
-In the Borders settings, you can choose your **preferred disputed borders** view. See [Disputed borders](https://docs.maptiler.com/guides/map-design/worldview/borders/) for details.
+**Borders** draws disputed borders from the point of view of a selected country. See [how to show disputed borders](https://docs.maptiler.com/guides/map-design/worldview/borders/).

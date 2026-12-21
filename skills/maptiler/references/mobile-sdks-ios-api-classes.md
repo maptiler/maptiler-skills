@@ -14,7 +14,7 @@ The following classes are available globally.
     
     Subclassable view for adding custom annotations to the map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTCustomAnnotationView/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTCustomAnnotationView/)
     
     #### Declaration
     
@@ -33,7 +33,7 @@ The following classes are available globally.
     
     Annotation element that can be added to the map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMarker/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTMarker/)
     
     #### Declaration
     
@@ -49,7 +49,7 @@ The following classes are available globally.
     
     Can be attached to MTMarker or standalone.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTTextPopup/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTTextPopup/)
     
     #### Declaration
     
@@ -63,7 +63,7 @@ The following classes are available globally.
     
     Basic benchmarking class.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTBenchmark/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTBenchmark/)
     
     #### Declaration
     
@@ -80,7 +80,7 @@ The following classes are available globally.
     
     Exposes methods and properties that enable changes to the map, and fires events that can be interacted with.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMapView/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTMapView/)
     
     #### Declaration
     
@@ -111,6 +111,8 @@ The following classes are available globally.
     extension MTMapView: MTZoomable
     ```
     
+    From MapTilerSDKLocation:
+    
     ```
     extension MTMapView: MTLocationManagerDelegate
     ```
@@ -119,7 +121,7 @@ The following classes are available globally.
     
     Helper for creating a heatmap visualization layer from data and styling options.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTHeatmapLayerHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTHeatmapLayerHelper/)
     
     #### Declaration
     
@@ -135,7 +137,7 @@ The following classes are available globally.
     
     Uses the current style to create the underlying source and layers.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTPointLayerHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTPointLayerHelper/)
     
     #### Declaration
     
@@ -149,7 +151,7 @@ The following classes are available globally.
     
     Helper for creating a polygon (fill) visualization layer from data and styling options.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTPolygonLayerHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTPolygonLayerHelper/)
     
     #### Declaration
     
@@ -163,7 +165,7 @@ The following classes are available globally.
     
     Helper for creating a polyline (line) visualization layer from data and styling options.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTPolylineLayerHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTPolylineLayerHelper/)
     
     #### Declaration
     
@@ -177,7 +179,7 @@ The following classes are available globally.
     
     Logger class used for SDK logs.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTLogger/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTLogger/)
     
     #### Declaration
     
@@ -187,25 +189,11 @@ The following classes are available globally.
     public class MTLogger
     ```
     
--   `[MTLocationManager](#/c:@M@MapTilerSDK@objc\(cs\)MTLocationManager)`
-    
-    Class responsible for location updates.
-    
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTLocationManager/)
-    
-    #### Declaration
-    
-    Swift
-    
-    ```
-    public class MTLocationManager : NSObject, @preconcurrency CLLocationManagerDelegate
-    ```
-    
 -   `[MTGestureService](#/s:11MapTilerSDK16MTGestureServiceC)`
     
     Service responsible for gesture handling and state.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTGestureService/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTGestureService/)
     
     #### Declaration
     
@@ -220,7 +208,7 @@ The following classes are available globally.
     
     Sets combination of center, bearing and pitch, as well as roll and elevation.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMapCameraHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTMapCameraHelper/)
     
     #### Declaration
     
@@ -234,7 +222,7 @@ The following classes are available globally.
     
     Sets combination of minimum and maximum pitch.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTPitchLimitHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTPitchLimitHelper/)
     
     #### Declaration
     
@@ -248,9 +236,9 @@ The following classes are available globally.
     
     The proxy object for the current map style.
     
-    Set of convenience methods for style, sources and layers manipulation. MTStyle is nil until map loading is complete. Since it is loaded asynchronously it should be manipulated only after `[MTEvent.didLoad](https://docs.maptiler.com/mobile-sdk/ios/api/Enums/MTEvent/#/s:11MapTilerSDK7MTEventO7didLoadyA2CmF)` triggers.
+    Set of convenience methods for style, sources and layers manipulation. MTStyle is nil until map loading is complete. Since it is loaded asynchronously it should be manipulated only after `[MTEvent.didLoad](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTEvent/#/s:11MapTilerSDK7MTEventO7didLoadyA2CmF)` triggers.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTStyle/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTStyle/)
     
     #### Declaration
     
@@ -265,7 +253,7 @@ The following classes are available globally.
     
     The background style layer covers the entire map. Use a background style layer to configure a color or pattern to show below all other map content. If the background layer is transparent or omitted from the style, any part of the map view that does not show another style layer is transparent.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTBackgroundLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTBackgroundLayer/)
     
     #### Declaration
     
@@ -279,7 +267,7 @@ The following classes are available globally.
     
     The circle style layer renders one or more filled circles on the map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTCircleLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTCircleLayer/)
     
     #### Declaration
     
@@ -297,7 +285,7 @@ The following classes are available globally.
     
     The fill style layer that renders one or more filled (and optionally stroked) polygons on a map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTFillLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTFillLayer/)
     
     #### Declaration
     
@@ -315,7 +303,7 @@ The following classes are available globally.
     
     A fill-extrusion style layer renders one or more filled (and optionally stroked) extruded (3D) polygons on a map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTFillExtrusionLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTFillExtrusionLayer/)
     
     #### Declaration
     
@@ -333,7 +321,7 @@ The following classes are available globally.
     
     A heatmap style layer renders a range of colors to represent the density of points in an area.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTHeatmapLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTHeatmapLayer/)
     
     #### Declaration
     
@@ -351,7 +339,7 @@ The following classes are available globally.
     
     A hillshade style layer renders digital elevation model (DEM) data on the client-side. Supports Terrain RGB and Mapzen Terrarium tiles via a `raster-dem` source.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTHillshadeLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTHillshadeLayer/)
     
     #### Declaration
     
@@ -365,7 +353,7 @@ The following classes are available globally.
     
     The line style layer that renders one or more stroked polylines on the map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTLineLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTLineLayer/)
     
     #### Declaration
     
@@ -379,7 +367,7 @@ The following classes are available globally.
     
     The raster style layer renders raster map textures such as imagery.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTRasterLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTRasterLayer/)
     
     #### Declaration
     
@@ -393,7 +381,7 @@ The following classes are available globally.
     
     The symbol style that layer renders icon and text labels at points or along lines on a map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTSymbolLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTSymbolLayer/)
     
     #### Declaration
     
@@ -411,7 +399,7 @@ The following classes are available globally.
     
     A geojson source.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTGeoJSONSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTGeoJSONSource/)
     
     #### Declaration
     
@@ -427,7 +415,7 @@ The following classes are available globally.
     
     The `url` value contains the image location. The `coordinates` array contains \[longitude, latitude\] pairs for the image corners listed in clockwise order: top left, top right, bottom right, bottom left.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTImageSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTImageSource/)
     
     #### Declaration
     
@@ -441,7 +429,7 @@ The following classes are available globally.
     
     A raster DEM source. Only supports Terrain RGB.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTRasterDEMSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTRasterDEMSource/)
     
     #### Declaration
     
@@ -457,7 +445,7 @@ The following classes are available globally.
     
     For raster tiles hosted by MapTiler, the “url” value should be of the form [https://api.maptiler.com/tiles/\[tilesetid\]/tiles.json?key=](https://api.maptiler.com/tiles/%5Btilesetid%5D/tiles.json?key=)
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTRasterTileSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTRasterTileSource/)
     
     #### Declaration
     
@@ -471,7 +459,7 @@ The following classes are available globally.
     
     Undocumented
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTVectorTileSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTVectorTileSource/)
     
     #### Declaration
     
@@ -487,7 +475,7 @@ The following classes are available globally.
     
     The `urls` value is an array. For each URL in the array, a video element source will be created. The `coordinates` array contains \[longitude, latitude\] pairs for the video corners listed in clockwise order: top left, top right, bottom right, bottom left.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTVideoSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTVideoSource/)
     
     #### Declaration
     
@@ -501,7 +489,7 @@ The following classes are available globally.
     
     Swift wrapper over the MapTiler SDK ColorRamp class.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTColorRamp/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTColorRamp/)
     
     #### Declaration
     
@@ -510,4 +498,18 @@ The following classes are available globally.
     ```
     @MainActor
     public final class MTColorRamp : @unchecked Sendable
+    ```
+    
+-   `[MTLocationManager](#/c:@M@MapTilerSDKLocation@objc\(cs\)MTLocationManager)`
+    
+    Class responsible for location updates.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDKLocation/Classes/MTLocationManager/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public class MTLocationManager : NSObject, @preconcurrency CLLocationManagerDelegate
     ```

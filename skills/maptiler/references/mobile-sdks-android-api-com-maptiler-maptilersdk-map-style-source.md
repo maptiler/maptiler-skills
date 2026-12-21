@@ -12,6 +12,18 @@ Types
 
 ## Types
 
+[MTGeoJSONFeatureDiff](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-feature-diff/)
+
+@Serializable
+
+data class [MTGeoJSONFeatureDiff](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-feature-diff/)(val id: JsonElement, val newGeometry: JsonObject? = null, val removeAllProperties: [Boolean](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html)? = null, val removeProperties: [List](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html)<[String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html)\>? = null, val addOrUpdateProperties: [List](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html)<[MTGeoJSONProperty](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-property/)\>? = null)
+
+[MTGeoJSONProperty](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-property/)
+
+@Serializable
+
+data class [MTGeoJSONProperty](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-property/)(val key: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), val value: JsonElement)
+
 [MTGeoJSONSource](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-source/)
 
 @Serializable
@@ -19,6 +31,12 @@ Types
 class [MTGeoJSONSource](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-source/) : [MTSource](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-source/)
 
 A geojson source.
+
+[MTGeoJSONSourceDiff](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-source-diff/)
+
+@Serializable
+
+data class [MTGeoJSONSourceDiff](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-source-diff/)(val removeAll: [Boolean](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html)? = null, val remove: [List](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html)<JsonElement\>? = null, val add: [List](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html)<JsonObject\>? = null, val update: [List](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html)<[MTGeoJSONFeatureDiff](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-geo-j-s-o-n-feature-diff/)\>? = null)
 
 [MTImageSource](https://docs.maptiler.com/mobile-sdk/android/api/-map-tiler-s-d-k/com.maptiler.maptilersdk.map.style.source/-m-t-image-source/)
 

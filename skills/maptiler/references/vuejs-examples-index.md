@@ -18,16 +18,6 @@ Tutorials Sdk-js
 
 Create a Vue.js component for rendering MapTiler SDK maps.](https://docs.maptiler.com/vuejs/)
 
-  [![How to display a map in Vue.js using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg) ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
-
-## Learn the basics - Vue.js
-
-Tutorials Maplibre-gl-js
-
-Create a Vue.js component for rendering MapLibre GL maps.](https://docs.maptiler.com/vuejs/maplibre-gl-js/how-to-use-maplibre-gl-js/)
-
   [![Get Started with Vue.js and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg) ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
@@ -37,5 +27,15 @@ Create a Vue.js component for rendering MapLibre GL maps.](https://docs.maptiler
 Tutorials Maplibre-gl-js
 
 Display a map in Vue.js using MapLibre GL JS.](https://docs.maptiler.com/vuejs/maplibre-gl-js/get-started/)
+
+  [![How to display a map in Vue.js using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg) ![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
+
+## Learn the basics - Vue.js
+
+Tutorials Maplibre-gl-js
+
+Create a Vue.js component for rendering MapLibre GL maps.](https://docs.maptiler.com/vuejs/maplibre-gl-js/how-to-use-maplibre-gl-js/)
 
 Reset filter Founds X results.

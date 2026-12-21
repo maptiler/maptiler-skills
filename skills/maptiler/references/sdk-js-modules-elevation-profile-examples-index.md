@@ -8,25 +8,15 @@ description: "Interactive examples of the elevation profile control in web maps.
 
 # MapTiler Elevation Profile Control Examples
 
- [![Show zoomed section in Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Zoomed section Elevation profile control
+## Add elevation profile control
 
 Examples Sdk-js Elevation-profile-control
 
-Display a zoomed-in section on the elevation profile.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-zoomed-section/)
-
- [![Show the trace position with Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Show trace position Elevation profile control
-
-Examples Sdk-js Elevation-profile-control
-
-Synchronize a moving map marker with elevation profile cursor.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-marker/)
+Show elevation profiles for GeoJSON traces using MapTiler.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-simple/)
 
  [![Customize Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -38,15 +28,15 @@ Examples Sdk-js Elevation-profile-control
 
 Customize the MapTiler SDK elevation profile control interface.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-customized/)
 
- [![Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Show the trace position with Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Add elevation profile control
+## Show trace position Elevation profile control
 
 Examples Sdk-js Elevation-profile-control
 
-Show elevation profiles for GeoJSON traces using MapTiler.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-simple/)
+Synchronize a moving map marker with elevation profile cursor.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-marker/)
 
  [![How to display GPX track elevation profile](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -57,5 +47,15 @@ Show elevation profiles for GeoJSON traces using MapTiler.](https://docs.maptile
 Examples Sdk-js Elevation-profile-control
 
 Display the elevation profile of any GPX track.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-gpx/)
+
+ [![Show zoomed section in Elevation profile control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Zoomed section Elevation profile control
+
+Examples Sdk-js Elevation-profile-control
+
+Display a zoomed-in section on the elevation profile.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-zoomed-section/)
 
 Reset filter Founds X results.

@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Weather JS | Weather SDK | JavaScript maps SDK"
+title: "Weather JS - v4.0.1 | Weather SDK | JavaScript maps SDK"
 description: "Technical documentation for the MapTiler Weather JS module. Reference for the weather-specific tiled layers. Visualize the interactive weather layers at 60 frames per second animation and add them to your map like any other layer."
 ---
 
-# Weather JS
+# Weather JS - v4.0.1
 
 ## Enumerations
 

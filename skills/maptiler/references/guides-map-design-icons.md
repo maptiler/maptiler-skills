@@ -3,12 +3,12 @@
 
 ---
 title: "Map icons | Guides | Map design"
-description: "Types of map icons and how to work with them."
+description: "Style, replace, and upload the icons in your map."
 ---
 
 # Map icons
 
-Maps use **icons** to display points of interest (POIs), landmarks, road shields, and other features. Our visual editor [Map Designer](https://docs.maptiler.com/guides/map-design/editor/) enables you to style these icons, change their color, outline, opacity, change the icon image, or use completely custom icons to get a fully personalized map.
+Maps use **icons** to show points of interest (POIs), landmarks, road shields, and other features. In [Map Designer](https://docs.maptiler.com/guides/map-design/editor/), you can restyle the icons that come with the map, swap them for different ones, or upload your own.
 
 ![Standard catalog icons in our Winter map (left) vs custom icons](https://docs.maptiler.com/guides/map-design/icons/img/icons-custom.webp)
 
@@ -16,41 +16,46 @@ _[Winter map](https://cloud.maptiler.com/maps/winter-v4/) with standard catalog 
 
 ## Style existing icons
 
-Our maps come with professionally prepared icon sets that you can customize so that they fit your brand, theme, or intended visual style:
+Our maps come with professionally prepared icon sets. You can change how the icons look without preparing any files:
 
-1.  In your MapTiler account, [page **Maps**](https://cloud.maptiler.com/maps/), click on the map you want to use. It can be any map including custom.
+1.  In your MapTiler account, go to [**Maps**](https://cloud.maptiler.com/maps/) and click the map you want to use. It can be any map, including a custom one.
     
-2.  Under the map preview, click **Customize**. This opens the map in [Map Designer](https://docs.maptiler.com/guides/getting-started/map-design/).
+2.  Under the map preview, click **Customize**. This opens the map in [Map Designer](https://docs.maptiler.com/guides/map-design/editor/).
     
-3.  Go to menu **Layers** and open the block and layer which contains the icon you want to customize. If you’re not sure which layer it is, click on the icon in the map and you’ll get a list of blocks and layers in that spot. The icon layer is typically at the top.
+3.  Click the icon in the map. You’ll get a list of all layers in that spot, with the icon layer typically at the top. Click the layer to open its settings.
     
     ![Show the icon layer](https://docs.maptiler.com/guides/map-design/icons/img/show-layers.webp)
     
-4.  Adjust icon properties as needed: `fill color`, `outline`, `opacity`, `size`, and `anchor` (relative position of the icon and label). The change will apply to all instances of the icon in the map.
+4.  Adjust the icon properties, for example the fill color, outline, opacity, size, or anchor (position of the icon relative to its label).
     
 
-## Change icon image
+The change applies to all icons in the layer, not just the one you clicked.
 
-You can select a different image to use as a specific icon. For example, you may want to show parks in your map as a flower icon instead of the default tree. Here’s how to do it:
+Note
 
-1.  In your map, go to menu **Layers** and click on the map layer which contains the icon you want to replace.
+Color and outline only work for [vector icons](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/#vector). Raster icons have their colors fixed in the image.
+
+## Change the icon image
+
+You can show a different icon for the same type of place, for example a flower instead of a tree for parks:
+
+1.  Open the layer with the icon you want to replace.
     
-2.  In the layer panel, click on the icon. This opens a new panel showing the entire icon set for this map. Search it for the icon you want to use.
+2.  In the **Icon** section, click the **Image** field. This opens the icon set that the layer uses.
     
-    If the desired icon is not in the current icon set, switch sets using the drop-down menu above the search field. You can also switch to [your own custom icon set](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/) after you upload one.
+    If the layer shows different icons for different places, such as train and tram stops, you’ll see a list of values first. Click the icon next to the value you want to change.
     
-3.  Click on the new icon to replace all instances of this icon in the map.
+3.  Find the new icon and click it. To pick an icon from a different set, including [your own](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/#add), switch sets in the drop-down above the search field.
     
 
 ![Replace an icon in a map](https://docs.maptiler.com/guides/map-design/icons/img/replace-icon.webp)
 
-## Prepare custom icons
+## Use your own icons
 
-If styling or swapping the existing icons isn’t enough, you can take the customization to next level and use your own, completely custom icons:
+1.  [Prepare your icons](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/): choose between vector and raster format, and check the size limits.
+2.  [Upload them to an icon set](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/#add). If you already have a sprite, you can [upload it as a whole](https://docs.maptiler.com/guides/map-design/icons/sprites/).
+3.  Use the icons in your map: [change the image](#replace-icon) in individual layers, or [swap the entire icon set](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/#swap).
 
-1.  **[Prepare a custom icon set](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/)**
-2.  **[Use and manage your icon sets](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/)**
+Uploaded images have two more uses: you can fill areas with a repeating [pattern](https://docs.maptiler.com/guides/map-design/icons/patterns/), or cover the map with a [watermark](https://docs.maptiler.com/guides/map-design/icons/watermark/).
 
-Tip
-
-If you’re looking for a programmatic way to work with icons, check out the [code examples](https://docs.maptiler.com/sdk-js/examples/?q=icon).
+To add icons in your code instead, see the [SDK JS examples with icons](https://docs.maptiler.com/sdk-js/examples/?q=icon).

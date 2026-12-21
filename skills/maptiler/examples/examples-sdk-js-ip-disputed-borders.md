@@ -101,7 +101,6 @@ By following this tutorial, you will be able to dynamically adjust disputed bord
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <title>Display disputed borders based on visitor's view</title>
-          
        <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
        <style>
          body { margin: 0; padding: 0; }
@@ -111,7 +110,10 @@ By following this tutorial, you will be able to dynamically adjust disputed bord
      <body>
        <div id="map"></div>
        <script type="module">
-              
+           import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+           maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+           const map = new maptilersdk.Map({
+             container: 'map', // container's id or the HTML element to render the map
              style: maptilersdk.MapStyle.STREETS,
                 
              center: [75.503, 33.629], // starting position [lng, lat]

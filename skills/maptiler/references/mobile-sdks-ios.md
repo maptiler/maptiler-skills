@@ -19,7 +19,22 @@ MapTiler Swift SDK is a Swift Package and can be added as dependency through **S
 -   File -> Add Package Dependencies
 -   Add https://github.com/maptiler/maptiler-sdk-swift.git
 
-For latest version visit https://swiftpackageindex.com/maptiler/maptiler-sdk-swift.
+For latest version visit https://github.com/maptiler/maptiler-sdk-swift/releases.
+
+### Location tracking (optional)
+
+Location tracking is shipped as a separate `MapTilerSDKLocation` product, so apps that only display maps don’t link `CLLocationManager` and don’t need location usage descriptions.
+
+If you need it, add the `MapTilerSDKLocation` product to your target and import it in your code:
+
+```swift
+import MapTilerSDKLocation
+
+mapView.initLocationTracking()
+mapView.locationManager?.startLocationUpdates()
+```
+
+Remember to add `NSLocationWhenInUseUsageDescription` to your app’s Info.plist.
 
 ## 🚀 Basic Usage
 
@@ -29,6 +44,21 @@ Make sure to set your MapTiler Cloud API key first. (i.e. in AppDelegate):
 Task {
     await MTConfig.shared.setAPIKey("YOUR_API_KEY")
 }
+```
+
+Warning
+
+Do not set **HTTP Origins** restrictions on API keys used in this SDK. Requests from the mobile SDK do not carry a matching origin, so the map fails to load. Use a separate key for your mobile apps instead.
+
+To send MapTiler API requests to the EU-based `api.maptiler.eu` host instead of the default `api.maptiler.com`, enable EU endpoints before the map is initialized:
+
+```swift
+Task {
+    await MTConfig.shared.setUseEuEndpoints(true)
+}
+
+MTConfig.shared.apiHost // "api.maptiler.eu"
+MTConfig.shared.apiURL  // "https://api.maptiler.eu/"
 ```
 
 ### UIKit
@@ -69,7 +99,7 @@ For detailed functionality overview refer to the API Reference documentation or 
 
 For detailed guides, API reference, and advanced examples, visit our comprehensive documentation:
 
-[API documentation](https://docs.maptiler.com/mobile-sdk/ios/api)
+[API documentation](https://docs.maptiler.com/mobile-sdk/ios/api/)
 
 ### Sources and Layers
 
@@ -82,7 +112,7 @@ guard let style = mapView.style else {
     return
 }
 
-if let contoursTilesURL = URL(string: "https://api.maptiler.com/tiles/contours-v2/tiles.json?key=YOUR_API_KEY") {
+if let contoursTilesURL = URL(string: "\(MTConfig.shared.apiURL)tiles/contours-v2/tiles.json?key=YOUR_API_KEY") {
     let contoursDataSource = MTVectorTileSource(identifier: "contoursSource", url: contoursTilesURL)
     style.addSource(contoursDataSource)
 
@@ -101,7 +131,7 @@ if let contoursTilesURL = URL(string: "https://api.maptiler.com/tiles/contours-v
 
 var body: some View {
     MTMapViewContainer(map: mapView) {
-        MTVectorTileSource(identifier: "countoursSource", url: URL(string: "https://api.maptiler.com/tiles/contours-v2/tiles.json?key=YOUR_API_KEY"))
+        MTVectorTileSource(identifier: "countoursSource", url: URL(string: "\(MTConfig.shared.apiURL)tiles/contours-v2/tiles.json?key=YOUR_API_KEY"))
 
         MTLineLayer(identifier: "contoursLayer", sourceIdentifier: "countoursSource", sourceLayer: "contour_ft")
             .color(.brown)
