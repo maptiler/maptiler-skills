@@ -1,0 +1,140 @@
+name: Skill Eval
+
+# Runs the MapTiler skill evaluation suite (skills/maptiler/evals/run_eval.py):
+#   1. mcp        - live checks against https://docs.maptiler.com/mcp
+#   2. fallback   - offline corpus: links, token budget, versions parity, recipe versions
+#   3. playwright - renders every flagship HTML recipe in headless Chromium
+#   4. llm        - (job "llm-eval") a Claude model answers all evals.json cases, with and
+#                   without the live docs MCP tools; generated HTML is rendered in Chromium.
+#                   Costs API credit, so it runs weekly and on demand only, never on PRs.
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".github/scripts/**"
+      - ".github/workflows/eval.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - ".github/scripts/**"
+      - ".github/workflows/eval.yml"
+  schedule:
+    - cron: "0 7 * * 1" # Mondays, one hour after the MCP sync
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Which layers to run"
+        type: choice
+        options: [all, mcp, fallback, playwright]
+        default: all
+      llm:
+        description: "Also run the Claude LLM eval (uses API credit)"
+        type: boolean
+        default: false
+      model:
+        description: "Claude model for the LLM eval"
+        type: string
+        default: claude-sonnet-5-5
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright + Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Validate Agent Skills spec
+        run: npx -y skills-ref validate skills/maptiler
+
+      - name: Run evaluation
+        env:
+          # Optional repo secret. Without it the recipes run with the placeholder key and
+          # map tile requests answer 401/403, which run_eval.py treats as expected.
+          MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
+        run: >
+          python skills/maptiler/evals/run_eval.py
+          --mode "${{ github.event.inputs.mode || 'all' }}"
+          --report eval-report/report.json
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval-report/
+          if-no-files-found: ignore
+
+  llm-eval:
+    # Weekly run, or by hand with "llm" ticked. Needs the ANTHROPIC_API_KEY repo secret.
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.llm == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        docs: [with-mcp, offline]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Playwright + Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run LLM evaluation (${{ matrix.docs }})
+        env:
+          LLM_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
+        run: |
+          if [ -z "$LLM_API_KEY" ]; then
+            echo "::error::Add the ANTHROPIC_API_KEY repository secret to run the LLM eval."
+            exit 1
+          fi
+          python skills/maptiler/evals/run_eval.py \
+            --mode fallback \
+            --llm-url https://api.anthropic.com/v1/chat/completions \
+            --model "${{ github.event.inputs.model || 'claude-sonnet-5-5' }}" \
+            --temperature none \
+            ${{ matrix.docs == 'with-mcp' && '--enable-mcp-tools' || '' }} \
+            --report eval-report/llm-${{ matrix.docs }}.json
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: llm-eval-report-${{ matrix.docs }}
+          path: eval-report/
+          if-no-files-found: ignore

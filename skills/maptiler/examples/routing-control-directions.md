@@ -132,7 +132,8 @@ map.addControl(new maptilerRouting.DirectionsControl({ placement: 'control' }));
 - The default sidebar opens on `side` but starts **collapsed**: users click the top-right toggle. Keep page overlays away from the sidebar edge, or set `collapsible: false`.
 - Include `@maptiler/routing-control/style.css` (or the CDN `style.css`), or the panel renders unstyled.
 - Every route request uses the MapTiler Routing API on your key.
+- There is no method to set the start and destination in code. To preload a route, fill the panel's fields through its shadow DOM (`maptiler-directions` → `maptiler-directions-configuration` → `updateLocation(id, { center, text })`), as in [examples-sdk-js-routing-control-simple.md](examples-sdk-js-routing-control-simple.md).
 
 ---
 
-_Source: `@maptiler/routing-control` v1.0.0 README and type definitions (npm, `cdn.maptiler.com/maptiler-routing-control/v1.0.0/`). Not yet documented on docs.maptiler.com._
+_Source: `@maptiler/routing-control` v1.0.0 README and type definitions (npm, `cdn.maptiler.com/maptiler-routing-control/v1.0.0/`) and the docs module page ([sdk-js-module-routing.md](../references/sdk-js-module-routing.md)). 18 more docs examples (events, language, styling, sidebar placement, standalone web components): `examples-sdk-js-routing-control-*.md`._
