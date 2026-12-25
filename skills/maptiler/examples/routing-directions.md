@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — Routing & Directions</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: relative; width: 100%; height: 100vh; }
@@ -28,7 +28,7 @@
   <div id="map"></div>
   <div class="route-panel" id="panel">Computing route… Click the map to move the destination.</div>
   <script type="module">
-    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
 
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -85,7 +85,7 @@
       }
     }
 
-    if (map.isStyleLoaded()) drawRoute(); else map.once('load', drawRoute);
+    map.onReadyAsync().then(drawRoute);
 
     map.on('click', (e) => {
       end = { lon: e.lngLat.lng, lat: e.lngLat.lat };
@@ -117,5 +117,5 @@ const result = await maptilersdk.routing.directionsPost({
 ```
 
 - `directionsPost` supports every option; `directionsGet` drops per-location `heading` / `waypoint` and `avoidLocations`.
-- The SDK adds session-based billing (`mtsid`) by default; pass `{ session: false }` as the second argument to opt out.
+- Routing is billed per request, not per map session: each route counts as **8 requests**, so avoid re-routing on every drag or mouse move.
 - Without the SDK (Client JS): `maptilerClient.routing.directionsPost(...)`. Raw REST: `POST https://api.maptiler.com/routing/v1/directions?key=YOUR_MAPTILER_API_KEY`. See [../references/cloud-api-routing.md](../references/cloud-api-routing.md) and [../references/client-js.md](../references/client-js.md).

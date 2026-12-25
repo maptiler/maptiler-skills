@@ -242,6 +242,10 @@ MISSING_FROM_DOCS = [
      "**MapTiler Routing Control** is not in the docs version list yet "
      "([recipe](../examples/routing-control-directions.md)); peers SDK v5 + Geocoding Control v4."),
 ]
+USAGE_LINES = {  # Library Name -> where versions.md repeats its version below the table
+    "MapTiler SDK JS": r"(maptiler-sdk-js/v)\d+(?:\.\d+)*",
+    "MapTiler Android (Kotlin)": r"(maptiler-sdk-kotlin:)\d+(?:\.\d+)*",
+}
 IOS_BROKEN_SPM = "github.com/maptiler/maptiler-sdk-ios.git"
 IOS_NOTE = ("iOS: the Swift Package Manager URL below (`maptiler-sdk-ios`) returns 404; use "
             "`.package(url: \"https://github.com/maptiler/maptiler-sdk-swift.git\", from: \"<version>\")`.")
@@ -320,7 +324,13 @@ def build_versions_md(mcp_text: str, previous_text: str = "", latest_fn=fetch_la
         if IOS_BROKEN_SPM in mcp_text:
             notes.append(f"{SKILL_NOTE} {IOS_NOTE}")
         out[last_row_idx] = out[last_row_idx] + "".join("\n\n" + n for n in notes)
-    return "\n".join(out).rstrip() + "\n"
+    text = "\n".join(out).rstrip() + "\n"
+    # The usage lines below the table follow the table, not the docs' older numbers
+    table = dict(re.findall(r"^\| `site\.versions\.[a-z0-9-]+`[^|]*\| \*\*([^*]+)\*\* \| `v?([0-9.]+)` \|$", text, re.M))
+    for name, pattern in USAGE_LINES.items():
+        if name in table:
+            text = re.sub(pattern, lambda m: m.group(1) + table[name], text)
+    return text
 
 
 def sync_versions(skill_dir: Path, dry_run: bool) -> dict:

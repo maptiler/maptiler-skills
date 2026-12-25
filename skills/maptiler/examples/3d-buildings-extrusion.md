@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — 3D Buildings Extrusion</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
     #map { position: relative; width: 100%; height: 100vh; }
@@ -22,7 +22,7 @@
 <body>
   <div id="map"></div>
   <script type="module">
-    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
 
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -45,9 +45,9 @@
         url: 'https://api.maptiler.com/tiles/buildings/tiles.json',
       });
 
-      const firstLabelId = map.getStyle().layers.find(
-        (l) => l.type === 'symbol' && l.layout?.['text-field']
-      )?.id;
+      // Insert below the labels: first label layer above all other map layers (works in every MapTiler style)
+      const { layers } = map.getStyle();
+      const labelsId = layers[layers.findLastIndex((l) => l.type !== 'symbol') + 1]?.id;
 
       // Specialized buildings tileset uses height / height_min / facade_color (NOT render_height)
       map.addLayer(
@@ -64,15 +64,11 @@
             'fill-extrusion-opacity': 0.9,
           },
         },
-        firstLabelId
+        labelsId
       );
     };
 
-    if (map.isStyleLoaded()) {
-      addBuildingsLayer();
-    } else {
-      map.once('load', addBuildingsLayer);
-    }
+    map.onReadyAsync().then(addBuildingsLayer);
   </script>
 </body>
 </html>

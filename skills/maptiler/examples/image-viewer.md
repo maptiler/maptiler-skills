@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — ImageViewer</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: relative; width: 100%; height: 100vh; background: #0b1118; }
@@ -24,7 +24,7 @@
   <div id="map"></div>
   <div class="status" id="status">Loading image…</div>
   <script type="module">
-    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
 
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -33,7 +33,8 @@
       const imageViewer = new maptilersdk.ImageViewer({
         container: 'map',
         imageUUID: 'YOUR_MAPTILER_IMAGE_ID', // ID of the image in MapTiler Cloud (Images API)
-        // Allowed options: container, apiKey, minZoom, maxZoom, zoom, bearing
+        // Also: center [x, y] in image pixels, zoom, minZoom, maxZoom, bearing, fitToBoundsControl, navigationControl;
+        // SDK 5.1+: cutline (crop polygon in image pixels), outsideCutlineStyle
       });
 
       imageViewer.on('imageviewerready', () => { status.textContent = 'Image ready'; });

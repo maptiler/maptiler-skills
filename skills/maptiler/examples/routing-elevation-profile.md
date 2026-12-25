@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — Route Elevation Profile</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: relative; width: 100%; height: 100vh; }
@@ -25,7 +25,7 @@
   <div id="map"></div>
   <div class="profile"><div id="stats">Computing route and elevation…</div><svg id="chart" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg></div>
   <script type="module">
-    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
 
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -80,11 +80,11 @@
       }
     }
 
-    if (map.isStyleLoaded()) run(); else map.once('load', run);
+    map.onReadyAsync().then(run);
   </script>
 </body>
 </html>
 ```
 
-- `elevation.at([lng, lat])`, `elevation.batch(positions)`, `elevation.fromLineString(geometry)` and `fromMultiLineString(geometry)` take GeoJSON geometries (not Features) and return `[lng, lat, meters]`. Each queried position counts against the API quota.
+- `elevation.at([lng, lat])`, `elevation.batch(positions)`, `elevation.fromLineString(geometry)` and `fromMultiLineString(geometry)` take GeoJSON geometries (not Features) and return `[lng, lat, meters]`. `at` and `batch` call the Elevation API (1 request per position); in browsers, `fromLineString` and `fromMultiLineString` read terrain tiles instead, so the cost is per tile, not per position.
 - See [elevation-profile-lookup.md](elevation-profile-lookup.md), [../references/cloud-api-elevation.md](../references/cloud-api-elevation.md), [../references/sdk-js-module-elevation-profile.md](../references/sdk-js-module-elevation-profile.md).

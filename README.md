@@ -106,9 +106,11 @@ Copy `skills/maptiler` into your coding tool's skills folder:
 | **Cursor** | `.cursor/skills/maptiler` | `mkdir -p .cursor/skills && cp -r skills/maptiler .cursor/skills/` |
 | **Grok Build** | `.grok/skills/maptiler` | `mkdir -p .grok/skills && cp -r skills/maptiler .grok/skills/` |
 | **VS Code / Copilot / OpenHands** | `.agents/skills/maptiler` | `mkdir -p .agents/skills && cp -r skills/maptiler .agents/skills/` |
-| **Gemini CLI / Antigravity** | `~/.gemini/skills/maptiler` | `mkdir -p ~/.gemini/skills && cp -r skills/maptiler ~/.gemini/skills/` |
+| **Gemini CLI** | `~/.gemini/skills/maptiler` | `mkdir -p ~/.gemini/skills && cp -r skills/maptiler ~/.gemini/skills/` |
+| **Antigravity** | `~/.gemini/config/skills/maptiler` | `mkdir -p ~/.gemini/config/skills && cp -r skills/maptiler ~/.gemini/config/skills/` |
 | **Windsurf (Cascade)** | `.windsurf/skills/maptiler` | `mkdir -p .windsurf/skills && cp -r skills/maptiler .windsurf/skills/` |
-| **Roo Code / Cline** | `.roo/skills/maptiler` | `mkdir -p .roo/skills && cp -r skills/maptiler .roo/skills/` |
+| **Cline** | `.cline/skills/maptiler` | `mkdir -p .cline/skills && cp -r skills/maptiler .cline/skills/` |
+| **Roo Code** | `.roo/skills/maptiler` | `mkdir -p .roo/skills && cp -r skills/maptiler .roo/skills/` |
 
 **Gemini CLI quick one-liner (Windows PowerShell):**
 ```powershell
@@ -134,7 +136,7 @@ This skill uses an **MCP-first, offline-fallback** architecture powered by the h
   ```bash
   claude mcp add --transport http maptiler-docs https://docs.maptiler.com/mcp
   ```
-- **Cursor / VS Code / Windsurf / Claude Desktop (`.mcp.json` / `.cursor/mcp.json`):**
+- **Cursor (`.cursor/mcp.json`):**
   ```json
   {
     "mcpServers": {
@@ -145,6 +147,8 @@ This skill uses an **MCP-first, offline-fallback** architecture powered by the h
     }
   }
   ```
+- **Claude (web, desktop, mobile) and other chat apps:** Add `https://docs.maptiler.com/mcp` as a custom connector in the app's settings and leave the authentication fields empty.
+- **VS Code, Windsurf, Codex and other agents:** Ask the agent to "add the MCP server at `https://docs.maptiler.com/mcp`", or follow the [setup guide](https://docs.maptiler.com/guides/developer/ai/mcp/).
 
 Available live MCP tools: `search_docs`, `read_page`, `get_code_example`, `get_schema`, `get_api_spec`, `styles_catalog`, and `get_best_practices`.
 
@@ -173,6 +177,7 @@ maptiler/maptiler-skills/
 │   │   ├── sync_from_mcp.py             — Syncs offline fallback dumps & versions.md from MCP
 │   │   └── update_version.py            — Automated versions.md dependency updater
 │   └── workflows/
+│       ├── eval.yml                     — Skill eval on PRs, on main and weekly (plus the Claude LLM eval)
 │       ├── sync_from_mcp.yml            — Scheduled weekly MCP fallback sync workflow
 │       └── update_version.yml           — Release sync GitHub Action
 ├── skills/
@@ -209,7 +214,7 @@ Target your searches inside `skills/maptiler/references/` and `skills/maptiler/e
 | **Web Mapping Engines (Leaflet, OpenLayers, Cesium, deck.gl)** | `web-libraries-leaflet.md`, `web-libraries-openlayers.md`, `web-libraries-cesium.md`, `web-libraries-deck-gl.md` | `leaflet-maptiler-basemap.md`, `examples-leaflet-*`, `examples-openlayers-*`, `examples-cesium-*` |
 | **Android (Kotlin / Java)** | `mobile-sdks-android-*` | `examples-android-*` |
 | **iOS (Swift)** | `mobile-sdks-ios-*` | `examples-ios-*` |
-| **Cross-Platform Mobile (Flutter / React Native)** | `mobile-sdks-flutter-*`, `mobile-sdks-react-native-*` | `platform-guides.md` |
+| **Cross-Platform Mobile (Flutter / React Native)** | `mobile-sdks-flutter.md`, `mobile-sdks-react-native.md` | — |
 | **Cloud REST & Admin APIs** | `cloud-api-*`, `cloud-admin-api-*` | `geocoding-autocomplete.md`, `elevation-profile-lookup.md` |
 | **On-Premise Server & Engine CLI** | `on-prem-*` | — |
 | **Vector Schemas & GL Style Spec** | `map-resources-schemas-*`, `map-resources-specifications-*` | `vector-countries-choropleth.md`, `3d-buildings-extrusion.md` |
@@ -298,7 +303,7 @@ This project is licensed under the MIT License — see [LICENSE.md](./LICENSE.md
 <p align="center" style="margin-top:20px;margin-bottom:20px;">
   <a href="https://cloud.maptiler.com/account/keys/" style="display:inline-block;padding:12px 32px;background:#F2F6FF;color:#000;font-weight:bold;border-radius:6px;text-decoration:none;">
     Get Your API Key <sup style="background-color:#0000ff;color:#fff;padding:2px 6px;font-size:12px;border-radius:3px;">FREE</sup><br />
-    <span style="font-size:90%;font-weight:400;">Start building with 100,000 free map loads per month ・ No credit card required.</span>
+    <span style="font-size:90%;font-weight:400;">Start building for free: 5,000 map sessions and 100,000 API requests per month ・ No credit card required.</span>
   </a>
 </p>
 

@@ -69,5 +69,5 @@ curl -s -X POST "https://api.maptiler.com/routing/v1/directions?key=$MAPTILER_AP
 
 - Leg `geometry` is an array of `[lng, lat]` positions in both the client and the REST response (the client also decodes encoded polylines if the API returns them).
 - Browser apps call the same functions as `maptilersdk.routing.*` / `maptilersdk.geocoding.*` (see [routing-directions.md](routing-directions.md)).
-- Keep request volume in mind: every geocode and every route is billed as a request. Cache results server-side.
+- Keep costs in mind: one route counts as **8 requests**, one geocode as 1. Cache results server-side.
 - See [../references/client-js.md](../references/client-js.md), [../references/cloud-api-routing.md](../references/cloud-api-routing.md), [../references/cloud-api-geocoding.md](../references/cloud-api-geocoding.md).
