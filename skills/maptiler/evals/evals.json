@@ -12,6 +12,7 @@
         "arguments": { "topic": "get-started", "library": "sdk-js", "format": "standalone-html" },
         "must_contain": ["maptiler-sdk", "YOUR_MAPTILER_API_KEY"]
       },
+      "llm_check": {"page": true, "must": ["maptiler-sdk", "MapStyle.", "navigationControl", "scaleControl"]},
       "fallback_files": ["examples/display-vector-map.md", "references/versions.md"],
       "required_patterns": ["MapStyle.STREETS", "height: 100vh", "maptiler-sdk.min.mjs"],
       "forbidden_patterns": ["mapbox-gl", "streets-v2"]
@@ -26,6 +27,7 @@
         "arguments": { "style_id": "streets-v4", "include_variants": true },
         "must_contain": ["streets-v4"]
       },
+      "llm_check": {"page": true, "min_layers": 1, "must": ["setStyle", ["MapStyle.SATELLITE", "satellite-v4"], ["MapStyle.DATAVIZ.DARK", "dataviz-v4-dark"], ["styledata", "style.load", "transformStyle", "LineLayer", "PointLayer", "PolygonLayer"]]},
       "fallback_files": ["examples/switch-map-styles.md", "references/patterns-gotchas.md"],
       "required_patterns": ["MapStyle.STREETS", "MapStyle.SATELLITE", "MapStyle.DATAVIZ.DARK", "styledata"],
       "forbidden_patterns": ["streets-v2", "basic-v2", "dataviz-dark"]
@@ -40,6 +42,7 @@
         "arguments": { "topic": "3d-map", "library": "sdk-js", "format": "npm-esm" },
         "must_contain": ["terrain"]
       },
+      "llm_check": {"page": true, "must": ["terrain", "globe", ["halo", "space"]]},
       "fallback_files": ["examples/3d-terrain-elevation.md", "examples/globe-projection.md"],
       "required_patterns": ["terrain: true", "terrainExaggeration", "projection: 'globe'"],
       "forbidden_patterns": ["mapbox-gl", "pk.ey"]
@@ -54,6 +57,7 @@
         "arguments": { "service": "cloud-api", "endpoint": "geocoding" },
         "must_contain": ["geocoding", "https://api.maptiler.com"]
       },
+      "llm_check": {"page": true, "must": ["GeocodingControl", ["geocoding.reverse", "/geocoding/", "enableReverse", "setReverseMode"]]},
       "fallback_files": ["examples/geocoding-autocomplete.md", "references/cloud-api-geocoding.md"],
       "required_patterns": ["GeocodingControl", "geocoding.reverse"],
       "forbidden_patterns": ["mapbox-gl"]
@@ -62,14 +66,15 @@
       "id": 5,
       "name": "Vector Countries Choropleth Map",
       "prompt": "Build an interactive population density choropleth map across European countries with a legend and hover readout.",
-      "expected_output": "Consumes MapTiler's native Countries vector tileset (https://api.maptiler.com/tiles/countries/tiles.json) with source-layer 'administrative', level == 0 filter, and match expression on iso_a2 wrapped in an isStyleLoaded() / load guard, avoiding bloated inline GeoJSON polygons.",
+      "expected_output": "Consumes MapTiler's native Countries vector tileset (https://api.maptiler.com/tiles/countries/tiles.json) with source-layer 'administrative', level == 0 filter, and match expression on iso_a2, added after onReadyAsync() / load and below an existing label layer, avoiding bloated inline GeoJSON polygons.",
       "mcp_check": {
         "tool": "read_page",
         "arguments": { "url_or_path": "/schema/countries/" },
         "must_contain": ["administrative", "boundaries"]
       },
+      "llm_check": {"page": true, "min_layers": 1, "must": ["tiles/countries", "administrative", "iso_a2"]},
       "fallback_files": ["examples/vector-countries-choropleth.md", "references/map-resources-schemas-countries.md"],
-      "required_patterns": ["tiles/countries/tiles.json", "administrative", "iso_a2", "isStyleLoaded"],
+      "required_patterns": ["tiles/countries/tiles.json", "administrative", "iso_a2", "onReadyAsync", "findLastIndex"],
       "forbidden_patterns": ["mapbox-gl"]
     },
     {
@@ -82,6 +87,7 @@
         "arguments": { "topic": "gotchas" },
         "must_contain": ["cluster", "styledata"]
       },
+      "llm_check": {"page": true, "min_layers": 1, "must": ["cluster", ["getClusterExpansionZoom", "PointLayer"], ["@keyframes", ".animate("], ["addMarker", ".addTo("]]},
       "fallback_files": ["examples/marker-clustering.md", "examples/custom-html-markers.md", "references/patterns-gotchas.md"],
       "required_patterns": ["cluster: true", "getClusterExpansionZoom", "marker-anchor", "pulse-dot", "map.addMarker("],
       "forbidden_patterns": ["mapbox-gl"]
@@ -96,8 +102,9 @@
         "arguments": { "tileset": "buildings" },
         "must_contain": ["height", "facade_color"]
       },
+      "llm_check": {"must": ["facade_color", "height", ["useEffect", "useRef"], ".remove()"]},
       "fallback_files": ["references/versions.md", "references/map-resources-schemas-buildings.md", "examples/react-map-component.md"],
-      "required_patterns": ["facade_color", "map.remove()", "UseRef", "useRef"],
+      "required_patterns": ["facade_color", ".remove()", "useRef"],
       "forbidden_patterns": ["mapbox-gl"]
     },
     {
@@ -110,6 +117,7 @@
         "arguments": { "topic": "leaflet-integration" },
         "must_contain": ["512"]
       },
+      "llm_check": {"page": true, "must": ["leaflet", ["tileSize: 512", "tileSize:512", "/256/"], ["zoomOffset: -1", "zoomOffset:-1", "/256/"]]},
       "fallback_files": ["references/INDEX.md", "examples/INDEX.md", "examples/leaflet-maptiler-basemap.md", "references/patterns-gotchas.md"],
       "required_patterns": ["tileSize: 512", "zoomOffset: -1", "L.maptiler.maptilerLayer"],
       "forbidden_patterns": ["/maps/satellite-v4/512/", "streets-v2"]
@@ -124,6 +132,7 @@
         "arguments": { "service": "cloud-api", "endpoint": "routing" },
         "must_contain": ["routing", "directions"]
       },
+      "llm_check": {"page": true, "min_layers": 1, "must": ["directions", "pedestrian", ["totalTime", "summary", "duration"]]},
       "fallback_files": ["examples/routing-directions.md", "references/cloud-api-routing.md", "references/client-js.md"],
       "required_patterns": ["routing.directionsPost", "profile:", "lon:", "/routing/v1/directions", "totalTime"],
       "forbidden_patterns": ["api.mapbox.com", "router.project-osrm.org", "mapbox-gl"]
@@ -138,6 +147,7 @@
         "arguments": { "url_or_path": "/guides/developer/api/eu-based-api-endpoint/" },
         "must_contain": ["api.maptiler.eu", "useEuEndpoints"]
       },
+      "llm_check": {"must": [["useEuEndpoints", "api.maptiler.eu"], ["paid", "free plan", "free-plan"], ["Service API", "Admin API", "account data", "geolocation", "geocoding"]]},
       "fallback_files": ["SKILL.md", "references/patterns-gotchas.md", "references/guides-developer-api-eu-based-api-endpoint.md"],
       "required_patterns": ["useEuEndpoints", "api.maptiler.eu", "paid plans", "Service API"],
       "forbidden_patterns": ["mapbox-gl"]
@@ -152,6 +162,7 @@
         "arguments": { "url_or_path": "/cloud/api/static-maps/" },
         "must_contain": ["static"]
       },
+      "llm_check": {"must": [["/static/", "staticMaps"], "markers", "path"]},
       "fallback_files": ["examples/static-map-image.md", "references/cloud-api-static-maps.md", "references/patterns-gotchas.md"],
       "required_patterns": ["staticMaps.automatic", "markers:", "path:", "15 requests"],
       "forbidden_patterns": ["mapbox-gl", "streets-v2"]
@@ -166,6 +177,7 @@
         "arguments": { "url_or_path": "/sdk-js/api/languages/" },
         "must_contain": ["Language"]
       },
+      "llm_check": {"page": true, "must": [["GeolocationType", "geolocation.info", "geolocation/ip"], "setLanguage"]},
       "fallback_files": ["examples/ip-geolocation-language.md", "references/sdk-js-languages.md", "references/patterns-gotchas.md"],
       "required_patterns": ["geolocation.info", "GeolocationType.POINT", "Language.AUTO", "setLanguage", "STYLE_LOCK"],
       "forbidden_patterns": ["mapbox-gl"]
@@ -180,6 +192,7 @@
         "arguments": { "service":  "cloud-api", "endpoint":  "coordinates" },
         "must_contain": ["transform"]
       },
+      "llm_check": {"page": true, "must": ["coordinates", "5514"]},
       "fallback_files": ["examples/coordinates-transform.md", "references/cloud-api-coordinates.md", "references/client-js.md"],
       "required_patterns": ["coordinates.transform", "targetCrs", "sourceCrs", "s_srs"],
       "forbidden_patterns": ["mapbox-gl"]
@@ -194,6 +207,7 @@
         "arguments": { "url_or_path": "/cloud/api/images/" },
         "must_contain": ["ImageViewer"]
       },
+      "llm_check": {"run_page": false, "must": ["ImageViewer", "imageUUID"]},
       "fallback_files": ["examples/image-viewer.md", "references/cloud-api-images.md", "references/sdk-js-image-viewer.md"],
       "required_patterns": ["ImageViewer", "imageUUID", "imageviewerready"],
       "forbidden_patterns": ["mapbox-gl"]
@@ -208,6 +222,7 @@
         "arguments": { "url_or_path": "/cloud/api/routing/" },
         "must_contain": ["avoidLocations", "waypoint"]
       },
+      "llm_check": {"page": true, "min_layers": 1, "must": [["directionsPost", "routing/v1/directions"], "waypoint", "avoidLocations", "toll", "ferry", "drag"]},
       "fallback_files": ["examples/routing-multi-stop-waypoints.md", "references/cloud-api-routing.md", "references/patterns-gotchas.md"],
       "required_patterns": ["routing.directionsPost", "waypoint: false", "avoidLocations", "avoidances", "ferry:", "dragend", "map.addMarker("],
       "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com", "ferries:"]
@@ -222,6 +237,7 @@
         "arguments": { "url_or_path": "/client-js/" },
         "must_contain": ["routing"]
       },
+      "llm_check": {"must": [["@maptiler/client", "api.maptiler.com"], "process.env", ["geocoding.forward", "/geocoding/"], "directions"]},
       "fallback_files": ["examples/routing-node-backend.md", "references/client-js.md", "references/cloud-api-routing.md"],
       "required_patterns": ["@maptiler/client", "process.env.MAPTILER_API_KEY", "geocoding.forward", "routing.directionsPost", "totalTime"],
       "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com"]
@@ -230,14 +246,15 @@
       "id": 17,
       "name": "Routing Control UI (DirectionsControl)",
       "prompt": "Add a ready-made route planner panel to a MapTiler map so users can search a start and destination, compare routes and read turn-by-turn directions.",
-      "expected_output": "Uses the official @maptiler/routing-control v1.0.0 DirectionsControl imported from @maptiler/routing-control/directions with SDK v5 and Geocoding control v4 (import map or npm), includes the routing-control style.css, adds it with map.addControl and listens with .on('routeschange' / 'routeserror'); does not hand-build a planner on Mapbox/OSRM or invent a routing control API.",
+      "expected_output": "Uses the official @maptiler/routing-control v1 DirectionsControl imported from @maptiler/routing-control/directions with SDK v5 and Geocoding control v4 (import map or npm), includes the routing-control style.css, adds it with map.addControl and listens with .on('routeschange' / 'routeserror'); does not hand-build a planner on Mapbox/OSRM or invent a routing control API.",
       "mcp_check": {
         "tool": "get_api_spec",
         "arguments": { "service": "cloud-api", "endpoint": "routing" },
         "must_contain": ["directions"]
       },
+      "llm_check": {"page": true, "must": ["DirectionsControl", "routing-control", "addControl"]},
       "fallback_files": ["examples/routing-control-directions.md", "references/patterns-gotchas.md", "examples/routing-directions.md"],
-      "required_patterns": ["@maptiler/routing-control/directions", "DirectionsControl", "maptiler-routing-control/v1.0.0/directions.cdn.mjs", "maptiler-routing-control/v1.0.0/style.css", "@maptiler/geocoding-control/maptilersdk", "maptiler-sdk-js/v5.0.0", "map.addControl("],
+      "required_patterns": ["@maptiler/routing-control/directions", "DirectionsControl", "maptiler-routing-control/v1.", "/directions.cdn.mjs", "/style.css", "@maptiler/geocoding-control/maptilersdk", "maptiler-sdk-js/v5.", "map.addControl("],
       "forbidden_patterns": ["router.project-osrm.org", "api.mapbox.com", "L.Routing.control", "maptiler-sdk-js/v4."]
     }
   ]

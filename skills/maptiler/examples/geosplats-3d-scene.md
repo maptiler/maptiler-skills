@@ -4,7 +4,7 @@
 
 ---
 
-## Standalone HTML + Native ESM (`v1.2.1`)
+## Standalone HTML + Native ESM
 
 ```html
 <!doctype html>

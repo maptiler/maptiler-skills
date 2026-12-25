@@ -10,7 +10,7 @@
 | Topic Area | Location / Prefix | Contents |
 | :--- | :--- | :--- |
 | **Runnable Examples (Tier 3)** | **[../examples/INDEX.md](../examples/INDEX.md)** | 28 curated flagship recipes + 388 platform examples (`examples-sdk-js-*`, `examples-deck-gl-*`, `examples-react-*`, `examples-ios-*`, `examples-android-*`) |
-| **Pinned Versions & Styles** | **[versions.md](versions.md)** · **[styles-catalog.md](styles-catalog.md)** | Authoritative SDK/CDN versions (`@maptiler/sdk v5.0.0`), official styles catalog, and legacy `v2` -> Planet `v4` mapping |
+| **Pinned Versions & Styles** | **[versions.md](versions.md)** · **[styles-catalog.md](styles-catalog.md)** | Latest SDK/CDN versions, official styles catalog, and legacy `v2` -> Planet `v4` mapping |
 | **Anti-Patterns & MCP Guides** | **[patterns-gotchas.md](patterns-gotchas.md)** · **[mcp-core-rules.md](mcp-core-rules.md)** · **[mcp-gotchas.md](mcp-gotchas.md)** | Empirical negative constraints, marker DOM wrapper, 0px CSS fix, `isStyleLoaded`, OMT -> Planet v4 migration |
 | **Platform Quickstarts** | **[platform-guides.md](platform-guides.md)** · **[mcp-framework-lifecycle.md](mcp-framework-lifecycle.md)** | React/Vue/Svelte/Angular lifecycle, CDN ESM vs UMD, Swift/Kotlin quickstarts, Cloud API & Ecosystem matrix |
 | **Web SDK JS & Modules** | `sdk-js-*`, `client-js*`, `upload-js*`, `geosplats-sdk*` | Core `Map` v5 API, controls, helpers, Weather/3D/AR/Elevation/MarkerLayout/Geocoding modules, GeoSplats, Client/Upload JS |

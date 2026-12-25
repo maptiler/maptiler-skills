@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-3-Layer Evaluation Harness for MapTiler Agent Skill (CU-2373 / CU-2329 / CU-2370).
+3-Layer Evaluation Harness for MapTiler Agent Skill.
 
 Evaluates:
 1. Live MCP Layer (`mcp`): Verifies hosted https://docs.maptiler.com/mcp handshake,
@@ -11,7 +11,13 @@ Evaluates:
 3. Headless Chromium Runtime Layer (`playwright`): Serves all standalone HTML flagship
    recipes over HTTP and executes them in headless Chromium, asserting zero uncaught JS
    errors, non-zero map container dimensions, mounted canvas/Leaflet panes, WebGPU
-   fallback guard, and zero forbidden vendor/legacy URLs.
+   fallback guard, and zero forbidden vendor/legacy URLs. With a MapTiler API key
+   (--maptiler-api-key / $MAPTILER_API_KEY) the real styles and tiles load, rejected
+   requests fail the check, and every layer a page adds must really be on the map.
+
+The optional LLM layer lets a model answer all evals.json prompts. An answer passes only if it is
+complete, contains what `llm_check` in evals.json asks for, has no forbidden pattern, and its page
+runs without errors and without dropped layers.
 
 Optional: `--llm-url http://127.0.0.1:11434/v1/chat/completions --model qwen2.5-coder:7b`
 Hosted Claude: `--llm-url https://api.anthropic.com/v1/chat/completions --model claude-sonnet-5-5 --temperature none` with $LLM_API_KEY set
@@ -20,6 +26,7 @@ runs the prompt benchmark against an OpenAI-compatible local LLM endpoint (Ollam
 
 import argparse
 import functools
+import http.client
 import http.server
 import json
 import os
@@ -29,6 +36,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -78,6 +86,7 @@ def docs_view_of_versions(text: str) -> str:
     the latest releases. Everything else must match the live docs word for word."""
     text = text.replace("\r\n", "\n")
     text = re.sub(r"(?:\n\n> \*\*Skill note:\*\*[^\n]*)+", "", text)
+    text = re.sub(r"(maptiler-sdk-js/v|maptiler-sdk-kotlin:)\d+(?:\.\d+)*", r"\1*", text)
     out = []
     for line in text.split("\n"):
         if line.startswith("| `site.versions.") and "(proposed)" in line:
@@ -161,7 +170,7 @@ def eval_mcp_layer(skill_dir: Path, evals_data: dict) -> dict:
         mcp_ver_txt = docs_view_of_versions(mcp_ver["result"]["content"][0]["text"])
         local_ver_txt = docs_view_of_versions((skill_dir / "references" / "versions.md").read_text(encoding="utf-8"))
         in_sync = mcp_ver_txt == local_ver_txt
-        record("mcp.versions_parity", in_sync, "local versions.md matches live MCP verbatim" if in_sync else "versions.md differs from live MCP", (time.time() - t0) * 1000)
+        record("mcp.versions_parity", in_sync, "local versions.md matches live MCP (version numbers aside)" if in_sync else "versions.md differs from live MCP", (time.time() - t0) * 1000)
     except Exception as exc:
         record("mcp.versions_parity", False, str(exc), (time.time() - t0) * 1000)
 
@@ -220,16 +229,10 @@ def eval_fallback_layer(skill_dir: Path, evals_data: dict) -> dict:
         # Check code blocks only for forbidden patterns to avoid flagging prohibition docs
         code_blocks = "\n".join(re.findall(r"```[a-zA-Z0-9_-]*\n(.*?)```", combined_text, re.DOTALL))
         bad_hits = [pat for pat in case.get("forbidden_patterns", []) if pat in code_blocks]
-        # Required pattern check allows either alt casing if UseRef/useRef listed
         missing_req = []
-        if case["id"] == 7:
-            for req in ["facade_color", "map.remove()", "useRef"]:
-                if req not in combined_text:
-                    missing_req.append(req)
-        else:
-            for req in case.get("required_patterns", []):
-                if req not in combined_text:
-                    missing_req.append(req)
+        for req in case.get("required_patterns", []):
+            if req not in combined_text:
+                missing_req.append(req)
 
         ok = not missing_files and not bad_hits and not missing_req
         record(
@@ -297,8 +300,90 @@ def extract_html(md_path: Path) -> str | None:
     return html
 
 
-def eval_playwright_layer(skill_dir: Path) -> dict:
-    print("\n=== Layer 3: Headless Chromium Playwright Execution Across Standalone Recipes ===")
+# Records every map.addLayer() call whose layer is not on the map afterwards. MapLibre drops a layer
+# with an unknown `beforeId`, and the SDK hides that error, so nothing shows up in the console.
+LAYER_PROBE = """(s) => {
+  window.__layers = { added: [], dropped: [], maps: new Set() };
+  const proto = s.Map.prototype, addLayer = proto.addLayer;
+  for (const name of ['on', 'once']) {  // every map calls these while it starts: remember it for MAPS_DRAWN
+    const listen = proto[name];
+    proto[name] = function (...args) { window.__layers.maps.add(this); return listen.apply(this, args); };
+  }
+  proto.addLayer = function (layer, before) {
+    const result = addLayer.call(this, layer, before);
+    const id = layer && layer.id;
+    if (id === 'Cubemap Layer' || id === 'Halo Layer') return result;  // the SDK's own space and halo
+    (this.getLayer(id) ? window.__layers.added : window.__layers.dropped).push(before ? `${id} (before ${before})` : String(id));
+    return result;
+  };
+}"""
+# True when every map on the page has drawn all its tiles; pages without an SDK map get 8 seconds
+MAPS_DRAWN = """() => {
+  const maps = window.__layers ? [...window.__layers.maps] : [];
+  return maps.length ? maps.every((m) => { try { return m.loaded() && m.areTilesLoaded(); } catch { return true; } }) : performance.now() > 8000;
+}"""
+BLANK_PNG_BYTES = 40_000  # a 1280x800 screenshot of an empty page is far smaller, a drawn map far larger
+ESM_SDK_RE = re.compile(r"https://cdn\.maptiler\.com/maptiler-sdk-js/v[^/'\"]+/maptiler-sdk(?:\.min)?\.mjs")
+UMD_SDK_RE = re.compile(r"<script[^>]+maptiler-sdk\.umd(?:\.min)?\.js[^>]*>\s*</script>")
+
+
+def add_real_key(target, api_key: str) -> None:
+    """Pages keep the placeholder. The real key is put into MapTiler API requests on their way out, so it
+    cannot show up in a page, a console message or a screenshot (reports of public repos are public)."""
+    def forward(route):
+        url = re.sub(r"([?&]key=)[^&#]*", lambda m: m.group(1) + api_key, route.request.url)
+        try:
+            route.continue_(url=url)
+        except Exception:  # the page was closed while this request was on its way
+            pass
+
+    if api_key:
+        target.route(re.compile(r"^https://api\.maptiler\.(com|eu)/"), forward)
+
+
+def prepare_page(html: str) -> str:
+    """Insert the layer probe before the page's own scripts."""
+    esm = ESM_SDK_RE.search(html)
+    first_module = re.search(r"<script[^>]*type=[\"']module[\"'][^>]*>", html)
+    if esm and first_module:
+        probe = f'<script type="module">import * as s from "{esm.group(0)}"; ({LAYER_PROBE})(s);</script>\n'
+        return html[: first_module.start()] + probe + html[first_module.start():]
+    umd = UMD_SDK_RE.search(html)
+    if umd:
+        return html[: umd.end()] + f"\n<script>({LAYER_PROBE})(window.maptilersdk);</script>" + html[umd.end():]
+    return html
+
+
+def wait_until_drawn(page, api_key: str) -> None:
+    """With a real key wait for the maps, not for a fixed time: CI machines draw 3D maps slowly."""
+    if not api_key:
+        page.wait_for_timeout(1500)
+        return
+    for seconds in (30, 15):  # the second round is for layers a page adds after its first picture
+        try:
+            page.wait_for_function(MAPS_DRAWN, timeout=seconds * 1000)
+        except Exception:  # an animated layer (e.g. wind) never comes to rest
+            pass
+        page.wait_for_timeout(2500)
+
+
+def take_picture(page) -> bytes:
+    """A 3D map can keep a machine without a GPU busy for a long time: be patient and try twice."""
+    problem = None
+    for _ in range(2):
+        try:
+            return page.screenshot(timeout=60_000)
+        except Exception as exc:
+            problem = exc
+    raise RuntimeError(f"no screenshot possible: {str(problem).splitlines()[0]}")
+
+
+def redact(text: str, api_key: str) -> str:
+    return text.replace(api_key, "***") if api_key else text
+
+
+def eval_playwright_layer(skill_dir: Path, api_key: str = "", shots_dir: Path | None = None) -> dict:
+    print(f"\n=== Layer 3: Headless Chromium Playwright Execution Across Standalone Recipes (real API key: {bool(api_key)}) ===")
     report = {"passed": 0, "failed": 0, "checks": []}
 
     try:
@@ -320,7 +405,7 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
             html = extract_html(p)
             if html:
                 out_name = p.stem + ".html"
-                (tmp / out_name).write_text(html, encoding="utf-8")
+                (tmp / out_name).write_text(prepare_page(html), encoding="utf-8")
                 html_recipes.append((p.name, out_name))
 
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(tmp))
@@ -339,8 +424,9 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
 
             try:
                 with sync_playwright() as pw:
-                    browser = pw.chromium.launch(headless=True)
+                    browser = pw.chromium.launch(headless=True, args=["--enable-webgl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"])
                     context = browser.new_context(viewport={"width": 1280, "height": 800})
+                    add_real_key(context, api_key)
 
                     for md_name, html_name in html_recipes:
                         page = context.new_page()
@@ -352,10 +438,10 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
                         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
                         def on_console(msg):
-                            if msg.type == "error":
+                            if msg.type == "error" and "favicon.ico" not in str(msg.location):
                                 txt = msg.text
-                                # Expected auth failures when using YOUR_MAPTILER_API_KEY
-                                if any(tok in txt for tok in ("403", "401", "Failed to load resource", "Failed to fetch", "AJAXError")):
+                                # Expected auth failures when the recipes run with the placeholder key
+                                if not api_key and any(tok in txt for tok in ("403", "401", "Failed to load resource", "Failed to fetch", "AJAXError")):
                                     return
                                 console_errors.append(txt)
 
@@ -366,37 +452,53 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
                             # Script / CSS CDN asset 404s must fail
                             if resp.status == 404 and "127.0.0.1" not in u and "api.maptiler.com" not in u:
                                 unexpected_404s.append(f"404 {u}")
+                            # With a real key a rejected MapTiler request is a real problem
+                            if api_key and resp.status in (400, 401, 403) and "api.maptiler." in u and "/images/" not in u:
+                                bad_requests.append(redact(f"{resp.status} {u}", api_key)[:160])
 
                         page.on("console", on_console)
                         page.on("response", on_response)
 
                         t0 = time.time()
-                        url = f"http://127.0.0.1:{port}/{html_name}"
-                        page.goto(url, wait_until="domcontentloaded", timeout=15000)
-                        page.wait_for_timeout(1500)
-                        elapsed = (time.time() - t0) * 1000
+                        try:
+                            url = f"http://127.0.0.1:{port}/{html_name}"
+                            page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                            wait_until_drawn(page, api_key)
+                            elapsed = (time.time() - t0) * 1000
+                            dropped = page.evaluate("() => window.__layers ? window.__layers.dropped : []")
 
-                        dom = page.evaluate(r"""() => {
-                            const mapEl = document.getElementById('map');
-                            const rect = mapEl ? mapEl.getBoundingClientRect() : { width: 0, height: 0 };
-                            const canvasCount = document.querySelectorAll('canvas').length;
-                            const leafletCount = document.querySelectorAll('.leaflet-pane').length;
-                            const webGpuErr = document.getElementById('webGpuError');
-                            const webGpuBannerVisible = webGpuErr ? !webGpuErr.classList.contains('hidden') : false;
-                            const staticImgCount = [...document.querySelectorAll('img')].filter((i) => /api\.maptiler\.(com|eu)\/maps\/[^/]+\/static\//.test(i.src)).length;
-                            const statusEl = document.getElementById('status');
-                            const statusText = statusEl ? statusEl.textContent : '';
-                            return {
-                                staticImgCount,
-                                statusText,
-                                width: rect.width,
-                                height: rect.height,
-                                canvasCount,
-                                leafletCount,
-                                webGpuBannerVisible
-                            };
-                        }""")
+                            dom = page.evaluate(r"""() => {
+                                const mapEl = document.getElementById('map');
+                                const rect = mapEl ? mapEl.getBoundingClientRect() : { width: 0, height: 0 };
+                                const canvasCount = document.querySelectorAll('canvas').length;
+                                const leafletCount = document.querySelectorAll('.leaflet-pane').length;
+                                const webGpuErr = document.getElementById('webGpuError');
+                                const webGpuBannerVisible = webGpuErr ? !webGpuErr.classList.contains('hidden') : false;
+                                const staticImgCount = [...document.querySelectorAll('img')].filter((i) => /api\.maptiler\.(com|eu)\/maps\/[^/]+\/static\//.test(i.src)).length;
+                                const statusEl = document.getElementById('status');
+                                const statusText = statusEl ? statusEl.textContent : '';
+                                return {
+                                    staticImgCount,
+                                    statusText,
+                                    width: rect.width,
+                                    height: rect.height,
+                                    canvasCount,
+                                    leafletCount,
+                                    webGpuBannerVisible
+                                };
+                            }""")
 
+                            png = take_picture(page) if api_key or shots_dir else b""
+                            if shots_dir:
+                                shots_dir.mkdir(parents=True, exist_ok=True)
+                                (shots_dir / f"{md_name[:-3]}.png").write_bytes(png)
+                        except Exception as exc:  # one page that hangs or crashes must not stop the whole test
+                            detail = redact(str(exc), api_key)[:300]
+                            report["failed"] += 1
+                            report["checks"].append({"name": md_name, "ok": False, "detail": detail})
+                            print(f"  FAIL  {md_name} - {detail}")
+                            page.close()
+                            continue
                         page.close()
 
                         if md_name == "geosplats-3d-scene.md":
@@ -411,12 +513,16 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
                             render_ok = dom["canvasCount"] > 0 or dom["leafletCount"] > 0
 
                         size_ok = dom["width"] >= 300 and dom["height"] >= 300
-                        ok = render_ok and size_ok and not page_errors and not console_errors and not bad_requests and not unexpected_404s
+                        # A real map must be visible. GeoSplats needs a GPU, the image viewer has a placeholder image ID
+                        blank = bool(api_key) and len(png) < BLANK_PNG_BYTES and md_name not in ("geosplats-3d-scene.md", "image-viewer.md")
+                        if api_key and md_name == "image-viewer.md":
+                            console_errors = []
+                        ok = render_ok and size_ok and not page_errors and not console_errors and not bad_requests and not unexpected_404s and not dropped and not blank
 
                         detail = (
                             f"{dom['width']:.0f}x{dom['height']:.0f}, canvas={dom['canvasCount']}, "
                             f"leaflet={dom['leafletCount']}, img={dom['staticImgCount']}, pageErr={len(page_errors)}, "
-                            f"consoleErr={len(console_errors)}, cdn404={unexpected_404s}"
+                            f"consoleErr={len(console_errors)}, cdn404={unexpected_404s}, badRequests={bad_requests[:2]}, droppedLayers={dropped}, blank={blank}"
                         )
                         report["checks"].append({"name": md_name, "ok": ok, "detail": detail, "latency_ms": round(elapsed, 1)})
                         if ok:
@@ -426,9 +532,9 @@ def eval_playwright_layer(skill_dir: Path) -> dict:
                             report["failed"] += 1
                             print(f"  FAIL  {md_name} ({elapsed:.0f}ms) - {detail}")
                             if page_errors:
-                                print("        pageErrors:", page_errors)
+                                print("        pageErrors:", [redact(e, api_key)[:300] for e in page_errors])
                             if console_errors:
-                                print("        consoleErrors:", console_errors)
+                                print("        consoleErrors:", [redact(e, api_key)[:300] for e in console_errors])
 
                     browser.close()
             finally:
@@ -494,16 +600,13 @@ def extract_generated_html(text: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
-def verify_generated_html_playwright(html: str, api_key: str) -> tuple[bool, str]:
+def verify_generated_html_playwright(html: str, api_key: str, min_layers: int = 0, shot: Path | None = None) -> tuple[bool, str]:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:
         return False, f"playwright_missing: {exc}"
 
-    rendered_html = html
-    if api_key:
-        for ph in ("YOUR_MAPTILER_API_KEY", "YOUR_API_KEY", "MAPTILER_API_KEY", "your_maptiler_api_key"):
-            rendered_html = rendered_html.replace(ph, api_key)
+    rendered_html = prepare_page(html)
 
     class SingleHtmlHandler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
@@ -527,8 +630,9 @@ def verify_generated_html_playwright(html: str, api_key: str) -> tuple[bool, str
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as pw:
-                browser = pw.chromium.launch(headless=True, args=["--enable-webgl", "--ignore-gpu-blocklist"])
+                browser = pw.chromium.launch(headless=True, args=["--enable-webgl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"])
                 page = browser.new_page(viewport={"width": 1280, "height": 800})
+                add_real_key(page, api_key)
                 page.on("pageerror", lambda err: page_errors.append(str(err)))
 
                 def on_console(msg):
@@ -549,29 +653,96 @@ def verify_generated_html_playwright(html: str, api_key: str) -> tuple[bool, str
                 page.on("console", on_console)
                 page.on("response", on_response)
                 page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="domcontentloaded", timeout=15000)
-                page.wait_for_timeout(2500 if api_key else 1500)
+                wait_until_drawn(page, api_key)
                 dom = page.evaluate("""() => {
                     const el = document.getElementById('map') || document.querySelector('.maplibregl-map');
                     const r = el ? el.getBoundingClientRect() : { width: 0, height: 0 };
+                    const statics = [...document.images].filter((i) => /api\\.maptiler\\.(com|eu)\\/maps\\/[^/]+\\/static\\//.test(i.src));
                     return {
+                        staticImgs: statics.length,
+                        staticLoaded: statics.filter((i) => i.naturalWidth > 0).length,
                         width: r.width,
                         height: r.height,
                         canvasCount: document.querySelectorAll('canvas').length,
-                        leafletCount: document.querySelectorAll('.leaflet-pane').length
+                        leafletCount: document.querySelectorAll('.leaflet-pane').length,
+                        added: window.__layers ? window.__layers.added : [],
+                        dropped: window.__layers ? window.__layers.dropped : []
                     };
                 }""")
+                png = take_picture(page) if api_key or shot else b""
+                if shot:
+                    shot.write_bytes(png)
                 page.close()
                 browser.close()
         finally:
             httpd.shutdown()
 
     size_ok = dom["width"] >= 300 and dom["height"] >= 300 and (dom["canvasCount"] > 0 or dom["leafletCount"] > 0)
-    ok = size_ok and not page_errors and not console_errors and not bad_vendor and (not api_key or not http_failures)
+    if dom["staticImgs"] and not dom["canvasCount"]:  # a page of static map images, e.g. for an email
+        size_ok = not api_key or dom["staticLoaded"] == dom["staticImgs"]
+    # Layers can only be added once the real style has loaded, so their number is checked with a key only
+    layers_ok = not dom["dropped"] and (not api_key or len(dom["added"]) >= min_layers)
+    blank = bool(api_key) and len(png) < BLANK_PNG_BYTES
+    ok = size_ok and layers_ok and not blank and not page_errors and not console_errors and not bad_vendor and (not api_key or not http_failures)
     detail = (
         f"pw({dom['width']:.0f}x{dom['height']:.0f}, canvas={dom['canvasCount']}, "
-        f"jsErr={len(page_errors) + len(console_errors)}, httpErr={len(http_failures)}, mapbox={len(bad_vendor)})"
+        f"jsErr={len(page_errors) + len(console_errors)}, httpErr={len(http_failures)}, mapbox={len(bad_vendor)}, "
+        f"layers={len(dom['added'])}, dropped={dom['dropped']}, blank={blank})"
     )
+    problems = page_errors + console_errors + http_failures + bad_vendor
+    if problems:
+        detail += f" first problem: {redact(problems[0], api_key)[:200]}"
     return ok, detail
+
+
+READ_FILE_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "read_skill_file",
+        "description": "Read a file of this skill by the path SKILL.md links to, e.g. examples/switch-map-styles.md or references/versions.md.",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
+    },
+}
+
+
+def read_skill_file(skill_dir: Path, path: str, cap: int = 12000) -> str:
+    target = (skill_dir / str(path)).resolve()
+    if not target.is_relative_to(skill_dir.resolve()) or target.suffix != ".md" or not target.is_file():
+        return f"File not found: {path}"
+    return target.read_text(encoding="utf-8", errors="ignore")[:cap]
+
+
+def code_of(answer: str) -> str:
+    """The code blocks of an answer (all of it when there are none): prose may name a deprecated style to warn about it."""
+    return "\n".join(re.findall(r"```[^\n]*\n([\s\S]*?)```", answer)) or answer
+
+
+def missing_requirements(answer: str, check: dict) -> list[str]:
+    """`must` entries that are absent from the answer; a list entry means "any one of these"."""
+    missing = []
+    for item in check.get("must", []):
+        options = [item] if isinstance(item, str) else item
+        if not any(o.lower() in answer.lower() for o in options):
+            missing.append(" | ".join(options))
+    return missing
+
+
+def post_json(url: str, body: dict, headers: dict, timeout: int) -> dict:
+    """POST with a few retries, so a busy service does not count as a wrong answer of the model."""
+    payload = json.dumps(body).encode("utf-8")
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=payload, headers=headers), timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            problem = RuntimeError(f"HTTP {exc.code}: {exc.read().decode('utf-8', 'replace')[:300]}")
+            if exc.code not in (408, 409, 429, 500, 502, 503, 504, 529):
+                raise problem from exc
+        except (OSError, http.client.HTTPException) as exc:  # no connection, timeout, connection cut
+            problem = exc
+        if attempt < 4:
+            time.sleep(5 * 2 ** attempt)
+    raise problem
 
 
 def eval_local_llm(
@@ -585,11 +756,13 @@ def eval_local_llm(
     timeout: int = 240,
     llm_api_key: str = "",
     temperature: float | None = 0.1,
+    max_tokens: int = 32000,
+    answers_dir: Path | None = None,
 ) -> dict:
     print(f"\n=== Optional Local LLM Evaluation ({model} @ {llm_url}, mcp_tools={enable_mcp_tools}) ===")
-    report = {"passed": 0, "failed": 0, "checks": []}
+    report = {"passed": 0, "failed": 0, "checks": [], "tokens": {"in": 0, "out": 0}}
     skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
-    llm_headers = {"Content-Type": "application/json"}
+    llm_headers = {"Content-Type": "application/json", "User-Agent": "maptiler-skill-eval/1.0"}
     if llm_api_key:
         llm_headers["Authorization"] = f"Bearer {llm_api_key}"
 
@@ -598,8 +771,11 @@ def eval_local_llm(
     if enable_mcp_tools:
         try:
             oa_tools, mcp_names = fetch_mcp_openai_tools()
-        except Exception as exc:
-            print(f"  WARN  Could not fetch live MCP tools, proceeding without tool schema: {exc}")
+        except Exception as exc:  # without the tools this would silently repeat the offline run
+            print(f"  FAIL  llm.mcp_tools - could not fetch the live MCP tools: {exc}")
+            report["failed"] += 1
+            report["checks"].append({"name": "llm.mcp_tools", "ok": False, "detail": str(exc)})
+            return report
 
     for case in evals_data.get("evals", []):
         t0 = time.time()
@@ -609,79 +785,103 @@ def eval_local_llm(
                 "content": (
                     f"Follow this MapTiler Agent Skill strictly. If asked to build a web map, return a "
                     f"self-contained single-file HTML5 document inside a ```html ... ``` code block using "
-                    f"'YOUR_MAPTILER_API_KEY'.\n\n{skill_md}"
+                    f"'YOUR_MAPTILER_API_KEY'. Load the SDK from cdn.maptiler.com. The files SKILL.md links to "
+                    f"can be read with the read_skill_file tool.\n\n{skill_md}"
                 ),
             },
             {"role": "user", "content": case["prompt"]},
         ]
         out = ""
-        mcp_calls = 0
+        mcp_calls = file_reads = 0
+        tokens = {"in": 0, "out": 0}
         try:
-            max_turns = 4 if oa_tools else 1
-            for turn in range(1, max_turns + 1):
-                body: dict = {"model": model, "messages": messages}
+            tools = (oa_tools or []) + [READ_FILE_TOOL]
+
+            def ask(with_tools: bool) -> tuple[dict, str]:
+                body: dict = {"model": model, "messages": messages, "max_tokens": max_tokens}
                 if temperature is not None:
                     body["temperature"] = temperature
                 if reasoning_effort:
                     body["reasoning_effort"] = reasoning_effort
-                if oa_tools:
-                    body["tools"] = oa_tools
-                req = urllib.request.Request(
-                    llm_url,
-                    data=json.dumps(body).encode("utf-8"),
-                    headers=llm_headers,
-                )
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                msg = (data.get("choices") or [{}])[0].get("message") or {}
+                if with_tools:
+                    body["tools"] = tools
+                data = post_json(llm_url, body, llm_headers, timeout)
+                usage = data.get("usage") or {}
+                tokens["in"] += usage.get("prompt_tokens") or 0
+                tokens["out"] += usage.get("completion_tokens") or 0
+                choice = (data.get("choices") or [{}])[0]
+                return choice.get("message") or {}, choice.get("finish_reason") or ""
+
+            answered = False
+            for turn in range(1, 6):
+                msg, finish = ask(with_tools=True)
                 out = msg.get("content") or ""
                 tool_calls = msg.get("tool_calls") or []
-                if tool_calls and oa_tools:
-                    messages.append({"role": "assistant", "content": out, "tool_calls": tool_calls})
-                    for tc in tool_calls:
-                        fn = tc.get("function") or {}
-                        tname = fn.get("name", "")
-                        try:
-                            targs = json.loads(fn.get("arguments") or "{}")
-                        except json.JSONDecodeError:
-                            targs = {}
-                        t_res = call_mcp_tool_capped(tname, targs, cap=4000) if tname in mcp_names else f"Unknown tool: {tname}"
+                if not tool_calls:
+                    answered = bool(out)
+                    break
+                messages.append({"role": "assistant", "content": out, "tool_calls": tool_calls})
+                for tc in tool_calls:
+                    fn = tc.get("function") or {}
+                    tname = fn.get("name", "")
+                    try:
+                        targs = json.loads(fn.get("arguments") or "{}")
+                    except json.JSONDecodeError:
+                        targs = {}
+                    if tname == "read_skill_file":
+                        t_res = read_skill_file(skill_dir, targs.get("path", ""))
+                        file_reads += 1
+                    elif tname in mcp_names:
+                        t_res = call_mcp_tool_capped(tname, targs, cap=8000)
                         mcp_calls += 1
-                        messages.append({"role": "tool", "tool_call_id": tc.get("id", f"call_{turn}"), "content": t_res})
-                    continue
-                break
+                    else:
+                        t_res = f"Unknown tool: {tname}"
+                    messages.append({"role": "tool", "tool_call_id": tc.get("id", f"call_{turn}"), "content": t_res})
 
-            if not out and oa_tools:
-                messages.append({"role": "user", "content": "Output the complete final answer / single-file HTML now with no tool calls."})
-                body = {"model": model, "messages": messages}
-                if temperature is not None:
-                    body["temperature"] = temperature
-                if reasoning_effort:
-                    body["reasoning_effort"] = reasoning_effort
-                req = urllib.request.Request(llm_url, data=json.dumps(body).encode("utf-8"), headers=llm_headers)
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    out = (json.loads(resp.read().decode("utf-8")).get("choices") or [{}])[0].get("message", {}).get("content", "")
+            if not answered:  # still looking things up: ask once for the answer itself
+                messages.append({"role": "user", "content": "Give the complete final answer now, without tool calls."})
+                msg, finish = ask(with_tools=False)
+                out = msg.get("content") or ""
+                answered = bool(out) and not msg.get("tool_calls")
 
-            bad = [p for p in case.get("forbidden_patterns", []) if p in out]
+            check = case.get("llm_check", {})
+            bad = [p for p in case.get("forbidden_patterns", []) if p in code_of(out)]
+            missing = missing_requirements(out, check)
             html_doc = extract_generated_html(out)
-            pw_ok = True
-            pw_detail = "no_html"
-            if html_doc:
-                pw_ok, pw_detail = verify_generated_html_playwright(html_doc, maptiler_api_key)
-            ok = len(out) > 100 and not bad and pw_ok
-            detail = f"{len(out)} chars, mcp={mcp_calls}, forbidden={bad}, {pw_detail}"
+            pw_ok, pw_detail = True, "no page needed"
+            shot = None
+            if answers_dir:  # the answer as the model wrote it (placeholder key) and a screenshot of its page
+                answers_dir.mkdir(parents=True, exist_ok=True)
+                name = f"eval_{case['id']:02d}"
+                (answers_dir / f"{name}.md").write_text(out, encoding="utf-8")
+                if html_doc:
+                    (answers_dir / f"{name}.html").write_text(html_doc, encoding="utf-8")
+                shot = answers_dir / f"{name}.png"
+            if check.get("run_page") is False:
+                pw_detail = "page not run (needs the user's own upload)"
+            elif html_doc:
+                pw_ok, pw_detail = verify_generated_html_playwright(html_doc, maptiler_api_key, check.get("min_layers", 0), shot)
+            elif check.get("page"):
+                pw_ok, pw_detail = False, "no complete HTML page in the answer"
+            cut_off = finish == "length"
+            ok = answered and not cut_off and not bad and not missing and pw_ok
+            detail = (f"{len(out)} chars, tokens={tokens['in']}+{tokens['out']}, mcp={mcp_calls}, files={file_reads}, answered={answered}, cut_off={cut_off}, "
+                      f"forbidden={bad}, missing={missing}, {redact(pw_detail, maptiler_api_key)}")
         except Exception as exc:
             ok = False
             detail = str(exc)
 
         ms = (time.time() - t0) * 1000
-        report["checks"].append({"name": f"llm.eval_{case['id']}", "ok": ok, "detail": detail, "latency_ms": round(ms, 1)})
+        report["checks"].append({"name": f"llm.eval_{case['id']}", "ok": ok, "detail": detail, "latency_ms": round(ms, 1), "tokens": tokens})
+        for k in tokens:
+            report["tokens"][k] += tokens[k]
         if ok:
             report["passed"] += 1
             print(f"  PASS  llm.eval_{case['id']} ({ms:.0f}ms) - {detail}")
         else:
             report["failed"] += 1
             print(f"  FAIL  llm.eval_{case['id']} ({ms:.0f}ms) - {detail}")
+    print(f"  Tokens used: {report['tokens']['in']} in, {report['tokens']['out']} out")
     return report
 
 
@@ -693,24 +893,27 @@ def main():
     parser.add_argument("--model", default="qwen2.5-coder:7b", help="Model ID when --llm-url is supplied")
     parser.add_argument("--reasoning-effort", default="", help="Optional reasoning_effort (e.g., none, low) for local reasoning models")
     parser.add_argument("--enable-mcp-tools", action="store_true", help="Expose live 7 maptiler-docs MCP tools during --llm-url evaluation")
-    parser.add_argument("--maptiler-api-key", default=os.environ.get("MAPTILER_API_KEY", ""), help="Optional MapTiler API key injected in memory for HTTP 401/403/404 checks")
+    parser.add_argument("--maptiler-api-key", default=os.environ.get("MAPTILER_API_KEY", ""), help="Optional MapTiler API key: recipes and generated pages load real styles and tiles. The key is added to the requests only, never to the pages")
     parser.add_argument("--llm-api-key", default=os.environ.get("LLM_API_KEY", ""), help="Optional bearer key for a hosted OpenAI-compatible endpoint (e.g. Anthropic https://api.anthropic.com/v1/chat/completions); defaults to $LLM_API_KEY")
     parser.add_argument("--temperature", default="0.1", help="Sampling temperature; pass 'none' to omit it (required for Claude 4.7+ on Anthropic's OpenAI-compatible endpoint)")
-    parser.add_argument("--timeout", type=int, default=240, help="HTTP timeout in seconds per local LLM call")
-    parser.add_argument("--report", default="", help="Optional path to save JSON evaluation report")
+    parser.add_argument("--timeout", type=int, default=600, help="HTTP timeout in seconds per LLM call")
+    parser.add_argument("--max-tokens", type=int, default=32000, help="Output limit per LLM call; an answer that hits it counts as failed")
+    parser.add_argument("--report", default="", help="Optional path to save the JSON report; screenshots and LLM answers are saved next to it")
     args = parser.parse_args()
 
     skill_dir = Path(args.skill_dir).resolve()
     evals_data = json.loads((skill_dir / "evals" / "evals.json").read_text(encoding="utf-8"))
 
     summary = {"skill_dir": str(skill_dir), "mode": args.mode, "layers": {}}
+    report_path = Path(args.report) if args.report else None
 
     if args.mode in ("all", "mcp"):
         summary["layers"]["mcp"] = eval_mcp_layer(skill_dir, evals_data)
     if args.mode in ("all", "fallback"):
         summary["layers"]["fallback"] = eval_fallback_layer(skill_dir, evals_data)
     if args.mode in ("all", "playwright"):
-        summary["layers"]["playwright"] = eval_playwright_layer(skill_dir)
+        summary["layers"]["playwright"] = eval_playwright_layer(
+            skill_dir, args.maptiler_api_key, report_path.parent / "recipes" if report_path else None)
     if args.llm_url:
         summary["layers"]["llm"] = eval_local_llm(
             skill_dir,
@@ -723,6 +926,8 @@ def main():
             timeout=args.timeout,
             llm_api_key=args.llm_api_key,
             temperature=None if str(args.temperature).lower() in ("", "none") else float(args.temperature),
+            max_tokens=args.max_tokens,
+            answers_dir=report_path.parent / f"{report_path.stem}-answers" if report_path else None,
         )
 
     total_passed = sum(v["passed"] for v in summary["layers"].values())
@@ -731,10 +936,9 @@ def main():
     print(f"EVALUATION SUMMARY: passed={total_passed}, failed={total_failed}")
     print("========================================================")
 
-    if args.report:
-        rp = Path(args.report)
-        rp.parent.mkdir(parents=True, exist_ok=True)
-        rp.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    if report_path:
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     sys.exit(1 if total_failed > 0 else 0)
 

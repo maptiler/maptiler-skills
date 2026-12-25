@@ -3,9 +3,12 @@ name: Skill Eval
 # Runs the MapTiler skill evaluation suite (skills/maptiler/evals/run_eval.py):
 #   1. mcp        - live checks against https://docs.maptiler.com/mcp
 #   2. fallback   - offline corpus: links, token budget, versions parity, recipe versions
-#   3. playwright - renders every flagship HTML recipe in headless Chromium
+#   3. playwright - renders every flagship HTML recipe in headless Chromium. With the
+#                   MAPTILER_API_KEY secret the real styles and tiles load, and every layer a
+#                   recipe adds must really be on the map.
 #   4. llm        - (job "llm-eval") a Claude model answers all evals.json cases, with and
-#                   without the live docs MCP tools; generated HTML is rendered in Chromium.
+#                   without the live docs MCP tools. An answer must be complete, contain what
+#                   the task asks for, and its page must run in Chromium.
 #                   Costs API credit, so it runs weekly and on demand only, never on PRs.
 
 on:
@@ -51,17 +54,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Install Playwright + Chromium
         run: |
@@ -74,17 +77,15 @@ jobs:
 
       - name: Run evaluation
         env:
-          # Optional repo secret. Without it the recipes run with the placeholder key and
-          # map tile requests answer 401/403, which run_eval.py treats as expected.
+          # Optional repo secret (not available to PRs from forks). Without it the recipes run
+          # with the placeholder key and only load errors are checked, not the map content.
           MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
-        run: >
-          python skills/maptiler/evals/run_eval.py
-          --mode "${{ github.event.inputs.mode || 'all' }}"
-          --report eval-report/report.json
+          MODE: ${{ github.event.inputs.mode || 'all' }}
+        run: python skills/maptiler/evals/run_eval.py --mode "$MODE" --report eval-report/report.json
 
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-report
           path: eval-report/
@@ -101,10 +102,10 @@ jobs:
         docs: [with-mcp, offline]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -118,6 +119,7 @@ jobs:
         env:
           LLM_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAPTILER_API_KEY: ${{ secrets.MAPTILER_API_KEY }}
+          MODEL: ${{ github.event.inputs.model || 'claude-sonnet-5-5' }}
         run: |
           if [ -z "$LLM_API_KEY" ]; then
             echo "::error::Add the ANTHROPIC_API_KEY repository secret to run the LLM eval."
@@ -126,14 +128,14 @@ jobs:
           python skills/maptiler/evals/run_eval.py \
             --mode fallback \
             --llm-url https://api.anthropic.com/v1/chat/completions \
-            --model "${{ github.event.inputs.model || 'claude-sonnet-5-5' }}" \
+            --model "$MODEL" \
             --temperature none \
             ${{ matrix.docs == 'with-mcp' && '--enable-mcp-tools' || '' }} \
             --report eval-report/llm-${{ matrix.docs }}.json
 
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: llm-eval-report-${{ matrix.docs }}
           path: eval-report/

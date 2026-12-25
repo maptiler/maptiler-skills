@@ -22,7 +22,7 @@
 <body>
   <div id="map"></div>
   <script type="module">
-    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
 
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 

@@ -29,12 +29,12 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 ## 1. Mandatory Agent Workflow (MCP-First, Local Fallback Only)
 
 1. **Enforce Negative Constraints & Core Contracts (§ 2 & § 3):** Apply all runtime guardrails below on every MapTiler response.
-2. **Primary Source — Query `maptiler-docs` MCP Server First (`https://docs.maptiler.com/mcp`):** Whenever `maptiler-docs` MCP tools are connected, call them **FIRST** for documentation, versions, tile schemas, OpenAPI 3.1 specs, framework best practices, and code examples. **Do NOT read static fallback dumps (`references/` or `examples/examples-*.md`) when MCP succeeds.**
+2. **Primary Source — Query `maptiler-docs` MCP Server First (`https://docs.maptiler.com/mcp`):** Whenever `maptiler-docs` MCP tools are connected, call them **FIRST** for documentation, tile schemas, OpenAPI 3.1 specs, framework best practices, and code examples. **Do NOT read static fallback dumps (`references/` or `examples/examples-*.md`) when MCP succeeds.** One exception, **version numbers:** docs pages can lag behind a release, so compare with [references/versions.md](references/versions.md) (latest npm / GitHub releases) and pin the higher number.
 3. **Offline / Failure Fallback ONLY — Local `examples/` & `references/`:** Consult local curated recipes ([examples/INDEX.md](examples/INDEX.md)), [references/versions.md](references/versions.md), [references/patterns-gotchas.md](references/patterns-gotchas.md), [references/platform-guides.md](references/platform-guides.md), and static dumps in [references/INDEX.md](references/INDEX.md) **ONLY when `maptiler-docs` MCP is unavailable, unreachable, returns an error, or is not configured** in the client.
 
 | Live MCP Tool (`maptiler-docs`) | Primary Call For |
 | :--- | :--- |
-| `get_best_practices` / `search_docs` / `read_page` | Live versions, framework lifecycles, anti-patterns, and clean `docs.maptiler.com` Markdown |
+| `get_best_practices` / `search_docs` / `read_page` | Framework lifecycles, anti-patterns, and clean `docs.maptiler.com` Markdown |
 | `get_code_example` / `styles_catalog` | Up-to-date feature snippets (`npm-esm` / `standalone-html`) and `MapStyle.*` variants |
 | `get_schema` / `get_api_spec` | Live Planet v4, Buildings, Countries schemas and Cloud/Server OpenAPI 3.1 endpoints |
 
@@ -45,18 +45,20 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 | Forbidden Pattern (DO NOT EMIT) | Enforced MapTiler Standard |
 | :--- | :--- |
 | `import mapboxgl from 'mapbox-gl'` or raw `maplibre-gl` for MapTiler web maps | Import `* as maptilersdk from '@maptiler/sdk'` + `@maptiler/sdk/dist/maptiler-sdk.css` (`maptiler-sdk.min.mjs` in `<script type="module">`) |
-| Deprecated v2 styles (`streets-v2`, `basic-v2`, `outdoor-v2`, `satellite-v2`, `hybrid`, `topo-v2`, `dataviz-dark`) | Use `maptilersdk.MapStyle.*` (`STREETS`, `BASE`, `OUTDOOR`, `SATELLITE`, `HYBRID`, `DATAVIZ.DARK`) or `*-v4` IDs |
+| Deprecated v2 map styles (`streets-v2`, `basic-v2`, `outdoor-v2`, `satellite-v2`, `hybrid`, `topo-v2`, `dataviz-dark`) | Use `maptilersdk.MapStyle.*` (`STREETS`, `BASE`, `OUTDOOR`, `SATELLITE`, `HYBRID`, `DATAVIZ.DARK`) or `*-v4` IDs. Datasets under `/tiles/` keep their `-v2` IDs (`satellite-v2`, `terrain-rgb-v2`) |
 | `#map` container with missing height (causes `0px` invisible canvas collapse) | Always enforce explicit height: `#map { position: relative; width: 100%; height: 100vh; }` |
 | CSS `@keyframes` `transform` directly on `Marker` root DOM element (snaps marker to `0,0`) | Use a two-level wrapper: un-animated `.marker-anchor` root + animated `.pulse-dot` child |
-| Synchronous `map.addSource()` / `map.addLayer()` without readiness guard | Wrap in `if (map.isStyleLoaded()) ... else map.once('load', ...)` and re-add on `styledata` after `setStyle()` |
+| `map.addSource()` / `map.addLayer()` without a readiness guard, or guarded by `if (map.isStyleLoaded()) … else map.once('load', …)` (called after load while tiles are loading, it never runs) | `await map.onReadyAsync();` first (resolves at once when the map is ready); after `setStyle()` re-add on `map.once('styledata', …)` |
+| `beforeId: 'waterway-label'` / `'road_label'` (in no MapTiler style: the layer is dropped **without any error**) | Find the label layers: `const l = map.getStyle().layers; const labelsId = l[l.findLastIndex((x) => x.type !== 'symbol') + 1]?.id;` |
+| Next.js: `dynamic(() => import('./Map'), { ssr: false })` in a page or layout, as some docs show (the build fails) | Put `'use client'` on top of the map component and import it directly in the page |
 | Bloated multi-hundred-line inline GeoJSON for countries/states choropleths | Use MapTiler Countries tileset (`tiles/countries/tiles.json`, `source-layer: 'administrative'`, `level == 0`, `iso_a2`) |
 | Client-side GeoJSON clustering above `50,000` points or >100 MB GeoJSON files | Cap browser clustering at `<= 50,000` points; recommend MapTiler Cloud Data / Tilesets Admin API above that |
 | Legacy OMT `render_height` / `transportation` / `place` names | Planet v4 and `buildings` use `height`/`height_min` (`buildings` adds `facade_color`); Planet v4 uses `road`, `road_label`, `country_label` |
 | Swapped `[lat, lng]` coordinates or Leaflet raster tiles without 512px sizing / `/512/` URL path | Keep `[lng, lat]` for MapTiler SDK/GeoJSON/REST; swap for `[lat, lng]` Leaflet/iOS CoreLocation; Leaflet raster needs `tileSize: 512, zoomOffset: -1` |
 | v4-era SDK code on v5: `marker.addTo(map)`, `Marker({ color })`, `scale: 1.5`, `rtlTextPlugin`, `addImage()` inside `styleimagemissing`, `JSON.parse()` on nested feature props | `map.addMarker(marker)` / `map.removeMarker(id)`; `innerColor`/`outerColor`/`contentColor`/`outlineColor`; `scale: [x, y]`; drop `rtlTextPlugin`; `map.setMissingStyleImageResolver()`; read nested props directly. Plain v4 marker = `MarkerMLGL` |
 | Invented routing APIs (`routing.create`, `/tiles/routing/`), OSRM, Mapbox Directions, `profile: 'walking' / 'driving' / 'cycling'` | Data: `maptilersdk.routing.directionsPost({ profile, locations: [{ lon, lat }, …] })` → `route.legs[].geometry`, `route.summary`, `alternates`. UI panel: `DirectionsControl` from `@maptiler/routing-control/directions` (SDK v5, geocoding v4). Profiles only `car`, `truck`, `bicycle`, `pedestrian`; see `examples/routing-*.md` and `examples/examples-sdk-js-routing-control-*.md` |
-| `gc.addEventListener('pick', …)` on a `GeocodingControl` (that API belongs to the `<maptiler-geocoder>` web component); geocoding-control v1–v3 builds (exception: Leaflet 1.9 uses `v3.1.1/leaflet.umd.js`) | Map control: `new GeocodingControl({...})` from `maptilersdk.cdn.mjs` v4.1.0, `map.addControl(gc)`, `gc.on('pick' \| 'select', (e) => …)`. Web component `<maptiler-geocoder>`: `el.addEventListener('pick', (e) => e.detail)` |
-| SDK `v5.0.0` with `@maptiler/leaflet-maptilersdk`, or with `@maptiler/3d` / `@maptiler/weather` v4 | Leaflet plugin: pin SDK `v4.2.1` (as docs examples do). 3D and Weather: use `v5.0.0` (built for SDK v5). Elevation-profile, marker-layout, AR run on `v5.0.0` via CDN (npm caveats: gotchas) |
+| `gc.addEventListener('pick', …)` on a `GeocodingControl` (that API belongs to the `<maptiler-geocoder>` web component); geocoding-control v1–v3 builds (exception: Leaflet 1.9 uses `v3.1.1/leaflet.umd.js`) | Map control: `new GeocodingControl({...})` from `maptilersdk.cdn.mjs` (v4), `map.addControl(gc)`, `gc.on('pick' \| 'select', (e) => …)`. Web component `<maptiler-geocoder>`: `el.addEventListener('pick', (e) => e.detail)` |
+| SDK v5 with `@maptiler/leaflet-maptilersdk`, or with `@maptiler/3d` / `@maptiler/weather` v4; `helpers.add*` (deprecated in SDK 5.1) | Leaflet plugin: pin SDK `v4.2.1` (as docs examples do). 3D and Weather: use their v5 releases. Elevation-profile, marker-layout, AR run on SDK v5 via CDN (npm caveats: gotchas). Instead of helpers: `HeatmapLayer` / `LineLayer` / `PolygonLayer` / `PointLayer` |
 | Echoing user API keys, client `service.maptiler.com` tokens, raw `{{ }}`, or fake control classes | Prompt rotation & use `YOUR_MAPTILER_API_KEY`; prefer constructor flags (`navigationControl`, `minimap`, `terrainControl`) |
 
 ---
@@ -71,7 +73,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 </style>
 <div id="map"></div>
 <script type="module">
-  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY'; // Vite: import.meta.env.VITE_MAPTILER_API_KEY
   // EU data residency (paid plans only): maptilersdk.config.useEuEndpoints = true; — set before new Map()
 
@@ -85,12 +87,9 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
     scaleControl: 'bottom-left',
   });
 
-  // Guard layers on load / style readiness
-  const initLayers = () => {
-    if (map.getSource('countries')) return;
-    map.addSource('countries', { type: 'vector', url: 'https://api.maptiler.com/tiles/countries/tiles.json' });
-  };
-  if (map.isStyleLoaded()) initLayers(); else map.once('load', initLayers);
+  // Wait until the map is ready, then add sources and layers (also safe in late callbacks)
+  await map.onReadyAsync();
+  map.addSource('countries', { type: 'vector', url: 'https://api.maptiler.com/tiles/countries/tiles.json' });
 
   // Two-level HTML Marker: root handles SDK translate3d, child handles CSS animations
   const anchor = document.createElement('div');
@@ -100,7 +99,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
   const marker = new maptilersdk.Marker({ element: anchor }).setLngLat([14.4178, 50.1167]);
   map.addMarker(marker); // v5: map.addMarker() (marker.addTo(map) is deprecated); remove via map.removeMarker(marker.id)
 
-  // Routing: locations are { lon, lat }; leg geometry comes back decoded as [lng, lat]
+  // Routing (only when the task needs a route; 8 requests per call): locations are { lon, lat }; geometry comes back as [lng, lat]
   const { route } = await maptilersdk.routing.directionsPost({ profile: 'pedestrian', locations: [{ lon: 14.4213, lat: 50.0875 }, { lon: 14.4005, lat: 50.0909 }] });
   const routeLine = { type: 'LineString', coordinates: route.legs.flatMap((leg) => leg.geometry) }; // route.summary.totalTime (s), totalLength
 
@@ -109,7 +108,7 @@ Progressive 3-tier skill covering MapTiler Web SDK JS, frameworks, GeoSplats, mo
 ```
 > **v5 runtime:** WebGL2 required. The MapLibre worker loads separately — strict CSP needs `worker-src 'self' blob: https://cdn.maptiler.com`; to bundle it, import `@maptiler/sdk/vite-worker`, `@maptiler/sdk/webpack-worker`, or `@maptiler/sdk/next-worker` (+ `withMaptilerWorker` in `next.config.mjs`) before the SDK; self-hosted builds must serve `maplibre-gl-worker.mjs` + `maplibre-gl-shared.mjs` beside the bundle. See [references/sdk-js-v4-to-v5-migration-guide.md](references/sdk-js-v4-to-v5-migration-guide.md).
 >
-> Constructor flags (`navigationControl`, `geolocateControl`, `scaleControl`, `terrainControl`, `fullscreenControl`, `projectionControl`, `minimap`) accept `true`, a corner string, or options. Also supports single-flag `terrain: true` and `projection: 'globe'`. See [references/sdk-js-map.md](references/sdk-js-map.md) & [references/sdk-js-controls.md](references/sdk-js-controls.md).
+> Constructor flags (`navigationControl`, `geolocateControl`, `scaleControl`, `terrainControl`, `fullscreenControl`, `projectionControl`, `minimap`) accept `true` or a corner string. Only `minimap` also accepts options: an options object breaks the others, so use `map.addControl(new maptilersdk.ScaleControl({ unit: 'metric' }), 'bottom-left')` for those. Also supports single-flag `terrain: true` and `projection: 'globe'`. See [references/sdk-js-map.md](references/sdk-js-map.md) & [references/sdk-js-controls.md](references/sdk-js-controls.md).
 
 ---
 
@@ -135,13 +134,13 @@ Every docs.maptiler.com page has a 1:1 offline copy, named by prefix. Entry page
 
 ## 5. Task → Runnable Recipe (`examples/`)
 
-All 28 curated recipes are standalone and tested on SDK `v5.0.0` (browser recipes render-tested), and listed in [examples/INDEX.md](examples/INDEX.md) with 388 docs examples.
+All 28 curated recipes are standalone, use the versions in [versions](references/versions.md), and are listed in [examples/INDEX.md](examples/INDEX.md) with 388 docs examples.
 
 | Task | Recipe |
 | :--- | :--- |
 | Basic map, style switching, camera | [display-vector-map](examples/display-vector-map.md) · [switch-map-styles](examples/switch-map-styles.md) · [fly-to-camera](examples/fly-to-camera.md) |
 | 3D terrain, globe, buildings, GeoSplats | [3d-terrain-elevation](examples/3d-terrain-elevation.md) · [globe-projection](examples/globe-projection.md) · [3d-buildings-extrusion](examples/3d-buildings-extrusion.md) · [geosplats-3d-scene](examples/geosplats-3d-scene.md) |
-| Markers, clustering, choropleth, hover, drawing | [custom-html-markers](examples/custom-html-markers.md) · [marker-clustering](examples/marker-clustering.md) · [vector-countries-choropleth](examples/vector-countries-choropleth.md) · [hover-feature-state](examples/hover-feature-state.md) · [draw-polygon-geojson](examples/draw-polygon-geojson.md) · [vector-layer-helpers](examples/vector-layer-helpers.md) |
+| Markers, clustering, choropleth, hover, drawing | [custom-html-markers](examples/custom-html-markers.md) · [marker-clustering](examples/marker-clustering.md) · [vector-countries-choropleth](examples/vector-countries-choropleth.md) · [hover-feature-state](examples/hover-feature-state.md) · [draw-polygon-geojson](examples/draw-polygon-geojson.md) · [data layers: heatmap, line, polygon, point](examples/vector-layer-helpers.md) |
 | Routing & directions | [routing-control-directions](examples/routing-control-directions.md) · [routing-directions](examples/routing-directions.md) · [routing-profiles-alternatives](examples/routing-profiles-alternatives.md) · [routing-multi-stop-waypoints](examples/routing-multi-stop-waypoints.md) · [routing-elevation-profile](examples/routing-elevation-profile.md) · [routing-node-backend](examples/routing-node-backend.md) |
 | Geocoding, IP geolocation & language | [geocoding-autocomplete](examples/geocoding-autocomplete.md) · [ip-geolocation-language](examples/ip-geolocation-language.md) |
 | Elevation, weather, CRS transforms | [elevation-profile-lookup](examples/elevation-profile-lookup.md) · [weather-wind-radar](examples/weather-wind-radar.md) · [coordinates-transform](examples/coordinates-transform.md) |

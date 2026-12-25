@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — Interactive Polygon Drawing</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-draw@1.5.2/dist/mapbox-gl-draw.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
@@ -35,7 +35,7 @@
   <div id="map"></div>
   <div class="summary-box" id="summary">Select the polygon tool on the top-left to draw a zone.</div>
 
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js"></script>
+  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-draw@1.5.2/dist/mapbox-gl-draw.js"></script>
   <script>
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';

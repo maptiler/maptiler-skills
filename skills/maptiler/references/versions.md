@@ -4,8 +4,8 @@ This file contains the current official versions of all MapTiler SDKs, libraries
 
 | Variable Name in Templates | Library Name | Version |
 | :--- | :--- | :--- |
-| `site.versions.sdk` | **MapTiler SDK JS** | `v5.0.0` |
-| `site.versions.client-js` | **MapTiler Client JS** | `v3.4.0` |
+| `site.versions.sdk` | **MapTiler SDK JS** | `v5.1.0` |
+| `site.versions.client-js` | **MapTiler Client JS** | `v3.4.1` |
 | `site.versions.geocoding-control` | **Geocoding Control** | `v4.1.0` |
 | `site.versions.routing-control` (proposed) | **MapTiler Routing Control** | `v1.0.0` |
 | `site.versions.marker-layout` | **Marker Layout** | `v2.0.1` |
@@ -19,14 +19,14 @@ This file contains the current official versions of all MapTiler SDKs, libraries
 | `site.versions.maptiler-ios-swift` | **MapTiler iOS (Swift)** | `3.0.0` |
 | `site.versions.maptiler-android-kotlin` | **MapTiler Android (Kotlin)** | `2.7.0` |
 | `site.versions.maptiler-upload-js` | **MapTiler Upload JS** | `1.1.2` |
-| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.22.0` |
+| `site.versions.maplibre-gl` | **MapLibre GL JS** | `v6.23.1` |
 | `site.versions.leaflet` | **Leaflet** | `1.9.4` |
 | `site.versions.openlayers` | **OpenLayers** | `v10.11.0` |
-| `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `13.11.0` |
+| `site.versions.ol-mapbox-style` | **ol-mapbox-style** | `13.12.0` |
 | `site.versions.maplibre-native-android` | **MapLibre Native Android** | `10.0.2` |
 | `site.versions.cesium` | **Cesium** | `1.148.1` |
-| `site.versions.deck-gl` | **deck.gl** | `9.4.2` |
-| `site.versions.three-js` | **Three.js** | `0.187.0` |
+| `site.versions.deck-gl` | **deck.gl** | `9.4.3` |
+| `site.versions.three-js` | **Three.js** | `0.188.0` |
 | `site.versions.babylonjs` | **Babylon.js** | `9.40.0` |
 | `site.versions.d3` | **D3** | `7.9.2` |
 | `site.versions.turf` | **Turf** | `7.5.1` |
@@ -113,8 +113,8 @@ If you encounter deprecated raw strings (such as `v2` keys) in the reference fil
 - `site.maps.docs-key` -> `YOUR_MAPTILER_API_KEY`
 
 ## Usage for CDN
-- **SDK JS Script:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js`
-- **SDK JS CSS:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css`
+- **SDK JS Script:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.umd.min.js`
+- **SDK JS CSS:** `https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css`
 
 ## Usage for Gradle (Android)
 `implementation("com.maptiler:maptiler-sdk-kotlin:2.7.0")`

@@ -20,13 +20,13 @@
   <script type="importmap">
     {
       "imports": {
-        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs",
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs",
         "@maptiler/geocoding-control/maptilersdk": "https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.cdn.mjs",
         "@maptiler/routing-control/directions": "https://cdn.maptiler.com/maptiler-routing-control/v1.0.0/directions.cdn.mjs"
       }
     }
   </script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <link href="https://cdn.maptiler.com/maptiler-routing-control/v1.0.0/style.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
@@ -96,7 +96,7 @@ map.addControl(new DirectionsControl()); // defaults: right sidebar, all four pr
 
 ## UMD (no modules)
 
-Load in order: `maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js`, `maptiler-geocoding-control/v4.1.0/maptilersdk.umd.js`, then `maptiler-routing-control/v1.0.0/maptiler-routing-control.umd.js`. The control is the global `maptilerRouting.DirectionsControl`:
+Load in order: `https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.umd.min.js`, `https://cdn.maptiler.com/maptiler-geocoding-control/v4.1.0/maptilersdk.umd.js`, then `https://cdn.maptiler.com/maptiler-routing-control/v1.0.0/maptiler-routing-control.umd.js`. The control is the global `maptilerRouting.DirectionsControl`:
 
 ```js
 map.addControl(new maptilerRouting.DirectionsControl({ placement: 'control' }));
@@ -131,7 +131,7 @@ map.addControl(new maptilerRouting.DirectionsControl({ placement: 'control' }));
 - With an import map, map **all three** specifiers (`@maptiler/sdk`, `@maptiler/geocoding-control/maptilersdk`, `@maptiler/routing-control/directions`); the routing module imports the other two by name.
 - The default sidebar opens on `side` but starts **collapsed**: users click the top-right toggle. Keep page overlays away from the sidebar edge, or set `collapsible: false`.
 - Include `@maptiler/routing-control/style.css` (or the CDN `style.css`), or the panel renders unstyled.
-- Every route request uses the MapTiler Routing API on your key.
+- Every route request uses the MapTiler Routing API on your key and counts as **8 requests**.
 - There is no method to set the start and destination in code. To preload a route, fill the panel's fields through its shadow DOM (`maptiler-directions` → `maptiler-directions-configuration` → `updateLocation(id, { center, text })`), as in [examples-sdk-js-routing-control-simple.md](examples-sdk-js-routing-control-simple.md).
 
 ---

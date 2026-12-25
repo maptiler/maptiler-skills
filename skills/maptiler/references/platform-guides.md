@@ -14,15 +14,16 @@ import { useEffect, useRef } from 'react';
 import * as maptilersdk from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
 
-// Env vars: Vite -> VITE_MAPTILER_API_KEY | Next -> NEXT_PUBLIC_MAPTILER_API_KEY | CRA -> REACT_APP_MAPTILER_API_KEY
-maptilersdk.config.apiKey = import.meta.env.VITE_MAPTILER_API_KEY;
-
-export default function MapComponent() {
+// Pass the key in from the framework:
+//   Next.js: <MapComponent apiKey={process.env.NEXT_PUBLIC_MAPTILER_API_KEY} />
+//   Vite:    <MapComponent apiKey={import.meta.env.VITE_MAPTILER_API_KEY} />
+export default function MapComponent({ apiKey }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
 
   useEffect(() => {
     if (mapRef.current || !containerRef.current) return; // Strict-Mode guard
+    maptilersdk.config.apiKey = apiKey;
     mapRef.current = new maptilersdk.Map({
       container: containerRef.current,
       style: maptilersdk.MapStyle.STREETS,
@@ -38,7 +39,7 @@ export default function MapComponent() {
   return <div ref={containerRef} style={{ width: '100%', height: '400px' }} />;
 }
 ```
-- **Next.js SSR Pages:** Load via `dynamic(() => import('./MapComponent'), { ssr: false })`.
+- **Next.js App Router:** import the `'use client'` component directly in your page. `dynamic(() => import('./MapComponent'), { ssr: false })` is only allowed inside another Client Component; in a page or layout (Server Component) it fails the build.
 - **Framework Lifecycle Rules:**
   1. Call `map.remove()` on unmount and null the ref (prevents exceeding 16-context WebGL limits).
   2. Never put reactive state in the initialization hook dependency array.
@@ -54,7 +55,7 @@ export default function MapComponent() {
 | :--- | :--- | :--- |
 | **Leaflet** | [web-libraries-leaflet.md](web-libraries-leaflet.md) | Coordinates are `[lat, lng]`. Prefer `@maptiler/leaflet-maptilersdk` for vector styles; raster layers MUST set `tileSize: 512, zoomOffset: -1`. |
 | **OpenLayers** | [web-libraries-openlayers.md](web-libraries-openlayers.md) | Views default to `EPSG:3857` (`ol/proj.fromLonLat([lng, lat])`). Supports 512px `@2x` raster tiles + `ol-mapbox-style`. |
-| **CesiumJS** (`1.116`) | [web-libraries-cesium.md](web-libraries-cesium.md) | 3D globe terrain and imagery tiles. |
+| **CesiumJS** | [web-libraries-cesium.md](web-libraries-cesium.md) | 3D globe terrain and imagery tiles. |
 | **deck.gl** | [web-libraries-deck-gl.md](web-libraries-deck-gl.md) | Large-scale WebGL data overlays synced with MapTiler basemaps. |
 
 ---
@@ -65,16 +66,16 @@ Check [versions.md](versions.md) before emitting script tags. Never use `latest`
 
 ### UMD `<script>` Bundle (Global `maptilersdk`)
 ```html
-<script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js"></script>
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.umd.min.js"></script>
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
 ```
 
 ### Browser Native ESM (`<script type="module">`)
 When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundle (never `.umd.min.js`):
 ```html
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
 <script type="module">
-  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
   // ...
 </script>
@@ -108,16 +109,17 @@ When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundl
 | `MapStyle.OPENSTREETMAP` | Familiar OSM vector styling | `.DARK` |
 | `MapStyle.TONER` | Deprecated — migrate to `MapStyle.BASE` or `MapStyle.STREETS.DARK` | — |
 
-### Language Control & One-Line Helpers
+### Language Control & Data Layers
 ```js
 maptilersdk.config.primaryLanguage = maptilersdk.Language.ENGLISH;
 map.setLanguage(maptilersdk.Language.AUTO); // AUTO, LOCAL, VISITOR, or ISO code
 
-// Layer helpers accept GeoJSON, URL (GeoJSON/GPX/KML), or MapTiler dataset UUID:
-maptilersdk.helpers.addPoint(map, {
-  data: pointsGeoJSON, pointColor: '#0084FF', pointRadius: 8,
-  cluster: true, showLabel: true, beforeId: 'waterway-label',
-});
+// Data layers (SDK 5.1+) accept GeoJSON, a URL (GeoJSON/GPX/KML), or a MapTiler dataset UUID:
+map.addLayer(new maptilersdk.PointLayer({
+  data: pointsGeoJSON,
+  style: { color: '#0084FF', radius: 8, showLabel: true },
+  collisionBehaviour: 'cluster',
+}));
 ```
 Full SDK references: [sdk-js-map.md](sdk-js-map.md) · [sdk-js-map-styles.md](sdk-js-map-styles.md) · [sdk-js-helpers.md](sdk-js-helpers.md) · [sdk-js-controls.md](sdk-js-controls.md) · [sdk-js-languages.md](sdk-js-languages.md).
 
@@ -129,8 +131,8 @@ Full SDK references: [sdk-js-map.md](sdk-js-map.md) · [sdk-js-map-styles.md](sd
 | :--- | :--- | :--- |
 | **iOS (Swift `3.0.0`)** | [mobile-sdks-ios.md](mobile-sdks-ios.md), [weather module](mobile-sdk-ios-modules-weather.md) | [mobile-sdks-ios-api-classes.md](mobile-sdks-ios-api-classes.md) |
 | **Android (Kotlin `2.7.0`)** | [mobile-sdks-android.md](mobile-sdks-android.md), [weather module](mobile-sdk-android-modules-weather.md) | [mobile-sdks-android-api-com-maptiler-maptilersdk-map.md](mobile-sdks-android-api-com-maptiler-maptilersdk-map.md) |
-| **Flutter** | [mobile-sdks-flutter.md](mobile-sdks-flutter.md) | Search `mobile-sdks-flutter-*.md` |
-| **React Native** | [mobile-sdks-react-native.md](mobile-sdks-react-native.md) | Search `mobile-sdks-react-native-*.md` |
+| **Flutter** | [mobile-sdks-flutter.md](mobile-sdks-flutter.md) | in the same file |
+| **React Native** | [mobile-sdks-react-native.md](mobile-sdks-react-native.md) | in the same file |
 
 ### iOS Minimal Map (SwiftUI)
 ```swift
@@ -148,8 +150,8 @@ struct ContentView: View {
     }
 }
 ```
-> `MTConfig.shared.setAPIKey(_:)` is `async` and MUST be awaited before map tile requests run. For UIKit use `MTMapView(frame:options:referenceStyle:)` inside `viewDidLoad` and `pinToSuperviewEdges()`
-> **iOS 3.0:** location tracking moved to the separate `MapTilerSDKLocation` package product. Add it to the app target, `import MapTilerSDKLocation`, then `map.locationManager?.startLocationUpdates()`; map-only apps no longer link `CLLocationManager`..
+> `MTConfig.shared.setAPIKey(_:)` is `async` and MUST be awaited before map tile requests run. For UIKit use `MTMapView(frame:options:referenceStyle:)` inside `viewDidLoad` and `pinToSuperviewEdges()`.
+> **iOS 3.0:** location tracking moved to the separate `MapTilerSDKLocation` package product. Add it to the app target, `import MapTilerSDKLocation`, then `map.locationManager?.startLocationUpdates()`; map-only apps no longer link `CLLocationManager`.
 
 ### Android Minimal Map (Jetpack Compose)
 ```kotlin
@@ -195,7 +197,7 @@ fun MapScreen(context: Context) {
 ### Ecosystem Packages
 | Package | Purpose | Latest Pin |
 | :--- | :--- | :--- |
-| `@maptiler/sdk` | Core MapTiler Web JS SDK | `v5.0.0` |
+| `@maptiler/sdk` | Core MapTiler Web JS SDK | `v5.1.0` |
 | `@maptiler/geosplats` | 3D Gaussian Splatting (WebGPU) | `v1.2.1` |
 | `@maptiler/geocoding-control` | Address autocomplete UI control | `v4.1.0` |
 | `@maptiler/weather` | Wind, temperature, pressure, radar layers | `v5.0.0` |
@@ -203,6 +205,6 @@ fun MapScreen(context: Context) {
 | `@maptiler/elevation-profile-control` | Route elevation chart | `v3.0.2` |
 | `@maptiler/marker-layout` | Non-colliding DOM marker layout | `v2.0.1` |
 | `@maptiler/ar-control` | Web AR 3D terrain | `v3.0.4` |
-| `@maptiler/client` | Headless Node.js / browser API client | `v3.4.0` |
+| `@maptiler/client` | Headless Node.js / browser API client | `v3.4.1` |
 | `@maptiler/routing-control` | Route planner UI (`DirectionsControl`) | `v1.0.0` |
 | `@maptiler/upload-js` | Browser uploads to MapTiler Cloud (server-side service token) | `1.1.2` |

@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MapTiler SDK JS — Feature-State Hover Highlight</title>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: relative; width: 100%; height: 100vh; }
@@ -28,7 +28,7 @@
   <div id="map"></div>
   <div class="info-card" id="card">Hover over a district polygon</div>
   <script type="module">
-    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+    import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
 
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
@@ -65,6 +65,10 @@
         generateId: true, // Mandatory when features lack top-level numeric id
       });
 
+      // Insert below the labels: first label layer above all other map layers (works in every MapTiler style)
+      const { layers } = map.getStyle();
+      const labelsId = layers[layers.findLastIndex((l) => l.type !== 'symbol') + 1]?.id;
+
       map.addLayer({
         id: 'districts-fill',
         type: 'fill',
@@ -73,7 +77,7 @@
           'fill-color': '#0084FF',
           'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.65, 0.25],
         },
-      }, 'waterway-label');
+      }, labelsId);
 
       // Companion line layer for crisp variable-width borders
       map.addLayer({
@@ -84,7 +88,7 @@
           'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#00D2FF', '#1d4ed8'],
           'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 3, 1.5],
         },
-      }, 'waterway-label');
+      }, labelsId);
 
       let hoveredId = null;
       const card = document.getElementById('card');
@@ -110,7 +114,7 @@
       });
     };
 
-    if (map.isStyleLoaded()) addHoverPolygons(); else map.once('load', addHoverPolygons);
+    map.onReadyAsync().then(addHoverPolygons);
   </script>
 </body>
 </html>

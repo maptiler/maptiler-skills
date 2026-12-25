@@ -53,14 +53,15 @@ def main():
         if line.strip().startswith('|') and line.strip().endswith('|'):
             parts = line.split('|')
             if len(parts) >= 4:
-                col1 = parts[1].strip().strip('`').strip() # e.g., {{site.versions.sdk}}
+                var = re.search(r'`([^`]+)`', parts[1]) # also matches "`site.versions.x` (proposed)"
+                col1 = var.group(1).strip() if var else parts[1].strip() # e.g., site.versions.sdk
                 col2 = parts[2].strip().strip('*').strip() # e.g., MapTiler SDK JS
                 col3 = parts[3].strip() # e.g., `v4.0.2` or 1.3.1
                 
                 # Normalizing for matching
                 norm_id = identifier.strip().lower()
-                if norm_id in ("client-js", "client_js"):
-                    norm_id = "client"
+                if norm_id in ("client", "client_js"):
+                    norm_id = "client-js"
                 
                 col1_clean = col1.lower()
                 col1_var = col1.replace('{{', '').replace('}}', '').strip().lower() # site.versions.sdk

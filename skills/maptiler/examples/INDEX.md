@@ -33,7 +33,7 @@
 * **[routing-node-backend.md](routing-node-backend.md)** — Node.js backend: `@maptiler/client` geocoding → routing → JSON summary, plus raw REST `curl`.
 * **[routing-control-directions.md](routing-control-directions.md)** — Ready-made route planner UI: `DirectionsControl` from `@maptiler/routing-control/directions` v1.0.0 (SDK v5 + Geocoding control v4), sidebar / corner / element placement, events.
 * **[routing-directions.md](routing-directions.md)** — Turn-by-turn routing via SDK v5 `maptilersdk.routing.directionsPost()` (`car`/`truck`/`bicycle`/`pedestrian`), route line, `fitBounds`, time/distance, instructions.
-* **[vector-layer-helpers.md](vector-layer-helpers.md)** — One-line `helpers.addPolyline` and `helpers.addHeatmap` inserted cleanly beneath basemap labels (`beforeId: 'waterway-label'`).
+* **[vector-layer-helpers.md](vector-layer-helpers.md)** — Data layers (SDK 5.1+): `HeatmapLayer`, `LineLayer`, `PolygonLayer`, `PointLayer`, placed below the basemap labels.
 * **[elevation-profile-lookup.md](elevation-profile-lookup.md)** — Point ground altitude lookup via `maptilersdk.elevation.at()`.
 * **[weather-wind-radar.md](weather-wind-radar.md)** — 60 FPS animated global wind layer with `@maptiler/weather` and time scrubber.
 
