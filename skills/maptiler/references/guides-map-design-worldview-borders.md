@@ -2,70 +2,46 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Disputed borders | Guides | Map design"
-description: "Display disputed borders according to selected country policies."
+title: "Show disputed borders | Guides | Map design"
+description: "Show disputed borders from the view of a selected country."
 ---
 
-# Disputed borders
+# Show disputed borders
 
-Border disputes are a challenge for cartographers: a map shouldn’t take sides in the conflict. MapTiler lets you display disputed borders according to a selected country’s policy.
+Some borders are disputed: two or more countries claim the same area, and each of them draws the border differently in its maps. By default, our maps show all disputed borders as dashed lines and don’t take sides. If you need to follow the official view of a specific country, you can change that.
 
-## Disputed borders
+## Select a country’s view
 
-A boundary or territorial dispute is a **disagreement over an area of land claimed by two or more political entities**. Each party publishes its own maps showing the area within its state territory, and **every conflict is unique**.
+1.  In [Map Designer](https://docs.maptiler.com/guides/map-design/editor/), open **Settings** (Alt + S) and go to the **Worldview** section.
+    
+2.  In **Borders**, select a country. The borders claimed by this country are then drawn as regular borders.
+    
 
-Most current border disputes are already included in MapTiler maps, so you can adjust the boundaries as you need.
-
-## Tagging in OpenStreetMap
-
-Displaying the disputed borders according to your preference is enabled by the [OpenStreetMap](https://www.openstreetmap.org/) specialized tags such as `disputed_name` or `claimed_by`. These tags, however not officially approved, are widely used among users. [MapTiler Planet](https://docs.maptiler.com/schema/planet/#boundary) and [OpenMapTiles schema](https://openmaptiles.org/schema/#boundary) used in MapTiler maps have similar tags that are in compliance with the OSM ones.
-
-`Disputed_name` tag contains the name of the disputed area without spaces and is valid for country boundaries only (`admin_level = 2`).
-
-`Claimed_by` tag consists of the ISO2 country code and specifies the country according to which’s policy the borders will be displayed. A list of the ISO2 country codes can be found for example [here](https://www.nationsonline.org/oneworld/country_code_list.htm).
-
-There is also the basic `disputed` tag which defines whether the border is (`value = 1`) or is not disputed (`value = 0`).
-
-## Change disputed borders in one click
-
-MapTiler allows you to quickly create a map that would be in line with the selected country’s policy.
-
-1.  Log in to your Cloud account and select a map either from your maps or Standard maps section: [MapTiler - Maps](https://cloud.maptiler.com/maps/), then click on **Customize a copy**.
-2.  Select Settings (Alt+s)
-3.  From the Borders drop-down list select **Preferred country borders**.
-
-You can **choose from the following countries’** points of view: Abkhazia, Armenia, Benin, Bhutan, Burkina Faso, China, Egypt, Ethiopia, France, Guyana, India, Israel, Italy, Kenya, Kosovo, Kyrgyzstan, Malawi, Nagorno Karabakh, Nepal, Pakistan, Palestine, Russia, South Ossetia, South Sudan, Spain, Sudan, Syria, Tanzania, Turkey, Ukraine and Western Sahara.
+To show all claims again, set **Borders** to `All disputed`.
 
 Note
 
 Missing a country’s point of view, or need to adjust one? [Contact our support](https://docs.maptiler.com/support/requests/).
 
-## Change disputed borders automatically
+## Match the visitor’s country
 
-In your own map application, the disputed borders can also change automatically to match the policy of the country your map visitor is from. The [Geolocation API](https://docs.maptiler.com/cloud/api/geolocation/) detects the visitor’s country, and your code then applies its borders view. 👉 [Disputed borders by visitor’s location](https://docs.maptiler.com/sdk-js/examples/ip-disputed-borders/) code example
+In your own app, the borders can change automatically to match the view of the visitor’s country. The [Geolocation API](https://docs.maptiler.com/cloud/api/geolocation/) detects the country, and your code applies the right view. 👉 [Disputed borders by visitor’s location](https://docs.maptiler.com/sdk-js/examples/ip-disputed-borders/) code example
 
-## Advanced changing of disputed borders
+## Show or hide specific borders
 
-If you want to dig a bit deeper into the disputed borders mapping, go to the **Layers** panel. Click on any borders layer and go to the **Data** tab.
+For more control, for example to hide a single claim, [filter](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/) the **Disputed border** layer. It uses the [`country_border_disputed`](https://docs.maptiler.com/schema/planet-v4/#country_border_disputed) data with these attributes:
 
-In the **Filter** properties, you can work with the disputed attribute tags:
+| Attribute | What it contains | Example |
+| --- | --- | --- |
+| `claimed_by` | Code of the country that claims the border (ISO 3166-1 alpha-2) | `IN` |
+| `disputed_name` | Name of the disputed border or area, without spaces | `WesternSahara` |
 
--   `disputed`
--   `disputed_name`
--   `claimed_by`
+To find the value for a specific border, open the **Data** tab of the **Disputed border** layer and click the border in the map.
 
-For highlighting just the borders that are disputed use **disputed Yes option** (or `disputed==1` filter in the JSON editor) and adjust the line styling (you can change color, width or use a dash array).
+Note
 
-You can also work with the `claimed_by` tag and [country codes](https://www.nationsonline.org/oneworld/country_code_list.htm). For example, if you want to see Kashmir from India’s point of view, add the filter `claimed_by == IN`.
+In older [v3 maps](https://docs.maptiler.com/updates/deprecated/#map-version), disputed borders are in the `boundary` data layer together with all other borders. Keep the filter `disputed` = `1` in place when you add your own.
 
-With `disputed_name` filter, you can write specific values stored in the borders data. Click on the preferred border on the map > click on disputed\_name > copy the value > add it to the filter with a “plus” button.
+## Style the borders
 
-![disputed\_borders\_name.png](https://docs.maptiler.com/guides/map-design/worldview/borders/17324652106257_370bdfb985.webp)
-
-### Removal of disputed borders
-
-Some claims (such as Moroccan over Western Sahara) require **hiding the disputed borders** between the two territories. You can filter out the border with `claimed_by` or  `disputed_name` tags and then use the **“eye” icon** next to the layer name to hide it.
-
-### Styling
-
-The map design of the disputed borders is often being discussed by cartographers. A **dashed line** is the most commonly used style. This can be achieved in the Style tab under **Advanced outline properties** > **Dasharray.** The format is **number, number** (**lengths** of the alternating dashes, **gaps** that form the dash pattern). Another way to add a bit of uncertainty is a **blur** (under Effects) or adjustment of **opacity**. If preferred, you can also edit the whole layer design in the **JSON editor** (Alt+E).
+People expect disputed borders to look different from the regular ones, most often as a **dashed line**. To change the dashes, open the layer, go to **Advanced outline properties**, and set **Dasharray**. The first number is the length of the dash and the second is the length of the gap. To make the border less prominent, lower its opacity or add a blur.

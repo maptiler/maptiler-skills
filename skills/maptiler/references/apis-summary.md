@@ -14,9 +14,9 @@ Overview of OpenAPI specifications available via `get_api_spec`.
 
 ### Available Services & Capabilities
 
-- **`cloud-api`** (MapTiler API reference): MapTiler API allows you to programmatically access all the data, maps, services, and resources available in your MapTiler account.
+- **`cloud-api`** (MapTiler API reference): MapTiler API allows you to programmatically access all the data, maps, services, and resources available in your MapTiler account. 
 
-Access to your resources via MapTiler API is read-only, and therefore safe and well suited for public end-user applications. You can use it to add a map directly to your website, request map tiles, create an image with a location map for your business, search for addresses, and more.
+Access to your resources via MapTiler API is read-only, and therefore safe and well suited for public end-user applications. You can use it to add a map directly to your website, request map tiles, create an image with a location map for your business, search for addresses, and more. 
 
 The universal public API request format is:
 

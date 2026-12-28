@@ -10,10 +10,6 @@ description: "Rotate 3D models by setting the roll property."
 
 Use the [MapTiler 3D JS module](https://docs.maptiler.com/sdk-js/modules/3d/) to rotate a 3D model, setting the roll property. Roll the model on its central axis. Indicate the rotation angle in degrees. Thanks to the 3D JS module we can add 3D models to the map and configure it as we want, rotating it, animating it, scaling it, etc.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 [Model credit](#fn:1)
 
 ### NPM module setup
@@ -138,12 +134,14 @@ body {margin: 0; padding: 0;}
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Add a 3D model</title>
-<script src="https://cdn.jsdelivr.net/npm/lil-gui@0.19"></script>
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-
-<script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+      }
+    }
+  </script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
 <style>
   body {margin: 0; padding: 0;}
   #map {position: absolute; top: 0; bottom: 0; width: 100%;}
@@ -151,7 +149,9 @@ body {margin: 0; padding: 0;}
 </head>
 <body>
 <div id="map"></div>
-<script>
+<script type="module">
+  import * as maptilersdk from "@maptiler/sdk";
+  import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 
   const center = [2.3492790851936776, 48.85417501375531];

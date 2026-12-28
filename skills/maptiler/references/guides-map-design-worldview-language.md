@@ -2,35 +2,33 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Change language in a map | Guides | Map design"
-description: "How to change the map language in MapTiler Cloud."
+title: "Change the map language | Guides | Map design"
+description: "Change the language of map labels or show two languages."
 ---
 
-# Change language in a map
+# Change the map language
 
-This page explains how to **change language** in a map. This is done in the MapTiler Map Designer **Settings panel** (Alt+S).
+You can show the labels in your map in one language, or in two languages at once. The change applies to the whole map.
 
-## Change language
+## Set the language
 
-In MapTiler Map Designer, go to **Settings (Alt+S)** and see the **Worldview section**.
+1.  In [Map Designer](https://docs.maptiler.com/guides/map-design/editor/), open **Settings** (Alt + S) and go to the **Worldview** section.
+    
+2.  Select the **Language**. Apart from specific languages, there is a `Local` option, which shows each place in the language of its country: München in Germany, Praha in Czechia, and so on.
+    
+3.  To add a second language under the first one, select the **Translation**. For example, travel maps often combine the traveler’s language with `Local`, because that’s what people see on signs.
+    
 
-There are 3 main language options to choose from: **Defined by style**, **English**, and **Local**.
+If a place has no name in the selected language, the map shows its local name.
 
-![language-options.png](https://docs.maptiler.com/guides/map-design/worldview/language/20883123960977_9c0e3a4150.webp)
+Note
 
-1\. **Defined by style= default setting** for all MapTiler main styles.
+If the language is `Defined by style`, your map uses different languages in different layers. When you select a language, it replaces all of them.
 
-2\. **English** = uses English names to make the map understandable for the potential majority of users
+## Change the language in your app
 
-3\. **Local =** uses the **native language** of each country (attribute `name` instead of, for example, English naming `name:en`).
+With MapTiler SDK JS, you can change the language while people use the map, for example to match the language of their browser. See the [list of languages](https://docs.maptiler.com/sdk-js/api/languages/) and these examples:
 
-The other options allow picking any preferred language. When selecting any other option than Defined by style, MapTiler Map Designer displays **Translation** –⁠ second naming where you can again choose any other language. 
-
-## MapTiler SDK
-
-You can control the map language from [MapTiler SDK](https://www.maptiler.com/sdk-javascript/). This way, you can implement **language changing based on the IP address** of users, among other things. See the documentation and examples below:
-
--   [Languages](https://docs.maptiler.com/sdk-js/api/languages/)
--   [How to change the default map labels language](https://docs.maptiler.com/sdk-js/examples/language-map/)
--   [Change a map’s language](https://docs.maptiler.com/sdk-js/examples/language-switch/)
--   [How to change the map label language based on the visitor’s location](https://docs.maptiler.com/sdk-js/examples/ip-map-language/)
+-   [Set the default language of map labels](https://docs.maptiler.com/sdk-js/examples/language-map/)
+-   [Let people switch the language](https://docs.maptiler.com/sdk-js/examples/language-switch/)
+-   [Choose the language by the visitor’s location](https://docs.maptiler.com/sdk-js/examples/ip-map-language/)

@@ -111,7 +111,7 @@ The [Contours tileset](https://cloud.maptiler.com/tiles/contours/) is available 
 See the documentation article about the practical usage of the Contour tileset:
 
 -   [Improve terrain visualization in glacial regions](https://docs.maptiler.com/guides/map-design/editor/)
--   [Contours and mountain peaks in feet](https://docs.maptiler.com/guides/map-design/worldview/units/)
+-   [Contours and mountain peaks in feet](https://docs.maptiler.com/guides/map-design/worldview/#units)
 
 ## Self-hosting via MapTiler data
 

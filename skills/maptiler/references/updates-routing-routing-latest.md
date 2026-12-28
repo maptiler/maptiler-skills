@@ -2,17 +2,17 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "MapTiler Routing – release 2026-12 | Guides"
+title: "MapTiler Routing – release 2026-12-16 | Guides"
 description: "Release report for MapTiler Routing"
 ---
 
-# MapTiler Routing – release 2026-12
+# MapTiler Routing – release 2026-12-16
 
 This report provides a snapshot of our [Routing](https://docs.maptiler.com/cloud/api/routing/) services. We regularly update the routing data to integrate the latest road network and improve the Directions API.
 
--   Status: **Upcoming**
+-   Status: **Production**
 -   Production deployment date: **2026-12-16**
--   Routing version: **2026-12**
+-   Routing version: **2026-12-16**
 
 ## Main changes
 

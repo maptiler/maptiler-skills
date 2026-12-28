@@ -3,82 +3,51 @@
 
 ---
 title: "Add a new style layer | Guides | Map design"
-description: "Learn how to add new style layers to maps."
+description: "Add a new layer to your map in Map Designer."
 ---
 
 # Add a new style layer
 
-This page describes how to **add a new style layer to a map** in MapTiler Map Designer.
+A style layer takes features from a data source, such as countries or house numbers, and draws them on your map. Add one when your map doesn’t show something you need, or when you want to style a part of the data separately, for example a single country.
+
+This guide adds a layer with all countries from the Countries dataset in Catalog. The same steps work for any data source, including [your own data](https://docs.maptiler.com/guides/map-design/editor/data-sources/).
 
 ## Add a layer
 
-Go to the **Layers panel** (Alt+L) and click the **“plus”** button next to search. Select the **Layer** option.
+1.  Open your map in Map Designer and go to **Layers** (Alt + L).
+2.  Click the plus button next to the search field and select **Layer**.
+3.  Choose the source layer, which is the part of a data source you want to draw. The dialog lists the data sources in your map first, then your own data and Catalog. For this example, search for “countries”, open **Countries**, and select `administrative`.
+4.  Choose which features to include:
+    -   **Geometry:** Some source layers contain more than one geometry type. Pick the one you want to style. See [Geometry vs visualization](#geometry-vs-visualization).
+    -   **Filters:** Features in green are included, features in red aren’t. For countries without their regions, go to **Filter level** and select only `0`. To learn more, see [Filter layers](https://docs.maptiler.com/guides/map-design/editor/layers/filtering/).
+5.  Choose a parent block, a visualization, and a name for the layer. The block only organizes the layer list. It doesn’t affect the map.
+6.  Click **Add layer**.
 
-![add-layer.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17472335038609_8e9a1b2039.webp)
+![Last step of the Add layer dialog with a parent block, visualization, and layer name](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17476070641809_03639ceb0f.webp)
 
-**1\. First, select a source layer from data sources**.
+The new layer has a default color and covers everything below it, so the next two things to do are usually:
 
-![add-layer-1.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17491407635857_582bcd13b4.webp)
+-   [Style the layer](https://docs.maptiler.com/guides/map-design/editor/layers/styling/).
+-   Move the layer below the labels and roads. See [Change the layer order](#layer-order).
 
-Data sources include **MapTiler data** such as MapTiler Planet, Contours, Terrain RGB etc. or **your own datasets**. (More details about data sources can be found [here](https://docs.maptiler.com/guides/map-design/editor/data-sources/).)
+If you can’t see the new layer, check that you’re looking at a place that has data, and that the filters don’t exclude all features.
 
-In this example, we chose a house number source layer from MapTiler Planet.
+## Change the layer order
 
-![choose-source-layer.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17475279805713_d12de17254.webp)
-
-**2\. Specify the layer’s data content**.
-
-Here you should choose the **geometry** of the layer, and if needed, you can **filter** out only specific values. Some layers can have multiple options of geometries. For example, the transportation layer can be both a LineString or Polygon.
-
-We choose Point for a house number (as this is the only option), and we won’t be filtering any data.
-
-![layer-content.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17476070633361_2e4bec05dd.webp)
-
-**3\. Include the layer into your map.**
-
-In this step, you select a parent **block**, **visualization** type, and layer **name**. Visualization options depend on the geometry of the data layer. 
-
-For our house number layer, we used Symbol visualization.
-
-![include-layer.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17476070641809_03639ceb0f.webp)
-
-By clicking on Add layer, your new style layer will be added to your map with **default settings and colors**.
-
-![added-layer.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17476070644113_93da64a737.webp)
-
-You can easily adapt these. Layer styling is explained in this [article](https://docs.maptiler.com/guides/map-design/editor/layers/styling/). You can also change the **order** of the layer in the **Verticality** tab.
-
-![style-layer.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17476070647441_cc74c05b43.webp)
+The order in the **Verticality** tab is the order on the map: the first layer is drawn on top. Select a layer and press Alt + ↓ or Alt + ↑ to move it. You can also right-click the layer and select **Move**.
 
 ## Geometry vs visualization
 
-Geometry and visualization menus appear when adding a new style layer or working with already added layers. **Geometry** is related to **data representation,** whereas **visualization** specifies the **styling** options.
-
-Let’s illustrate this on a Bridge layer. Bridge geometry can be either a **Polygon** or **LineString**. If you select Polygon, you will get areas of bridges that you can style. 
-
-![geometry-polygon.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17494040316817_9be0147a5c.webp)
-
-Bridge visualization can be a **Polygon, Line, Extrusion or Symbol**. However, don’t mix the Line visualization with LineString geometry. If you select Line visualization, you will still get bridge areas, only with a colored outline.
-
-![visualization-line.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17494040319889_4d3186ab79.webp)
-
-If you select LineString geometry, you get bridge lines.
-
-![geometry-linestring.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17494040322193_6de9e420e4.webp)
-
-You can visualize the LineString geometry as a **Line, Symbol, or Heatmap**.
-
-![visualization-line-2.png](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/17501792724369_ad6b20a760.webp)
-
-The options available for visualization always depend on the geometry type. See the table below.
+**Geometry** is the shape stored in the data. **Visualization** is how the layer draws that shape. The geometry decides which visualizations you can use:
 
 | **Geometry** | **Visualization** |
 | --- | --- |
-| Point | Point, Symbol, Heatmap |
+| Point | Symbol, Point, Heatmap |
 | LineString | Line, Symbol, Heatmap |
 | Polygon | Polygon, Line, Extrusion, Symbol |
-| Mixed | Polygon, Line, Extrusion, Symbol, Heatmap |
-| Terrain/hillshade layers | Hillshade |
-| Raster/satellite layers | Raster |
+| Terrain | Hillshade, Color relief |
+| Raster | Raster |
 
-More information about the visualization options can be found in [GL Style Specification](https://docs.maptiler.com/gl-style-specification/layers/#type). Geometry types encoded in MBTiles are based on the [MVT spec](https://github.com/mapbox/vector-tile-spec/tree/master/2.1#434-geometry-types).
+The same data can look very different depending on this choice. For example, a lake is a polygon in the data. With the Polygon visualization, the layer fills its area. With the Line visualization, it draws only the shoreline.
+
+You can change both later: the visualization in the **Style** tab of the layer, the geometry in the **Data** tab. For details on each visualization, see the [GL Style Specification](https://docs.maptiler.com/gl-style-specification/layers/#type).

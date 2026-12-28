@@ -8,56 +8,37 @@ description: "Add a custom watermark to protect or brand your maps."
 
 # Custom watermark
 
-Watermarks help protect your maps against misuse or serve as a means of brand promotion. You can include a custom watermark in a MapTiler map using **Map Designer**.
+A watermark helps protect your map against misuse, or promotes your brand. In Map Designer, you add it as an image that repeats across the whole map.
 
-## Prepare custom watermark
+## Prepare the image
 
-When preparing your watermark image, keep these technical limitations in mind:
+-   The background must be **transparent**, otherwise the watermark hides the map.
+-   The maximum size is **512×512 px**. In the map, the image renders in half of its original size.
+-   The image repeats without gaps. To space the watermarks out, leave empty space around your logo or text.
 
--   Your image must have **transparent** background.
--   Size is limited to max **512×512 px**.
--   **Format** can be PNG or SVG, but SVG must be converted to raster during upload.
+Other requirements are the same as for [raster icons](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/#raster).
 
-Other requirements are the same as for standard icons. See 👉 [how to prepare custom icons](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/).
+## Upload the image
 
-## Upload watermark image
+Watermarks are stored in icon sets, together with icons. [Upload your image](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/#add) to a new set, or to an existing set with raster icons.
 
-Watermark is currently treated as a special type of **icon**. You’ll upload it via our [icon sets management](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/):
-
-1.  Open the [Map Designer](https://cloud.maptiler.com/maps/editor).
-    
-2.  Open the “hamburger” menu and click **Icon sets**.
-    
-    ![Open icon set management](https://docs.maptiler.com/guides/map-design/icons/img/settings-icons.png)
-    
-3.  Click the plus button to create a new custom icon set. You can also add your watermark image to an existing _non-customizable (raster)_ set.
-    
-4.  Click **Add icons**. Upload your raster watermark image (PNG). For vector input, see special instructions below.
-    
-
-### Uploading SVG
-
-If you’re uploading your file in vector format, you MUST convert it to raster during upload. Vector images are not usable due to the underlying format (SDF) in which we save them for map use.
-
-To convert your image to raster, switch off the **Customizable icons (SDF sprite)** option in the upload dialog:
+**SVG files** must be converted to raster during the upload. To do that, turn off the **Customizable icons (SDF sprite)** option in the upload dialog:
 
 ![Turn off customizability for vector icons](https://docs.maptiler.com/guides/map-design/icons/img/customizable-vector-icons.png)
 
-## Add watermark to map
+If you leave the option on, the image will look blurry and lose its colors.
 
-Once uploaded, you can apply the watermark to your map:
+## Add the watermark to a map
 
-1.  Go to menu **Layers** and duplicate the `Background` layer.
+1.  In **Layers**, right-click the **Background** layer and select **Duplicate**.
     
-2.  Switch view from **Blocks** to **Verticality**. Both background layers are at the bottom.
+2.  Switch from **Blocks** to **Verticality** and [move the copy to the top](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/#layer-order). If you used the search to find the layer, clear it first, because layers can’t be moved in a filtered list.
     
-3.  Drag the `Background copy` layer to the top and click on it. (You can also rename it to `Watermark`.)
+    The copy now covers the whole map. This is expected, and the next step fixes it.
     
-4.  Go to section **Fill** and click on the **Pattern** field. Find the right set in the drop-down and select your watermark image.
+3.  In the copy, go to the **Fill** section and click the **Pattern** field. Select your icon set in the drop-down and click your watermark.
     
-5.  Adjust **Opacity** of the _layer_ (not the _fill_!) to make the watermark more subtle and translucent.
+4.  In the **Layer** section, lower the **Opacity** to make the watermark more subtle.
     
 
-## Next steps
-
-When you’re happy with your map, [save and publish it](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map/).
+To see the watermark on your website or in your app, [save and publish the map](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map/).

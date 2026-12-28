@@ -12,10 +12,6 @@ Animate multidimensional routes with a dynamic camera that follows the journey i
 
 This demonstration showcases how to animate multidimensional routes in a map.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 [Model credit](#fn:1)
 
 ### NPM module setup
@@ -638,10 +634,14 @@ body {
     }
   </style>
 
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-  <script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+      }
+    }
+  </script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
 </head>
 
@@ -651,7 +651,9 @@ body {
   <div id="rio-marker" class="marker"></div>
   <div id="lisboa-marker" class="marker"></div>
   <button id="play-button">Go!</button>
-  <script>
+  <script type="module">
+    import * as maptilersdk from "@maptiler/sdk";
+    import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
     const animationDuration = 5000; // 20 seconds
     const atAirportZoom = 7;
     const midAirZoom = 4;

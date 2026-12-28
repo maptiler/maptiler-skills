@@ -24,6 +24,14 @@ Examples Mobile-sdk Mobile-sdk-ios Ios Mobile-meteo
 
 Show weather radar reflectivity on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-radar/)
 
+ [![Display a weather wind layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather wind layer
+
+Examples Mobile-sdk Mobile-sdk-ios Ios Mobile-meteo
+
+Show animated wind speed and direction on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-wind/)
+
  [![Display a weather temperature layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Weather temperature layer
@@ -47,13 +55,5 @@ Show rain and snow intensity on iOS maps.](https://docs.maptiler.com/mobile-sdk/
 Examples Mobile-sdk Mobile-sdk-ios Ios Mobile-meteo
 
 Show air pressure at sea level on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-pressure/)
-
- [![Display a weather wind layer - Swift SDK](https://docs.maptiler.com/assets/img/example-card.webp)
-
-## Weather wind layer
-
-Examples Mobile-sdk Mobile-sdk-ios Ios Mobile-meteo
-
-Show animated wind speed and direction on iOS maps.](https://docs.maptiler.com/mobile-sdk/ios/examples/weather-wind/)
 
 Reset filter Founds X results.

@@ -83,7 +83,6 @@ By default, the geolocation control is enabled and included to the map with thes
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <title>MapTiler Geolocate control</title>
-          
        <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
        <style>
          body { margin: 0; padding: 0; }
@@ -93,7 +92,10 @@ By default, the geolocation control is enabled and included to the map with thes
      <body>
        <div id="map"></div>
        <script type="module">
-              
+           import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
+           maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+           const map = new maptilersdk.Map({
+             container: 'map', // container's id or the HTML element to render the map
              style: maptilersdk.MapStyle.STREETS,
                 
              center: [16.62662018, 49.2125578], // starting position [lng, lat]

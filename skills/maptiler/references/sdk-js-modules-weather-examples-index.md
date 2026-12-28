@@ -8,16 +8,6 @@ description: "Examples for learning how to add weather layers to your maps."
 
 # MapTiler Weather Examples
 
- [![Weather custom popup](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather custom popup
-
-Examples Sdk-js Marker-layout
-
-Create highly customizable popups for weather maps using MarkerLayout.](https://docs.maptiler.com/sdk-js/examples/weather-custom-popup/)
-
  [![Weather Plus wind arrow layer](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
@@ -27,66 +17,6 @@ Create highly customizable popups for weather maps using MarkerLayout.](https://
 Examples Sdk-js Weather-plus
 
 Visualize wind direction and speed using animated wind arrows.](https://docs.maptiler.com/sdk-js/examples/weather-plus-wind-arrow/)
-
- [![Weather wind and temperature layer](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather wind and temperature layer
-
-Examples Sdk-js
-
-Visualize wind and temperature layers with cursor data.](https://docs.maptiler.com/sdk-js/examples/weather-wind-temperature/)
-
- [![Weather radar layer](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather radar layer
-
-Examples Sdk-js
-
-Visualize weather radar layers and view localized radar data.](https://docs.maptiler.com/sdk-js/examples/weather-radar/)
-
- [![Weather temperature layer](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather temperature layer
-
-Examples Sdk-js
-
-Visualize temperature layers and view localized data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-temperature/)
-
- [![Weather Plus pressure isolines layer labels](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather+ pressure isolines layer labels
-
-Examples Sdk-js Weather-plus
-
-Display high and low atmospheric pressure extreme value labels.](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines-labels/)
-
- [![Weather layer switcher](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather layer switcher
-
-Examples Sdk-js
-
-Switch weather layers and view detailed data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-layer-switcher/)
-
- [![Weather Plus wind arrow layer animated](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather+ wind arrow layer animated
-
-Examples Sdk-js Weather-plus
-
-Animate wind arrows and view cursor-specific wind speed data.](https://docs.maptiler.com/sdk-js/examples/weather-plus-wind-arrow-animated/)
 
  [![Weather Cloud coverage displayed from radar data](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -108,45 +38,35 @@ Examples Sdk-js Marker-layout
 
 Create a weather map using the Marker Layout to show your custom weather markers icons, animated SVGs or Lotties.](https://docs.maptiler.com/sdk-js/examples/marker-layout-weather/)
 
- [![Weather precipitation layer](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Weather wind show direction arrow](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Weather precipitation layer
+## Weather wind direction
 
 Examples Sdk-js
 
-Visualize precipitation layers and view localized data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-precipitation/)
+Visualize wind layer with speed and direction.](https://docs.maptiler.com/sdk-js/examples/weather-wind-direction/)
 
- [![Weather pressure layer](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Weather wind and temperature layer](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Weather pressure layer
+## Weather wind and temperature layer
 
 Examples Sdk-js
 
-Visualize pressure layers and view localized data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-pressure/)
+Visualize wind and temperature layers with cursor data.](https://docs.maptiler.com/sdk-js/examples/weather-wind-temperature/)
 
- [![Weather Plus pressure isolines layer](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
-
-## Weather+ pressure isolines layer
-
-Examples Sdk-js Weather-plus
-
-Visualize atmospheric pressure isolines using Weather Plus datasets.](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines/)
-
- [![Weather Plus pressure isolines layer animated](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Weather radar layer](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Weather+ pressure isolines layer animated
+## Weather radar layer
 
-Examples Sdk-js Weather-plus
+Examples Sdk-js
 
-Animate atmospheric pressure isolines and view precise cursor data.](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines-animated/)
+Visualize weather radar layers and view localized radar data.](https://docs.maptiler.com/sdk-js/examples/weather-radar/)
 
  [![Weather layer with a custom color blind ramp](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -178,14 +98,94 @@ Examples Sdk-js
 
 Visualize weather wind layer and get wind speed.](https://docs.maptiler.com/sdk-js/examples/weather-wind/)
 
- [![Weather wind show direction arrow](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Weather Plus pressure isolines layer](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Weather wind direction
+## Weather+ pressure isolines layer
+
+Examples Sdk-js Weather-plus
+
+Visualize atmospheric pressure isolines using Weather Plus datasets.](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines/)
+
+ [![Weather custom popup](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather custom popup
+
+Examples Sdk-js Marker-layout
+
+Create highly customizable popups for weather maps using MarkerLayout.](https://docs.maptiler.com/sdk-js/examples/weather-custom-popup/)
+
+ [![Weather temperature layer](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather temperature layer
 
 Examples Sdk-js
 
-Visualize wind layer with speed and direction.](https://docs.maptiler.com/sdk-js/examples/weather-wind-direction/)
+Visualize temperature layers and view localized data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-temperature/)
+
+ [![Weather Plus wind arrow layer animated](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather+ wind arrow layer animated
+
+Examples Sdk-js Weather-plus
+
+Animate wind arrows and view cursor-specific wind speed data.](https://docs.maptiler.com/sdk-js/examples/weather-plus-wind-arrow-animated/)
+
+ [![Weather layer switcher](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather layer switcher
+
+Examples Sdk-js
+
+Switch weather layers and view detailed data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-layer-switcher/)
+
+ [![Weather Plus pressure isolines layer animated](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather+ pressure isolines layer animated
+
+Examples Sdk-js Weather-plus
+
+Animate atmospheric pressure isolines and view precise cursor data.](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines-animated/)
+
+ [![Weather precipitation layer](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather precipitation layer
+
+Examples Sdk-js
+
+Visualize precipitation layers and view localized data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-precipitation/)
+
+ [![Weather pressure layer](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather pressure layer
+
+Examples Sdk-js
+
+Visualize pressure layers and view localized data under cursors.](https://docs.maptiler.com/sdk-js/examples/weather-pressure/)
+
+ [![Weather Plus pressure isolines layer labels](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+
+## Weather+ pressure isolines layer labels
+
+Examples Sdk-js Weather-plus
+
+Display high and low atmospheric pressure extreme value labels.](https://docs.maptiler.com/sdk-js/examples/weather-plus-pressure-isolines-labels/)
 
 Reset filter Founds X results.

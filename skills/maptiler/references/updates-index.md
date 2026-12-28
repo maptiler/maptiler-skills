@@ -12,6 +12,14 @@ This page lists major updates to our products with focus on technical specs and 
 
 ## 2026-12
 
+### 3D JS v5 {#3d-js-v5}
+
+We’ve released a new major version of the 3D JS module for MapTiler SDK JS. It works with MapTiler SDK JS v5, comes as an ES module build on the CDN, and types the events of 3D items. If you’re upgrading from v4, _please note that there are some breaking changes._ 👉 [Learn how to migrate from v4 to v5](https://docs.maptiler.com/sdk-js/modules/3d/migration-v4-to-v5/)
+
+### Routing release notes
+
+We’ve started publishing release reports for the [Routing API](https://docs.maptiler.com/cloud/api/routing/), the same way we do for Geocoding. Each report lists what changed in the routing data, when it goes to production, and whether any action is needed on your side. 👉 [See the MapTiler Routing updates](https://docs.maptiler.com/updates/routing/)
+
 ### Automatic georeferencing
 
 You can now let AI georeference your data automatically, both drone and aerial images in the Georeferencer and splat models in the 3D Editor. To georeference images and splat models from your own code, use the [Auto georeferencing API](https://docs.maptiler.com/cloud/admin-api/auto_georeference/). 👉 Learn how to georeference [images](https://docs.maptiler.com/guides/georeferencer/get-started/#automatic-georeferencing) or [splat models](https://docs.maptiler.com/guides/geosplats/3d-editor/get-started/#automatic-georeferencing) automatically

@@ -14,7 +14,7 @@ The following protocols are available globally.
     
     Protocol requirements for all annotation objects.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTAnnotation/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTAnnotation/)
     
     #### Declaration
     
@@ -24,11 +24,37 @@ The following protocols are available globally.
     public protocol MTAnnotation : Sendable
     ```
     
+-   `[MTCommand](#/s:11MapTilerSDK9MTCommandP)`
+    
+    Undocumented
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTCommand/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public protocol MTCommand : Sendable
+    ```
+    
+-   `[MTValueCommand](#/s:11MapTilerSDK14MTValueCommandP)` From MapTilerSDK
+    
+    Undocumented
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public protocol MTValueCommand : MTCommand
+    ```
+    
 -   `[MTVectorLayerHelper](#/s:11MapTilerSDK19MTVectorLayerHelperP)`
     
     Base protocol adopted by vector layer helpers to share defaults and common option normalization logic.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTVectorLayerHelper/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTVectorLayerHelper/)
     
     #### Declaration
     
@@ -42,7 +68,7 @@ The following protocols are available globally.
     
     Protocol requirement for all Logger objects.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTLoggable/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTLoggable/)
     
     #### Declaration
     
@@ -52,26 +78,11 @@ The following protocols are available globally.
     public protocol MTLoggable : Sendable
     ```
     
--   `[MTLocationManagerDelegate](#/s:11MapTilerSDK25MTLocationManagerDelegateP)`
-    
-    Protocol requirements for location manager.
-    
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTLocationManagerDelegate/)
-    
-    #### Declaration
-    
-    Swift
-    
-    ```
-    @MainActor
-    public protocol MTLocationManagerDelegate : AnyObject
-    ```
-    
 -   `[MTControllable](#/s:11MapTilerSDK14MTControllableP)`
     
     Defines methods for adding the map controls.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTControllable/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTControllable/)
     
     #### Declaration
     
@@ -86,7 +97,7 @@ The following protocols are available globally.
     
     Defines methods for navigating the map.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTNavigable/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTNavigable/)
     
     #### Declaration
     
@@ -101,7 +112,7 @@ The following protocols are available globally.
     
     Defines methods for adjusting rendering parameters.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTRendering/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTRendering/)
     
     #### Declaration
     
@@ -116,7 +127,7 @@ The following protocols are available globally.
     
     Defines methods for map styling methods.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTStylable/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTStylable/)
     
     #### Declaration
     
@@ -131,7 +142,7 @@ The following protocols are available globally.
     
     Defines methods for manipulating zoom level.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTZoomable/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTZoomable/)
     
     #### Declaration
     
@@ -146,7 +157,7 @@ The following protocols are available globally.
     
     Defines gestures behaviour.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTGesture/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTGesture/)
     
     #### Declaration
     
@@ -161,7 +172,7 @@ The following protocols are available globally.
     
     Map view content requirements.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTMapViewContent/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTMapViewContent/)
     
     #### Declaration
     
@@ -175,7 +186,7 @@ The following protocols are available globally.
     
     Delegate responsible for map event propagation
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTMapViewDelegate/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTMapViewDelegate/)
     
     #### Declaration
     
@@ -190,7 +201,7 @@ The following protocols are available globally.
     
     Protocol requirements for all types of Layers.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTLayer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTLayer/)
     
     #### Declaration
     
@@ -204,7 +215,7 @@ The following protocols are available globally.
     
     Protocol requirements for all types of Sources.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTSource/)
     
     #### Declaration
     
@@ -218,7 +229,7 @@ The following protocols are available globally.
     
     Protocol requirements for all tile type sources.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTTileSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTTileSource/)
     
     #### Declaration
     
@@ -228,11 +239,26 @@ The following protocols are available globally.
     public protocol MTTileSource : MTSource
     ```
     
+-   `[MTMapModule](#/s:11MapTilerSDK11MTMapModuleP)`
+    
+    Protocol for creating external modules that can interact with the map’s lifecycle
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTMapModule/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    @MainActor
+    public protocol MTMapModule : AnyObject
+    ```
+    
 -   `[MTOfflineDownloadDelegate](#/s:11MapTilerSDK25MTOfflineDownloadDelegateP)`
     
     Delegate protocol for receiving offline download events.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Protocols/MTOfflineDownloadDelegate/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Protocols/MTOfflineDownloadDelegate/)
     
     #### Declaration
     
@@ -240,4 +266,19 @@ The following protocols are available globally.
     
     ```
     public protocol MTOfflineDownloadDelegate : AnyObject, Sendable
+    ```
+    
+-   `[MTLocationManagerDelegate](#/s:19MapTilerSDKLocation25MTLocationManagerDelegateP)`
+    
+    Protocol requirements for location manager.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDKLocation/Protocols/MTLocationManagerDelegate/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    @MainActor
+    public protocol MTLocationManagerDelegate : AnyObject
     ```

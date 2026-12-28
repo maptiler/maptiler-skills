@@ -10,10 +10,6 @@ description: "Integrate 3D models into your interactive globe map surface."
 
 This example shows how to add a 3D model to globe using [MapTiler 3D JS module](https://docs.maptiler.com/sdk-js/modules/3d/). The 3D JS module enables you to integrate multiple 3D objects onto the globe surface. You can adjust model sizes, create duplicates, position models at specific elevations above sea level, and more. This offers complete flexibility in manipulating your 3D models.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 [Model credit](#fn:1)
 
 ### NPM module setup
@@ -113,11 +109,14 @@ body { margin: 0; padding: 0; }
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MapTiler Globe projection</title>
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-   
-<script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+      }
+    }
+  </script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     body { margin: 0; padding: 0; }
     #map { position: absolute; top: 0; bottom: 0; width: 100%; background: #000; }
@@ -125,7 +124,9 @@ body { margin: 0; padding: 0; }
 </head>
 <body>
   <div id="map"></div>
-  <script>
+  <script type="module">
+      import * as maptilersdk from "@maptiler/sdk";
+      import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
       maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
       const map = new maptilersdk.Map({
         container: 'map', // container's id or the HTML element to render the map

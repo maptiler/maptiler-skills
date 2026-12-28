@@ -19,6 +19,50 @@ With the [MapTiler SDK](https://docs.maptiler.com/sdk-js/) 3D JS module, you can
 
 Check out the [Add a 3D model on a map example](https://docs.maptiler.com/sdk-js/examples/3d-js-get-started/).
 
+## Install
+
+Version 5 of the 3D JS module requires [MapTiler SDK JS](https://docs.maptiler.com/sdk-js/) v5. It includes three.js, so you don’t need to install it separately. If you’re upgrading from version 4, see the [migration guide](https://docs.maptiler.com/sdk-js/modules/3d/migration-v4-to-v5/).
+
+### npm
+
+```bash
+npm install --save @maptiler/sdk @maptiler/3d
+```
+
+```js
+import { Map, config } from "@maptiler/sdk";
+import { Layer3D } from "@maptiler/3d";
+```
+
+### CDN (ES module)
+
+To use the module in the browser without a bundler, import the ES module build `maptiler-3d.min.mjs` from the MapTiler CDN. The build doesn’t include MapTiler SDK JS: add an import map that points `@maptiler/sdk` to the SDK ES module build, so that your page and the 3D module share the same SDK.
+
+```html
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<script type="importmap">
+  {
+    "imports": {
+      "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+    }
+  }
+</script>
+<div id="map" style="height: 400px"></div>
+<script type="module">
+  import * as maptilersdk from "@maptiler/sdk";
+  import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
+
+  maptilersdk.config.apiKey = "YOUR_MAPTILER_API_KEY";
+  const map = new maptilersdk.Map({ container: "map" });
+
+  map.on("ready", () => {
+    map.addLayer(new maptiler3d.Layer3D("custom-3D-layer"));
+  });
+</script>
+```
+
+The UMD build `maptiler-3d.umd.min.js` is still available. It creates the global variable `maptiler3d` and needs the UMD build of MapTiler SDK JS loaded before it.
+
 ## API reference
 
 The [reference](https://docs.maptiler.com/sdk-js/modules/3d/api/) documents every object and method available. Each section describes classes or objects as well as their **properties, parameters, methods**, and associated **events**. Many sections also include inline code examples and related resources.

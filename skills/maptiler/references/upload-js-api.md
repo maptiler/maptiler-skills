@@ -2,25 +2,29 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Upload JS | Upload js | Api client"
+title: "Upload JS - v1.1.2 | Upload js | Api client"
 description: "Complete technical reference for MapTiler Upload JS library. Detailed documentation for classes and methods to programmatically upload and manage tilesets, datasets, and files on MapTiler Cloud using JavaScript or TypeScript."
 ---
 
-# Upload JS
+# Upload JS - v1.1.2
 
-## Enumerations[](#enumerations)
+## Enumerations
 
 [Status](https://docs.maptiler.com/upload-js/api/enums/Status/)[](#status)
 
-## Classes[](#classes)
+## Classes
 
 [UploadAPI](https://docs.maptiler.com/upload-js/api/classes/UploadAPI/)[](#uploadapi)
 
-## Type Aliases[](#type-aliases)
+## Type Aliases
 
 [ApiConfig](https://docs.maptiler.com/upload-js/api/types/ApiConfig/)[](#apiconfig)
 
 [ApiError](https://docs.maptiler.com/upload-js/api/types/ApiError/)[](#apierror)
+
+[AutoGeoreferenceError](https://docs.maptiler.com/upload-js/api/types/AutoGeoreferenceError/)[](#autogeoreferenceerror)
+
+[AutoGeoreferenceResponse](https://docs.maptiler.com/upload-js/api/types/AutoGeoreferenceResponse/)[](#autogeoreferenceresponse)
 
 [ChangeCallback](https://docs.maptiler.com/upload-js/api/types/ChangeCallback/)[](#changecallback)
 
@@ -31,6 +35,8 @@ description: "Complete technical reference for MapTiler Upload JS library. Detai
 [InitUploadResponse](https://docs.maptiler.com/upload-js/api/types/InitUploadResponse/)[](#inituploadresponse)
 
 [InternalPart](https://docs.maptiler.com/upload-js/api/types/InternalPart/)[](#internalpart)
+
+[Location](https://docs.maptiler.com/upload-js/api/types/Location/)[](#location)
 
 [OutputType](https://docs.maptiler.com/upload-js/api/types/OutputType/)[](#outputtype)
 
@@ -44,12 +50,18 @@ description: "Complete technical reference for MapTiler Upload JS library. Detai
 
 [UploadPart](https://docs.maptiler.com/upload-js/api/types/UploadPart/)[](#uploadpart)
 
-## Functions[](#functions)
+## Functions
+
+[cancelAutoGeoreference](https://docs.maptiler.com/upload-js/api/functions/cancelAutoGeoreference/)[](#cancelautogeoreference)
 
 [cancelUpload](https://docs.maptiler.com/upload-js/api/functions/cancelUpload/)[](#cancelupload)
+
+[getAutoGeoreference](https://docs.maptiler.com/upload-js/api/functions/getAutoGeoreference/)[](#getautogeoreference)
 
 [initUpload](https://docs.maptiler.com/upload-js/api/functions/initUpload/)[](#initupload)
 
 [processUpload](https://docs.maptiler.com/upload-js/api/functions/processUpload/)[](#processupload)
 
 [replaceUpload](https://docs.maptiler.com/upload-js/api/functions/replaceUpload/)[](#replaceupload)
+
+[startAutoGeoreference](https://docs.maptiler.com/upload-js/api/functions/startAutoGeoreference/)[](#startautogeoreference)

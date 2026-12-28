@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "AR Control | Augmented reality | JavaScript maps SDK"
+title: "AR Control - v3.0.4 | Augmented reality | JavaScript maps SDK"
 description: "Technical API documentation for the MaptilerARControl class. Explore configuration options for Augmented Reality (AR) synchronization, WebXR device compatibility checks, and methods to project map data onto camera views. Includes details on MaptilerARControlOptions and device environment variables."
 ---
 
-# AR Control
+# AR Control - v3.0.4
 
 ## Classes
 

@@ -10,10 +10,6 @@ description: "Add 3D glTF models to maps using MapTiler SDK."
 
 Use the MapTiler SDK 3D JS module to add 3D objects to your map from glTF/glb files! These can be meshes, groups of meshes, point clouds, or a mix of all these.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 [Model credit](#fn:1)
 
 1.  Since the 3D model is going to be added to a Map, let’s instantiate a map first. Copy the following code, paste it into your favorite text editor, and save it as a `.html` file.
@@ -24,10 +20,15 @@ This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/
        <head>
          <meta charset="UTF-8">
          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-         <title>Display an AR control</title>
-         <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-         <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-         <script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+         <title>Display a 3D model</title>
+         <script type="importmap">
+           {
+             "imports": {
+               "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+             }
+           }
+         </script>
+         <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
          <style>
            body { margin: 0; padding: 0; }
            #map { position: absolute; top: 0; bottom: 0; width: 100%; }
@@ -35,7 +36,10 @@ This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/
        </head>
        <body>
          <div id="map"></div>
-         <script>
+         <script type="module">
+             import * as maptilersdk from "@maptiler/sdk";
+             import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
+    
              maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';      
              const map = new maptilersdk.Map({
                container: 'map', // container's id or the HTML element to render the map
@@ -157,12 +161,14 @@ This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MapTiler AR Control</title>
     
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-
-    
-    <script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs"
+      }
+    }
+  </script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
 
     <style>
       body { margin: 0; padding: 0; }
@@ -171,7 +177,9 @@ This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/
   </head>
   <body>
     <div id="map"></div>
-    <script>
+    <script type="module">
+      import * as maptilersdk from "@maptiler/sdk";
+      import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
       maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
       
       // Creating a map
@@ -362,8 +370,8 @@ Examples
 
 Add an AR control button to map 3D viewports.
 
-### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+### [3D Terrain Map](https://docs.maptiler.com/react/sdk-js/3d-map/)
 
 Tutorials
 
-Create and display 3D terrain maps on web pages.
+Create 3D terrain maps with geocoding in React JS.

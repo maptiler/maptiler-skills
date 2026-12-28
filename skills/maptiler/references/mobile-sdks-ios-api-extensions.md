@@ -12,7 +12,7 @@ The following extensions are available globally.
 
 -   `[UIColor](#/c:objc\(cs\)UIColor)`
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Extensions/UIColor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Extensions/UIKit/UIColor/)
     
     #### Declaration
     
@@ -24,11 +24,13 @@ The following extensions are available globally.
     
 -   `[CLLocationCoordinate2D](#/c:@S@CLLocationCoordinate2D)`
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Extensions/CLLocationCoordinate2D/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Extensions/_LocationEssentials/CLLocationCoordinate2D/)
     
     #### Declaration
     
     Swift
+    
+    From MapTilerSDK:
     
     ```
     extension CLLocationCoordinate2D: @retroactive Equatable

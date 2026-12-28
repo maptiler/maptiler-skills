@@ -152,11 +152,11 @@ Examples
 
 Adjust hillshade lighting dynamically to simulate sun movement.
 
-### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+### [3D Terrain Map](https://docs.maptiler.com/react/sdk-js/3d-map/)
 
 Tutorials
 
-Create and display 3D terrain maps on web pages.
+Create 3D terrain maps with geocoding in React JS.
 
 ### [Raster layer](https://docs.maptiler.com/sdk-js/examples/raster-layer/)
 

@@ -10,10 +10,6 @@ description: "Detect intersections between 3D models using MapTiler JS module."
 
 Use the [MapTiler 3D JS module](https://docs.maptiler.com/sdk-js/modules/3d/) test whether a 3D model intersects another 3D model.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 [Model credit](#fn:1)
 
 ### NPM module setup
@@ -223,12 +219,7 @@ body {
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MapTiler 3D | Item3D Intersections</title>
-  <script src="https://cdn.jsdelivr.net/npm/lil-gui@0.19"></script>
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-  
-  <script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
   <style>
     body {
       margin: 0;
@@ -248,6 +239,7 @@ body {
   <script type="importmap">
     {
       "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs",
       "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
       }
@@ -255,6 +247,8 @@ body {
   </script>
   <div id="map"></div>
   <script type="module">
+    import * as maptilersdk from "@maptiler/sdk";
+    import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
     import * as THREE from 'three';
     maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
 

@@ -192,7 +192,7 @@ Path Parameters
     
     Example
     
-    satellite-v4
+    satellite-v2
     
     Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/).
     
@@ -211,7 +211,7 @@ Request Example for get/tiles/_{tilesId}_/
 Shell Curl
 
 ```curl
-curl 'https://api.maptiler.com/tiles/satellite-v4/?key=YOUR_MAPTILER_API_KEY'
+curl 'https://api.maptiler.com/tiles/satellite-v2/?key=YOUR_MAPTILER_API_KEY'
 ```
 
 Copy
@@ -244,7 +244,7 @@ Path Parameters
     
     Example
     
-    satellite-v4
+    satellite-v2
     
     Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/).
     
@@ -303,7 +303,7 @@ Request Example for get/tiles/_{tilesId}_/_{z}_/_{x}_/_{y}_
 Shell Curl
 
 ```curl
-curl 'https://api.maptiler.com/tiles/satellite-v4/1/1/1?key=YOUR_MAPTILER_API_KEY'
+curl 'https://api.maptiler.com/tiles/satellite-v2/1/1/1?key=YOUR_MAPTILER_API_KEY'
 ```
 
 Copy
@@ -344,7 +344,7 @@ Path Parameters
     
     Example
     
-    satellite-v4
+    satellite-v2
     
     Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/).
     
@@ -363,7 +363,7 @@ Request Example for get/tiles/_{tilesId}_/tiles.json
 Shell Curl
 
 ```curl
-curl 'https://api.maptiler.com/tiles/satellite-v4/tiles.json?key=YOUR_MAPTILER_API_KEY'
+curl 'https://api.maptiler.com/tiles/satellite-v2/tiles.json?key=YOUR_MAPTILER_API_KEY'
 ```
 
 Copy
@@ -404,7 +404,7 @@ Path Parameters
     
     Example
     
-    satellite-v4
+    satellite-v2
     
     Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/).
     
@@ -423,7 +423,7 @@ Request Example for get/tiles/_{tilesId}_/tiles
 Shell Curl
 
 ```curl
-curl 'https://api.maptiler.com/tiles/satellite-v4/tiles?key=YOUR_MAPTILER_API_KEY'
+curl 'https://api.maptiler.com/tiles/satellite-v2/tiles?key=YOUR_MAPTILER_API_KEY'
 ```
 
 Copy
@@ -464,7 +464,7 @@ Path Parameters
     
     Example
     
-    satellite-v4
+    satellite-v2
     
     Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/).
     
@@ -483,7 +483,7 @@ Request Example for get/tiles/_{tilesId}_/tileMatrixSet
 Shell Curl
 
 ```curl
-curl 'https://api.maptiler.com/tiles/satellite-v4/tileMatrixSet?key=YOUR_MAPTILER_API_KEY'
+curl 'https://api.maptiler.com/tiles/satellite-v2/tileMatrixSet?key=YOUR_MAPTILER_API_KEY'
 ```
 
 Copy
@@ -524,7 +524,7 @@ Path Parameters
     
     Example
     
-    satellite-v4
+    satellite-v2
     
     Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/).
     
@@ -543,7 +543,7 @@ Request Example for get/tiles/_{tilesId}_/WMTSCapabilities.xml
 Shell Curl
 
 ```curl
-curl 'https://api.maptiler.com/tiles/satellite-v4/WMTSCapabilities.xml?key=YOUR_MAPTILER_API_KEY'
+curl 'https://api.maptiler.com/tiles/satellite-v2/WMTSCapabilities.xml?key=YOUR_MAPTILER_API_KEY'
 ```
 
 Copy

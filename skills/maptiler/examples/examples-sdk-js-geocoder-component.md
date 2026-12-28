@@ -101,7 +101,6 @@ This tutorial shows how to use the [geocoding control](https://docs.maptiler.com
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <title>MapTiler Geocoder component</title>
-          
        <script type="importmap">
          {
            "imports": {
@@ -109,7 +108,6 @@ This tutorial shows how to use the [geocoding control](https://docs.maptiler.com
            }
          }
        </script>
-          
        <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
        <style>
          body { margin: 0; padding: 0; }
@@ -119,10 +117,10 @@ This tutorial shows how to use the [geocoding control](https://docs.maptiler.com
      <body>
        <div id="map"></div>
        <script type="module">
-              
            import * as maptilersdk from "@maptiler/sdk";
-           import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs";
-              
+           maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
+           const map = new maptilersdk.Map({
+             container: 'map', // container's id or the HTML element to render the map
              style: maptilersdk.MapStyle.STREETS,
                 
              center: [16.62662018, 49.2125578], // starting position [lng, lat]
@@ -242,3 +240,9 @@ Rank geocoding search results higher based on proximity.
 Examples
 
 Limit geocoding control search results to specific countries.
+
+### [Routing with place search](https://docs.maptiler.com/sdk-js/examples/routing-control-with-geocoding/)
+
+Examples
+
+Combine place search and route planning on one map.

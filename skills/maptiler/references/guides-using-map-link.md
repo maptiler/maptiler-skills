@@ -8,7 +8,7 @@ description: "Create and customize direct links to MapTiler maps."
 
 # Use a configurable link to map
 
-This page explains how to prepare a simple [link to a map](https://api.maptiler.com/maps/streets-v4/?key=mNLmXyaTH4gRlwJHSYWp#6.2/46/8.5/15/60), so that it displays the desired map view when users click on the link.
+This page explains how to prepare a simple [link to a map](https://api.maptiler.com/maps/streets-v4/?key=YOUR_MAPTILER_API_KEY#6.2/46/8.5/15/60), so that it displays the desired map view when users click on the link.
 
 All necessary info to show the map is contained directly in the link URL. Hereâ€™s the general format:
 
@@ -32,7 +32,7 @@ Zoom level can range from 0 (whole world) to 22 (most detailed view).
 
 ### Example
 
-A map centered on Spain: [https://api.maptiler.com/maps/bright-v2/?key=mNLmXyaTH4gRlwJHSYWp#6/40.018/-3.779](https://api.maptiler.com/maps/bright-v2/?key=mNLmXyaTH4gRlwJHSYWp#6/40.018/-3.779)
+A map centered on Spain: [https://api.maptiler.com/maps/bright-v2/?key=YOUR\_MAPTILER\_API\_KEY#6/40.018/-3.779](https://api.maptiler.com/maps/bright-v2/?key=YOUR_MAPTILER_API_KEY#6/40.018/-3.779)
 
 The position hash is composed of zoom level, map center latitude, and map center longitude. In the example above:
 
@@ -46,7 +46,7 @@ Bearing (map orientation) and pitch (visual tilt) are **optional**. If you donâ€
 
 ### Examples
 
-By adding the bearing and pitch to a map centered on Barcelona, we get a map where the coastline is aligned with the screen: [https://api.maptiler.com/maps/streets-v4/?key=mNLmXyaTH4gRlwJHSYWp#12.83/41.39474/2.16377/-45/60](https://api.maptiler.com/maps/streets-v4/?key=mNLmXyaTH4gRlwJHSYWp#12.83/41.39474/2.16377/-45/60)
+By adding the bearing and pitch to a map centered on Barcelona, we get a map where the coastline is aligned with the screen: [https://api.maptiler.com/maps/streets-v4/?key=YOUR\_MAPTILER\_API\_KEY#12.83/41.39474/2.16377/-45/60](https://api.maptiler.com/maps/streets-v4/?key=YOUR_MAPTILER_API_KEY#12.83/41.39474/2.16377/-45/60)
 
 -   Zoom level = 12.83
 -   Map center latitude = 41.39474

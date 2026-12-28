@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "3D objects | 3D JS | JavaScript maps SDK"
+title: "3D objects - v5.0.0 | 3D JS | JavaScript maps SDK"
 description: "Complete API reference for the MapTiler 3D JS module. Documentation for the Layer3D class, Item3D interfaces, and methods for managing 3D meshes, animations, and lighting. Learn how to integrate Three.js objects, handle 3D events, and configure altitude references for immersive web mapping."
 ---
 
-# 3D objects
+# 3D objects - v5.0.0
 
 ## Enumerations
 
@@ -33,6 +33,10 @@ description: "Complete API reference for the MapTiler 3D JS module. Documentatio
 [CloneMeshOptions](https://docs.maptiler.com/sdk-js/modules/3d/api/types/CloneMeshOptions/)[](#clonemeshoptions)
 
 [GenericObject3DOptions](https://docs.maptiler.com/sdk-js/modules/3d/api/types/GenericObject3DOptions/)[](#genericobject3doptions)
+
+[Item3DEvent](https://docs.maptiler.com/sdk-js/modules/3d/api/types/Item3DEvent/)[](#item3devent)
+
+[Item3DEventMap](https://docs.maptiler.com/sdk-js/modules/3d/api/types/Item3DEventMap/)[](#item3deventmap)
 
 [Item3DEventTypes](https://docs.maptiler.com/sdk-js/modules/3d/api/types/Item3DEventTypes/)[](#item3deventtypes)
 

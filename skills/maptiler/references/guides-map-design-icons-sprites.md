@@ -3,19 +3,19 @@
 
 ---
 title: "Using raster sprites (legacy) | Guides | Map design"
-description: "How to upload custom icons using the legacy sprite format."
+description: "Upload custom icons in the legacy sprite format."
 ---
 
 # Using raster sprites (legacy)
 
-When [adding custom icons](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/#add), it’s also possible to upload a pre-generated **sprite**. This is useful if you have icons created in a legacy tool (like Spreet) or simply want to import sprites from an older map and don’t want to re-create the icons individually.
+A sprite is one image with many icons and a JSON file that describes them. If you have a sprite from a tool like Spreet or from an older map, you can upload it as it is instead of adding the icons one by one:
 
-We support sprite upload in both **standard raster** and **modern SDF** formats. Note the following:
+1.  Name the files exactly `sprite@2x.png` and `sprite@2x.json`. You can also put them in a ZIP archive.
+2.  [Open your icon sets](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/#open) and click the plus button to create a new set. _You can upload a sprite only to an empty set._
+3.  Click the link for uploading a sprite, confirm, and select the files.
 
--   You must upload two files: `sprite@2x.png` and `sprite@2x.json`. They must be named exactly as shown.
--   If the icons inside are mixed format (some simple raster, some SDF), the sprite will be split into two separate icon sets.
--   After upload, you can edit your set, including adding new icons to it. Note the [requirements and size limits](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/).
+Both raster and SDF sprites work. If the sprite contains both types of icons, it’s split into two sets. After the upload, you can [edit the set](https://docs.maptiler.com/guides/map-design/icons/manage-icon-sets/) like any other. The [requirements and size limits](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/) for icons apply here too.
 
 Tip
 
-A standard raster sprite doesn’t support icon styling. To be able to customize icons in your maps, prepare them [individually in vector format](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/). This also makes it much easier to redesign and replace icons later on.
+You can’t change the color of icons from a raster sprite. If you need that, [prepare the icons in vector format](https://docs.maptiler.com/guides/map-design/icons/prepare-custom-icons/#vector) and upload them individually.

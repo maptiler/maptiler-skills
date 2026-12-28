@@ -169,7 +169,7 @@ html, body {
     window.maptilersdk = maptilersdk;
   </script>
     <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
-    <script defer src="https://cdn.maptiler.com/maptiler-ar-control/v3.0.3/maptiler-ar-control.umd.min.js"></script>
+    <script defer src="https://cdn.maptiler.com/maptiler-ar-control/v3.0.4/maptiler-ar-control.umd.min.js"></script>
 
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

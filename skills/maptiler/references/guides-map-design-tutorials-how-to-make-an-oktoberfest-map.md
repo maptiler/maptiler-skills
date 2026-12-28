@@ -12,7 +12,7 @@ In this tutorial, you’ll learn how to create this themed **Oktoberfest map** u
 
 Warning
 
-Please note that this tutorial uses an [older generation of MapTiler maps](https://docs.maptiler.com/guides/updates/#2025-11-new-generation-of-maptiler-maps) and the described workflows **might not be accurate anymore**. We recommend to use this guide as a **source of design tips and tricks** from our cartographers rather than relying on detailed step-by-step instructions.
+Please note that this tutorial uses an [older generation of MapTiler maps](https://docs.maptiler.com/updates/#2025-11-new-generation-of-maptiler-maps) and the described workflows **might not be accurate anymore**. We recommend using this guide as a **source of design tips and tricks** from our cartographers rather than relying on detailed step-by-step instructions.
 
 ## Source files
 
@@ -32,13 +32,9 @@ The `beer_poi.mbtiles` data file is a selection of POIs (points of interest) suc
 
 Find the dataset in the list and click on it to inspect it. You can check the details such as min and max zoom, data attributes, and location if you switch on the **Show basemap** button and zoom out a bit.
 
-![upload-tileset.png](https://docs.maptiler.com/guides/map-design/tutorials/how-to-make-an-oktoberfest-map/18538162639121_dae2aafe4d.webp)
-
 ## Creating a map
 
 Open [Map Designer](https://cloud.maptiler.com/maps/editor?map=bright-v2) with the Bright map. We’ll use it as a base for your own custom map.
-
-![customize-bright.png](https://docs.maptiler.com/guides/map-design/tutorials/how-to-make-an-oktoberfest-map/18538203656337_d24a28a219.webp)
 
 ### 1\. Adjust map colors
 

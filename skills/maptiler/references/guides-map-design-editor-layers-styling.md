@@ -2,70 +2,58 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Layer styling | Guides | Map design"
-description: "Style map layers and adjust colors in Map Designer."
+title: "Style layers | Guides | Map design"
+description: "Change colors, lines, labels, and other layer styles in maps."
 ---
 
-# Layer styling
+# Style layers
 
-This page describes how to **style map layers** in MapTiler Map Designer. This way, you can adjust colors in any MapTiler map to your brand design. You can also style multiple layers at once and use advanced paint properties.
+Change colors, line widths, labels, and other properties of each layer in your map. To change the look of the whole map at once, use [Quick edits](https://docs.maptiler.com/guides/map-design/editor/) instead.
 
-## How to style a layer
+## Style a layer
 
-Go to the **Layers panel** (Alt+L) and click on a preferred layer. By clicking on paint properties such as **Fill** or **Outline**, you will get to a **color picker**. You can also adjust the color **opacity**.
+1.  In Map Designer, go to **Layers** (Alt + L) and select a layer.
+2.  In the **Style** tab, click a color to open the color picker, or change any other property.
 
-![layer-styling.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968501009_f677981e01.webp)
+![Color picker open for the fill color of a water layer](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968501009_f677981e01.webp)
 
-### Polygon styling
+The properties you can change depend on how the layer is drawn. You’ll see it in **Visualization**.
 
-Layers visualized as polygons have two main paint properties - **Fill** and **Outline**. If a map has loaded [sprite](https://docs.maptiler.com/gl-style-specification/sprite/), you can also pick a **pattern**.
+### Polygons
 
-![polygon-styling.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968505873_bef4fa1a4b.webp)
+Areas such as water, forests, or buildings have a **Fill** and an **Outline**. Instead of a plain color, you can also fill them with a [pattern](https://docs.maptiler.com/guides/map-design/icons/patterns/).
 
-MapTiler maps with sprites included by default:
+### Lines
 
--   [Bright](https://cloud.maptiler.com/maps/bright-v2/)
--   [OpenStreetMap](https://cloud.maptiler.com/maps/openstreetmap/)
--   [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/)
--   [Streets](https://cloud.maptiler.com/maps/streets-v4/)
--   [Toner](https://cloud.maptiler.com/maps/toner-v2/)
--   [Topo](https://cloud.maptiler.com/maps/topo-v4/)
--   [Winter](https://cloud.maptiler.com/maps/winter-v4/)
+Lines such as roads and borders have no fill. You change them with the **Outline** properties: color, opacity, and width.
 
-### Line styling
+For a dashed line, choose one of the presets in **Style**. If none of them fits, open **Advanced outline properties** and set your own **Dasharray**. The first number is the length of the dash, the second is the gap. For example, `2, 1` draws dashes twice as long as the gaps. Both are multiples of the line width.
 
-Layers visualized as lines don’t have the option to adjust the Fill color (because of the [GL Style Specification](https://docs.maptiler.com/gl-style-specification/layers/#line) that doesn’t support line-fill property). You can adjust **Outline** color, **opacity,** and **width** or specify **a blur** under the **Effects.**
+![Dasharray property in the advanced outline properties of a border layer](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414985484817_b31ad1d145.webp)
 
-**![line-styling.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968508433_c0690060af.webp)**
+### Labels and icons
 
-A specific paint property for lines is a **dash array** under **Advanced outline properties**. The format is: `number, number` (**lengths** of the alternating dashes, **gaps** that form the dash pattern). Dashed lines are commonly used for borders, roads under construction, intermittent rivers, or paths.
+Symbol layers can have a text, an icon, or both, and you style each one separately. **Fill** sets the color, **Outline** adds a halo that keeps the text readable on a busy background.
 
-![dasharray.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414985484817_b31ad1d145.webp)
-
-### Symbol styling
-
-Layers visualized as symbols have **Fill** and **Outline** paint properties. You can also add **icons** that will differentiate between Icon and Text paint properties.
-
-![symbol-styling.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414985487249_03d9145449.webp)
-
-To adjust the position of labels, go to the **Layout** properties (scroll down in the Style tab).
-
-![layout-properties.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968518801_78ba44a681.webp)
+To move labels or control how they overlap, scroll down to **Layout**. To use your own icons, see [Custom icons](https://docs.maptiler.com/guides/map-design/icons/).
 
 ### Raster styling
 
-Rasters have specific paint properties depending on the data. For example, in [MapTiler Satellite](https://cloud.maptiler.com/maps/satellite-v4/) map, you can adjust contrast, hue, saturation, or brightness.
+For images such as satellite imagery, you can adjust contrast, hue, saturation, and brightness of the whole layer.
 
-![raster-styling.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968520849_9b0ebe6808.webp)
+![Raster properties of the Satellite layer](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17414968520849_9b0ebe6808.webp)
 
-### Hillshade styling
+### Terrain
 
-Many of our maps contain hillshading that adds perspective to mountainous terrain and ocean depths. To learn about hillshading layers and how to customize them, see section [Terrain styling](https://docs.maptiler.com/guides/map-design/terrain/hillshading/).
+Terrain layers have their own guides: [Hillshading](https://docs.maptiler.com/guides/map-design/terrain/hillshading/) and [Color relief](https://docs.maptiler.com/guides/map-design/terrain/color-relief/).
 
-## Styling of multiple layers
+## Style multiple layers at once
 
-MapTiler Map Designer allows the styling of multiple layers at once: **hold Shift while selecting**. To change the styling, click on the paint properties with multiple values, **reset** them to default, and then style. Layers need to be of the **same visualization [type](https://docs.maptiler.com/gl-style-specification/layers/#type)**!
+You can style several layers together if they have the same visualization, for example all label layers.
 
-![multiple-layers.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17415917529105_feef8a5185.webp)
+1.  Select the first layer, then hold Shift and click the last one to select everything between them. To pick individual layers, hold Ctrl (Cmd on Mac) instead.
+2.  Properties with different values show **Mixed**. Click one to reset it, then set a new value for all selected layers.
 
-![multiple-layers-reset.png](https://docs.maptiler.com/guides/map-design/editor/layers/styling/17415933644433_dc1013280e.webp)
+## Style by zoom level
+
+You can give a property different values at different zoom levels, such as thinner borders when the map is zoomed out. See [Style by zoom range](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range/).

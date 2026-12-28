@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Elevation Profile Control | Elevation profile | JavaScript maps SDK"
+title: "Elevation Profile Control - v3.0.2 | Elevation profile | JavaScript maps SDK"
 description: "Technical API documentation for the ElevationProfileControl class. The elevation profile control is a super easy way to show the elevation profile of any GeoJSON trace."
 ---
 
-# Elevation Profile Control
+# Elevation Profile Control - v3.0.2
 
 ## Classes
 

@@ -33,7 +33,7 @@ const map = new Map({
 const size = 200;
 
 // implementation of CustomLayerInterface to draw a pulsing dot icon on the map
-// see https://docs.maptiler.com/sdk-js/api/properties/#customlayerinterface for more info
+// see https://docs.maptiler.com/sdk-js/api-reference/interfaces/CustomLayerInterface/ for more info
 const pulsingDot = {
     width: size,
     height: size,
@@ -185,7 +185,7 @@ body {margin: 0; padding: 0;}
     const size = 200;
 
     // implementation of CustomLayerInterface to draw a pulsing dot icon on the map
-    // see https://docs.maptiler.com/sdk-js/api/properties/#customlayerinterface for more info
+    // see https://docs.maptiler.com/sdk-js/api-reference/interfaces/CustomLayerInterface/ for more info
     const pulsingDot = {
         width: size,
         height: size,

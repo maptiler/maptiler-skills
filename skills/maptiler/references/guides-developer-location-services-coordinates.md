@@ -31,9 +31,3 @@ The coordinate systems service is available via the [**Coordinates API**](https:
 -   [How to search coordinate systems](https://docs.maptiler.com/guides/developer/location-services/coordinates/search-coordinate-systems)
 -   [How to transform coordinates](https://docs.maptiler.com/guides/developer/location-services/coordinates/convert-coordinates)
 -   [How to transform coordinates in batch](https://docs.maptiler.com/guides/developer/location-services/coordinates/convert-coordinates-in-batch)
-
-## Links
-
--   [Coordinates API](https://docs.maptiler.com/cloud/api/coordinates/)
--   [Coordinates API – JS client](https://docs.maptiler.com/client-js/#-coordinates)
--   [About coordinate systems](https://docs.maptiler.com/guides/how-maps-work/coordinate-systems/)

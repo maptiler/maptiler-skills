@@ -2,38 +2,31 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Advanced editing: style JSON | Guides | Map design"
-description: "For expert cartographers: edit style JSON and complex expressions."
+title: "Edit style JSON | Guides | Map design"
+description: "Edit the JSON of a map layer and fix expressions."
 ---
 
-# Advanced editing: style JSON
+# Edit style JSON
 
-This page is for **expert cartographers and GIS users** who want to go beyond the visual editing tools. The **JSON editor** in **MapTiler Map Designer** allows the writing or adjustment of any **style.json code**, including **complex data expressions** that you can’t edit in the visual interface.
+Every layer in your map is defined in JSON. The JSON editor in Map Designer lets you change what the visual controls can’t, such as complex expressions.
 
-## JSON editor
+## Open the JSON editor
 
-JSON editor can be accessed after **clicking on a specific layer**. Either navigate to the bottom of the page and click the **{ } symbol** or use the **Alt+E shortcut**.
+Select a layer and press Alt + E, or click **{ }** at the bottom of the layer panel. The editor shows only the layers you selected. Your changes appear on the map right away.
 
-![json-editor.png](https://docs.maptiler.com/guides/map-design/editor/json/17141988221969_5a5fd2ca82.webp)
+If the code has an error, it’s marked in red. Hover over it to see what’s wrong.
 
-After opening the JSON editor, you will see the JSON syntax of the selected layer. You can directly type or paste into the editor, and in case of a **syntax error**, you will be notified with **code marked in red**. After hovering a mouse over it, you will get suggestions for fixes. MapTiler Map Designer is compliant with [GL Style Specification](https://docs.maptiler.com/gl-style-specification/). 
+The JSON follows the [GL Style Specification](https://docs.maptiler.com/gl-style-specification/layers/). To edit the whole style at once, download it from the menu in the top bar.
 
-![json-error.png](https://docs.maptiler.com/guides/map-design/editor/json/17141979335569_c3c484909e.webp)
+## Properties set by expression
 
-## Search functions
+Some properties show **Set by expression** instead of a value. It means their value is calculated, for example from the data or from the zoom level, in a way the visual controls can’t display. Click it to open the code of that property in the JSON editor.
 
-When working with complex JSON layers, the search functions might come in handy. You can use the **search dialogue** directly in the JSON editor to look for specific text sequences or use **focus functionality**.
+![Text field and size of a label layer set by expression](https://docs.maptiler.com/guides/map-design/editor/json/17141988230673_edb75ebbc6.webp)
 
-With the **search**, it is possible to use **find & replace** based on match case, whole words, or regular expressions. Search is available through the magnifier icon.
+To learn how to write them, see [Expressions](https://docs.maptiler.com/gl-style-specification/expressions/).
 
-![json-search.png](https://docs.maptiler.com/guides/map-design/editor/json/17141988226065_fe30de6a5a.webp)
+## Find your way in long code
 
-With the **focus**, you can have only specific JSON properties visible in the editor: layout, paint, metadata, or filter. Focus is a drop-down menu atop the JSON field.
-
-![json-focus.png](https://docs.maptiler.com/guides/map-design/editor/json/17141979347089_0f094aaff8.webp)
-
-## Fallback on complex expressions
-
-MapTiler Map Designer UI currently **does not support the editing of complex data expressions** (such as  “match”, “case” or “get”) or **nested** ones. If such an expression is used in a map style, Map Designer will let you know by the **“Set by expression”** button that will switch to JSON editor with a click. There, it is possible to edit or write any expression compliant with JSON syntax.
-
-![json-expression.png](https://docs.maptiler.com/guides/map-design/editor/json/17141988230673_edb75ebbc6.webp)
+-   **Focus** shows only one part of the layer: `layout`, `paint`, or `filter`.
+-   **Search** (the magnifier icon) finds text in the code. In its options, you can switch to find and replace, or use regular expressions.

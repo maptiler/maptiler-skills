@@ -12,7 +12,7 @@ In this tutorial, you’ll learn how to create this **pop art map** using our vi
 
 Warning
 
-Please note that this tutorial uses an [older generation of MapTiler maps](https://docs.maptiler.com/guides/updates/#2025-11-new-generation-of-maptiler-maps) and the described workflows **might not be accurate anymore**. We recommend to use this guide as a **source of design tips and tricks** from our cartographers rather than relying on detailed step-by-step instructions.
+Please note that this tutorial uses an [older generation of MapTiler maps](https://docs.maptiler.com/updates/#2025-11-new-generation-of-maptiler-maps) and the described workflows **might not be accurate anymore**. We recommend using this guide as a **source of design tips and tricks** from our cartographers rather than relying on detailed step-by-step instructions.
 
 ## Source files
 

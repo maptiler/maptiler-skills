@@ -30,11 +30,4 @@ A popular option to use elevation is to simply show the value when users interac
 
 ### Create elevation profile
 
-Elevation profiles help users understand the difficulty of a route by visualizing climbs and descents. You can add a control to your map that creates a detailed terrain profile along the selected route. 👉 [How to add elevation profile control to your app](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-simple/)
-
-## Links
-
--   [SDK JS – code examples](https://docs.maptiler.com/sdk-js/examples/?q=elevation)
--   [SDK JS – elevation profile control](https://docs.maptiler.com/sdk-js/modules/elevation-profile/)
--   [Elevation API – reference](https://docs.maptiler.com/cloud/api/elevation/)
--   [Elevation API – Client JS](https://docs.maptiler.com/client-js/#%EF%B8%8F-elevation)
+Elevation profiles help users understand the difficulty of a route by visualizing climbs and descents. You can add the [elevation profile control](https://docs.maptiler.com/sdk-js/modules/elevation-profile/) to your map to show a detailed terrain profile along the selected route. 👉 [How to add elevation profile control to your app](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-simple/)

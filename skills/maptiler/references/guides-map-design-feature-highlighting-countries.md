@@ -3,94 +3,83 @@
 
 ---
 title: "Highlight a country | Guides | Map design"
-description: "Highlight specific countries using Dataviz and Countries tileset."
+description: "Fill, outline, or mask a country on your map."
 ---
 
 # Highlight a country
 
-You can highlight a specific country in any map using the MapTiler Countries tileset. This example highlights Canada on the Dataviz map.
+You can highlight a country in three ways:
 
-For details about the tileset, see the [MapTiler Countries dataset](https://docs.maptiler.com/guides/map-tiling-hosting/data-hosting/maptiler-countries-dataset) and its [schema](https://docs.maptiler.com/schema/countries/).
+-   [Fill it with a color](#fill)
+-   [Outline its border](#outline)
+-   [Cover all other countries](#mask), so that only the selected one stands out
 
-## Steps
+All three use the [Countries dataset](https://docs.maptiler.com/guides/map-tiling-hosting/data-hosting/maptiler-countries-dataset/) from Catalog, so they work with any map, including your custom ones.
 
-**1\. Create new map**
+## Fill a country with a color
 
--   Go to MapTiler
--   Open the [Maps](https://cloud.maptiler.com/maps/) section
--   Click on NEW MAP
+1.  Open your map in Map Designer and go to **Layers** (Alt + L).
+2.  Click the plus button and select **Layer**. Search for “countries”, open **Countries**, and select `administrative`.
+3.  Filter the data to a single country:
+    -   In **Filter iso\_a2**, type the two-letter country code, such as `CA` for Canada, and press Enter. Then hover over the code and click the circle to select only this value. You can look up the code in the [ISO 3166 list](https://www.iso.org/obp/ui/#search).
+    -   In **Filter level**, select only `0`. This is the country as a whole. Other levels are its regions.
+4.  Name the layer, for example “Canada”, and add it to the map.
+5.  Change the fill color of the layer. To keep roads and other details visible, lower the opacity.
+6.  Open the **Verticality** tab and [move the layer down](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/#layer-order), at least below the labels. The new layer is on top and covers everything else.
 
-**2\. Select the base map for the context**
+![Canada filled with a color in the Dataviz map](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594976863377_8e5d39233f.webp)
 
--   Click on the Simple tab
--   Select Dataviz
--   Click on Customize
+To highlight more countries in the same color, add their codes to the same filter.
 
-**3\. Add a new data source to your map**
+Before you [publish the map](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map/), set its [default view](https://docs.maptiler.com/guides/map-design/editor/default-view/) to the highlighted country. Otherwise, it opens with the whole world.
 
--   Click on Data Sources (Alt + D) button on the left panel
--   Click on \`+\` sign (Alt + N)
+## Outline a country
 
-**4\. Select the Countries tileset from the list**
+1.  Add a layer with the selected country as described in [Fill a country with a color](#fill). If you already have one, right-click it and select **Duplicate**.
+2.  In the **Style** tab, change **Visualization** to **Line**.
+3.  Set the color and width. A line that looks good in a close view is often too thick when the map is zoomed out, so consider [styling the width by zoom level](https://docs.maptiler.com/guides/map-design/editor/layers/zoom-range/).
 
-![Countries\_6.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594976845329_134ef0708e.webp)
+The line follows the whole country, including its coast and islands.
 
-**5\. Add a new layer**
+## Cover other countries
 
--   Click on the _Layers_ (Alt + L) button on the left panel
--   Click on \`+\` sign (Alt + N)
--   Select _Layer_
+This way you keep the map details of one country and fade out the rest of the world.
 
-![Countries\_8.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594962105873_60b9768e9a.webp)
+1.  Add a new layer with **Countries** > `administrative`, the same way as in [Fill a country with a color](#fill).
+2.  Set the filters to everything except your country:
+    -   In **Filter iso\_a2**, add the country code and click it, so that it turns red. Leave **All other values** green.
+    -   In **Filter level**, select only `0`.
+3.  Set the fill color to white and the opacity to about 65%. For satellite imagery or dark maps, try black.
+4.  Move the layer below the labels.
 
-**6\. Select the administrative layer under Countries tileset**
+To make the border more visible, also [outline the country](#outline).
 
-![Countries\_9.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594976849809_9baa7c8df6.webp)
+![France highlighted on satellite imagery, with other countries covered](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17735292837137_00ffcf963d.webp)
 
-**7\. Filter Canada**
+### Hide labels in other countries
 
--   _iso\_a2 = CA_
-    -   iso\_a2 attribute contains official [ISO 3166 Alpha-2 codes](https://www.iso.org/obp/ui) of the countries
--   _level = 0_
-    -   level attribute contains the hierarchical order of the administrative divisions (0 stands for country)
--   See the [schema documentation](https://docs.maptiler.com/schema/countries/)
+Labels stay visible in the covered countries. To keep only the labels in your country, go through the label layers, such as **City labels** and **Country labels**. In the **Data** tab of each one, add a filter by `iso_a2` and select only your country code.
 
-![Countries\_13.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594962113937_4145b0451e.webp)
+In [v3 maps](https://docs.maptiler.com/updates/deprecated/#map-version), only country labels have the `iso_a2` attribute. For cities and other places, you need the `within` expression in the [JSON editor](https://docs.maptiler.com/guides/map-design/editor/json/). It keeps only the labels inside a polygon that you provide as GeoJSON. Add it to the conditions in the layer’s `filter`:
 
-**8\. Name your new layer**
+```json
+[
+  "within",
+  {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [-5.2, 48.5],
+        [2.5, 51.2],
+        [8.3, 49.0],
+        [7.6, 43.7],
+        [3.0, 42.4],
+        [-1.8, 43.4],
+        [-5.2, 48.5]
+      ]
+    ]
+  }
+]
+```
 
-For example Canada
-
-![Countries\_14.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594976856465_4dcc79d1a8.webp)
-
-**9\. Change the color of layer Canada**
-
--   Find the _Canada_ layer under the Administrative block
--   Change the color on #A1FF00
-
-![Countries\_15.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594962117137_94c59f1bfd.webp)
-
-**10\. Move the Canada layer e.g. under the Stadium layer**
-
--   Under the _Layer_ (Alt + L) button at the left panel
--   Click on the _Verticality_ tab at the bottom
--   Drag the Canada layer and drop it on desired place
-
-![Countries\_16.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594976863377_8e5d39233f.webp)
-
-**11\. Save the default view of the map**
-
--   Under _Settings_ (Alt + S) button at the left panel
--   Click on Set current View button
-
-![Countries\_16b.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594976866577_0ce78c4df7.webp)
-
-**12\. Save the map to your account**
-
-Set the name on _Canada Dataviz_
-
-![Countries\_17.png](https://docs.maptiler.com/guides/map-design/feature-highlighting/countries/17594962126865_d78b442a8f.webp)
-
-**13\. Publish the map**
-
-[Publish the map](https://docs.maptiler.com/guides/map-design/how-to-publish-a-map/) to use it on your website or share it.
+Use a simplified shape of the country. A polygon with too much detail makes the map slower.

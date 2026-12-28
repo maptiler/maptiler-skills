@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "MapTilerWeather | Mobile sdk | Mobile sdk android | Android | Mobile meteo"
+title: "MapTilerWeather - v1.0.1 | Mobile sdk | Mobile sdk android | Android | Mobile meteo"
 description: "API reference for the MapTiler Weather Kotlin module. Classes for adding wind, temperature, precipitation, radar, and pressure layers to Android maps, reading weather values, and animating the forecast."
 ---
 
-# MapTilerWeather
+# MapTilerWeather - v1.0.1
 
 ## Packages
 

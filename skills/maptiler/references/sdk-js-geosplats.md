@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "MapTiler GeoSplats SDK | Geosplats sdk"
+title: "MapTiler GeoSplats SDK - v1.2.1 | Geosplats sdk"
 description: "Documentation for MapTiler GeoSplats SDK"
 ---
 
-# MapTiler GeoSplats SDK
+# MapTiler GeoSplats SDK - v1.2.1
 
 ## Classes[](#classes)
 
