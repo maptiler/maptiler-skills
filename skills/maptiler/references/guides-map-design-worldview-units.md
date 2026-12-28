@@ -2,24 +2,30 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Elevation in feet | Guides | Map design"
-description: "Switch map contour lines and mountain peaks to feet."
+title: "Worldview | Guides | Map design"
+description: "Adapt your map: language, units, and disputed borders."
 ---
 
-# Elevation in feet
+# Worldview
 
-This page describes how to **switch contour lines and mountain peaks** from meters **to feet** in your MapTiler map.
+The **Worldview** settings adapt your map to the people who will use it. You can change the language of the labels, the units of elevation, and the way disputed borders are drawn.
 
-_To use the [Contours tileset](https://cloud.maptiler.com/tiles/contours/) in your maps on [MapTiler](https://www.maptiler.com/cloud/), you need to add it via the MapTiler Map Designer tool. A new layer can be added either through the “Plus” button in the Layers or Data sources tab. By default, contours and mountain peaks are included in the [Topo](https://cloud.maptiler.com/maps/topo-v4/), [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/), and [Winter](https://cloud.maptiler.com/maps/winter-v4/) map styles._
+In [Map Designer](https://docs.maptiler.com/guides/map-design/editor/), open **Settings** (Alt + S). **Worldview** is the first section.
 
-## Switch to feet
+![Worldview settings in the Settings panel](https://docs.maptiler.com/guides/map-design/worldview/units/21513603860113_b40fd72b12.webp)
 
-The default units in the MapTiler maps are **meters**. You need to use the **MapTiler Map Designer** tool to switch your contours and mountain peaks to feet. You can access it by clicking on the CUSTOMIZE A COPY button below your map.
+## Language and translation
 
-![Customize.png](https://docs.maptiler.com/guides/map-design/worldview/units/17039926889617_b459a52c0c.webp)
+**Language** changes the labels in the whole map, and **Translation** adds a second language under the first one. See [how to change the map language](https://docs.maptiler.com/guides/map-design/worldview/language/).
 
-Go to the **Settings** panel and pick **Feet** from the drop-down **Units** menu. This action will cause all contours and mountain peaks labels to switch to feet globally.
+## Units
 
-![Feet.png](https://docs.maptiler.com/guides/map-design/worldview/units/17039900908049_93a9732f30.webp)
+**Units** switches elevation labels between meters and feet, both for mountain peaks and contour lines. You’ll only see this setting if your map contains elevation, such as [Outdoor](https://cloud.maptiler.com/maps/outdoor-v4/), [Winter](https://cloud.maptiler.com/maps/winter-v4/), [Topo](https://cloud.maptiler.com/maps/topo-v4/), or [Ocean](https://cloud.maptiler.com/maps/ocean-v4/).
 
-For more detailed information about Contours attributes, see the [Contours schema](https://docs.maptiler.com/schema/contours/).
+If the setting shows `Mixed`, some layers in the map use meters and others use feet. Select one of the units to use it everywhere.
+
+To show elevation in a map that doesn’t have it, [add a new layer](https://docs.maptiler.com/guides/map-design/editor/layers/new-layer/) from the [Contours](https://docs.maptiler.com/schema/contours/) dataset.
+
+## Borders
+
+**Borders** draws disputed borders from the point of view of a selected country. See [how to show disputed borders](https://docs.maptiler.com/guides/map-design/worldview/borders/).

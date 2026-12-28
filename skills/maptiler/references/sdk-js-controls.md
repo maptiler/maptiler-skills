@@ -256,7 +256,7 @@ Behavior changes:
 -   When geolocate is “active”, zooming/rotating/pitching the map no longer changes the status to “background” because it does not change the center of the map. The center of the map must move of at least 1 m (world) from the active locked position in order for the status to change to “background” (note: the “background” status means the location is still refreshed but if the user moves, the map will no longer continue to be centered on them).
 -   The method to update the blue disc (location precision radius) has been improved as we zoom in. It is now less shaky and behave according to perspective when the camera is tilted.
 
-Extends [Evented](https://docs.maptiler.com/sdk-js/api/events/#evented).
+Extends [Evented](https://docs.maptiler.com/sdk-js/api-reference/classes/Evented/).
 
 ### Example
 

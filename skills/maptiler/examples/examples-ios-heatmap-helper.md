@@ -75,9 +75,9 @@ Task { @MainActor in
 
 ## Learn more
 
-Check the [MTHeatmapLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTHeatmapLayerHelper/) reference to understand how to create and manage point layers.
+Check the [MTHeatmapLayerHelper](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTHeatmapLayerHelper/) reference to understand how to create and manage point layers.
 
-Review [MTHeatmapLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHeatmapLayerOptions/) to explore all available configuration options.
+Review [MTHeatmapLayerOptions](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTHeatmapLayerOptions/) to explore all available configuration options.
 
 ## Related examples
 

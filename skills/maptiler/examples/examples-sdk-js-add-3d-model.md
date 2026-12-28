@@ -8,7 +8,7 @@ description: "Add 3D models using custom layers and three.js."
 
 # Add a 3D model with three.js
 
-To incorporate a 3D model into the map, employ a [custom style layer](https://docs.maptiler.com/sdk-js/api/properties/#customlayerinterface) in conjunction with [three.js](https://threejs.org).
+To incorporate a 3D model into the map, employ a [custom style layer](https://docs.maptiler.com/sdk-js/api-reference/interfaces/CustomLayerInterface/) in conjunction with [three.js](https://threejs.org).
 
 ### NPM module setup
 
@@ -327,8 +327,8 @@ Examples
 
 Use extrusions to display height of buildings in 3D.
 
-### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+### [3D Terrain Map](https://docs.maptiler.com/react/sdk-js/3d-map/)
 
 Tutorials
 
-Create and display 3D terrain maps on web pages.
+Create 3D terrain maps with geocoding in React JS.

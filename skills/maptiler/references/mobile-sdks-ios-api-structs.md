@@ -14,7 +14,7 @@ The following structures are available globally.
     
     Represents body of the MTError exception.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTException/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTException/)
     
     #### Declaration
     
@@ -24,11 +24,25 @@ The following structures are available globally.
     public struct MTException : Sendable
     ```
     
+-   `[MTLoadModuleBundleCommand](#/s:11MapTilerSDK25MTLoadModuleBundleCommandV)`
+    
+    A command used to load and evaluate a module’s core bundle into the map’s runtime engine.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTLoadModuleBundleCommand/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTLoadModuleBundleCommand : MTCommand
+    ```
+    
 -   `[MTColor](#/s:11MapTilerSDK7MTColorV)`
     
     Color wrapper.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColor/)
     
     #### Declaration
     
@@ -42,7 +56,7 @@ The following structures are available globally.
     
     A utility to parse GeoJSON and extract coordinates for use with offline regions or other geometry models.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTGeoJSONParser/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTGeoJSONParser/)
     
     #### Declaration
     
@@ -56,7 +70,7 @@ The following structures are available globally.
     
     Options for building a heatmap visualization layer through the helper.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHeatmapLayerOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTHeatmapLayerOptions/)
     
     #### Declaration
     
@@ -70,7 +84,7 @@ The following structures are available globally.
     
     The result returned after adding a point layer.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPointLayerResult/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPointLayerResult/)
     
     #### Declaration
     
@@ -84,7 +98,7 @@ The following structures are available globally.
     
     The result returned after adding a polygon layer.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPolygonLayerResult/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPolygonLayerResult/)
     
     #### Declaration
     
@@ -98,7 +112,7 @@ The following structures are available globally.
     
     The result returned after adding a polyline layer.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPolylineLayerResult/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPolylineLayerResult/)
     
     #### Declaration
     
@@ -112,7 +126,7 @@ The following structures are available globally.
     
     The result returned after adding a heatmap layer.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHeatmapLayerResult/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTHeatmapLayerResult/)
     
     #### Declaration
     
@@ -126,7 +140,7 @@ The following structures are available globally.
     
     Pure math helpers for geographic calculations, projections, and tile indices.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTMath/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTMath/)
     
     #### Declaration
     
@@ -142,7 +156,7 @@ The following structures are available globally.
     
     Mirrors the available configuration including common shape options.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPointLayerOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPointLayerOptions/)
     
     #### Declaration
     
@@ -156,7 +170,7 @@ The following structures are available globally.
     
     Options for building a polygon (fill) visualization layer through the helper.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPolygonLayerOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPolygonLayerOptions/)
     
     #### Declaration
     
@@ -170,7 +184,7 @@ The following structures are available globally.
     
     Options for building a polyline (line) visualization layer through the helper.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPolylineLayerOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPolylineLayerOptions/)
     
     #### Declaration
     
@@ -184,7 +198,7 @@ The following structures are available globally.
     
     Log object used with MTLogger.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTLog/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTLog/)
     
     #### Declaration
     
@@ -198,7 +212,7 @@ The following structures are available globally.
     
     Handles zooming in the map with double tap.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTDoubleTapZoomInGesture/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTDoubleTapZoomInGesture/)
     
     #### Declaration
     
@@ -213,7 +227,7 @@ The following structures are available globally.
     
     Handles panning the map by dragging.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTDragPanGesture/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTDragPanGesture/)
     
     #### Declaration
     
@@ -228,7 +242,7 @@ The following structures are available globally.
     
     Handles zoom and rotate by pinching with two fingers.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPinchRotateAndZoomGesture/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPinchRotateAndZoomGesture/)
     
     #### Declaration
     
@@ -243,7 +257,7 @@ The following structures are available globally.
     
     Handles changing the pitch by dragging with two fingers.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTTwoFingersDragPitchGesture/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTTwoFingersDragPitchGesture/)
     
     #### Declaration
     
@@ -258,7 +272,7 @@ The following structures are available globally.
     
     Map view content builder.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTMapContentBuilder/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTMapContentBuilder/)
     
     #### Declaration
     
@@ -273,7 +287,7 @@ The following structures are available globally.
     
     Parameters of the map object.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTMapOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTMapOptions/)
     
     #### Declaration
     
@@ -291,7 +305,7 @@ The following structures are available globally.
     
     Declarative Map view for use in SwiftUI
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTMapViewContainer/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTMapViewContainer/)
     
     #### Declaration
     
@@ -306,7 +320,7 @@ The following structures are available globally.
     
     Provides animation options for navigation functions.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTAnimationOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTAnimationOptions/)
     
     #### Declaration
     
@@ -320,7 +334,7 @@ The following structures are available globally.
     
     Options for controlling the desired location, zoom, bearing, and pitch of the camera.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTCameraOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTCameraOptions/)
     
     #### Declaration
     
@@ -338,7 +352,7 @@ The following structures are available globally.
     
     Options for drag and pan gesstures.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTDragPanOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTDragPanOptions/)
     
     #### Declaration
     
@@ -352,7 +366,7 @@ The following structures are available globally.
     
     Options that configure how the map fits to a set of bounds.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTFitBoundsOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTFitBoundsOptions/)
     
     #### Declaration
     
@@ -366,7 +380,7 @@ The following structures are available globally.
     
     Options describing the destination and animation of the flyTo transition.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTFlyToOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTFlyToOptions/)
     
     #### Declaration
     
@@ -380,7 +394,7 @@ The following structures are available globally.
     
     Options for setting padding on calls to map methods.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPaddingOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPaddingOptions/)
     
     #### Declaration
     
@@ -394,7 +408,7 @@ The following structures are available globally.
     
     Supporting type to add validation to another style related type.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTStyleSetterOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleSetterOptions/)
     
     #### Declaration
     
@@ -404,11 +418,85 @@ The following structures are available globally.
     public struct MTStyleSetterOptions : Sendable, Codable
     ```
     
+-   `[MTTilePreloadOptions](#/s:11MapTilerSDK20MTTilePreloadOptionsV)`
+    
+    Experimental options controlling tile preloading.
+    
+    Set as `[experimentalPreload](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTAnimationOptions/#/s:11MapTilerSDK18MTAnimationOptionsV19experimentalPreloadAA06MTTilegE0VSgvp)` on camera animations (fly, ease, pan, zoom, fit bounds) to fetch the tiles along the camera path before the animation starts. The animation begins once preloading completes.
+    
+    Preloading only works when the map was created with `[useExperimentalTilePreloading](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTMapOptions/#/s:11MapTilerSDK12MTMapOptionsV29useExperimentalTilePreloadingSbSgvp)` set to `true`.
+    
+    Note
+    
+    Every preloaded tile counts against your MapTiler Cloud API key quota.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTTilePreloadOptions/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTTilePreloadOptions : Sendable, Codable, Equatable
+    ```
+    
+-   `[MTLayerQuery](#/s:11MapTilerSDK12MTLayerQueryV)`
+    
+    Describes which style layers to select.
+    
+    Every non-nil criterion must match (AND). Within a single criterion any value may match (OR). An empty query (all criteria `nil`) matches every layer.
+    
+    Example: all line layers drawing water
+    
+    ```
+    MTLayerQuery(types: [.line], categories: [.water])
+    ```
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTLayerQuery/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTLayerQuery : Sendable, Equatable
+    ```
+    
+-   `[MTLegendItem](#/s:11MapTilerSDK12MTLegendItemV)`
+    
+    A single legend entry describing one `[MTLayerCategory](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Enums/MTLayerCategory/)` in the current style.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTLegendItem/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTLegendItem : Sendable, Equatable
+    ```
+    
+-   `[MTStyleLayerInfo](#/s:11MapTilerSDK16MTStyleLayerInfoV)`
+    
+    Read-only snapshot of a layer in the current map style.
+    
+    Covers every layer of the style (including the built-in MapTiler layers), not only layers added through the SDK.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleLayerInfo/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTStyleLayerInfo : Sendable, Equatable
+    ```
+    
 -   `[MTStyleImageOptions](#/s:11MapTilerSDK19MTStyleImageOptionsV)`
     
     Configuration that controls how an image is registered within the MapTiler style.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTStyleImageOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleImageOptions/)
     
     #### Declaration
     
@@ -422,7 +510,7 @@ The following structures are available globally.
     
     Represents rectangular geographic bounds defined by southwest and northeast corners.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTBounds/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTBounds/)
     
     #### Declaration
     
@@ -436,7 +524,7 @@ The following structures are available globally.
     
     Object sent together with MTEvent.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTData/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTData/)
     
     #### Declaration
     
@@ -450,7 +538,7 @@ The following structures are available globally.
     
     One stop in the halo radial gradient: position in \[0,1\] and color.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHaloStop/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTHaloStop/)
     
     #### Declaration
     
@@ -464,7 +552,7 @@ The following structures are available globally.
     
     Configuration for the atmospheric glow (halo).
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHalo/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTHalo/)
     
     #### Declaration
     
@@ -478,7 +566,7 @@ The following structures are available globally.
     
     A style’s light property provides a global light source for that style.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTLight/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTLight/)
     
     #### Declaration
     
@@ -492,7 +580,7 @@ The following structures are available globally.
     
     Two numbers representing x and y screen coordinates in pixels.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPoint/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPoint/)
     
     #### Declaration
     
@@ -502,11 +590,25 @@ The following structures are available globally.
     public struct MTPoint : Codable, Sendable
     ```
     
+-   `[MTRequestTransformRule](#/s:11MapTilerSDK22MTRequestTransformRuleV)`
+    
+    A rule to declaratively transform network requests made by the map.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTRequestTransformRule/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTRequestTransformRule : Codable, Sendable, Equatable
+    ```
+    
 -   `[MTSourceData](#/s:11MapTilerSDK12MTSourceDataV)`
     
     The style spec representation of the source if the event has a dataType of source .
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTSourceData/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTSourceData/)
     
     #### Declaration
     
@@ -520,7 +622,7 @@ The following structures are available globally.
     
     Faces definition for a custom cubemap.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTSpaceFaces/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTSpaceFaces/)
     
     #### Declaration
     
@@ -536,7 +638,7 @@ The following structures are available globally.
     
     This fetches all images from a path, this assumes all files are named px, nx, py, ny, pz, nz and suffixed with the appropriate extension specified in format.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTSpacePath/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTSpacePath/)
     
     #### Declaration
     
@@ -550,7 +652,7 @@ The following structures are available globally.
     
     Configuration for the “space” background.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTSpace/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTSpace/)
     
     #### Declaration
     
@@ -564,7 +666,7 @@ The following structures are available globally.
     
     RGBA color represented by 0…255 components.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTRGBAColor/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTRGBAColor/)
     
     #### Declaration
     
@@ -578,7 +680,7 @@ The following structures are available globally.
     
     A stop describing the value and color to apply.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColorRampStop/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColorRampStop/)
     
     #### Declaration
     
@@ -592,7 +694,7 @@ The following structures are available globally.
     
     Bounds of a color ramp.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColorRampBounds/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColorRampBounds/)
     
     #### Declaration
     
@@ -606,7 +708,7 @@ The following structures are available globally.
     
     Options used when instantiating a color ramp.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColorRampOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColorRampOptions/)
     
     #### Declaration
     
@@ -620,7 +722,7 @@ The following structures are available globally.
     
     Options for rendering the ramp to a canvas strip.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColorRampCanvasStripOptions/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColorRampCanvasStripOptions/)
     
     #### Declaration
     
@@ -634,7 +736,7 @@ The following structures are available globally.
     
     Array-based stop definition for `fromArrayDefinition`.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColorRampArrayStop/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColorRampArrayStop/)
     
     #### Declaration
     
@@ -644,11 +746,39 @@ The following structures are available globally.
     public struct MTColorRampArrayStop : Sendable, Codable
     ```
     
+-   `[MTFeatureIdentifier](#/s:11MapTilerSDK19MTFeatureIdentifierV)`
+    
+    Identifies a specific feature in a vector or GeoJSON source.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTFeatureIdentifier/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTFeatureIdentifier : Codable, Sendable, Equatable
+    ```
+    
+-   `[MTGeoJSONSourceDiff](#/s:11MapTilerSDK19MTGeoJSONSourceDiffV)`
+    
+    Defines a set of changes to apply to an existing GeoJSON source.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTGeoJSONSourceDiff/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTGeoJSONSourceDiff : Sendable, Codable
+    ```
+    
 -   `[MTZoomStringValue](#/s:11MapTilerSDK17MTZoomStringValueV)`
     
     A single string value at a given zoom level.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTZoomStringValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTZoomStringValue/)
     
     #### Declaration
     
@@ -662,7 +792,7 @@ The following structures are available globally.
     
     A single numeric value at a given zoom level.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTZoomNumberValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTZoomNumberValue/)
     
     #### Declaration
     
@@ -676,7 +806,7 @@ The following structures are available globally.
     
     A single mapping from a property value to an associated numeric value.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTHelperPropertyValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTHelperPropertyValue/)
     
     #### Declaration
     
@@ -695,7 +825,7 @@ The following structures are available globally.
     
     Encodes a color to a hex string when converted to JSON. Accepts either a hex color string (e.g. “#RRGGBB”) or a UIColor.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTColorValue/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTColorValue/)
     
     #### Declaration
     
@@ -709,7 +839,7 @@ The following structures are available globally.
     
     Sky configuration used by `map.setSky`.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTSky/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTSky/)
     
     #### Declaration
     
@@ -719,11 +849,69 @@ The following structures are available globally.
     public struct MTSky : Sendable, Codable, Equatable
     ```
     
+-   `[MTTerrain](#/s:11MapTilerSDK9MTTerrainV)`
+    
+    Represents the 3D terrain specification.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTTerrain/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTTerrain : Sendable, Codable, Equatable
+    ```
+    
+-   `[MTOfflineSourceMetadata](#/s:11MapTilerSDK23MTOfflineSourceMetadataV)`
+    
+    A tile source of a style, resolved to the zoom range and URL template the offline planner uses.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineSourceMetadata/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTOfflineSourceMetadata : Codable, Equatable, Sendable
+    ```
+    
+-   `[MTOfflineSpriteMetadata](#/s:11MapTilerSDK23MTOfflineSpriteMetadataV)`
+    
+    A sprite referenced by a style.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineSpriteMetadata/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTOfflineSpriteMetadata : Codable, Equatable, Sendable
+    ```
+    
+-   `[MTOfflineStyleMetadata](#/s:11MapTilerSDK22MTOfflineStyleMetadataV)`
+    
+    Everything about a style that determines which resources an offline pack downloads.
+    
+    Resolving it requires fetching the style JSON and the TileJSON of each source. Once resolved, it can be stored and passed to `[MTOfflineEstimator.estimatePack(region:styleMetadata:)](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineEstimator/#/s:11MapTilerSDK18MTOfflineEstimatorV12estimatePack6region13styleMetadataAA11MTPackStatsVAA0D16RegionDefinitionV_AA0d5StyleJ0VtKF)` to estimate packs without any network requests.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineStyleMetadata/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTOfflineStyleMetadata : Codable, Equatable, Sendable
+    ```
+    
 -   `[MTTileURLTemplate](#/s:11MapTilerSDK17MTTileURLTemplateV)`
     
     A helper struct for validating and building tile URLs from string templates.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTTileURLTemplate/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTTileURLTemplate/)
     
     #### Declaration
     
@@ -737,7 +925,7 @@ The following structures are available globally.
     
     A bounding box in WGS84 coordinates.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTBoundingBox/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTBoundingBox/)
     
     #### Declaration
     
@@ -751,7 +939,7 @@ The following structures are available globally.
     
     Provides additional context for an offline error.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflineContext/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineContext/)
     
     #### Declaration
     
@@ -765,7 +953,9 @@ The following structures are available globally.
     
     Provides estimation for offline pack size and resource counts.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflineEstimator/)
+    Resource counts are exact: they are computed with the same planning logic the download uses. The estimator never downloads tiles.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineEstimator/)
     
     #### Declaration
     
@@ -781,7 +971,7 @@ The following structures are available globally.
     
     This model is used to persist pack information such as its identifier, current state, total size, and creation date.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflinePackMetadata/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflinePackMetadata/)
     
     #### Declaration
     
@@ -795,7 +985,7 @@ The following structures are available globally.
     
     Represents the download progress of an offline pack.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflinePackProgress/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflinePackProgress/)
     
     #### Declaration
     
@@ -809,7 +999,7 @@ The following structures are available globally.
     
     Defines a region for offline download.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflineRegionDefinition/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineRegionDefinition/)
     
     #### Declaration
     
@@ -819,11 +1009,25 @@ The following structures are available globally.
     public struct MTOfflineRegionDefinition : Codable, Equatable, Sendable
     ```
     
+-   `[MTSourceStats](#/s:11MapTilerSDK13MTSourceStatsV)`
+    
+    Tile statistics for a single source of an offline pack.
+    
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTSourceStats/)
+    
+    #### Declaration
+    
+    Swift
+    
+    ```
+    public struct MTSourceStats : Equatable, Sendable
+    ```
+    
 -   `[MTPackStats](#/s:11MapTilerSDK11MTPackStatsV)`
     
     Statistics about an offline map pack.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTPackStats/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTPackStats/)
     
     #### Declaration
     
@@ -837,7 +1041,7 @@ The following structures are available globally.
     
     Represents a sprite defined in a map style.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTStyleSprite/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleSprite/)
     
     #### Declaration
     
@@ -851,7 +1055,7 @@ The following structures are available globally.
     
     Represents a tile source extracted from a style JSON.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTStyleSource/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleSource/)
     
     #### Declaration
     
@@ -865,7 +1069,7 @@ The following structures are available globally.
     
     Represents the non-tile dependencies extracted from a style JSON.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTStyleDependencies/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleDependencies/)
     
     #### Declaration
     
@@ -879,7 +1083,7 @@ The following structures are available globally.
     
     A parser responsible for extracting offline dependencies (sprites and glyphs) from a style JSON payload.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTStyleParser/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTStyleParser/)
     
     #### Declaration
     
@@ -893,7 +1097,7 @@ The following structures are available globally.
     
     An estimate for an offline tile download.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTTileEstimate/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTTileEstimate/)
     
     #### Declaration
     
@@ -907,7 +1111,7 @@ The following structures are available globally.
     
     Represents a range of map tiles at a specific zoom level.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTTileRange/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTTileRange/)
     
     #### Declaration
     
@@ -921,7 +1125,7 @@ The following structures are available globally.
     
     Defines and validates a zoom range for offline tile calculations.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflineZoomRange/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineZoomRange/)
     
     #### Declaration
     
@@ -935,7 +1139,7 @@ The following structures are available globally.
     
     Holds normalized and validated coverage input parameters required for calculating tile coverage.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflineCoverageInputs/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineCoverageInputs/)
     
     #### Declaration
     
@@ -949,7 +1153,7 @@ The following structures are available globally.
     
     Represents a discrete tile coordinate in a map grid at a specific zoom level.
     
-    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/Structs/MTOfflineTile/)
+    [See more](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Structs/MTOfflineTile/)
     
     #### Declaration
     

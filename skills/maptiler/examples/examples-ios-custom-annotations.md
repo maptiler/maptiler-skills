@@ -12,9 +12,9 @@ description: "Add and interact with custom annotations in iOS Swift."
 
 There are several ways to annotate the map:
 
--   Using [**MTMarker**](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTMarker/) class to show points of interest on the map
--   Using [**MTTextPopup**](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTTextPopup/) class to describe points of interest
--   Using [**MTCustomAnnotationView**](https://docs.maptiler.com/mobile-sdk/ios/api/Classes/MTCustomAnnotationView/) to create your custom annotations
+-   Using [**MTMarker**](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTMarker/) class to show points of interest on the map
+-   Using [**MTTextPopup**](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTTextPopup/) class to describe points of interest
+-   Using [**MTCustomAnnotationView**](https://docs.maptiler.com/mobile-sdk/ios/api/MapTilerSDK/Classes/MTCustomAnnotationView/) to create your custom annotations
 
 ![MapTiler](https://docs.maptiler.com/mobile-sdk/ios/examples/custom-annotations/img/street-map-custom-annotation.webp "MapTiler") ![MapTiler](https://docs.maptiler.com/mobile-sdk/ios/examples/custom-annotations/img/world-map-custom-annotation.webp "MapTiler")
 

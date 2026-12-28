@@ -12,10 +12,6 @@ Explore a dynamic 3D urban environment where buildings come to life. Hover over 
 
 This demonstration showcases the advanced capabilities of the MapTiler 3D SDK in creating immersive and reactive urban environments.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 ### NPM module setup
 
 ```bash
@@ -461,10 +457,7 @@ body {
     }
   </style>
 
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-  <script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
 
 </head>
 
@@ -472,6 +465,7 @@ body {
   <script type="importmap">
     {
       "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs",
       "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
       }
@@ -485,6 +479,8 @@ body {
   <div id="luxury-apartment-marker" class="marker"></div>
 
   <script type="module">
+    import * as maptilersdk from "@maptiler/sdk";
+    import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
     import * as THREE from 'three';
 
     const center = [16.979498863220215, 51.09624562642054];

@@ -8,7 +8,7 @@ description: "Customize map camera animations using the AnimationOptions propert
 
 # Customize camera animations
 
-Customize camera animations using [`AnimationOptions`](https://docs.maptiler.com/sdk-js/api/properties/#animationoptions). Choose an easing function and a duration, or turn the animation off, to see how they change the camera transition when the map moves to a new position.
+Customize camera animations using [`AnimationOptions`](https://docs.maptiler.com/sdk-js/api-reference/types/AnimationOptions/). Choose an easing function and a duration, or turn the animation off, to see how they change the camera transition when the map moves to a new position.
 
 ### NPM module setup
 

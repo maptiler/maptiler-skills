@@ -8,15 +8,15 @@ description: "Collection of Angular examples showcasing MapTiler mapping feature
 
 # Angular Examples
 
- [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Get Started with Angular and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
+![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
 
-## Learn the basics - Angular
+## Get started - Angular
 
-Tutorials Sdk-js
+Tutorials Maplibre-gl-js
 
-Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
+Display MapTiler maps in Angular using MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/get-started/)
 
  [![How to display a map in Angular using MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -28,14 +28,14 @@ Tutorials Maplibre-gl-js
 
 Create Angular components to render maps with MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/how-to-use-maplibre-gl-js/)
 
- [![Get Started with Angular and MapLibre GL JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![MapLibre](https://docs.maptiler.com/assets/img/logos/maplibre.svg)
+![SDK JS](https://docs.maptiler.com/assets/img/logos/sdk-js.svg)
 
-## Get started - Angular
+## Learn the basics - Angular
 
-Tutorials Maplibre-gl-js
+Tutorials Sdk-js
 
-Display MapTiler maps in Angular using MapLibre GL JS.](https://docs.maptiler.com/angular/maplibre-gl-js/get-started/)
+Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
 
 Reset filter Founds X results.

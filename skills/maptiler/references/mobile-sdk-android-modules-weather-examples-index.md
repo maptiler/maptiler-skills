@@ -24,6 +24,14 @@ Examples Mobile-sdk Mobile-sdk-android Android Mobile-meteo
 
 Show weather radar reflectivity on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-radar/)
 
+ [![Display a weather wind layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Weather wind layer
+
+Examples Mobile-sdk Mobile-sdk-android Android Mobile-meteo
+
+Show animated wind speed and direction on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-wind/)
+
  [![Display a weather temperature layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Weather temperature layer
@@ -47,13 +55,5 @@ Show rain and snow intensity on Android maps.](https://docs.maptiler.com/mobile-
 Examples Mobile-sdk Mobile-sdk-android Android Mobile-meteo
 
 Show air pressure at sea level on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-pressure/)
-
- [![Display a weather wind layer - Kotlin SDK](https://docs.maptiler.com/assets/img/example-card.webp)
-
-## Weather wind layer
-
-Examples Mobile-sdk Mobile-sdk-android Android Mobile-meteo
-
-Show animated wind speed and direction on Android maps.](https://docs.maptiler.com/mobile-sdk/android/examples/weather-wind/)
 
 Reset filter Founds X results.

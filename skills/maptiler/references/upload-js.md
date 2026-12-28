@@ -19,6 +19,7 @@ This library provides a simple and convenient way to upload large files to MapTi
 -   TypeScript type safety
 -   Customizable upload endpoints
 -   Support for different output types
+-   [Automatic georeferencing](https://docs.maptiler.com/guides/georeferencer/get-started/#automatic-georeferencing) of uploaded images
 -   Cancel upload functionality
 
 ## How to use

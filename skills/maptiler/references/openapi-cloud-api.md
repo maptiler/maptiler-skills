@@ -258,7 +258,7 @@ Generates a raster image based on the given features. The area is calculated so 
 - **URL Format:** `https://api.maptiler.com/tiles/{tilesId}/?key=YOUR_MAPTILER_API_KEY`
 
 **Path Parameters:**
-- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v4`)
+- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v2`)
 
 **Query Parameters:**
 - `key` (`string`, required): MapTiler API key. Required for authentication.
@@ -274,7 +274,7 @@ Generates a raster image based on the given features. The area is calculated so 
 The individual tiles. Can be used with various libraries to display the tiles (e.g. Leaflet, OpenLayers, ...). It's usually better (if possible) to use the TileJSON rather than using the tile URL directly.
 
 **Path Parameters:**
-- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v4`)
+- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v2`)
 - `z` (`integer`, required): Zoom level. Specifies the tile's zoom level. See [Tiles à la Google Maps](https://docs.maptiler.com/google-maps-coordinates-tile-bounds-projection/)
 - `x` (`integer`, required): Column. Specifies the tile's column. See [Tiles à la Google Maps](https://docs.maptiler.com/google-maps-coordinates-tile-bounds-projection/)
 - `y` (`integer`, required): Row. Specifies the tile's row. See [Tiles à la Google Maps](https://docs.maptiler.com/google-maps-coordinates-tile-bounds-projection/)
@@ -297,7 +297,7 @@ The individual tiles. Can be used with various libraries to display the tiles (e
 TileJSON describing the metadata of the tiles as well as link to the XYZ tiles. Can be used with various libraries to display the tiles (e.g. Leaflet, OpenLayers, ...).
 
 **Path Parameters:**
-- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v4`)
+- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v2`)
 
 **Query Parameters:**
 - `key` (`string`, required): MapTiler API key. Required for authentication.
@@ -313,7 +313,7 @@ TileJSON describing the metadata of the tiles as well as link to the XYZ tiles. 
 Tileset landing page of the tiles. Can be used in software supporting the OGC API - Tiles v1.0 specification.
 
 **Path Parameters:**
-- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v4`)
+- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v2`)
 
 **Query Parameters:**
 - `key` (`string`, required): MapTiler API key. Required for authentication.
@@ -329,7 +329,7 @@ Tileset landing page of the tiles. Can be used in software supporting the OGC AP
 Description of the tileset tile matrix sets according to the OGC Web API. This resource is linked from the OGC API - Tiles endpoint.
 
 **Path Parameters:**
-- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v4`)
+- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v2`)
 
 **Query Parameters:**
 - `key` (`string`, required): MapTiler API key. Required for authentication.
@@ -345,7 +345,7 @@ Description of the tileset tile matrix sets according to the OGC Web API. This r
 WMTS Capabilities XML document describing the metadata of the tiles as well as link to the XYZ tiles. Can be used with various GIS software (e.g. QGIS) to display the tiles.
 
 **Path Parameters:**
-- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v4`)
+- `tilesId` (`string`, required): Identifier of the tiles. See [MapTiler Tiles](https://cloud.maptiler.com/tiles/). (example: `satellite-v2`)
 
 **Query Parameters:**
 - `key` (`string`, required): MapTiler API key. Required for authentication.

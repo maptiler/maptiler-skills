@@ -65,16 +65,16 @@ Check [versions.md](versions.md) before emitting script tags. Never use `latest`
 
 ### UMD `<script>` Bundle (Global `maptilersdk`)
 ```html
-<script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.umd.min.js"></script>
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.umd.min.js"></script>
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
 ```
 
 ### Browser Native ESM (`<script type="module">`)
 When using `<script type="module">` or import maps, ALWAYS load the `.mjs` bundle (never `.umd.min.js`):
 ```html
-<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.css" rel="stylesheet" />
 <script type="module">
-  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';
+  import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs';
   maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
   // ...
 </script>
@@ -195,7 +195,7 @@ fun MapScreen(context: Context) {
 ### Ecosystem Packages
 | Package | Purpose | Latest Pin |
 | :--- | :--- | :--- |
-| `@maptiler/sdk` | Core MapTiler Web JS SDK | `v5.0.0` |
+| `@maptiler/sdk` | Core MapTiler Web JS SDK | `v5.1.0` |
 | `@maptiler/geosplats` | 3D Gaussian Splatting (WebGPU) | `v1.2.1` |
 | `@maptiler/geocoding-control` | Address autocomplete UI control | `v4.1.0` |
 | `@maptiler/weather` | Wind, temperature, pressure, radar layers | `v5.0.0` |
@@ -203,6 +203,6 @@ fun MapScreen(context: Context) {
 | `@maptiler/elevation-profile-control` | Route elevation chart | `v3.0.2` |
 | `@maptiler/marker-layout` | Non-colliding DOM marker layout | `v2.0.1` |
 | `@maptiler/ar-control` | Web AR 3D terrain | `v3.0.4` |
-| `@maptiler/client` | Headless Node.js / browser API client | `v3.4.0` |
+| `@maptiler/client` | Headless Node.js / browser API client | `v3.4.1` |
 | `@maptiler/routing-control` | Route planner UI (`DirectionsControl`) | `v1.0.0` |
 | `@maptiler/upload-js` | Browser uploads to MapTiler Cloud (server-side service token) | `1.1.2` |

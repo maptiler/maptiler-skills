@@ -85,7 +85,7 @@ Every API in the MapTiler and MapLibre family uses **`[lng, lat]`** (Longitude f
 | `@maptiler/geocoding-control` | `^4.1.0` | Address search and geocoding UI bar |
 | `@maptiler/weather` | `^4.0.1` | Radar, wind, temperature animated layers |
 | `@maptiler/weather-plus` | `^4.0.0` | Extended weather layers (Weather Plus) |
-| `@maptiler/3d` | `^4.0.1` | glTF / GLB 3D model placement plugin |
+| `@maptiler/3d` | `^5.0.0` | glTF / GLB 3D model placement plugin |
 | `@maptiler/geosplats` | `^1.2.1` | 3D Gaussian Splatting Web SDK (WebGPU-powered) |
 | `@maptiler/elevation-profile-control` | `^3.0.2` | Elevation chart and track profile control |
 | `@maptiler/marker-layout` | `^2.0.1` | Non-colliding DOM marker collision manager |

@@ -3,7 +3,7 @@
 
 ---
 title: "MapTiler SDK Examples | JavaScript maps SDK"
-description: "Browse practical code examples for MapTiler SDK JS, including map initialization, data visualization, 3D terrains, and weather animations."
+description: "Browse practical code examples for MapTiler SDK JS, including map initialization, data visualization, 3D terrains, search places, routing and weather animations."
 ---
 
 # MapTiler SDK Examples
@@ -952,6 +952,14 @@ Examples 3d-js
 
 Incorporate multiple 3D models with adjustable parameters on maps.](https://docs.maptiler.com/sdk-js/examples/3d-js-multi/)
 
+ [![Add interactive route planning to your map](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Add routing control
+
+Examples Routing-control
+
+Add interactive route planning to your MapTiler map.](https://docs.maptiler.com/sdk-js/examples/routing-control-simple/)
+
  [![Display an animated 3D model](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Animate a 3D model
@@ -1216,6 +1224,14 @@ Examples
 
 Programmatically add custom controls for dynamic map logic integration.](https://docs.maptiler.com/sdk-js/examples/custom-controls-programmatic/)
 
+ [![Routing control with custom transport profiles](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Custom routing profiles
+
+Examples Routing-control
+
+Configure bicycle and pedestrian routing options with custom transport profiles.](https://docs.maptiler.com/sdk-js/examples/routing-control-custom-profiles/)
+
  [![Customize API request from geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Customize API request (geocoding control)
@@ -1239,6 +1255,14 @@ Customize the MapTiler SDK elevation profile control interface.](https://docs.ma
 Examples
 
 Customize map camera animations using the AnimationOptions property.](https://docs.maptiler.com/sdk-js/examples/camera-animation/)
+
+ [![Customize the colors, font, and markers of the routing control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Customize routing control style
+
+Examples Routing-control
+
+Match the route planning panel and markers to your brand.](https://docs.maptiler.com/sdk-js/examples/routing-control-custom-style/)
 
  [![Disable map rotation](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -1656,6 +1680,14 @@ Examples
 
 Use the jumpTo function to showcase multiple locations.](https://docs.maptiler.com/sdk-js/examples/jump-to/)
 
+ [![Routing control with left sidebar](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Left sidebar routing
+
+Examples Routing-control
+
+Dock route planning sidebar on left map edge.](https://docs.maptiler.com/sdk-js/examples/routing-control-sidebar-left/)
+
  [![Level of detail control](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Level of detail control
@@ -1776,6 +1808,14 @@ Examples
 
 Offset the map vanishing point using padding.](https://docs.maptiler.com/sdk-js/examples/offset-vanishing-point-with-padding/)
 
+ [![Routing control with persistent sidebar](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Persistent routing sidebar
+
+Examples Routing-control
+
+Keep route planning and directions panel permanently open beside map.](https://docs.maptiler.com/sdk-js/examples/routing-control-sidebar-always-visible/)
+
  [![Import and play GLTF animations from GLTF files](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Play GLTF animations
@@ -1840,6 +1880,102 @@ Examples
 
 Rotate the map camera continuously around a point.](https://docs.maptiler.com/sdk-js/examples/animate-camera-around-point/)
 
+ [![Routing control navigation button components](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing buttons
+
+Examples Routing-control
+
+Style interactive routing buttons and button sets for map navigation.](https://docs.maptiler.com/sdk-js/examples/routing-control-button/)
+
+ [![Routing configuration settings panel component](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing configuration
+
+Examples Routing-control
+
+Configure navigation preferences, vehicle parameters, and avoidance settings.](https://docs.maptiler.com/sdk-js/examples/routing-control-configuration/)
+
+ [![Listen to routing control events](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing control events
+
+Examples Routing-control
+
+Handle route change and selection events in MapTiler maps.](https://docs.maptiler.com/sdk-js/examples/routing-control-events/)
+
+ [![Change the language of the routing control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing control languages
+
+Examples Routing-control
+
+Show route planning and directions in your users' language.](https://docs.maptiler.com/sdk-js/examples/routing-control-language/)
+
+ [![Routing dropdown and select menu components](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing dropdowns
+
+Examples Routing-control
+
+Create custom route options dropdown menus and select controls.](https://docs.maptiler.com/sdk-js/examples/routing-control-dropdown/)
+
+ [![Routing error message and notification component](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing error display
+
+Examples Routing-control
+
+Display map routing API error notifications and fallback alerts.](https://docs.maptiler.com/sdk-js/examples/routing-control-error/)
+
+ [![Routing control in external element](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing in external element
+
+Examples Routing-control
+
+Embed route planning and directions panel into custom external element.](https://docs.maptiler.com/sdk-js/examples/routing-control-in-element/)
+
+ [![Routing control in map corner](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing in map corner
+
+Examples Routing-control
+
+Display route planning and navigation control inside a map corner.](https://docs.maptiler.com/sdk-js/examples/routing-control-in-map-corner/)
+
+ [![Routing numerical input and vehicle dimension component](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing number input
+
+Examples Routing-control
+
+Set vehicle dimensions and speed limits with unit inputs.](https://docs.maptiler.com/sdk-js/examples/routing-control-number-input/)
+
+ [![Routing skeleton placeholder animated component](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing skeleton loading
+
+Examples Routing-control
+
+Display animated skeleton loading placeholders while calculating routes.](https://docs.maptiler.com/sdk-js/examples/routing-control-skeleton/)
+
+ [![Routing control toggle switch component](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing toggle
+
+Examples Routing-control
+
+Toggle navigation preferences and map layer options with switches.](https://docs.maptiler.com/sdk-js/examples/routing-control-toggle/)
+
+ [![Add place search next to the routing control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Routing with place search
+
+Examples Routing-control Geocoding
+
+Combine place search and route planning on one map.](https://docs.maptiler.com/sdk-js/examples/routing-control-with-geocoding/)
+
  [![Set dark mode based on system settings](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ## Set dark mode based on system settings
@@ -1895,6 +2031,14 @@ Create a map with sky, fog and 3D terrain.](https://docs.maptiler.com/sdk-js/exa
 Examples
 
 Slowly zoom to locations using flyTo with flyOptions.](https://docs.maptiler.com/sdk-js/examples/flyto-options/)
+
+ [![Standalone routing router component with language locales](https://docs.maptiler.com/assets/img/example-card.webp)
+
+## Standalone routing router
+
+Examples Routing-control
+
+Plan multi-modal routes with localized languages and distance units.](https://docs.maptiler.com/sdk-js/examples/routing-control-standalone-router/)
 
  [![Style lines with a data-driven property](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -2144,25 +2288,35 @@ Examples Elevation-profile-control
 
 Display a zoomed-in section on the elevation profile.](https://docs.maptiler.com/sdk-js/examples/elevation-profile-control-zoomed-section/)
 
- [![Vue.js with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
-
-## Learn the basics - Vue.js
-
-Tutorials Vuejs
-
-Create a Vue.js component for rendering MapTiler SDK maps.](https://docs.maptiler.com/vuejs/)
-
- [![Create deck.gl layer using REST API](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![How to display a MVT layer of buildings in Deck.gl](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
 
-## Create deck.gl layer using REST API
+## Buildings Deck.gl MVT layer
 
 Examples Deck-gl
 
-Create Deck.gl layers from REST API overlays using SDK.](https://docs.maptiler.com/deck-gl/examples/add-deck-gl-layer-rest-api/)
+Render extruded building layers in Deck.gl using Vector Tiles.](https://docs.maptiler.com/deck-gl/examples/mvt-extrude/)
+
+ [![How to display an MVT layer of POIs and show a tooltip in Deck.gl](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+
+## POIs info Deck.gl MVT layer
+
+Examples Deck-gl
+
+Display MVT POI layers with tooltips in Deck.gl.](https://docs.maptiler.com/deck-gl/examples/mvt-tooltip/)
+
+ [![Toggle deck.gl layer](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+
+## Toggle deck.gl layer
+
+Examples Deck-gl
+
+Toggle visibility of Deck.gl layers using MapTiler SDK.](https://docs.maptiler.com/deck-gl/examples/toogle-deck-gl-layer/)
 
  [![How to display a GeoJSON in Deck.gl and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -2184,85 +2338,53 @@ Examples Deck-gl
 
 Interleave Deck.gl layers with MapTiler SDK JS maps.](https://docs.maptiler.com/deck-gl/examples/interleaved/)
 
- [![Toggle deck.gl layer](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Create deck.gl layer using REST API](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
 
-## Toggle deck.gl layer
+## Create deck.gl layer using REST API
 
 Examples Deck-gl
 
-Toggle visibility of Deck.gl layers using MapTiler SDK.](https://docs.maptiler.com/deck-gl/examples/toogle-deck-gl-layer/)
+Create Deck.gl layers from REST API overlays using SDK.](https://docs.maptiler.com/deck-gl/examples/add-deck-gl-layer-rest-api/)
 
- [![How to display an MVT layer of POIs and show a tooltip in Deck.gl](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Vue.js with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+![Vue](https://docs.maptiler.com/assets/img/logos/vuejs.svg)
 
-## POIs info Deck.gl MVT layer
+## Learn the basics - Vue.js
 
-Examples Deck-gl
+Tutorials Vuejs
 
-Display MVT POI layers with tooltips in Deck.gl.](https://docs.maptiler.com/deck-gl/examples/mvt-tooltip/)
+Create a Vue.js component for rendering MapTiler SDK maps.](https://docs.maptiler.com/vuejs/)
 
- [![How to display a MVT layer of buildings in Deck.gl](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![DeckGL](https://docs.maptiler.com/assets/img/logos/deck-gl.png)
+![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
 
-## Buildings Deck.gl MVT layer
+## Learn the basics - Angular
 
-Examples Deck-gl
+Tutorials Angular
 
-Render extruded building layers in Deck.gl using Vector Tiles.](https://docs.maptiler.com/deck-gl/examples/mvt-extrude/)
+Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
 
- [![Get started with Vite and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![Geocoding control standalone vanilla JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
-![Vite](https://docs.maptiler.com/assets/img/logos/vite.svg)
+## Standalone vanilla JS component
 
-## Get started
+Examples Geocoding
 
-Tutorials Vite
+Search for places using standalone vanilla JS geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-vanilla-js/)
 
-Learn how to display maps in Vite using MapTiler SDK.](https://docs.maptiler.com/vite/)
-
- [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
-
-## Geocoding control - Svelte
-
-Tutorials Svelte Geocoding
-
-Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
-
- [![Svelte with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
-
-## Learn the basics - Svelte
-
-Tutorials Svelte
-
-Create Svelte components to render MapTiler SDK maps.](https://docs.maptiler.com/svelte/)
-
- [![3D Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![MapTiler SDK JS geocoding component how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![React](https://docs.maptiler.com/assets/img/logos/react.svg)
 
-## 3D Terrain Map
+## Geocoding component - React
 
-Tutorials React
+Tutorials React Geocoding
 
-Create 3D terrain maps with geocoding in React JS.](https://docs.maptiler.com/react/sdk-js/3d-map/)
-
- [![Map in React JS with Material UI](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Map with Material UI
-
-Tutorials React
-
-Create React JS maps with Material UI and MapTiler.](https://docs.maptiler.com/react/sdk-js/get-started-material-ui/)
+Search places using Geocoding control component in React JS.](https://docs.maptiler.com/react/sdk-js/geocoding-component/)
 
  [![Map in React JS create a heatmap](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -2294,6 +2416,26 @@ Tutorials React Geocoding
 
 Add geocoding control to React JS maps using MapTiler.](https://docs.maptiler.com/react/sdk-js/geocoding-control/)
 
+ [![3D Map in React js with geocoding control](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## 3D Terrain Map
+
+Tutorials React
+
+Create 3D terrain maps with geocoding in React JS.](https://docs.maptiler.com/react/sdk-js/3d-map/)
+
+ [![Map in React JS with Material UI](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![React](https://docs.maptiler.com/assets/img/logos/react.svg)
+
+## Map with Material UI
+
+Tutorials React
+
+Create React JS maps with Material UI and MapTiler.](https://docs.maptiler.com/react/sdk-js/get-started-material-ui/)
+
  [![React JS with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
 
 ![React](https://docs.maptiler.com/assets/img/logos/react.svg)
@@ -2303,16 +2445,6 @@ Add geocoding control to React JS maps using MapTiler.](https://docs.maptiler.co
 Tutorials React
 
 Create React JS components for MapTiler SDK JS maps.](https://docs.maptiler.com/react/)
-
- [![MapTiler SDK JS geocoding component how to search places using React JS](https://docs.maptiler.com/assets/img/example-card.webp)
-
-![React](https://docs.maptiler.com/assets/img/logos/react.svg)
-
-## Geocoding component - React
-
-Tutorials React Geocoding
-
-Search places using Geocoding control component in React JS.](https://docs.maptiler.com/react/sdk-js/geocoding-component/)
 
  [![Map in React js with popup and sidebar](https://docs.maptiler.com/assets/img/example-card.webp)
 
@@ -2324,22 +2456,34 @@ Tutorials React
 
 Create popups and sidebars in React JS maps.](https://docs.maptiler.com/react/sdk-js/popup-sidebar/)
 
- [![Geocoding control standalone vanilla JS](https://docs.maptiler.com/assets/img/example-card.webp)
+ [![MapTiler SDK JS geocoding control how to search places using Svelte](https://docs.maptiler.com/assets/img/example-card.webp)
 
-## Standalone vanilla JS component
+![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
 
-Examples Geocoding
+## Geocoding control - Svelte
 
-Search for places using standalone vanilla JS geocoding control.](https://docs.maptiler.com/sdk-js/examples/geocoding-vanilla-js/)
+Tutorials Svelte Geocoding
 
- [![How to display a map in Angular using MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+Search places in Svelte using MapTiler geocoding control.](https://docs.maptiler.com/svelte/sdk-js/geocoding-control/)
 
-![Angular](https://docs.maptiler.com/assets/img/logos/angular.webp)
+ [![Svelte with MapTiler maps](https://docs.maptiler.com/assets/img/example-card.webp)
 
-## Learn the basics - Angular
+![Svelte](https://docs.maptiler.com/assets/img/logos/svelte.svg)
 
-Tutorials Angular
+## Learn the basics - Svelte
 
-Render MapTiler maps in Angular using MapTiler SDK JS.](https://docs.maptiler.com/angular/)
+Tutorials Svelte
+
+Create Svelte components to render MapTiler SDK maps.](https://docs.maptiler.com/svelte/)
+
+ [![Get started with Vite and MapTiler SDK JS](https://docs.maptiler.com/assets/img/example-card.webp)
+
+![Vite](https://docs.maptiler.com/assets/img/logos/vite.svg)
+
+## Get started
+
+Tutorials Vite
+
+Learn how to display maps in Vite using MapTiler SDK.](https://docs.maptiler.com/vite/)
 
 Reset filter Founds X results.

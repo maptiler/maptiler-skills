@@ -12,10 +12,6 @@ Add event listeners to your 3D models to improve interaction with objects added 
 
 This demonstration showcases how to add user interactivity to 3D models, click, doubleclick, mouseenter, mouseleave.
 
-MapTiler 3D Compatibility
-
-This example uses **MapTiler SDK v4.2.1** for compatibility with the `@maptiler/3d` module. We are actively updating the 3D module to support **MapTiler SDK v5.0.0**.
-
 Click or move the mouse over the 3D models to get to event information
 
 ### NPM module setup
@@ -244,17 +240,14 @@ body {margin: 0; padding: 0;}
       }
     </style>
 
-    
-  
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js"></script>
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.css" rel="stylesheet" />
-    <script src="https://cdn.maptiler.com/maptiler-3d/v4.0.1/maptiler-3d.umd.min.js"></script>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.css" rel="stylesheet" />
   </head>
 
   <body>
     <script type="importmap">
     {
       "imports": {
+        "@maptiler/sdk": "https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs",
       "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
       }
@@ -263,6 +256,8 @@ body {margin: 0; padding: 0;}
     <div id="map"></div>
     <div id="event-info"></div>
     <script type="module">
+      import * as maptilersdk from "@maptiler/sdk";
+      import * as maptiler3d from "https://cdn.maptiler.com/maptiler-3d/v5.0.0/maptiler-3d.min.mjs";
       import * as THREE from 'three';
       
       maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';
@@ -451,8 +446,8 @@ Examples
 
 Incorporate multiple 3D models with adjustable parameters on maps.
 
-### [3D terrain map](https://docs.maptiler.com/sdk-js/examples/3d-map/)
+### [3D Terrain Map](https://docs.maptiler.com/react/sdk-js/3d-map/)
 
 Tutorials
 
-Create and display 3D terrain maps on web pages.
+Create 3D terrain maps with geocoding in React JS.

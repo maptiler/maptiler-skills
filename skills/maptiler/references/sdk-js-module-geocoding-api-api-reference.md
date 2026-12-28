@@ -2,11 +2,11 @@
 <!-- Synced from maptiler-docs MCP (read_page) -->
 
 ---
-title: "Search and Geocoding control | Geocoding | JavaScript maps SDK"
+title: "Search and Geocoding control - v4.1.0 | Geocoding | JavaScript maps SDK"
 description: "API Reference for the Geocoding Control compatible with Leaflet, OpenLayers, and MapLibre GL JS. Documentation for the GeocodingControl class, including methods for programmatic search, reverse geocoding toggles, and event listeners for result selection and error handling."
 ---
 
-# Search and Geocoding control
+# Search and Geocoding control - v4.1.0
 
 ## Namespaces
 

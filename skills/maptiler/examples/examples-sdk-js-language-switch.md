@@ -206,6 +206,12 @@ Tutorials
 
 This tutorial shows how to change the default map labels language.
 
+### [Routing control languages](https://docs.maptiler.com/sdk-js/examples/routing-control-language/)
+
+Examples
+
+Show route planning and directions in your users' language.
+
 ## API reference
 
 This example uses the following parts of the MapTiler SDK JS API:

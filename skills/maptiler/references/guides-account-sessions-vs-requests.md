@@ -20,7 +20,7 @@ A **request** (or **API request**, more specifically) is a single call to our [A
 
 In case of **map usage**, requests counts each individual API request for [map tiles](https://docs.maptiler.com/google-maps-coordinates-tile-bounds-projection/) (pieces of the map). When the user is moving around the map and zooming in and out, the map application needs to load more tiles to show the required areas or details. This happens by requesting new tiles via an API call, and each of these API calls counts as a tile request.
 
-Some of our services, like **geocoding**, don’t necessarily involve a map. [Geocoding](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/) makes it possible to search a place by its name or coordinates in any app, be it a map or a delivery form. The number of requests to the respective API depends on configuration; for example, in case of predictive search where each key stroke gives the user new place suggestions, each key stroke also means a new API request to our API to get those suggestions.
+Some of our services don’t necessarily involve a map. **Geocoding** makes it possible to search a place by its name or coordinates in any application, be it a map or a delivery form. The number of requests depends on configuration; for example, in case of predictive search where each key stroke gives the user new place suggestions, each key stroke also means a new API request to our API to get those suggestions.
 
 Request types and how they're counted
 
@@ -37,12 +37,13 @@ The request numbers in the table are for **tracking and billing purposes**. The 
 | Single tile served from .mbtiles | 1 per tile |
 | [Static maps API](https://docs.maptiler.com/cloud/api/static-maps/) image | 15 per image |
 | Vector data (GeoJSON) | 1 per file |
-| Geocoding  
+| [Geocoding](https://docs.maptiler.com/guides/developer/location-services/geocoding-search/) (place search)  
 _Batch geocoding: per each query in a batch_ \* | 1 per request |
 | Elevation  
 _Batch elevation retrieval: per each query in a batch_ \* | 1 per request |
 | Coordinates conversion  
 _Batch conversion: per each query in a batch_ \* | 1 per request |
+| [Routing](https://docs.maptiler.com/guides/developer/location-services/routing/) (directions) | 8 per request |
 | [Export](https://docs.maptiler.com/guides/account/export-multiplier/) | 50 per exported tile |
 
 \* _If a single API request contains multiple queries, each counts separately. For example, a batch of 20 queries counts as 20 requests, even though it’s technically one API call._

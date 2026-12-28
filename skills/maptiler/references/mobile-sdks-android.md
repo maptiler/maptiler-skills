@@ -39,6 +39,8 @@ Then add following implementation in your build.gradle:
 implementation(libs.maptiler.sdk.kotlin)
 ```
 
+Requires Android minSdk 26.
+
 For latest version visit https://central.sonatype.com/artifact/com.maptiler/maptiler-sdk-kotlin.
 
 ## 🚀 Basic Usage
@@ -47,6 +49,19 @@ Make sure to set your MapTiler Cloud API key first:
 
 ```kotlin
 MTConfig.apiKey = "YOUR_API_KEY"
+```
+
+Warning
+
+Do not set **HTTP Origins** restrictions on API keys used in this SDK. Requests from the mobile SDK do not carry a matching origin, so the map fails to load. Use a separate key for your mobile apps instead.
+
+To send MapTiler API requests to the EU-based `api.maptiler.eu` host instead of the default `api.maptiler.com`, enable EU endpoints before the map is initialized:
+
+```kotlin
+MTConfig.useEuEndpoints = true
+
+MTConfig.apiHost // "api.maptiler.eu"
+MTConfig.apiURL  // "https://api.maptiler.eu/"
 ```
 
 ### Jetpack Compose
@@ -124,7 +139,7 @@ For detailed guides, API reference, and advanced examples, visit our comprehensi
 Sources and layers can be added to the map view style object as soon as the map is initialized. Setting the style after adding layers resets them to default, so make sure the style has finished loading first.
 
 ```kotlin
-val sourceURL = URL("https://api.maptiler.com/tiles/v3-openmaptiles/tiles.json?key=$YOUR_API_KEY")
+val sourceURL = URL("${MTConfig.apiURL}tiles/v3-openmaptiles/tiles.json?key=$YOUR_API_KEY")
 val source = MTVectorTileSource("openmapsource", sourceURL)
 controller.style?.addSource(source)
 ```

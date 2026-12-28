@@ -45,4 +45,4 @@ Land Gradient raster dataset means a gradual fade or glow around the coast and b
 
 ## Related tutorials
 
--   [Enhance coastlines with Land Gradient](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/)
+-   [Enhance coastlines with Land Gradient](https://docs.maptiler.com/guides/map-design/feature-highlighting/coastlines/#gradient)
